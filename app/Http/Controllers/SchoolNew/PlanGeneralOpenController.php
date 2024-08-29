@@ -1,0 +1,467 @@
+<?php
+
+namespace App\Http\Controllers\SchoolNew;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Libraries\GetCommon;
+use App\Libraries\SendSms;
+use App\Libraries\SendPushNotification;
+use App\Libraries\PaytmChecksum;
+
+use App\Models\SchoolV2\Exam;
+use App\Models\SchoolV2\ExamSubcategory;
+use App\Models\SchoolV2\UserCompaignDetail;
+use App\Models\SchoolV2\UserDetail;
+
+use App\Models\SchoolV2\PlanDetail;
+use App\Models\SchoolV2\PlanExamDetail;
+use App\Models\SchoolV2\UserPaymentDetail;
+use App\Models\SchoolV2\UserPlanDetail;
+
+use App\Models\SchoolV2\PushNotification;
+use App\Models\SchoolV2\UserNotification;
+
+use DB;
+use Session;
+use Razorpay\Api\Api;
+
+class PlanGeneralOpenController extends Controller
+{
+    public function viewStore(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $db = "prod-asp-db";
+
+        $userMobile   = trim($request->user_mobile);
+        $planCode     = trim($request->plan_code);
+        $planDuration = trim($request->plan_duration);
+        $planAmount   = trim($request->plan_amount);
+        $payMode      = trim($request->pay_mode);
+        $payId        = trim($request->payment_id);
+
+        if($request->headers->has('x-api-key'))
+        {
+            $headerKey = $request->header('x-api-key');
+
+            if($headerKey != "TERETkl0N1FpeTdNMTNZV05TU09DUFhOa2REMEU565608a0523074"){
+                return response()->json(['Status' => false, 'Message' => 'Authentication Failure..'], 200);
+            }
+        }
+        else {
+            return response()->json(['Status' => false, 'Message' => 'Authentication Failure..'], 200);
+        }
+
+        $users        = new UserDetail($db);
+        $userplans    = new UserPlanDetail($db);
+        $userpayments = new UserPaymentDetail($db);
+        $plans        = new PlanDetail($db);
+
+        $userDetail  = $users->where('user_mobile', $userMobile)->first();
+
+        if(empty($userDetail)){
+        	return response()->json(['status' => false, 'Message' => 'User is not Login to this Mobile Number'], 200);
+        }
+
+        $userMpin      = $userDetail->user_mpin;
+        $userCode      = $userDetail->user_code;
+        $userName      = $userDetail->user_name;
+        $userEmail     = $userDetail->user_email;
+        $userMobile    = $userDetail->user_mobile;
+        $firebaseToken = $userDetail->firebase_token;
+        $dateTime      = date('Y-m-d H:i:s');
+        $mPin          = "1020";
+        $packCode      = "W".$this->getPackCode($userCode, $planCode);
+        $registerNo    = $this->generateRegisterNo($planCode, $db);
+        $planExamName  = $this->getTitle($registerNo);
+        $updateStatus  = false;
+
+        if($userMpin == "-" || $userMpin == "") {
+            $mPin         = '1020';
+            $updateStatus = $users->where('user_mobile', $userMobile)->update(['user_type' => 'PAID', 'user_mpin' => '1020']);
+        }
+        else {
+            $mPin         = $userMpin;
+            $updateStatus = $users->where('user_mobile', $userMobile)->update(['user_type' => 'PAID']);
+        }
+
+        if(!$updateStatus){
+        	return response()->json(['Status' => false, 'Message' => 'User is not Signup in Application..'], 200);
+        }
+
+        $userPaymentDetail  = $userpayments->where('user_code', $userCode)->where('plan_code', $planCode)->first();
+        $planDetails        = $plans->where('plan_code', $planCode)->whereIn('plan_status', [1,2])->first();
+
+        if(empty($planDetails)) {
+            return response()->json(['Status' => false, 'Message' => 'Invalid Plan'], 200);
+        }
+
+        if(!empty($userPaymentDetail)) {
+            return response()->json(['Status' => false, 'Message' => 'User is already Paid to this Plan'], 200);
+        }
+
+        $expireDate  = date('Y-m-d', strtotime($planDetails->plan_end_date));
+        $examType    = "online";
+        $planName    = $planDetails->plan_name;
+        $noOfDays    = $planDetails->no_of_days;
+
+        if($planDetails->online_exam_status == "1") {
+            $examType = "online";
+        }
+        else if($planDetails->daily_exam_status == "1") {
+            $examType = "daily";
+        }
+        else if($planDetails->schedule_exam_status == "1") {
+            $examType = "schedule";
+        }
+
+        $resultStatus = $userpayments->insert([ 'user_code'         => $userCode, 
+                                                    'plan_code'         => $planCode, 
+                                                    'pack_code'         => $packCode, 
+                                                    'pack_status'       => '1',
+                                                    'register_no'       => $registerNo,
+                                                    'plan_amount'       => $planAmount,
+                                                    'payment_type'      => $payMode, 
+                                                    'coupon_code'       => "-",
+                                                    'net_amount'        => $planAmount,
+                                                    'order_id'          => "-",
+                                                    'payment_id'        => $payId, 
+                                                    'payment_signature' => "-" ,
+                                                    'payment_status'    => 'CAPTURED', 
+                                                    'created_at'        => $dateTime , 
+                                                    'updated_at'        => $dateTime ]);
+
+        $resultOneStatus = $userplans->insert(['user_code'          => $userCode,
+                                                'pack_code'             => $packCode, 
+                                                'plan_code'             => $planCode,
+                                                'amount'                => $planAmount,
+                                                'quantity'              => '1',
+                                                'plan_registered_date'  => $dateTime, 
+                                                'no_of_days'            => $noOfDays,
+                                                'plan_expired_date'     => $expireDate,
+                                                'plan_status'           => '1', 
+                                                'created_at'            => $dateTime, 
+                                                'updated_at'            => $dateTime]);
+
+
+        //Push Notification
+        $title        = "Subscription";
+        $pushMessage  = "Thank you for subscribing to ".$planName."<br>";
+        $pushMessage .= "Your Registration Number :<b>".$registerNo."</b> ";
+        $pushMessage .= "and M-PIN : <b>".$mPin."</b> ";
+
+        $this->sendNotification($userCode, $planCode, $title, $pushMessage, $registerNo, $mPin, $firebaseToken, $db, $examType);
+
+         //Sending SMS Process
+        $msgContent = "Hello $userName, Thanks for subscribing ".strip_tags($planName)."%0a Register No : ".$registerNo."%0a ";
+        $msgContent .= "M-Pin : ".$mPin."%0a -VIDHVAA";
+        $smsResult = SendSms::sendSpringEdgeSms($msgContent, $userMobile);
+
+        return response()->json(['Status' => true, 'Message' => 'Plan is opened Successfully'], 200);
+     
+    }
+
+    public function getPackCode($userCode, $planCode)
+    {
+        $newUserCode = substr($userCode, 2);
+        $newPlanCode = substr($planCode, 3);
+        $newPlanCode = str_replace('D', '', $newPlanCode);
+        $packCode = 'PCK'.$newUserCode.$newPlanCode;
+        return $packCode;
+    }
+
+    public function generateRegisterNo($planCode, $db)
+    {
+        $userplans     = new UserPlanDetail($db);
+        $userpayments  = new UserPaymentDetail($db);
+        $plans         = new PlanDetail($db);
+        $planexams     = new PlanExamDetail($db);
+        $subcategories = new ExamSubcategory($db);
+
+
+        $planDetails     = $plans->where('plan_code', $planCode)->where('plan_status', 2)->first();
+        $planExamDetails = $planexams->select('ct_code', 'ex_code')->where('plan_code', $planCode)->first();
+        $examDetails     = $subcategories->select('ex_short_name', 'ex_code')->get();
+        $prefixCode      = "D";
+        $prefixExamCode  = "G4";
+        $prefixLetter    = "A";
+        $prefixNumber    = "001";
+        if($planDetails)
+        {
+            //Get Prefix Exam Code
+            $dailyStatus    = $planDetails->daily_exam_status;
+            $onlineStatus   = $planDetails->online_exam_status;
+            $scheduleStatus = $planDetails->schedule_exam_status;
+
+            if($dailyStatus == "1") {
+                $prefixCode = "D";
+            }
+            else if($onlineStatus == "1") {
+                $prefixCode = "L";
+            }
+            else if($scheduleStatus == "1") {
+                $prefixCode = "S";
+            }
+            //Get Competative Exam Code
+            if($planExamDetails)
+            {
+                $examCode = $planExamDetails->ex_code;
+
+                foreach($examDetails as $exam)
+                {
+                    if(trim($exam->ex_code) == trim($examCode))
+                    {
+                        $prefixExamCode = $exam->ex_short_name;
+                    }
+                }
+            }
+        }
+        $prefix = $prefixCode.$prefixExamCode;
+        $onCodes = $userpayments->select('register_no')->where('register_no', 'LIKE', '%'.$prefix.'%')->orderBy('id', 'DESC')->first();
+        if($onCodes)
+        {
+            $temp = explode($prefix, $onCodes->register_no);
+
+            if(sizeof($temp) >= 2)
+            {
+                $regLetter = substr($temp[1], 0, 1);    // Letter may be A, B...
+                $regNumber = substr($temp[1], 1);       // Number may 1,2...
+
+                $regNumber = floatval($regNumber) + 1;
+                $prefixLetter = $this->getLetter($regNumber);
+
+                if(floatval($regNumber) < 10) {
+                     $prefixNumber = '00'.$regNumber;
+                }
+                else if(floatval($regNumber) < 100) {
+                     $prefixNumber = '0'.$regNumber;
+                }
+                else {
+                    $prefixNumber = $regNumber;
+                }
+            }
+        }
+        return $prefix.$prefixLetter.$prefixNumber;
+    }
+
+    public function getTitle($registerNo)
+    {
+        $examName = "Vidhvaa";
+        if (strpos($registerNo, 'DG') !== false) {
+            $examName = "Daily Task Exam";
+        }
+        else if (strpos($registerNo, 'LG') !== false) {
+            $examName = "Live Online Exam";
+        }
+        return $examName;
+    }
+
+    public function getLetter($regNumber)
+    {
+        $regLetter = "A";
+        $fromValue = 1;
+        $toValue   = 0;
+        $midRange  = 1000;
+
+        if(floatval($regNumber) >= 1 && floatval($regNumber) <= 1000 ) {
+            $regLetter = "A";
+        }
+        else if(floatval($regNumber) >= 1001 && floatval($regNumber) <= 2000 ) {
+            $regLetter = "B";
+        }
+        else if(floatval($regNumber) >= 2001 && floatval($regNumber) <= 3000 ) {
+            $regLetter = "C";
+        }
+        else if(floatval($regNumber) >= 3001 && floatval($regNumber) <= 4000 ) {
+            $regLetter = "D";
+        }
+        else if(floatval($regNumber) >= 4001 && floatval($regNumber) <= 5000 ) {
+            $regLetter = "E";
+        }
+        else if(floatval($regNumber) >= 5001 && floatval($regNumber) <= 6000 ) {
+            $regLetter = "F";
+        }
+        else if(floatval($regNumber) >= 6001 && floatval($regNumber) <= 7000 ) {
+            $regLetter = "G";
+        }
+        else if(floatval($regNumber) >= 7001 && floatval($regNumber) <= 8000 ) {
+            $regLetter = "H";
+        }
+        else if(floatval($regNumber) >= 8001 && floatval($regNumber) <= 9000 ) {
+            $regLetter = "I";
+        }
+        else if(floatval($regNumber) >= 9001 && floatval($regNumber) <= 10000 ) {
+            $regLetter = "J";
+        }
+        else if(floatval($regNumber) >= 10001 && floatval($regNumber) <= 11000 ) {
+            $regLetter = "K";
+        }
+        else if(floatval($regNumber) >= 11001 && floatval($regNumber) <= 12000 ) {
+            $regLetter = "L";
+        }
+        else if(floatval($regNumber) >= 12001 && floatval($regNumber) <= 13000 ) {
+            $regLetter = "M";
+        }
+        else if(floatval($regNumber) >= 13001 && floatval($regNumber) <= 14000 ) {
+            $regLetter = "N";
+        }
+        else if(floatval($regNumber) >= 14001 && floatval($regNumber) <= 15000 ) {
+            $regLetter = "O";
+        }
+        else if(floatval($regNumber) >= 15001 && floatval($regNumber) <= 16000 ) {
+            $regLetter = "P";
+        }
+        else if(floatval($regNumber) >= 16001 && floatval($regNumber) <= 17000 ) {
+            $regLetter = "Q";
+        }
+        else if(floatval($regNumber) >= 17001 && floatval($regNumber) <= 18000 ) {
+            $regLetter = "R";
+        }
+        else if(floatval($regNumber) >= 18001 && floatval($regNumber) <= 19000 ) {
+            $regLetter = "S";
+        }
+        else if(floatval($regNumber) >= 19001 && floatval($regNumber) <= 20000 ) {
+            $regLetter = "T";
+        }
+        else if(floatval($regNumber) >= 20001 && floatval($regNumber) <= 21000 ) {
+            $regLetter = "U";
+        }
+        else if(floatval($regNumber) >= 21001 && floatval($regNumber) <= 22000 ) {
+            $regLetter = "V";
+        }
+        else if(floatval($regNumber) >= 22001 && floatval($regNumber) <= 23000 ) {
+            $regLetter = "W";
+        }
+        else if(floatval($regNumber) >= 23001 && floatval($regNumber) <= 24000 ) {
+            $regLetter = "X";
+        }
+        else if(floatval($regNumber) >= 24001 && floatval($regNumber) <= 25000 ) {
+            $regLetter = "Y";
+        }
+        else if(floatval($regNumber) >= 25001 && floatval($regNumber) <= 26000 ) {
+            $regLetter = "Z";
+        }
+        else {
+            $regLetter = "A";
+        }
+        return $regLetter;
+    }
+
+
+
+    public function sendNotification($userCode, $planCode, $title, $message, $registerNo, $mpin, $firebaseToken, $db, $examType)
+    {
+        $nyDate   = date("Y-m-d");
+        $nyTime   = date("H:i:s");
+        $dateTime = date("Y-m-d H:i:s");
+        $nyCode   = "NY".rand(100000,999999);
+        
+        $dataNotification = array (
+                    'title'                   => $title, 
+                    'message'                 => $message,
+                    "background_color"        => "#E6EE9C",
+                    "title_color"             => "#000000",
+                    "message_color"           => "#000000",
+                    "title_size"              => "18",
+                    "message_size"            => "16",
+                    "open_direct"             => "0",
+                    'flag'                    => 'subscription',
+                    'type'                    => $examType,
+                    'user_type'               => 'PAID',
+                    'mpin'                    => "M-PIN :".$mpin,
+                    'action'                  => 'okay',
+                    'open_direct'             => '1',
+                    'reg_no'                  => "REGISTER NO :".$registerNo,
+                    'notification_design_type'=> '4'
+            );
+
+
+        $data = ['ny_code' => $nyCode, 'ny_type' => $planCode,  'ur_type' => "USER", 
+                        'ny_date' => $dateTime, 'ny_time' => $nyTime, 'ny_title' => $title, 'ny_data' => $message, 
+                        'data_notification' => json_encode($dataNotification),
+                        'ny_status' => '1', 'created_at' => $dateTime, 'updated_at' => $dateTime];
+
+        $push       = new PushNotification($db);
+        $usernotify = new UserNotification($db);
+
+        $insertStatus = $push->insert($data);
+
+        $data1 = ['ur_code' => $userCode, 'ny_code' => $nyCode,  'ny_status' => '1', 
+                    'ur_status' => '1', 'created_at' => $dateTime, 'updated_at' => $dateTime];
+
+        $newInsertStatus = $usernotify->insert($data1);
+
+        $result = SendPushNotification::sendSubscriptionNotification($firebaseToken, $dataNotification);
+
+    }
+
+    public function sendExternalMail($userEmail, $userName, $registerNo, $examName, $examDate, $planCode, $mpin, $planName)
+    {
+        $ch = curl_init();
+  
+        $url = "https://vidhvaa.in/api/send-mail-only";
+        $contentData = ['userEmail'   => $userEmail,
+                        'userName'    => $userName, 
+                        'registerNo'  => $registerNo, 
+                        'examName'    => $examName,
+                        'packageName' => $planName,
+                        'mpin'        => $mpin,
+                        'examDate'    => $examDate];
+      
+        $data = http_build_query($contentData);
+      
+        $getUrl = $url."?".$data;
+      
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, FALSE);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, TRUE);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, TRUE);
+        curl_setopt($ch, CURLOPT_URL, $getUrl);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 80);
+           
+        $response = curl_exec($ch);
+            
+        /* if(curl_error($ch)){
+            echo 'Request Error:' . curl_error($ch);
+        }else{
+            echo $response;
+        }*/
+           
+        curl_close($ch);
+    }
+
+    public function getExpiryDate($noOfDays)
+    {
+        $nowDate = date("Y-m-d");
+        $newDate = date('Y-m-d', strtotime($nowDate. ' + '.$noOfDays.' days'));
+        $newDay  = date('l', strtotime($newDate));
+        
+        switch($newDay) {
+            case "Monday": 
+                $finalDate = date('Y-m-d', strtotime($newDate. ' + 6 days'));
+                break;
+            case "Tuesday": 
+                $finalDate = date('Y-m-d', strtotime($newDate. ' + 5 days'));
+                break;
+            case "Wednesday": 
+                $finalDate = date('Y-m-d', strtotime($newDate. ' + 4 days'));
+                break;
+            case "Thursday": 
+                $finalDate = date('Y-m-d', strtotime($newDate. ' + 3 days'));
+              break;
+            case "Friday": 
+                $finalDate = date('Y-m-d', strtotime($newDate. ' + 2 days'));
+                break;
+            case "Saturday": 
+                $finalDate = date('Y-m-d', strtotime($newDate. ' + 1 days'));
+                break;
+            case "Sunday": 
+                $finalDate = date('Y-m-d', strtotime($newDate));
+                break;
+            default:
+                $finalDate = date('Y-m-d', strtotime($newDate));
+              break;
+        }
+
+        return $finalDate;
+
+    }
+}
