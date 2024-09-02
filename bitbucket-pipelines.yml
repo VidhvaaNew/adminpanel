@@ -16,7 +16,7 @@ pipelines:
           # SSH into the server and perform deployment tasks
           - echo "Connecting to server and deploying..."
           - |
-            ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_SERVER << EOF
+            ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_SERVER << 'EOF'
               set -x
               echo "Connected to server."
 
@@ -37,14 +37,12 @@ pipelines:
               # Navigate into the cloned repository directory
               echo "Navigating into the cloned repository directory..."
               
-              # Set AWS credentials using aws configure
+              # Configure AWS CLI with provided credentials
               echo "Configuring AWS CLI..."
-              aws configure <<-EOF
-              $AWS_ACCESS_KEY_ID
-              $AWS_SECRET_ACCESS_KEY
-              $AWS_DEFAULT_REGION
-              json
-              EOF
+              aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
+              aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
+              aws configure set default.region $AWS_DEFAULT_REGION
+              aws configure set output json
 
               # Download the .env file from S3
               echo "Downloading .env file from S3..."
