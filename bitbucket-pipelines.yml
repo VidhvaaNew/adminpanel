@@ -3,12 +3,16 @@ image: atlassian/default-image:3  # Use the default Bitbucket Pipeline image
 pipelines:
   default:
     - step:
-        name: Deploy to Server
+        name: Deploy to AWS_Server
         script:
           # Use environment variables defined in repository settings
           - export DEPLOY_USER="${SSH_USER}"
           - export DEPLOY_SERVER="${SERVER_IP}"
           - export DEPLOY_PATH="${DEPLOY_PATH}"
+          - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
+          - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
+          - export S3_BUCKET="${S3_BUCKET}"
+          - export S3_ENV_FILE_PATH="${S3_ENV_FILE_PATH}"
 
           # SSH into the server and perform deployment tasks
           - echo "Connecting to server and deploying..."
@@ -22,35 +26,41 @@ pipelines:
 
               # Remove all files and folders in the deployment path
               echo "Removing old files and folders..."
-              rm -rf *
+              # rm -rf *
 
               # Clone the repository and checkout the specific branch into a temporary directory
               echo "Cloning repository into temporary directory..."
-              git clone --branch staging https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
+              sudo git init
+              sudo git clone --branch dev https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/api_backend.git
+              
+              cd $PERMISSION_PATH
+              sudo chmod -R 777 *
 
               # Navigate into the cloned repository directory
               echo "Navigating into the cloned repository directory..."
-              cd $DEPLOY_PATH/admin_panel
-
-              # Install dependencies and build the project
-              echo "Installing dependencies..."
-              npm install || { echo 'npm install failed'; exit 1; }
-              echo "Building project..."
-              npm run build || { echo 'npm run build failed'; exit 1; }
-
-              # Remove all files except for the dist folder
-              echo "Removing all files except for dist folder..."
-              find . ! -name 'dist' ! -name '.' -maxdepth 1 -exec rm -rf {} +
-
-              # Move the dist folder to the deployment path
-              echo "Moving dist folder to deployment path..."
-              mv dist $DEPLOY_PATH/
+              cd $DEPLOY_PATH/api_backend
               
-              rm -r $DEPLOY_PATH/admin_panel
+              touch .env
+              #echo $SSH_USER_PWD | 
+              sudo -S apt install snapd
 
-              # Clean up temporary directory
-              echo "Cleaning up temporary directory..."
-              rm -rf /tmp/admin_panel
+              #sudo apt install snapd
+              #echo $SSH_USER_PWD |
+              sudo snap install aws-cli --classic
+              export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+              export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+
+
+              # Download the .env file from S3
+              echo "Downloading .env file from S3..."
+              #aws s3 cp s3://$S3_BUCKET/$S3_ENV_FILE_PATH .env
+              aws s3 cp s3://pipelinevidhvaa/apikeys-adminpanel/.env 
+              sudo unzip vendor.zip
+              
+              # Run Laravel artisan commands
+              echo "Running Laravel artisan commands..."
+              php artisan optimize; 
+              php artisan config:cache
 
               echo "Deployment completed successfully."
               exit
