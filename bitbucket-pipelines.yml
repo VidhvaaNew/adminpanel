@@ -34,13 +34,14 @@ pipelines:
               git clone --branch staging https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
               
               cd $DEPLOY_PATH/admin_panel
-              chmod -R 777 *
+              
 
               # Navigate into the cloned repository directory
               echo "Navigating into the cloned repository directory..."
               #cd $DEPLOY_PATH/admin_panel
               
               touch .env
+              chmod -R 777 *
               #echo $SSH_USER_PWD | 
               #echo $SSH_USER_PWD | sudo -S apt install snapd
 
