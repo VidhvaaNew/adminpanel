@@ -54,7 +54,7 @@ pipelines:
               # Download the .env file from S3
               echo "Downloading .env file from S3..."
               #aws s3 cp s3://$S3_BUCKET/$S3_ENV_FILE_PATH .env
-              aws s3 cp s3://pipelinevidhvaa/apikeys-adminpanel/.env 
+              aws s3 cp s3://pipelinevidhvaa/apikeys-adminpanel/.env.txt
               #sudo unzip vendor.zip
               
               # Run Laravel artisan commands
