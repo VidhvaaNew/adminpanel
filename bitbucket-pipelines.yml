@@ -11,12 +11,12 @@ pipelines:
           - export DEPLOY_PATH="${DEPLOY_PATH}"
           - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
           - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
-          - export AWS_DEFAULT_REGION="${AWS_DEFAULT_REGION}"  # Add this if needed
+
 
           # SSH into the server and perform deployment tasks
           - echo "Connecting to server and deploying..."
           - |
-            ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_SERVER << 'EOF'
+            ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_SERVER << EOF
               set -x
               echo "Connected to server."
 
@@ -34,23 +34,32 @@ pipelines:
               
               cd $DEPLOY_PATH/admin_panel
               
+
               # Navigate into the cloned repository directory
               echo "Navigating into the cloned repository directory..."
+              #cd $DEPLOY_PATH/admin_panel
               
-              # Configure AWS CLI with provided credentials
-              echo "Configuring AWS CLI..."
-              aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
-              aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
-              aws configure set default.region $AWS_DEFAULT_REGION
-              aws configure set output json
+              touch .env
+              chmod -R 755 *
+              #echo $SSH_USER_PWD | 
+              #echo $SSH_USER_PWD | sudo -S apt install snapd
+
+              #sudo apt install snapd
+              #echo $SSH_USER_PWD |
+              #echo $SSH_USER_PWD | sudo snap install aws-cli --classic
+              export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+              export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+
 
               # Download the .env file from S3
               echo "Downloading .env file from S3..."
+              #aws s3 cp s3://$S3_BUCKET/$S3_ENV_FILE_PATH .env
               aws s3 cp s3://pipelinevidhvaa/apikeys/adminpanel.txt .env
-
+              #sudo unzip vendor.zip
+              
               # Run Laravel artisan commands
               echo "Running Laravel artisan commands..."
-              php artisan optimize
+              php artisan optimize; 
               php artisan config:cache
 
               echo "Deployment completed successfully."
