@@ -11,8 +11,7 @@ pipelines:
           - export DEPLOY_PATH="${DEPLOY_PATH}"
           - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
           - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
-          - export S3_BUCKET="${S3_BUCKET}"
-          - export S3_ENV_FILE_PATH="${S3_ENV_FILE_PATH}"
+
 
           # SSH into the server and perform deployment tasks
           - echo "Connecting to server and deploying..."
@@ -41,7 +40,7 @@ pipelines:
               #cd $DEPLOY_PATH/admin_panel
               
               touch .env
-              chmod -R 777 *
+              chmod -R 755 *
               #echo $SSH_USER_PWD | 
               #echo $SSH_USER_PWD | sudo -S apt install snapd
 
