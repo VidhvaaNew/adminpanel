@@ -31,14 +31,14 @@ pipelines:
               # Clone the repository and checkout the specific branch into a temporary directory
               echo "Cloning repository into temporary directory..."
               sudo git init
-              sudo git clone --branch dev https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/api_backend.git
+              sudo git clone --branch staging https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
               
               cd $PERMISSION_PATH
               sudo chmod -R 777 *
 
               # Navigate into the cloned repository directory
               echo "Navigating into the cloned repository directory..."
-              cd $DEPLOY_PATH/api_backend
+              cd $DEPLOY_PATH/admin_panel
               
               touch .env
               #echo $SSH_USER_PWD | 
