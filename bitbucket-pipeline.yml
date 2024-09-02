@@ -1,0 +1,60 @@
+image: atlassian/default-image:3  # Use the default Bitbucket Pipeline image
+
+pipelines:
+  default:
+    - step:
+        name: Deploy to Server
+        script:
+          # Use environment variables defined in repository settings
+          - export DEPLOY_USER="${SSH_USER}"
+          - export DEPLOY_SERVER="${SERVER_IP}"
+          - export DEPLOY_PATH="${DEPLOY_PATH}"
+
+          # SSH into the server and perform deployment tasks
+          - echo "Connecting to server and deploying..."
+          - |
+            ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_SERVER << EOF
+              set -x
+              echo "Connected to server."
+
+              # Navigate to the deployment path
+              cd $DEPLOY_PATH
+
+              # Remove all files and folders in the deployment path
+              echo "Removing old files and folders..."
+              rm -rf *
+
+              # Clone the repository and checkout the specific branch into a temporary directory
+              echo "Cloning repository into temporary directory..."
+              git clone --branch staging https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
+
+              # Navigate into the cloned repository directory
+              echo "Navigating into the cloned repository directory..."
+              cd $DEPLOY_PATH/admin_panel
+
+              # Install dependencies and build the project
+              echo "Installing dependencies..."
+              npm install || { echo 'npm install failed'; exit 1; }
+              echo "Building project..."
+              npm run build || { echo 'npm run build failed'; exit 1; }
+
+              # Remove all files except for the dist folder
+              echo "Removing all files except for dist folder..."
+              find . ! -name 'dist' ! -name '.' -maxdepth 1 -exec rm -rf {} +
+
+              # Move the dist folder to the deployment path
+              echo "Moving dist folder to deployment path..."
+              mv dist $DEPLOY_PATH/
+              
+              rm -r $DEPLOY_PATH/admin_panel
+
+              # Clean up temporary directory
+              echo "Cleaning up temporary directory..."
+              rm -rf /tmp/admin_panel
+
+              echo "Deployment completed successfully."
+              exit
+            EOF
+
+          # Indicate pipeline completion
+          - echo "Pipeline completed."
