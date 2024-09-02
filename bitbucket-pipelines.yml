@@ -33,12 +33,12 @@ pipelines:
               git init
               git clone --branch staging https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
               
-              cd $PERMISSION_PATH
+              cd $DEPLOY_PATH/admin_panel
               chmod -R 777 *
 
               # Navigate into the cloned repository directory
               echo "Navigating into the cloned repository directory..."
-              cd $DEPLOY_PATH/admin_panel
+              #cd $DEPLOY_PATH/admin_panel
               
               touch .env
               #echo $SSH_USER_PWD | 
