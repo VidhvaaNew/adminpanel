@@ -40,7 +40,7 @@ pipelines:
               #cd $DEPLOY_PATH/admin_panel
               
               touch .env
-              chmod -R 755 *
+              chmod -R 777 *
               #echo $SSH_USER_PWD | 
               #echo $SSH_USER_PWD | sudo -S apt install snapd
 
