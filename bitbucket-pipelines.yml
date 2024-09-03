@@ -37,18 +37,12 @@ pipelines:
 
               # Navigate to the deployment path
               if [ "$GIT_BRANCH" = "master" ]; then
-                cd $PROD_DEPLOY_PATH
-                sudo chmod -R 777 *
-                rm -rf *
-                sudo mkdir admin_panel
+                cd $PROD_DEPLOY_PATH/admin_panel
               elif [ "$GIT_BRANCH" = "staging" ]; then
-                cd $DEPLOY_PATH
-                sudo chmod -R 777 *
-                rm -rf *
-                sudo mkdir admin_panel
+                cd $DEPLOY_PATH/admin_panel
               fi
       
-              
+              sudo chmod -R 777 *
 
               # Remove all files and folders in the deployment path
               echo "Removing old files and folders..."
