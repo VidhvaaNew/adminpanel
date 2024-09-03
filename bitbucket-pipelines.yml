@@ -3,15 +3,32 @@ image: atlassian/default-image:3  # Use the default Bitbucket Pipeline image
 pipelines:
   default:
     - step:
-        name: Deploy to AWS_Server
+        name: Deploy to Server
         script:
           # Use environment variables defined in repository settings
-          - export DEPLOY_USER="${SSH_USER}"
-          - export DEPLOY_SERVER="${SERVER_IP}"
-          - export DEPLOY_PATH="${DEPLOY_PATH}"
           - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
           - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
 
+          # Determine the branch and set the appropriate deployment variables
+          - |
+            if [ "$BITBUCKET_BRANCH" = "master" ]; then
+              export DEPLOY_SERVER="${PROD_SERVER_IP}"
+              export DEPLOY_PATH="${PROD_DEPLOY_PATH}"
+              export DEPLOY_USER="${PROD_SSH_USER}"
+              echo "Deploying to Production server..."
+              # Pull code from the master branch
+              export GIT_BRANCH="master"
+            elif [ "$BITBUCKET_BRANCH" = "staging" ]; then
+              export DEPLOY_SERVER="${STAGING_SERVER_IP}"
+              export DEPLOY_PATH="${STAGING_DEPLOY_PATH}"
+              export DEPLOY_USER="${STAGING_SSH_USER}"
+              echo "Deploying to Staging server..."
+              # Pull code from the staging branch
+              export GIT_BRANCH="staging"
+            else
+              echo "Branch $BITBUCKET_BRANCH is not configured for deployment."
+              exit 1
+            fi
 
           # SSH into the server and perform deployment tasks
           - echo "Connecting to server and deploying..."
@@ -27,39 +44,20 @@ pipelines:
               echo "Removing old files and folders..."
               rm -rf *
 
-              # Clone the repository and checkout the specific branch into a temporary directory
+              # Clone the repository and checkout the appropriate branch
               echo "Cloning repository into temporary directory..."
               git init
-              git clone --branch staging https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
-              
-              cd $DEPLOY_PATH/admin_panel
-              
+              git remote add origin https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
+              git fetch origin
+              git checkout $GIT_BRANCH
+              git pull origin $GIT_BRANCH
 
               # Navigate into the cloned repository directory
-              echo "Navigating into the cloned repository directory..."
-              #cd $DEPLOY_PATH/admin_panel
-              
-              #touch .env
-              chmod -R 777 *
-              #echo $SSH_USER_PWD | 
-              #echo $SSH_USER_PWD | sudo -S apt install snapd
+              cd $DEPLOY_PATH/admin_panel
 
-              #sudo apt install snapd
-              #echo $SSH_USER_PWD |
-              #echo $SSH_USER_PWD | sudo snap install aws-cli --classic
-              #export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
-              #export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
-
-
-              # Download the .env file from S3
-              echo "Downloading .env file from S3..."
-              #aws s3 cp s3://$S3_BUCKET/$S3_ENV_FILE_PATH .env
-              #aws s3 cp s3://pipelinevidhvaa/apikeys/adminpanel.txt .env
-              #sudo unzip vendor.zip
-              
               # Run Laravel artisan commands
               echo "Running Laravel artisan commands..."
-              php artisan optimize; 
+              php artisan optimize
               php artisan config:cache
 
               echo "Deployment completed successfully."
