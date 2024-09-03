@@ -42,7 +42,7 @@ pipelines:
                 cd $DEPLOY_PATH/admin_panel
               fi
       
-              sudo chmod -R 777 *
+              chmod -R 777 *
 
               # Remove all files and folders in the deployment path
               echo "Removing old files and folders..."
