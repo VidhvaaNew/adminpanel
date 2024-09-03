@@ -179,22 +179,22 @@ class PlanGeneralOpenController extends Controller
 
     public function generateRegisterNo($planCode, $db)
     {
-        if($planCode == "PLA202407D91"){
+        if($planCode == "PLA202409D94"){
             $payDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
 
             if(empty($payDetail)){
-                return "IND7801";
+                return "DAY5001";
             }
 
             $oldRegNo = $payDetail->register_no;
-            $regNos   = explode("IND78", $oldRegNo);
+            $regNos   = explode("DAY50", $oldRegNo);
             $numVal   = floatval($regNos[1]);
             $numVal   = floatval($numVal) + 1;
             $finalNo = "" . $numVal;
             if($numVal < 10){
               $finalNo = "0" . $numVal;
             }
-            return "IND78".$finalNo;
+            return "DAY50".$finalNo;
         }
 
         /*$userplans     = new UserPlanDetail($db);
