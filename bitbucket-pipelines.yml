@@ -37,11 +37,12 @@ pipelines:
 
               # Navigate to the deployment path
               cd $DEPLOY_PATH
+              chmod -R 777 *
 
               # Remove all files and folders in the deployment path
               echo "Removing old files and folders..."
               rm -rf *
-              chmod -R 777 *
+              
               # Clone the repository and checkout the appropriate branch
               echo "Cloning repository into temporary directory..."
               git init
