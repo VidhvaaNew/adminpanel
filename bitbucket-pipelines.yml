@@ -39,7 +39,7 @@ pipelines:
               echo "Navigating into the cloned repository directory..."
               #cd $DEPLOY_PATH/admin_panel
               
-              touch .env
+              #touch .env
               chmod -R 777 *
               #echo $SSH_USER_PWD | 
               #echo $SSH_USER_PWD | sudo -S apt install snapd
@@ -47,14 +47,14 @@ pipelines:
               #sudo apt install snapd
               #echo $SSH_USER_PWD |
               #echo $SSH_USER_PWD | sudo snap install aws-cli --classic
-              export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
-              export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+              #export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+              #export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
 
 
               # Download the .env file from S3
               echo "Downloading .env file from S3..."
               #aws s3 cp s3://$S3_BUCKET/$S3_ENV_FILE_PATH .env
-              aws s3 cp s3://pipelinevidhvaa/apikeys/adminpanel.txt .env
+              #aws s3 cp s3://pipelinevidhvaa/apikeys/adminpanel.txt .env
               #sudo unzip vendor.zip
               
               # Run Laravel artisan commands
