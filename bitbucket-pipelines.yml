@@ -57,7 +57,7 @@ pipelines:
               git pull origin $GIT_BRANCH
 
               # Navigate into the cloned repository directory
-              cd $DEPLOY_PATH/admin_panel
+              #cd $DEPLOY_PATH/admin_panel
 
               # Run Laravel artisan commands
               echo "Running Laravel artisan commands..."
