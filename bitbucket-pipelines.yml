@@ -15,16 +15,14 @@ pipelines:
               export DEPLOY_SERVER="${PROD_SERVER_IP}"
               export DEPLOY_PATH="${PROD_DEPLOY_PATH}"
               export DEPLOY_USER="${PROD_SSH_USER}"
-              echo "Deploying to Production server..."
-              # Pull code from the master branch
               export GIT_BRANCH="master"
+              echo "Deploying to Production server..."
             elif [ "$BITBUCKET_BRANCH" = "staging" ]; then
               export DEPLOY_SERVER="${STAGING_SERVER_IP}"
               export DEPLOY_PATH="${STAGING_DEPLOY_PATH}"
               export DEPLOY_USER="${STAGING_SSH_USER}"
-              echo "Deploying to Staging server..."
-              # Pull code from the staging branch
               export GIT_BRANCH="staging"
+              echo "Deploying to Staging server..."
             else
               echo "Branch $BITBUCKET_BRANCH is not configured for deployment."
               exit 1
