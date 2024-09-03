@@ -36,7 +36,11 @@ pipelines:
               echo "Connected to server."
 
               # Navigate to the deployment path
-              cd $DEPLOY_PATH/admin_panel
+              if [ "$GIT_BRANCH" = "master" ]; then
+                cd $PROD_DEPLOY_PATH/admin_panel
+              elif [ "$GIT_BRANCH" = "staging" ]; then
+                cd $DEPLOY_PATH/admin_panel
+              fi
       
               chmod -R 777 *
 
