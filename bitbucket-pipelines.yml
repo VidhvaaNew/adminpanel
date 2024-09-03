@@ -1,0 +1,72 @@
+image: atlassian/default-image:3  # Use the default Bitbucket Pipeline image
+
+pipelines:
+  default:
+    - step:
+        name: Deploy to Server
+        script:
+          # Use environment variables defined in repository settings
+          - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
+          - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
+
+          # Determine the branch and set the appropriate deployment variables
+          - |
+            if [ "$BITBUCKET_BRANCH" = "master" ]; then
+              export DEPLOY_SERVER="${PROD_SERVER_IP}"
+              export DEPLOY_PATH="${PROD_DEPLOY_PATH}"
+              export DEPLOY_USER="${PROD_SSH_USER}"
+              export GIT_BRANCH="master"
+              echo "Deploying to Production server..."
+            elif [ "$BITBUCKET_BRANCH" = "staging" ]; then
+              export DEPLOY_SERVER="${SERVER_IP}"
+              export DEPLOY_PATH="${DEPLOY_PATH}"
+              export DEPLOY_USER="${SSH_USER}"
+              export GIT_BRANCH="staging"
+              echo "Deploying to Staging server..."
+            else
+              echo "Branch $BITBUCKET_BRANCH is not configured for deployment."
+              exit 1
+            fi
+
+          # SSH into the server and perform deployment tasks
+          - echo "Connecting to server and deploying..."
+          - |
+            ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_SERVER << EOF
+              set -x
+              echo "Connected to server."
+
+              # Navigate to the deployment path
+              if [ "$GIT_BRANCH" = "master" ]; then
+                cd $PROD_DEPLOY_PATH/admin_panel
+              elif [ "$GIT_BRANCH" = "staging" ]; then
+                cd $DEPLOY_PATH/admin_panel
+              fi
+      
+              chmod -R 777 *
+
+              # Remove all files and folders in the deployment path
+              echo "Removing old files and folders..."
+              #rm -rf *
+              
+              # Clone the repository and checkout the appropriate branch
+              echo "Cloning repository into temporary directory..."
+              git init
+              git remote add origin https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
+              git fetch origin
+              git checkout $GIT_BRANCH
+              git pull origin $GIT_BRANCH
+
+              # Navigate into the cloned repository directory
+              cd $DEPLOY_PATH/admin_panel
+
+              # Run Laravel artisan commands
+              echo "Running Laravel artisan commands..."
+              php artisan optimize
+              php artisan config:cache
+
+              echo "Deployment completed successfully."
+              exit
+            EOF
+
+          # Indicate pipeline completion
+          - echo "Pipeline completed."
