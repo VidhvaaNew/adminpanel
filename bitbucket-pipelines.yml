@@ -38,17 +38,19 @@ pipelines:
               # Navigate to the deployment path
               if [ "$GIT_BRANCH" = "master" ]; then
                 cd $PROD_DEPLOY_PATH
+                rm -rf *
                 sudo mkdir admin_panel
               elif [ "$GIT_BRANCH" = "staging" ]; then
                 cd $DEPLOY_PATH
+                rm -rf *
                 sudo mkdir admin_panel
               fi
       
-              chmod -R 777 *
+              sudo chmod -R 777 *
 
               # Remove all files and folders in the deployment path
               echo "Removing old files and folders..."
-              rm -rf *
+              #rm -rf *
               
               # Clone the repository and checkout the appropriate branch
               echo "Cloning repository into temporary directory..."
