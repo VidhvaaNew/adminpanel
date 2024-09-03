@@ -36,12 +36,13 @@ pipelines:
               echo "Connected to server."
 
               # Navigate to the deployment path
-              cd $DEPLOY_PATH
+              cd $DEPLOY_PATH/admin_panel
+      
               chmod -R 777 *
 
               # Remove all files and folders in the deployment path
               echo "Removing old files and folders..."
-              rm -rf *
+              #rm -rf *
               
               # Clone the repository and checkout the appropriate branch
               echo "Cloning repository into temporary directory..."
