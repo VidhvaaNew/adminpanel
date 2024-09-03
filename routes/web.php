@@ -20,7 +20,8 @@ Route::get('login-mode', 'LoginController@getMode');
 Route::get('logout', 'LoginController@logout');
 
 Route::get('view-pdf', 'Aspirant\PdfViewController@index');
-
+Route::post('digital/push_notification/send', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'nodePushNotification'] );
+Route::get('digital/push_notification', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'nodePushNotification_Data'] );
 Route::post('whatsapp-reply', 'Aspirant\WhatsappController@getData');
 Route::post('whatsapp-biblereply', 'Bible\WhatsappController@getData');
 

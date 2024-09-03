@@ -22,11 +22,13 @@
         <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/dashboard')}}">Back</a>
       </div>
     </div>
+
     @if(isset($Result))
     <div id="notification-message" class="alert {{ $Result['status'] ? 'alert-success' : 'alert-danger' }}">
         {{ $Result['status'] ? 'Success: ' . $Result['successMessage'] : 'Failure: ' . $Result['failureMessage'] }}
     </div>
     @endif
+
   </div>
 
   <div class="card-body px-4 pt-2 pb-2">
@@ -56,6 +58,9 @@
                 <option value = 'daily_current_affairs'>Daily Current Affairs</option>
                 <option value = 'web_browser'>WebSite Redirect</option>
               </select>
+
+              <input type = "text" class="form-control" id= "ny_type" name = "ny_type" value = "" />
+
             </div>
         </div>
     </div>
@@ -70,6 +75,7 @@
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Exam Type</label>
             <div class="mb-3">
+
               <select class="form-control" id= "ex_type" name = "ex_type">
                   <option value = ''>-----Select Category-----</option>
                   <option value = 'daily'>DAILY TASK</option>
@@ -78,6 +84,11 @@
                   <option value = 'schedule'>SCHEDULE EXAM</option>
                   <option value = '-'>NONE</option>
               </select>
+            </div>
+        </div>
+    </div>
+
+              <input type = "text" class="form-control" id= "ex_type" name = "ex_type" value = "" />
             </div>
         </div>
     </div>
@@ -93,7 +104,13 @@
     <div class="row">
     <div class="col-12 col-sm-12 col-md-12 col-lg-12">
         <label for="message">Your Message</label>
+
         <textarea name="message" id="message" class="form-control"></textarea>
+    </div>
+    </div>
+
+
+        <textarea name="message" id="message" class="form-control" rows="5"></textarea>
     </div>
     </div>
 
@@ -123,7 +140,9 @@
                                   crossorigin="anonymous" referrerpolicy="no-referrer"> </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 
 <script>
 $(document).ready(function() 
@@ -186,6 +205,7 @@ $(document).ready(function()
   
 }); 
 </script>
+
 <script>
     $(document).ready(function() {
         var notification = $('#notification-message');
@@ -199,4 +219,5 @@ $(document).ready(function()
         }
     });
 </script>
+
 @stop

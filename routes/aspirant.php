@@ -380,6 +380,7 @@ Route::post('digital/user/get-detail', 'Aspirant\DmUserController@getDetail');
 Route::post('digital/user/get-plan-detail', 'Aspirant\DmUserController@getPlanDetail');
 
 Route::get('digital/Whatsapp/send/one', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'index'] );
+Route::get('digital/push_notification/send', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'nodepushnotification'] );
 Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'sendData'] );
 
 Route::get('exam/question/check/one', [App\Http\Controllers\Aspirant\ExamQuestionCheckController::class,'index'] );
