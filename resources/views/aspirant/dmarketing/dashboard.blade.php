@@ -127,6 +127,7 @@
             <a class="btn btn-high4" href ="{{url('aspirant/digital/Whatsapp/send/one')}}">Whatsapp Send Message</a>
           </div>
         </div>
+        
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/paid/one')}}">Razorpay Paid users</a>
@@ -155,11 +156,13 @@
             <a class="btn btn-high4" href ="{{url('aspirant/digital/email/send/one')}}">Email Send</a>
           </div>
         </div>
-        
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('digital/push_notification')}}">Node Push Notification</a>
+          </div>
+        </div>
       </div>
-
-
-
+    
 
       <div class="row mt-4">
         
