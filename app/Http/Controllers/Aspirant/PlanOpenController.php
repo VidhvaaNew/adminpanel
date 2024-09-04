@@ -57,7 +57,7 @@ class PlanOpenController extends Controller
         $payId        = trim($request->payment_id);
         $passWord     = trim($request->user_pwd);
 
-        if($passWord != "1305"){
+        if($passWord != "2421"){
             return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
         }
 
@@ -227,22 +227,22 @@ class PlanOpenController extends Controller
 
     public function generateRegisterNo($planCode, $db)
     {
-        if($planCode == "PLA202407D91"){
+        if($planCode == "PLA202409D94"){
             $payDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
 
             if(empty($payDetail)){
-                return "IND7801";
+                return "DAY5001";
             }
 
             $oldRegNo = $payDetail->register_no;
-            $regNos   = explode("IND78", $oldRegNo);
+            $regNos   = explode("DAY50", $oldRegNo);
             $numVal   = floatval($regNos[1]);
             $numVal   = floatval($numVal) + 1;
             $finalNo = "" . $numVal;
             if($numVal < 10){
               $finalNo = "0" . $numVal;
             }
-            return "IND78".$finalNo;
+            return "DAY50".$finalNo;
         }
         
         $planDetails     = DB::connection($db)->table('plan_details')->where('plan_code', $planCode)->where('plan_status', 2)->first();

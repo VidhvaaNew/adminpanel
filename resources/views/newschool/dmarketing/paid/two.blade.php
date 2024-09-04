@@ -54,14 +54,15 @@
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Trans Id</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">User Name</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Father Name</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Mobile</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Email</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">School</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Order Id</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Payment Id</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Amount</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Status</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">DATE</th>
-                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">M-PIN</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">USER CODE</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Reg No</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">App Status</th>
@@ -80,16 +81,17 @@
                                 <td>{{ $j }}</td>
                                 <td>{{ $user->trans_id }}</td>
                                 <td> {{ $user->user_name }}</td>
+                                <td> {{ $user->user_dept }}</td>
                                 <td>{{ $user->user_mobile }}</td>
                                 <td>{{ $user->user_email }}</td>
+                                <td>{{ $user->user_college }}</td>
                                 <td>{{ $user->order_id }}</td>
                                 <td>{{ $user->reply_id }}</td>
                                 <td>{{ $user->plan_amount }}</td>
                                 <td>{{ $user->pay_status }}</td>
                                 <td>{{ $user->created_at }}</td>
-                                <td>{{ $user->user_mpin }}</td>
                                 <td>{{ $user->user_code }}</td>
-                                <td>{{ $user->register_no }}</td>
+                                <td>{{ $user->user_mpin }}</td>
                                 <td>
                                   @if($user->register_no != "-" && $user->register_no != "")
                                     <i class="fa-solid fa-circle-check text-success text-gradient" style="font-size: 26px"></i>

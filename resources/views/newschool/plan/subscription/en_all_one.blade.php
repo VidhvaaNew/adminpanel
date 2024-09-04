@@ -58,7 +58,7 @@
                           <select class="form-control" id= "plan_code" name = "plan_code">
                              <option value = ''>-----Select Plan-----</option>
                              @foreach($plans as $sub)
-                                <option value = '{{$sub->plan_code}}'>{{$sub->plan_name}} - {{$sub->plan_amount}}</option>
+                                <option value = '{{$sub->plan_code}}'>{{$sub->plan_code}} - {{$sub->plan_name}} - {{$sub->plan_amount}}</option>
                               @endforeach
                           </select>
                         </div>

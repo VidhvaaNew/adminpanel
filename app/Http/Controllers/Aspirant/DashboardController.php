@@ -44,7 +44,7 @@ class DashboardController extends Controller
     	$userPlans  = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
     									->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
 
-    	$curPlan = 'PLA202407D91';
+    	$curPlan = 'PLA202409D94';
 
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
     	$cOnetitle = "Subscription";
@@ -176,7 +176,7 @@ class DashboardController extends Controller
     												'cForValue' => $cForValue, 'cForTitle' => $cFortitle,
     												'n9' => $n9count, 'n8' => $n8count,  'n7' => $n7count, 'n6' => $n6count,
     												'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,
-    												'n1' => $n1count
+    												'n1' => $n1count, 'planName' => '50 Days Challenge'
     												 ], 200);
     }
 }
