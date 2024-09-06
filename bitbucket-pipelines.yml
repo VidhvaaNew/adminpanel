@@ -1,72 +1,116 @@
 image: atlassian/default-image:3  # Use the default Bitbucket Pipeline image
 
 pipelines:
-  default:
-    - step:
-        name: Deploy to Server
-        script:
-          # Use environment variables defined in repository settings
-          - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
-          - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
+ branches:
+  master:
+  - step:
+      name: Deploy to Server
+      script:
+        # Use environment variables defined in repository settings
+        # - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
+        # - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
+        # - export AWS_DEFAULT_REGION="${AWS_REGION}"
 
-          # Determine the branch and set the appropriate deployment variables
-          - |
-            if [ "$BITBUCKET_BRANCH" = "master" ]; then
-              export DEPLOY_SERVER="${PROD_SERVER_IP}"
-              export DEPLOY_PATH="${PROD_DEPLOY_PATH}"
-              export DEPLOY_USER="${PROD_SSH_USER}"
-              export GIT_BRANCH="master"
-              echo "Deploying to Production server..."
-            elif [ "$BITBUCKET_BRANCH" = "staging" ]; then
-              export DEPLOY_SERVER="${SERVER_IP}"
-              export DEPLOY_PATH="${DEPLOY_PATH}"
-              export DEPLOY_USER="${SSH_USER}"
-              export GIT_BRANCH="staging"
-              echo "Deploying to Staging server..."
-            else
-              echo "Branch $BITBUCKET_BRANCH is not configured for deployment."
-              exit 1
-            fi
 
-          # SSH into the server and perform deployment tasks
-          - echo "Connecting to server and deploying..."
-          - |
-            ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_SERVER << EOF
-              set -x
-              echo "Connected to server."
+        ## Determine the branch and set the appropriate deployment variables
+        
+        - export MASTER_SERVER_IP="${MASTER_SERVER_IP}"
+        - export MASTER_DEPLOY_PATH="${MASTER_DEPLOY_PATH}"
+        - export MASTER_DEPLOY_USER="${MASTER_SSH_USER}"
+        - export BITBUCKET_USERNAME="${BITBUCKET_USERNAME}"
+        - export BITBUCKET_APP_PASSWORD="${BITBUCKET_APP_PASSWORD}"
+        - export MASTER_GIT_BRANCH="master"
+        - echo "Deploying to Staging server..."
 
-              # Navigate to the deployment path
-              if [ "$GIT_BRANCH" = "master" ]; then
-                cd $PROD_DEPLOY_PATH/admin_panel
-              elif [ "$GIT_BRANCH" = "staging" ]; then
-                cd $DEPLOY_PATH/admin_panel
-              fi
+        - echo "Branch $MASTER_GIT_BRANCH is configured for deployment."
+
+        # SSH into the server and perform deployment tasks
+        - echo "Connecting to server and deploying..."
+        - |
+          ssh -o StrictHostKeyChecking=no $MASTER_DEPLOY_USER@$MASTER_SERVER_IP << EOF
+            set -x
+            echo "Connected to server."
+            
+                            
+            #cd $MASTER_DEPLOY_PATH/
       
-              chmod -R 777 *
+            
+            # Pull the Latest Changes Form Origin Branch
+            echo "pull the latest changes..."
+            
+            cd $MASTER_DEPLOY_PATH/
+            sudo rm -r *
 
-              # Remove all files and folders in the deployment path
-              echo "Removing old files and folders..."
-              #rm -rf *
-              
-              # Clone the repository and checkout the appropriate branch
-              echo "Cloning repository into temporary directory..."
-              git init
-              git remote add origin https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
-              git fetch origin
-              git checkout $GIT_BRANCH
-              git pull origin $GIT_BRANCH
+            sudo git init
+            sudo git clone --branch $MASTER_GIT_BRANCH --single-branch https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
 
-              # Navigate into the cloned repository directory
-              cd $DEPLOY_PATH/admin_panel
+            # .env Copy from S3
+            cd $MASTER_DEPLOY_PATH/admin_panel
+            sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/prod_env/.env .env
+          
+            echo "Running Laravel artisan commands..."
+            php artisan optimize:clear;
+            php artisan optimize;
+            php artisan config:cache;
 
-              # Run Laravel artisan commands
-              echo "Running Laravel artisan commands..."
-              php artisan optimize
-              php artisan config:cache
 
-              echo "Deployment completed successfully."
-              exit
-            EOF
+            echo "Deployment completed successfully."
+            exit
+          EOF
 
-          # Indicate pipeline completion
-          - echo "Pipeline completed."
+        # Indicate pipeline completion
+        - echo "Pipeline completed."
+  staging:
+  - step:
+      name: Deploy to Server
+      script:
+        # Use environment variables defined in repository settings
+        # - export AWS_ACCESS_KEY_ID="${AWS_ACCESS_KEY_ID}"
+        # - export AWS_SECRET_ACCESS_KEY="${AWS_SECRET_ACCESS_KEY}"
+        # - export AWS_DEFAULT_REGION="${AWS_REGION}"
+
+
+        ## Determine the branch and set the appropriate deployment variables
+        
+        - export STAGE_SERVER_IP="${STAGE_SERVER_IP}"
+        - export STAGE_DEPLOY_PATH="${STAGE_DEPLOY_PATH}"
+        - export STAGE_DEPLOY_USER="${STAGE_SSH_USER}"
+        - export STAGE_GIT_BRANCH="staging"
+        - echo "Deploying to Staging server..."
+
+        - echo "Branch $STAGE_GIT_BRANCH is configured for deployment."
+
+        # SSH into the server and perform deployment tasks
+        - echo "Connecting to server and deploying..."
+        - |
+          ssh -o StrictHostKeyChecking=no $STAGE_DEPLOY_USER@$STAGE_SERVER_IP << EOF
+            set -x
+            echo "Connected to server."
+            
+                            
+            cd $STAGE_DEPLOY_PATH/
+      
+            
+            # Pull the Latest Changes Form Origin Branch
+            echo "pull the latest changes..."
+            
+            cd $STAGE_DEPLOY_PATH/admin_panel
+
+            sudo git init
+            sudo git pull origin staging
+
+            # .env Copy from S3
+            sudo rm -r .env
+            sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/dev_env/.env .env
+           
+            echo "Running Laravel artisan commands..."
+            php artisan optimize:clear;
+            php artisan optimize;
+            php artisan config:cache;
+
+            echo "Deployment completed successfully."
+            exit
+          EOF
+
+        # Indicate pipeline completion
+        - echo "Pipeline completed."
