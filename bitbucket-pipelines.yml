@@ -101,7 +101,7 @@ pipelines:
 
             # .env Copy from S3
             cd $STAGE_DEPLOY_PATH/admin_panel
-            sudo rm -r .env
+           
             sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/dev_env/.env .env
            
             echo "Running Laravel artisan commands..."
