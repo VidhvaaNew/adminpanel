@@ -89,17 +89,18 @@ pipelines:
             
                             
             cd $STAGE_DEPLOY_PATH/
-      
+            sudo rm -r *
             
             # Pull the Latest Changes Form Origin Branch
             echo "pull the latest changes..."
             
-            cd $STAGE_DEPLOY_PATH/admin_panel
+          
 
             sudo git init
-            sudo git pull origin staging
+            sudo git clone --branch $STAGE_GIT_BRANCH --single-branch https://$BITBUCKET_USERNAME:$BITBUCKET_APP_PASSWORD@bitbucket.org/nbmediatech/admin_panel.git
 
             # .env Copy from S3
+            cd $MASTER_DEPLOY_PATH/admin_panel
             sudo rm -r .env
             sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/dev_env/.env .env
            
