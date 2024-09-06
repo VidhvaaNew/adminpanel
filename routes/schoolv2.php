@@ -19,6 +19,7 @@ Route::get('/', function () {
 
 Route::get('dashboard', 'SchoolNew\DashboardController@index');
 Route::get('bookback/view', 'SchoolNew\BookBackController@index');
+Route::get('get-today-subscribe', 'SchoolNew\DashboardController@getTodaySubscription');
 
 //COMMON
 Route::get('get-exam', 'SchoolNew\BoardController@getExam');

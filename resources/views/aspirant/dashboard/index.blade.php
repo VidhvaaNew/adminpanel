@@ -117,7 +117,7 @@
                   <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
                 </div>
               </div>
-              <h6 class="ms-2 mt-4 mb-0"> 78th Independence Day G.K Quiz Fest </h6>
+              <h6 class="ms-2 mt-4 mb-0"> 50 Days Challenge </h6>
               <p class="text-sm ms-2"> (<span class="font-weight-bolder">+23%</span>) than last week </p>
               <div class="container border-radius-lg">
                 <div class="row">

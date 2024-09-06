@@ -127,11 +127,10 @@ class DmEnquiryController extends Controller
             $grStatus = false;
         }
 
-        print "<pre>";
-        print_r($dataArray);
+        
 
-        /*return view('newschool.dmarketing.paid.two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $planCode,
-                                                            'payments' => $dataArray, 'totalCount' => $totalCount, 'grStatus' => $grStatus, 'planName' => $planName]);*/
+        return view('newschool.dmarketing.paid.two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $planCode,
+                                                            'payments' => $dataArray, 'totalCount' => $totalCount, 'grStatus' => $grStatus, 'planName' => $planName]);
     }
 
 

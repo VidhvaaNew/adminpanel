@@ -23,6 +23,8 @@ dist/
 target/
 dist/
 
+.env
+
 # JetBrains IDE
 .idea/
 
@@ -47,4 +49,4 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
-
+.env
