@@ -49,10 +49,12 @@ pipelines:
             sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/prod_env/.env .env
           
             echo "Running Laravel artisan commands..."
-            php artisan optimize:clear;
-            php artisan optimize;
-            php artisan config:cache;
-
+            sudo chmod -R 777 *
+            echo "Running Laravel artisan commands..."
+            sudo php artisan optimize:clear;
+            sudo php artisan optimize;
+            sudo php artisan config:cache;
+            sudo systemctl restart nginx
 
             echo "Deployment completed successfully."
             exit
@@ -108,6 +110,8 @@ pipelines:
             sudo php artisan optimize:clear;
             sudo php artisan optimize;
             sudo php artisan config:cache;
+                       
+            sudo systemctl restart nginx
 
             echo "Deployment completed successfully."
             exit
