@@ -103,11 +103,11 @@ pipelines:
             cd $STAGE_DEPLOY_PATH/admin_panel
            
             sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/dev_env/.env .env
-           
+            sudo chmod -R 777 *
             echo "Running Laravel artisan commands..."
-            php artisan optimize:clear;
-            php artisan optimize;
-            php artisan config:cache;
+            sudo php artisan optimize:clear;
+            sudo php artisan optimize;
+            sudo php artisan config:cache;
 
             echo "Deployment completed successfully."
             exit
