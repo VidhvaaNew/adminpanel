@@ -21,50 +21,10 @@ class WhatsappSendController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
         $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
-       	return view('aspirant.dmarketing.whatsapp.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
-                                                                'templateDetail' => $templateDetail]);    
+
+       	return view('aspirant.dmarketing.whatsapp.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'templateDetail' => $templateDetail]);    
     }
 
-    public function nodePushNotification(Request $request)
-    {
-       
-        $nytitle = $request->input('ny_title');
-        $nytype = $request->input('ny_type');
-        $nykey = $request->input('ny_key');
-        $extype = $request->input('ex_type');
-        $message = $request->input('message');
-        $mobileNum = $request->input('mobile_nos');
-
-        $client = new \GuzzleHttp\Client(); 
-
-        $res = $client->request('POST', 'http://192.168.1.37:5000/api/admin', [
-            'json' => [
-                'nytitle' => $nytitle,
-                'nytype' => $nytype,
-                'nykey' => $nykey,
-                'extype' => $extype,
-                'message' => $message,
-                'mobileNum' => $mobileNum,
-            ]
-        ]);
-       
-         $responseData = $res->getBody()->getContents();
-        dd($responseData);
-        // Send an asynchronous request.
-     /*   
-        $promise = $client->sendAsync($request)->then(function ($response) {
-            echo 'I completed! ' . $response->getBody();
-        });
-        $promise->wait();
-        */
-           
-    }
-
-    public function nodePushNotification_Data(Request $request)
-    {
-        $ob = GetCommon::getUserDetails($request);
-        return view('aspirant.dmarketing.pushnotification.pushnotification',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName]);
-    }
 
     public function sendData(Request $request)
     {

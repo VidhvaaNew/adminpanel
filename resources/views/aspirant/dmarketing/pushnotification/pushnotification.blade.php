@@ -22,6 +22,15 @@
         <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/dashboard')}}">Back</a>
       </div>
     </div>
+   @if(session('response'))
+    <div id="notification-message" class="alert {{ session('response')['status'] ? 'alert-success' : 'alert-danger' }}">
+        @if(session('response')['status'])
+            Success: {{ session('response')['successMessage'] }} message(s) sent successfully.
+        @else
+            Failure: {{ session('response')['failureMessage'] }} message(s) failed to send.
+        @endif
+    </div>
+@endif
   </div>
 
   <div class="card-body px-4 pt-2 pb-2">
@@ -35,11 +44,22 @@
             </div>
         </div>
     </div>
+
     <div class="row">
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>NY Type</label>
             <div class="mb-3">
-              <input type = "text" class="form-control" id= "ny_type" name = "ny_type" value = "" />
+              <select class="form-control" id= "ny_type" name = "ny_type">
+                <option value = ''>-----Select Category-----</option>
+                <option value = 'dashboard'>DASHBOARD</option>
+                <option value = 'exam_schedule'>EXAM SCHEDULE</option>
+                <option value = 'model_exam'>MODEL EXAM</option>
+                <option value = 'live_online_exam'>ONLINE EXAM</option>
+                <option value = 'daily_task'>DAILY task</option>
+                <option value = 'leaderboard_list'>Leader Board List</option>
+                <option value = 'daily_current_affairs'>Daily Current Affairs</option>
+                <option value = 'web_browser'>WebSite Redirect</option>
+              </select>
             </div>
         </div>
     </div>
@@ -54,10 +74,17 @@
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Exam Type</label>
             <div class="mb-3">
-              <input type = "text" class="form-control" id= "ex_type" name = "ex_type" value = "" />
+              <select class="form-control" id= "ex_type" name = "ex_type">
+                  <option value = ''>-----Select Category-----</option>
+                  <option value = 'daily'>DAILY TASK</option>
+                  <option value = 'model'>MODEL EXAM</option>
+                  <option value = 'online'>ONLINE EXAM</option>
+                  <option value = 'schedule'>SCHEDULE EXAM</option>
+              </select>
             </div>
         </div>
     </div>
+
     <div class="row">
         <div class="col-12 col-sm-12 col-md-12 col-lg-12">
             <label>Mobile Numbers (separated By Comma)</label>
@@ -69,9 +96,10 @@
     <div class="row">
     <div class="col-12 col-sm-12 col-md-12 col-lg-12">
         <label for="message">Your Message</label>
-        <textarea name="message" id="message" class="form-control" rows="5"></textarea>
+        <textarea name="message" id="message" class="form-control"></textarea>
     </div>
     </div>
+
     <div class="row">
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Password</label>
@@ -98,6 +126,8 @@
                                   crossorigin="anonymous" referrerpolicy="no-referrer"> </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 <script>
 $(document).ready(function() 
 {
@@ -158,5 +188,18 @@ $(document).ready(function()
 
   
 }); 
+</script>
+<script>
+    $(document).ready(function() {
+        var notification = $('#notification-message');
+
+        if (notification.length) {
+            notification.fadeIn('slow', function() {
+                setTimeout(function() {
+                    notification.fadeOut('slow');
+                }, 3000); // Adjust the time (in milliseconds) as needed
+            });
+        }
+    });
 </script>
 @stop
