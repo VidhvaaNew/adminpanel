@@ -9,9 +9,9 @@
     function loadData(){
        var options = {
     "key": "rzp_live_7jKaQkFtxBaDEY", // Enter the Key ID generated from the Dashboard
-    "amount": "19900",
+    "amount": "20000",
     "currency": "INR",
-    "description": "78th Independence Day G.K Quiz Fest",
+    "description": "50 Days Challenge",
     "image": "https://vidhvaa.in/images/logo4.png",
     config: {
     display: {
