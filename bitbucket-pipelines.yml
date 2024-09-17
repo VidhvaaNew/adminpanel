@@ -19,6 +19,7 @@ pipelines:
         - export MASTER_DEPLOY_USER="${MASTER_SSH_USER}"
         - export BITBUCKET_USERNAME="${BITBUCKET_USERNAME}"
         - export BITBUCKET_APP_PASSWORD="${BITBUCKET_APP_PASSWORD}"
+        - export MASTER_ENV_PATH="{MASTER_ENV_PATH}"
         - export MASTER_GIT_BRANCH="master"
         - echo "Deploying to Staging server..."
 
@@ -46,7 +47,9 @@ pipelines:
 
             # .env Copy from S3
             cd $MASTER_DEPLOY_PATH/admin_panel
-            sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/prod_env/.env .env
+            # sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/prod_env/.env .env
+            sudo cp MASTER_ENV_PATH/.env .env
+
           
             echo "Running Laravel artisan commands..."
             sudo chmod -R 777 *
@@ -77,6 +80,7 @@ pipelines:
         - export STAGE_SERVER_IP="${STAGE_SERVER_IP}"
         - export STAGE_DEPLOY_PATH="${STAGE_DEPLOY_PATH}"
         - export STAGE_DEPLOY_USER="${STAGE_SSH_USER}"
+        - export STAGE_ENV_PATH="{STAGE_ENV_PATH}"
         - export STAGE_GIT_BRANCH="staging"
         - echo "Deploying to Staging server..."
 
@@ -104,7 +108,8 @@ pipelines:
             # .env Copy from S3
             cd $STAGE_DEPLOY_PATH/admin_panel
            
-            sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/dev_env/.env .env
+            sudo cp STAGE_ENV_PATH/.env .env
+
             sudo chmod -R 777 *
             echo "Running Laravel artisan commands..."
             sudo php artisan optimize:clear;
