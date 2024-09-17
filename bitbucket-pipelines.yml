@@ -19,7 +19,7 @@ pipelines:
         - export MASTER_DEPLOY_USER="${MASTER_SSH_USER}"
         - export BITBUCKET_USERNAME="${BITBUCKET_USERNAME}"
         - export BITBUCKET_APP_PASSWORD="${BITBUCKET_APP_PASSWORD}"
-        - export MASTER_ENV_PATH="{MASTER_ENV_PATH}"
+        - export MASTER_ENV_PATH="${MASTER_ENV_PATH}"
         - export MASTER_GIT_BRANCH="master"
         - echo "Deploying to Staging server..."
 
@@ -80,7 +80,7 @@ pipelines:
         - export STAGE_SERVER_IP="${STAGE_SERVER_IP}"
         - export STAGE_DEPLOY_PATH="${STAGE_DEPLOY_PATH}"
         - export STAGE_DEPLOY_USER="${STAGE_SSH_USER}"
-        - export STAGE_ENV_PATH="{STAGE_ENV_PATH}"
+        - export STAGE_ENV_PATH="${STAGE_ENV_PATH}"
         - export STAGE_GIT_BRANCH="staging"
         - echo "Deploying to Staging server..."
 
