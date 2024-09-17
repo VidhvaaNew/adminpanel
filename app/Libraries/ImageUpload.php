@@ -57,7 +57,19 @@ class ImageUpload
         $filePath    =  $s3FolderName . $imageName;
 
         $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
-        $cdnUrl = "https://d10bf8cnrku3w7.cloudfront.net".$filePath;
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
+
+        return $cdnUrl;
+    }
+
+    public static function addS3ImgUpload($imageId, $file, $s3FolderName)
+    {
+        $uniqueCode  = $imageId.rand(10000,99999);
+        $imageName   = $uniqueCode.'_IMG.'.$file->extension();
+        $filePath    =  $s3FolderName . $imageName;
+
+        $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
 
         return $cdnUrl;
     }
@@ -69,7 +81,7 @@ class ImageUpload
         $filePath    =  $s3FolderName . $imageName;
 
         $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
-        $cdnUrl = "https://d10bf8cnrku3w7.cloudfront.net".$filePath;
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
 
         return $cdnUrl;
     }
@@ -81,7 +93,7 @@ class ImageUpload
         $filePath    =  $s3FolderName . $imageName;
 
         $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
-        $cdnUrl = "https://d10bf8cnrku3w7.cloudfront.net".$filePath;
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
 
         return $cdnUrl;
     }

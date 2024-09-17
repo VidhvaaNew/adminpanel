@@ -351,7 +351,7 @@ class MaterialController extends Controller
         if(is_file($request->file('image_url')) )
         {
             $file       = $request->file('image_url');
-            $qsImageUrl = ImageUpload::addAzureUpload($imgCode, $file, '/BIBLE/daily-quote/');
+            $qsImageUrl = ImageUpload::addS3ImgUpload($imgCode, $file, '/BIBLE/daily-quote/');
         }
 
         $dailyQuotesCheck = DB::connection($this->db)->table('daily_quote_details')->where('img_date',$user_date)->where('ln_type', $ln_code)->first();

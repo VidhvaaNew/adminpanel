@@ -23,7 +23,7 @@ class SliderController extends Controller
     private $db = "prayer-db";
     public function __construct() {
         $this->middleware('validBible');
-        $this->middleware('validRole:ADMIN');
+        $this->middleware('validRole:ADMIN,DMARKETING,TYPING');
     }
 
 	public function index(Request $request)
