@@ -48,7 +48,7 @@ pipelines:
             # .env Copy from S3
             cd $MASTER_DEPLOY_PATH/admin_panel
             # sudo aws s3 cp s3://pipelinevidhvaa/adminpanel_env/prod_env/.env .env
-            sudo cp MASTER_ENV_PATH/.env .env
+            sudo cp $MASTER_ENV_PATH/.env .env
 
           
             echo "Running Laravel artisan commands..."
@@ -108,7 +108,7 @@ pipelines:
             # .env Copy from S3
             cd $STAGE_DEPLOY_PATH/admin_panel
            
-            sudo cp STAGE_ENV_PATH/.env .env
+            sudo cp $STAGE_ENV_PATH/.env .env
 
             sudo chmod -R 777 *
             echo "Running Laravel artisan commands..."
