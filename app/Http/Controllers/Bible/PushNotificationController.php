@@ -25,7 +25,7 @@ class PushNotificationController extends Controller
     public function __construct()
     {
         $this->middleware('validBible');
-        $this->middleware('validRole:ADMIN,DMARKETING');
+        $this->middleware('validRole:ADMIN,DMARKETING,TYPING');
     }
 
     public function index(Request $request)
