@@ -12,7 +12,7 @@ class MaterialController extends Controller
     private $db = "prayer-db";
     public function __construct() {
         $this->middleware('validBible');
-        $this->middleware('validRole:ADMIN,DMARKETING');
+        $this->middleware('validRole:ADMIN,DMARKETING,TYPING');
     }
 
 

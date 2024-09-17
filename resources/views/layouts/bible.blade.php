@@ -137,7 +137,7 @@
 
         @endif
 
-        @if($role->role == "ADMIN" ||  $role->role == "DMARKETING")
+        @if($role->role == "ADMIN" ||  $role->role == "DMARKETING" ||  $role->role == "TYPING")
        
         <li class="nav-item">
           <a class="nav-link  {{  $v === '21' ? 'active' : '' }}" href="{{url('bible/material/dashboard')}}">
