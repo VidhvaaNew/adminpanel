@@ -44,8 +44,7 @@ class NodePushNotificationController extends Controller
 
 
         $client = new \GuzzleHttp\Client(); 
-        try 
-           {
+
         $res = $client->request('POST', 'https://online.vidhvaa.in/api/admin', [
         'json' => [
                      'nytitle'  => $nytitle,
@@ -59,18 +58,14 @@ class NodePushNotificationController extends Controller
        
          $responseData = json_decode($res->getBody()->getContents(),true);
    		// dd($responseData);
-     	     return redirect('/digital/push_notification')->with('Result', [
-                                    'status' => $responseData['status'], 
-                                    'successMessage' => $responseData['successMessage'], 
-                                    'failureMessage' => $responseData['failureMessage']
-                                    ]);
+        /*return view('aspirant.dmarketing.pushnotification.pushnotification', [
+        			'response' => $responseData,
+        			'role' => GetCommon::getUserDetails($request),
+        			'v' => $this->version,
+        			'pageName' => $this->pageName
+         ]);*/
 
-            }catch (\Exception $e) {
-               return redirect()->back()->with('Result', [
-                                     'status' => false, 
-                                     'message' => 'An error occurred while processing your request.'
-                                    ]);
-    }
+     	return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => $responseData]);
            
     }
 

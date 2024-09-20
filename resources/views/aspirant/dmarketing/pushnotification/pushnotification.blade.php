@@ -22,11 +22,15 @@
         <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/dashboard')}}">Back</a>
       </div>
     </div>
-    @if(isset($Result))
-    <div id="notification-message" class="alert {{ $Result['status'] ? 'alert-success' : 'alert-danger' }}">
-        {{ $Result['status'] ? 'Success: ' . $Result['successMessage'] : 'Failure: ' . $Result['failureMessage'] }}
+   @if(session('response'))
+    <div id="notification-message" class="alert {{ session('response')['status'] ? 'alert-success' : 'alert-danger' }}">
+        @if(session('response')['status'])
+            Success: {{ session('response')['successMessage'] }} message(s) sent successfully.
+        @else
+            Failure: {{ session('response')['failureMessage'] }} message(s) failed to send.
+        @endif
     </div>
-    @endif
+@endif
   </div>
 
   <div class="card-body px-4 pt-2 pb-2">
@@ -76,7 +80,6 @@
                   <option value = 'model'>MODEL EXAM</option>
                   <option value = 'online'>ONLINE EXAM</option>
                   <option value = 'schedule'>SCHEDULE EXAM</option>
-                  <option value = '-'>NONE</option>
               </select>
             </div>
         </div>
