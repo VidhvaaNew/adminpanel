@@ -21,10 +21,9 @@ class WhatsappSendController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
         $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
-
-       	return view('aspirant.dmarketing.whatsapp.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'templateDetail' => $templateDetail]);    
+       	return view('aspirant.dmarketing.whatsapp.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
+                                                                'templateDetail' => $templateDetail]);    
     }
-
 
     public function sendData(Request $request)
     {
