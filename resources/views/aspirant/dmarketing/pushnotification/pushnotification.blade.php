@@ -23,12 +23,6 @@
       </div>
     </div>
 
-    @if(isset($Result))
-    <div id="notification-message" class="alert {{ $Result['status'] ? 'alert-success' : 'alert-danger' }}">
-        {{ $Result['status'] ? 'Success: ' . $Result['successMessage'] : 'Failure: ' . $Result['failureMessage'] }}
-    </div>
-    @endif
-
   </div>
 
   <div class="card-body px-4 pt-2 pb-2">
