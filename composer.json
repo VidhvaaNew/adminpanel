@@ -8,6 +8,7 @@
         "php": "^8.0.2",
         "barryvdh/laravel-dompdf": "^1.0",
         "fruitcake/laravel-cors": "^2.0.5",
+        "google/apiclient": "^2.17",
         "guzzlehttp/guzzle": "^7.4",
         "imagekit/imagekit": "^2.0",
         "jenssegers/mongodb": "*",

@@ -33,7 +33,7 @@ class DailyQuestionController extends Controller
         $subCode  = trim($request->ex_code);
         $examCode = trim($request->exam_code);
         $langCode = trim($request->ln_code);
-        $scheduleQuestions = DB::connection($ob->db)->table('daily_tasks')->where('dy_code', $examCode)
+        $scheduleQuestions = DB::connection($ob->db)->table('daily_task_questions')->where('dy_code', $examCode)
                                                         ->where('ln_code', $langCode)->orderByRaw("CAST(dy_order as UNSIGNED) ASC")->get();
         $examCategory      = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory       = DB::connection($ob->db)->table('exams')->get();
