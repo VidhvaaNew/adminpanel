@@ -63,7 +63,7 @@ class NodePushNotificationController extends Controller
         ]);
        
          $responseData = json_decode($res->getBody()->getContents(),true);
-   		// dd($responseData);
+   		dd($responseData);
      	     return redirect('/digital/push_notification')->with('Result', [
                                     'status' => $responseData['status'], 
                                     'successMessage' => $responseData['successMessage'], 
@@ -80,6 +80,49 @@ class NodePushNotificationController extends Controller
            
     }
 
-    
+    public function notification50DaysQualifiedUser(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        return view('aspirant.dmarketing.50dayschallenge.examqualifieduser',  
+            ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName]);
+    }
+
+    public function notification50DaysQualifiedSend(Request $request)
+    {
+        $passWord   = $request->input('pass_word');
+
+        if($passWord != "2421"){
+            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        }
+
+        $mobileNum = explode("\n", $request->input('mobile_nos'));
+
+
+        $client = new \GuzzleHttp\Client(); 
+        try 
+           {
+        $res = $client->request('POST', 'http://192.168.1.22:7000/api/passExam50days', [
+        'json' => [
+                     'Number'=> $mobileNum,
+                  ]
+        ]);
+       
+         $responseData = json_decode($res->getBody()->getContents(),true);
+        dd($responseData);
+             return redirect('/digital/push_notification')->with('Result', [
+                                    'status' => $responseData['status'], 
+                                    'successMessage' => $responseData['successMessage'], 
+                                    'failureMessage' => $responseData['failureMessage']
+                                    ]);
+
+            }catch (\Exception $e) {
+               return redirect()->back()->with('Result', [
+                                     'status' => false, 
+                                     'message' => 'An error occurred while processing your request.'
+                                    ]);
+    }
+           
+    }
 
 }
