@@ -551,3 +551,5 @@ Route::get('plan/not-reg-user/nine', [App\Http\Controllers\Aspirant\PlanRegister
 Route::get('plan/not-reg-user/ten', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTen']);
 
 Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
+Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
+Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);

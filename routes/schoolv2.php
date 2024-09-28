@@ -132,6 +132,24 @@ Route::post('daily/question/store', 'SchoolNew\DailyQuestionController@store');
 Route::get('daily/question/edit/{code}', 'SchoolNew\DailyQuestionController@edit');
 Route::post('daily/question/update', 'SchoolNew\DailyQuestionController@update');
 
+//DEMO EXAM CODE
+Route::get('demo/dashboard', 'SchoolNew\DemoDashboardController@index');
+Route::get('demo/code/view', 'SchoolNew\DemoExamController@index');
+Route::get('demo/code/create', 'SchoolNew\DemoExamController@create');
+Route::post('demo/code/store', 'SchoolNew\DemoExamController@store');
+Route::get('demo/code/edit/{code}', 'SchoolNew\DemoExamController@edit');
+Route::post('demo/code/update', 'SchoolNew\DemoExamController@update');
+
+//DAILY TASK EXAM QUESTION
+Route::get('demo/question/view/one', 'SchoolNew\DemoQuestionController@index');
+Route::get('demo/question/view/two', 'SchoolNew\DemoQuestionController@viewTwo');
+Route::get('demo/question/view/print', 'SchoolNew\DemoQuestionController@viewPrint');
+Route::get('demo/question/getExamCodes', 'SchoolNew\DemoQuestionController@getExamCodes');
+Route::get('demo/question/create/{code}/{langCode}', 'SchoolNew\DemoQuestionController@create');
+Route::post('demo/question/store', 'SchoolNew\DemoQuestionController@store');
+Route::get('demo/question/edit/{code}', 'SchoolNew\DemoQuestionController@edit');
+Route::post('demo/question/update', 'SchoolNew\DemoQuestionController@update');
+
 //QUESTION MOVE
 Route::get('question/move/one', 'SchoolNew\QuestionMoveController@index');
 Route::get('question/move/get-old-code', 'SchoolNew\QuestionMoveController@getExamCode');

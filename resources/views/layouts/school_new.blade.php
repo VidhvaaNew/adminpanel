@@ -144,6 +144,15 @@
           </a>
         </li>
 
+         <li class="nav-item">
+          <a class="nav-link  {{  $v === '81' ? 'active' : '' }}" href="{{url('school-v2/demo/dashboard')}}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '81' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="fa-sold fa-calendar-days"  style="color: black !important"></i>
+            </div>
+            <span class="nav-link-text ms-1" >Demo Exam</span>
+          </a>
+        </li>
+
         @endif
 
         
