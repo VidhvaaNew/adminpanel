@@ -29,13 +29,14 @@ class LogController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $fromdate = ($request->fromdate);
-        $todate   = ($request->todate);
+        $fromDate = ($request->fromdate);
+        $toDate  = ($request->todate);
         $logtype  = ($request->logtype);
 
-        $logdetails = new LogDetail($ob->db);
+        $logdetails = new LogDetail();
+        $logdetails->setConnection($ob->db);
       
-       $logDetailcheck = $logdetails->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromdate, $todate])->first();
+       $logDetailcheck = $logdetails->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromDate, $toDate])->first();
        if(empty($logDetailcheck)){
         return redirect()->back()->with('alertdangers', 'Sorry no data...!');
        }
@@ -44,8 +45,9 @@ class LogController extends Controller
            
         $logDetail = $logdetails
                         ->join('user_details', 'user_details.user_code', '=', 'log_details.user_code')
-                        ->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromdate, $todate])
-                        ->select('log_details.log_type as logtype','log_details.log_data as logdata','log_details.created_at as createdat','log_details.updated_at as updatedat','user_details.user_code as usercode','user_details.user_name as username','user_details.user_email as usermail','user_details.user_district as userdistrict','user_details.user_state as userstate','user_details.user_mobile as usermobile' )
+                        ->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromDate, $toDate])
+                        ->select('log_details.log_type as logtype','log_details.log_data as logdata','log_details.created_at as createdat','log_details.updated_at as updatedat','user_details.user_code as usercode','user_details.user_name as username','user_details.user_email as usermail','user_details.user_district as userdistrict','user_details.user_state as userstate','user_details.user_mobile as usermobile')
+                        ->orderBy('log_details.id',"desc")
                         ->paginate(20);//echo $materialDetail;
 
         }else{
@@ -58,14 +60,15 @@ class LogController extends Controller
                         ->paginate(20);//echo $materialDetail;
         }
 
-        return view('aspirant.logdetails.adminlogview',  ['role' => $ob, 'output' => '', 'v' => '18', 'pageName' => 'Log Details | Userwise', 'categories' =>$logDetail,'fromdate' =>$fromdate, 'todate' =>$todate]);
+        return view('aspirant.logdetails.adminlogview',  ['role' => $ob, 'output' => '', 'v' => '18', 'pageName' => 'Log Details | Userwise', 'categories' =>$logDetail,'fromdate' =>$fromDate, 'todate' =>$toDate]);
     }
     public function viewuser(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
 
         $mobileno   = ($request->mobileno);
-        $logdetails = new LogDetail($ob->db);
+        $logdetails = new LogDetail();
+        $logdetails->setConnection($ob->db);
         
         $logDetailcheck = $logdetails
                         ->join('user_details', 'user_details.user_code', '=', 'log_details.user_code')
