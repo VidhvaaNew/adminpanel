@@ -31,7 +31,8 @@
 
   <div class="card-body px-4 pt-2 pb-2">
   <form role="form" id="paid_form" method = "POST" action = "{{url('digital/push_notification/send')}}">
-    <input type="hidden" name="_token" value="{{ csrf_token() }}" />
+   @csrf
+   <input type="hidden" name="_token" value="{{ csrf_token() }}" />
     <div class="row">
       <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Title</label>
