@@ -54,7 +54,12 @@ class NodePushNotificationController extends Controller
                      'extype'   => $extype,
                      'message'  => $message,
                      'mobileNum'=> $mobileNum,
-                  ]
+                  ],
+                  'headers' => [
+                  'Origin'       => 'https:dev.admin.vidhvaa.co.in/', // Specify your origin
+                  'Accept'       => 'application/json',
+                  'Content-Type' => 'application/json',
+    ],
         ]);
        
          $responseData = json_decode($res->getBody()->getContents(),true);
@@ -66,11 +71,12 @@ class NodePushNotificationController extends Controller
                                     ]);
 
             }catch (\Exception $e) {
-               return redirect()->back()->with('Result', [
-                                     'status' => false, 
-                                     'message' => 'An error occurred while processing your request.'
-                                    ]);
-    }
+                \Log::error('Error in nodePushNotificationSend: '.$e->getMessage());
+                return redirect()->back()->with('Result', [
+              'status' => false, 
+              'message' => 'An error occurred while processing your request.'
+                ]);
+            }
            
     }
 
