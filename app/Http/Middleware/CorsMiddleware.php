@@ -1,4 +1,4 @@
-<?php
+/*<?php
 
 namespace App\Http\Middleware;
 
@@ -14,3 +14,4 @@ class CorsMiddleware
             ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     }
 }
+*/
