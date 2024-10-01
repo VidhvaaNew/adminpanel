@@ -44,7 +44,7 @@
                     <select class="form-control " id="cat_code" name="cat_code" >
                         <?php
                             foreach($category as $ca) {
-                                echo "<option value ='".$ca->cat_code."'>".$ca->cat_name_tamil."-".$ca->cat_name."</option>";
+                                echo "<option value ='".$ca->cat_code."'>".$ca->cat_code."-".$ca->cat_name_tamil."-".$ca->cat_name."</option>";
                             }
                         ?>
                     </select>
