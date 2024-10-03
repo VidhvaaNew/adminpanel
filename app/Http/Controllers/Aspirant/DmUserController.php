@@ -123,6 +123,28 @@ class DmUserController extends Controller
         						]);
         }
 
-    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $plans], 200);
+
+        $getCurrentDate = date('Y-m-d');
+        $query1    = DB::connection($db)->table('log_details')
+    				->where('user_code', $userCode)
+    				->where('created_at', '>=', $getCurrentDate)
+    				->orderBy('id', 'ASC')
+    				->get();
+
+		if(empty($query1)){
+    		return response()->json(['Status' => false, 'Message' => 'No Data Found..'], 200);
+    	}
+
+		$log = array();
+        foreach($query1 as $detail)
+        {
+                	array_push($log, [  'logType'     => $detail->log_type,
+                						'logData'     => $detail->log_data,
+                						'createdAt'   => $detail->created_at,
+                						'updatedAt'   => $detail->updated_at,
+                						]);
+        }
+
+    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['plans'=> $plans,'logs'=> $log,]], 200);
     }
 }
