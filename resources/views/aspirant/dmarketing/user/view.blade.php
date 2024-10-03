@@ -68,6 +68,15 @@
                
               </tbody>
             </table>
+
+            <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+              <thead id = "tbl_head_log">
+               
+              </thead>
+              <tbody id = "tbl_body_log">
+               
+              </tbody>
+            </table>
           </div>
       </div>
     </div>
@@ -154,15 +163,15 @@ $(document).ready(function()
             dataType: "json",
             data: {"user_code": uCode, "_token": "{{ csrf_token() }}"},
             success: function(response){
-
+    
                 if(response.Status){
                       var str  = "";
                       var hdr  = "";
                       var j = 1;
                       
-                      for(var i = 0; i < response.Data.length; i++)
+                      for(var i = 0; i < response.Data.plans.length; i++)
                       {
-                          var item = response.Data[i];
+                          var item = response.Data.plans[i];
                           var stat = "EXPIRED";
                           if(item['plStatus'] == "1"){
                               stat = "LIVE";
@@ -183,6 +192,29 @@ $(document).ready(function()
                       hdr += "<th>End Date</th><th>Status</th></tr>";
                       $('#tbl_head_plan').html(hdr);
                       $('#tbl_body_plan').html(str);
+
+
+                       // Process logs
+                      var logStr = "";
+                      var loghdr  = "";
+                      var k = 1;
+                      for (var i = 0; i < response.Data.logs.length; i++)
+                      {
+                         var logItem = response.Data.logs[i];
+                         logStr += "<tr>";
+                         logStr += "<td>" + (k++) + "</td>";
+                         logStr += "<td>" + logItem['logType'] + "</td>";
+                         logStr += "<td>" + logItem['logData'] + "</td>";
+                         logStr += "<td>" + logItem['createdAt'] + "</td>";
+                         logStr += "<td>" + logItem['updatedAt'] + "</td>";
+                         logStr += "</tr>";
+                      }
+
+                      loghdr += "<tr><th>No</th><th>Log Type</th>";
+                      loghdr += "<th>Log Data</th><th>created At</th><th>updated At</th>";
+                      
+                     $('#tbl_head_log').html(loghdr);
+                     $('#tbl_body_log').html(logStr); 
                       
                       return false;
                 }
