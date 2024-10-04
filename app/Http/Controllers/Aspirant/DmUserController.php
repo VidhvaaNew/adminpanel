@@ -93,7 +93,8 @@ class DmUserController extends Controller
 					    a.no_of_days,
 					    a.plan_expired_date,
 					    a.plan_status,
-					    c.register_no
+					    c.register_no,
+					    a.user_code
 					FROM
 					    admin_development.user_plan_details AS a
 					     LEFT JOIN
@@ -120,10 +121,29 @@ class DmUserController extends Controller
         						'expDate'  => $paid->plan_expired_date,
         						'plStatus' => $paid->plan_status,
         						'regNo'    => $paid->register_no,
+        						'uCode'    => $paid->user_code,
         						]);
         }
 
+        // dd($plans);
 
+        $checkSchExam = DB::connection($db)->table('schedule_exam_results')
+    				   ->where('user_code', $userCode)
+    				   ->where('plan_code', '=', 'PLA202409D94')
+    				   ->orderBy('id', 'ASC')
+    				   ->get();
+    	// dd($checkSchExam);
+        $result = array();
+        foreach ($checkSchExam as $exam) {
+ 			array_push($result,['examDate'      => $exam->exam_date,
+ 								'correctAnswer' => $exam->correct_answer,
+ 								'wrongAnswer'   => $exam->wrong_answer,
+ 								'notAnswer'     => $exam->not_answer,
+ 								'timeTaken'     => $exam->time_taken,
+
+ 			]);
+        }
+        // dd($result);
         $getCurrentDate = date('Y-m-d');
         $query1    = DB::connection($db)->table('log_details')
     				->where('user_code', $userCode)
@@ -145,6 +165,6 @@ class DmUserController extends Controller
                 						]);
         }
 
-    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['plans'=> $plans,'logs'=> $log,]], 200);
+    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['plans'=> $plans,'logs'=> $log, 'result'=>$result]], 200);
     }
 }
