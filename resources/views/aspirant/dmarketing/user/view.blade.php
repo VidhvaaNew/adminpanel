@@ -70,6 +70,15 @@
             </table>
 
             <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+              <thead id = "tbl_head_res">
+               
+              </thead>
+              <tbody id = "tbl_body_res">
+               
+              </tbody>
+            </table>
+
+            <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
               <thead id = "tbl_head_log">
                
               </thead>
@@ -193,7 +202,30 @@ $(document).ready(function()
                       $('#tbl_head_plan').html(hdr);
                       $('#tbl_body_plan').html(str);
 
+                      //examresult
 
+                      var resStr = "";
+                      var reshdr  = "";
+                      var j = 1;
+                      for (var i = 0; i < response.Data.result.length; i++)
+                      {
+                         var result = response.Data.result[i];
+                         resStr += "<tr>";
+                         resStr += "<td text-align-center>" + (j++) + "</td>";
+                         resStr += "<td text-align-center>" + result['examDate'] + "</td>";
+                         resStr += "<td text-align-center>" + result['correctAnswer'] + "</td>";
+                         resStr += "<td text-align-center>" + result['wrongAnswer'] + "</td>";
+                         resStr += "<td text-align-center>" + result['notAnswer'] + "</td>";
+                         resStr += "<td text-align-center>" + result['timeTaken'] + "</td>";
+                         resStr += "</tr>";
+                      }
+
+                      reshdr += "<tr><th>No</th><th>Exam Date</th>";
+                      reshdr += "<th>Correct Answer</th><th>Wrong Answer</th><th>Not Answer</th>";
+                      reshdr += "<th>Time Taken</th> </tr>"
+
+                     $('#tbl_head_res').html(reshdr);
+                     $('#tbl_body_res').html(resStr); 
                        // Process logs
                       var logStr = "";
                       var loghdr  = "";
@@ -211,7 +243,7 @@ $(document).ready(function()
                       }
 
                       loghdr += "<tr><th>No</th><th>Log Type</th>";
-                      loghdr += "<th>Log Data</th><th>created At</th><th>updated At</th>";
+                      loghdr += "<th>Log Data</th><th>created At</th><th>updated At</th></tr>";
                       
                      $('#tbl_head_log').html(loghdr);
                      $('#tbl_body_log').html(logStr); 
