@@ -54,12 +54,9 @@ class NodePushNotificationController extends Controller
                      'extype'   => $extype,
                      'message'  => $message,
                      'mobileNum'=> $mobileNum,
+
                   ],
-                  'headers' => [
-                  'Origin'       => 'https:dev.admin.vidhvaa.co.in/', // Specify your origin
-                  'Accept'       => 'application/json',
-                  'Content-Type' => 'application/json',
-    ],
+                  
         ]);
        
          $responseData = json_decode($res->getBody()->getContents(),true);
@@ -102,7 +99,7 @@ class NodePushNotificationController extends Controller
         $client = new \GuzzleHttp\Client(); 
         try 
            {
-        $res = $client->request('POST', 'http://192.168.1.22:7000/api/passExam50days', [
+        $res = $client->request('POST', 'https://online.vidhvaa.in/api/passExam50days', [
         'json' => [
                      'Number'=> $mobileNum,
                   ]
@@ -110,7 +107,7 @@ class NodePushNotificationController extends Controller
        
          $responseData = json_decode($res->getBody()->getContents(),true);
         dd($responseData);
-             return redirect('/digital/push_notification')->with('Result', [
+             return redirect('digital/50days-exam-pass')->with('Result', [
                                     'status' => $responseData['status'], 
                                     'successMessage' => $responseData['successMessage'], 
                                     'failureMessage' => $responseData['failureMessage']
@@ -125,4 +122,136 @@ class NodePushNotificationController extends Controller
            
     }
 
+
+
+    public function notification50DaysFailedUser(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        return view('aspirant.dmarketing.50dayschallenge.examfaileduser',  
+            ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName]);
+    }
+
+    public function notification50DaysFailedSend(Request $request)
+    {
+        $passWord   = $request->input('pass_word');
+
+        if($passWord != "2421"){
+            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        }
+
+        $mobileNum = explode("\n", $request->input('mobile_nos'));
+
+
+       
+        try 
+           {
+               $url = 'https://online.vidhvaa.in/api/failExam50days';
+               
+               // Initialize cURL session
+               $ch = curl_init($url);
+               
+               // Prepare the JSON data
+               $data = json_encode(['Number' => $mobileNum]);
+               
+               // Set cURL options
+               curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
+               curl_setopt($ch, CURLOPT_POST, true); // Set method to POST
+               curl_setopt($ch, CURLOPT_POSTFIELDS, $data); // Attach the JSON data
+               curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                   'Content-Type: application/json', // Set content type
+                   'Content-Length: ' . strlen($data), // Set content length
+               ]);
+               
+               // Execute cURL request
+               $response = curl_exec($ch);
+               
+               // Check for cURL errors
+               if (curl_errno($ch)) {
+                   echo 'Error:' . curl_error($ch);
+               } else {
+                   // Decode JSON response
+                   $responseData = json_decode($response, true);
+                   dd($responseData); // Use print_r to display the response
+               }
+                 return redirect('digital/50days-exam-fail')->with('Result', [
+                                        'status' => $responseData['status'], 
+                                        'successMessage' => $responseData['successMessage'], 
+                                        'failureMessage' => $responseData['failureMessage']
+                                        ]);
+
+           }catch (\Exception $e) {
+               return redirect()->back()->with('Result', [
+                                     'status' => false, 
+                                     'message' => 'An error occurred while processing your request.'
+                                    ]);
+    }
+           
+    } 
+
+
+    public function notification50DaysSkippedUser(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        return view('aspirant.dmarketing.50dayschallenge.examskippeduser',  
+            ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName]);
+    }
+
+    public function notification50DaysSkippedSend(Request $request)
+    {
+        $passWord   = $request->input('pass_word');
+
+        if($passWord != "2421"){
+            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        }
+
+        $mobileNum = explode("\n", $request->input('mobile_nos'));
+
+
+
+            try 
+               {
+               $url = 'https://online.vidhvaa.in/api/skip3Exam50days';
+               
+               // Initialize cURL session
+               $ch = curl_init($url);
+               
+               // Prepare the JSON data
+               $data = json_encode(['Number' => $mobileNum]);
+               
+               // Set cURL options
+               curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
+               curl_setopt($ch, CURLOPT_POST, true); // Set method to POST
+               curl_setopt($ch, CURLOPT_POSTFIELDS, $data); // Attach the JSON data
+               curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                   'Content-Type: application/json', // Set content type
+                   'Content-Length: ' . strlen($data), // Set content length
+               ]);
+               
+               // Execute cURL request
+               $response = curl_exec($ch);
+               
+               // Check for cURL errors
+               if (curl_errno($ch)) {
+                   echo 'Error:' . curl_error($ch);
+               } else {
+                   // Decode JSON response
+                   $responseData = json_decode($response, true);
+                   dd($responseData); // Use print_r to display the response
+               }
+                 return redirect('digital/50days-exam-skip')->with('Result', [
+                                        'status' => $responseData['status'], 
+                                        'successMessage' => $responseData['successMessage'], 
+                                        'failureMessage' => $responseData['failureMessage']
+                                        ]);
+
+                }catch (\Exception $e) {
+               return redirect()->back()->with('Result', [
+                                     'status' => false, 
+                                     'message' => 'An error occurred while processing your request.'
+                                    ]);
+    }
+           
+    }
 }

@@ -38,7 +38,7 @@ Route::get('chat/dashboard', [App\Http\Controllers\Chat\DashboardController::cla
 Route::post('chat/user-chat-details', [App\Http\Controllers\Chat\UserChatHistoryController::class, 'getUserMessages']);
 Route::get('chat/view-image', [App\Http\Controllers\Chat\UserChatHistoryController::class, 'viewImage']);
 Route::post('chat/send-message', [App\Http\Controllers\Chat\SendMessageController::class, 'sendMessage']);
-
+/*
 Route::middleware(['cors'])->group(function () {
     Route::post('/admin', 'NodePushNotificationController@nodePushNotificationSend'); // Your existing route
-});
+});*/
