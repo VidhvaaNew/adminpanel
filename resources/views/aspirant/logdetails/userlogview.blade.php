@@ -37,18 +37,19 @@
   <div class="card shadow mb-4">
         <div class="card-body">
             <div class="table-responsive">
+                
             <table id="example" style="letter-spacing: 1px; font-family: Times New Roman, Times, serif;font-size: 16px;"  class="table table-striped table-bordered" style="width:100%" class="table table-striped" style="width:100%">
                  <thead>
                       <tr>
                          <th>No</th>
-                         <th>User Code</th>
                          <th>User Name</th>
+                         <!-- <th>User Code</th>
                          <th>User Mobile</th>
                          <th>User Email</th>
                          <th>User District</th>
-                         <th>User State</th>
+                         <th>User State</th> -->
                          <th>Log Type</th>
-                         <!--<th>Log Date</th>-->
+                         <th>Log Date</th>
                          <th>Created At</th>
                          <th>Updated At</th>
                         </tr>
@@ -58,29 +59,26 @@
                             $str = "";
                             $j = 1;
                         ?>
+             
                         @foreach($categories as $task)
                         <tr>
                                <td><?php echo $j; ?></td> 
-                               <td>{{$task->usercode}}</td> 
                                <td>{{$task->username}}</td>
+                              <!--  <td>{{$task->usercode}}</td> 
                                <td>{{$task->usermobile}}</td>
                                <td>{{$task->usermail}}</td>
                                <td>{{$task->userdistrict}}</td>
-                               <td>{{$task->userstate}}</td>
+                               <td>{{$task->userstate}}</td> -->
                                <td>{{$task->logtype}}</td>
-                             
+                               <td>{{$task->logdata}}</td>
                                <td>{{$task->createdat}}</td>
                                <td>{{$task->updatedat}}</td>
-                              
                         </tr>
                               @php($j++)
                        @endforeach
-                       
                     </tbody>
-              
-              
-                    
                 </table>
+               
                 <table border="0" cellpadding="0" cellspacing="0">
                     <tbody>
                          <tr>
