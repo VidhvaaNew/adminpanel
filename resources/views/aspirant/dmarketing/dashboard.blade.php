@@ -169,6 +169,16 @@
             <a class="btn btn-high4" href ="{{url('digital/50days-exam-pass')}}">Qualifed User 50 Days</a>
           </div>
         </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('digital/50days-exam-fail')}}">Failed User 50 Days</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('digital/50days-exam-skip')}}">Skipped User 50 Days</a>
+          </div>
+        </div>
     </div>
 
       <div class="row mt-4">
