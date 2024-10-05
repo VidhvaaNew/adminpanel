@@ -27,7 +27,7 @@ class NodePushNotificationController extends Controller
 
 
 
-	public function nodePushNotificationSend(Request $request)
+	/*public function nodePushNotificationSend(Request $request)
     {
     	$passWord   = $request->input('pass_word');
 
@@ -75,7 +75,72 @@ class NodePushNotificationController extends Controller
                 ]);
             }
            
-    }
+    }*/
+
+      public function nodePushNotificationSend(Request $request)
+    {
+            $passWord = $request->input('pass_word');
+
+            if ($passWord != "2421") {
+                return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+            }
+
+            $nytitle = $request->input('ny_title');
+            $nytype = $request->input('ny_type');
+            $nykey = $request->input('ny_key');
+            $extype = $request->input('ex_type');
+            $message = $request->input('message');
+            $mobileNum = explode("\n", $request->input('mobile_nos'));
+
+            $url = 'https://online.vidhvaa.in/api/admin';
+            $data = [
+                'nytitle'  => $nytitle,
+                'nytype'   => $nytype,
+                'nykey'    => $nykey,
+                'extype'   => $extype,
+                'message'  => $message,
+                'mobileNum'=> $mobileNum,
+            ];
+
+            // Initialize cURL session
+            $ch = curl_init($url);
+
+            // Prepare the JSON data
+            $jsonData = json_encode($data);
+
+            // Set cURL options
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
+            curl_setopt($ch, CURLOPT_POST, true); // Set method to POST
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $jsonData); // Attach the JSON data
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+             'Content-Type: application/json', // Set content type
+             'Content-Length: ' . strlen($jsonData), // Set content length
+            ]);
+
+            // Execute cURL request
+            $response = curl_exec($ch);
+
+            // Check for cURL errors
+            if (curl_errno($ch)) {
+                \Log::error('Error in nodePushNotificationSend: ' . curl_error($ch));
+                return redirect()->back()->with('Result', [
+                    'status' => false,
+                    'message' => 'An error occurred while processing your request.'
+                ]);
+            }
+
+            // Decode JSON response
+            $responseData = json_decode($response, true);
+
+            // Close cURL session
+            curl_close($ch);
+
+            return redirect('/digital/push_notification')->with('Result', [
+             'status' => $responseData['status'],
+             'successMessage' => $responseData['successMessage'],
+             'failureMessage' => $responseData['failureMessage']
+            ]);
+}
 
     public function notification50DaysQualifiedUser(Request $request)
     {
@@ -97,7 +162,7 @@ class NodePushNotificationController extends Controller
 
 
         $client = new \GuzzleHttp\Client(); 
-        try 
+        /*try 
            {
         $res = $client->request('POST', 'https://online.vidhvaa.in/api/passExam50days', [
         'json' => [
@@ -113,7 +178,47 @@ class NodePushNotificationController extends Controller
                                     'failureMessage' => $responseData['failureMessage']
                                     ]);
 
-            }catch (\Exception $e) {
+            }*/
+            try 
+           {
+               $url = 'https://online.vidhvaa.in/api/passExam50days';
+               
+               // Initialize cURL session
+               $ch = curl_init($url);
+               
+               // Prepare the JSON data
+               $data = json_encode(['Number' => $mobileNum]);
+               
+               // Set cURL options
+               curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
+               curl_setopt($ch, CURLOPT_POST, true); // Set method to POST
+               curl_setopt($ch, CURLOPT_POSTFIELDS, $data); // Attach the JSON data
+               curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                   'Content-Type: application/json', // Set content type
+                   'Content-Length: ' . strlen($data), // Set content length
+               ]);
+               
+               // Execute cURL request
+               $response = curl_exec($ch);
+               
+               // Check for cURL errors
+               if (curl_errno($ch)) {
+                   echo 'Error:' . curl_error($ch);
+               } else {
+                   // Decode JSON response
+                   $responseData = json_decode($response, true);
+                   dd($responseData); // Use print_r to display the response
+               }
+                 return redirect('digital/50days-exam-fail')->with('Result', [
+                                        'status' => $responseData['status'], 
+                                        'successMessage' => $responseData['successMessage'], 
+                                        'failureMessage' => $responseData['failureMessage']
+                                        ]);
+
+           }
+
+
+            catch (\Exception $e) {
                return redirect()->back()->with('Result', [
                                      'status' => false, 
                                      'message' => 'An error occurred while processing your request.'
