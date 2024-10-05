@@ -38,9 +38,9 @@ class PlanRenewController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $plans = new PlanDetail($ob->db);
+        // $plans = new PlanDetail($ob->db);
 
-        $planDetail = $plans->whereIn('plan_status', ['0','1','2'])->orderBy('id', 'DESC')->get();
+        $planDetail =  DB::connection($ob->db)->table('plan_details')->whereIn('plan_status', ['0','1','2'])->orderBy('id', 'DESC')->get();
 
         return view('aspirant.plan.renew.entry',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Renew Users', 'plans' => $planDetail]);
     }
@@ -63,11 +63,11 @@ class PlanRenewController extends Controller
             return redirect()->back()->with('Result', ['Status' => false, 'Message' => 'Invalid Key Value...']);
         }
 
-        $users        = new UserDetail($db);
-        $userplans    = new UserPlanDetail($db);
-        $userpayments = new UserPaymentDetail($db);
-        $plans        = new PlanDetail($db);
-        $userhistory  = new UserPlanHistoryDetail($db);
+        $users        = DB::connection($ob->db)->table('user_details');
+        $userplans    = DB::connection($ob->db)->table('user_plan_details');
+        $userpayments = DB::connection($ob->db)->table('user_payment_details');
+        $plans        = DB::connection($ob->db)->table('plan_details');
+        $userhistory  = DB::connection($ob->db)->table('user_plan_history_details');
 
         $userDetail  = $users->where('user_mobile', $userMobile)->first();
 
