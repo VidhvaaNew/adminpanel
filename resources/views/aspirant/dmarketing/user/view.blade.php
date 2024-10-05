@@ -1,6 +1,6 @@
 @extends('layouts.aspirant')
-@section('styles')  
-    
+@section('styles')
+
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -59,7 +59,9 @@
       </div>
 
       <div class="col-sm-12 col-xs-12 col-md-8 col-lg-8 ">
-          <div class="table-responsive">
+          <div class="table-responsive" id="accordion">
+            <div id="plans">
+              </div>
             <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
               <thead id = "tbl_head_plan">
                
@@ -68,7 +70,9 @@
                
               </tbody>
             </table>
-
+            
+            <div id="results">
+              </div>
             <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
               <thead id = "tbl_head_res">
                
@@ -77,7 +81,8 @@
                
               </tbody>
             </table>
-
+            <div id = logs>
+            </div>
             <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
               <thead id = "tbl_head_log">
                
@@ -100,6 +105,9 @@
 @stop
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
+<link href="{{asset('assets/css/jquery-ui.css')}}" rel="stylesheet" />
+  <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+  <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js"></script>
 <script>
 $(document).ready(function() 
 {
@@ -172,7 +180,7 @@ $(document).ready(function()
             dataType: "json",
             data: {"user_code": uCode, "_token": "{{ csrf_token() }}"},
             success: function(response){
-    
+              $( "#accordion" ).accordion();
                 if(response.Status){
                       var str  = "";
                       var hdr  = "";
@@ -201,6 +209,8 @@ $(document).ready(function()
                       hdr += "<th>End Date</th><th>Status</th></tr>";
                       $('#tbl_head_plan').html(hdr);
                       $('#tbl_body_plan').html(str);
+                      $('#plans').html("<h3>Plans</h3>");
+
 
                       //examresult
 
@@ -222,10 +232,11 @@ $(document).ready(function()
 
                       reshdr += "<tr><th>No</th><th>Exam Date</th>";
                       reshdr += "<th>Correct Answer</th><th>Wrong Answer</th><th>Not Answer</th>";
-                      reshdr += "<th>Time Taken</th> </tr>"
+                      reshdr += "<th>Time Taken</th> </tr> <hr>"
 
                      $('#tbl_head_res').html(reshdr);
                      $('#tbl_body_res').html(resStr); 
+                     $('#results').html("<h3>Results</h3>");
                        // Process logs
                       var logStr = "";
                       var loghdr  = "";
@@ -247,6 +258,7 @@ $(document).ready(function()
                       
                      $('#tbl_head_log').html(loghdr);
                      $('#tbl_body_log').html(logStr); 
+                     $('#logs').html("<h3>Logs</h3>");
                       
                       return false;
                 }
