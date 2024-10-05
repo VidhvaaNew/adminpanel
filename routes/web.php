@@ -33,6 +33,11 @@ Route::post('digital/failed50days/send', [App\Http\Controllers\Aspirant\NodePush
 // 50 Days Skipped
 Route::get('digital/50days-exam-skip', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'notification50DaysSkippedUser']);
 Route::post('digital/skipped50days/send', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'notification50DaysSkippedSend']);
+// PlanExpiry
+Route::get('digital/plan-expiry', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpiry']);
+Route::post('digital/plan-expiry-send', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpirySend']);
+
+
 //For Filter 
 Route::post('plan/subscribe/view/two', 'Aspirant\PlanSubscribedUserController@filter');
 
