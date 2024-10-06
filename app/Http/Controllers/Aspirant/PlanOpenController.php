@@ -227,7 +227,9 @@ class PlanOpenController extends Controller
 
     public function generateRegisterNo($planCode, $db)
     {
-        if($planCode == "PLA202409D94"){
+
+        /*if($planCode == "PLA202407D91"){
+
             $payDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
 
             if(empty($payDetail)){
@@ -242,7 +244,29 @@ class PlanOpenController extends Controller
             if($numVal < 10){
               $finalNo = "0" . $numVal;
             }
+
             return "DAY50".$finalNo;
+
+            return "IND78".$finalNo;
+        }*/
+
+        if($planCode == "PLA202410D95"){
+            $payDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
+
+            if(empty($payDetail)){
+                return "DIWALI01";
+            }
+
+            $oldRegNo = $payDetail->register_no;
+            $regNos   = explode("DIWALI", $oldRegNo);
+            $numVal   = floatval($regNos[1]);
+            $numVal   = floatval($numVal) + 1;
+            $finalNo = "" . $numVal;
+            if($numVal < 10){
+              $finalNo = "0" . $numVal;
+            }
+            return "DIWALI".$finalNo;
+
         }
         
         $planDetails     = DB::connection($db)->table('plan_details')->where('plan_code', $planCode)->where('plan_status', 2)->first();

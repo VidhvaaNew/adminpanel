@@ -194,7 +194,7 @@
 
         @endif
 
-        @if($role->role == "ADMIN" || $role->role == "DMARKETING")
+        @if($role->role == "ADMIN" || $role->role == "DMARKETING" || $role->role == "SUPPORT")
 
         <li class="nav-item">
           <a class="nav-link  {{  $v === '9' ? 'active' : '' }}" href="{{url('aspirant/digital/dashboard')}}">
