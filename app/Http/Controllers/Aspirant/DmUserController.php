@@ -29,7 +29,7 @@ class DmUserController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,DMARKETING');
+        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
     }
 
     public function index(Request $request)
