@@ -155,7 +155,11 @@
             <a class="btn btn-high4" href ="{{url('aspirant/digital/email/send/one')}}">Email Send</a>
           </div>
         </div>
-        
+         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('digital/push_notification')}}">Node Push Notification</a>
+          </div>
+        </div>        
       </div>
 
 
