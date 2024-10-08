@@ -70,8 +70,6 @@
                
               </tbody>
             </table>
-
-
             
             <div id="results">
               </div>
@@ -93,8 +91,6 @@
                
               </tbody>
             </table>
-
-
           </div>
       </div>
     </div>
@@ -184,19 +180,15 @@ $(document).ready(function()
             dataType: "json",
             data: {"user_code": uCode, "_token": "{{ csrf_token() }}"},
             success: function(response){
-
-
               $( "#accordion" ).accordion();
-
-
                 if(response.Status){
                       var str  = "";
                       var hdr  = "";
                       var j = 1;
                       
-                      for(var i = 0; i < response.Data.length; i++)
+                      for(var i = 0; i < response.Data.plans.length; i++)
                       {
-                          var item = response.Data[i];
+                          var item = response.Data.plans[i];
                           var stat = "EXPIRED";
                           if(item['plStatus'] == "1"){
                               stat = "LIVE";
@@ -267,7 +259,6 @@ $(document).ready(function()
                      $('#tbl_head_log').html(loghdr);
                      $('#tbl_body_log').html(logStr); 
                      $('#logs').html("<h3>Logs</h3>");
-
                       
                       return false;
                 }
