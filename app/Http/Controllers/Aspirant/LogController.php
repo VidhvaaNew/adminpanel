@@ -29,30 +29,27 @@ class LogController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $fromDate = ($request->fromdate);
-
-        $toDate  = ($request->todate);
+        $fromdate = ($request->fromdate);
+        $todate   = ($request->todate);
         $logtype  = ($request->logtype);
 
-        $logdetails = new LogDetail();
-        $logdetails->setConnection($ob->db);
+        $logdetails = new LogDetail($ob->db);
       
-       $logDetailcheck = DB::table('log_details')->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromDate, $toDate])->first();
+       $logDetailcheck = $logdetails->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromdate, $todate])->first();
        if(empty($logDetailcheck)){
         return redirect()->back()->with('alertdangers', 'Sorry no data...!');
        }
 
        if($logtype=="All"){
            
-        $logDetail =    DB::table('log_details')
+        $logDetail = $logdetails
                         ->join('user_details', 'user_details.user_code', '=', 'log_details.user_code')
-                        ->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromDate, $toDate])
-                        ->select('log_details.log_type as logtype','log_details.log_data as logdata','log_details.created_at as createdat','log_details.updated_at as updatedat','user_details.user_code as usercode','user_details.user_name as username','user_details.user_email as usermail','user_details.user_district as userdistrict','user_details.user_state as userstate','user_details.user_mobile as usermobile')
-                        ->orderBy('log_details.id',"desc")
+                        ->whereBetween(DB::raw("(DATE_FORMAT(log_details.created_at,'%Y-%m-%d'))"),[$fromdate, $todate])
+                        ->select('log_details.log_type as logtype','log_details.log_data as logdata','log_details.created_at as createdat','log_details.updated_at as updatedat','user_details.user_code as usercode','user_details.user_name as username','user_details.user_email as usermail','user_details.user_district as userdistrict','user_details.user_state as userstate','user_details.user_mobile as usermobile' )
                         ->paginate(20);//echo $materialDetail;
 
         }else{
-        $logDetail =     DB::table('log_details')
+        $logDetail = $logdetails
                         ->where(DB::raw("log_type"),[$logtype])
                         ->join('user_details', 'user_details.user_code', '=', 'log_details.user_code')
                        
@@ -61,41 +58,33 @@ class LogController extends Controller
                         ->paginate(20);//echo $materialDetail;
         }
 
-        return view('aspirant.logdetails.adminlogview',  ['role' => $ob, 'output' => '', 'v' => '18', 'pageName' => 'Log Details | Userwise', 'categories' =>$logDetail,'fromdate' =>$fromDate, 'todate' =>$toDate]);
+        return view('aspirant.logdetails.adminlogview',  ['role' => $ob, 'output' => '', 'v' => '18', 'pageName' => 'Log Details | Userwise', 'categories' =>$logDetail,'fromdate' =>$fromdate, 'todate' =>$todate]);
     }
     public function viewuser(Request $request)
     {
-
         $ob = GetCommon::getUserDetails($request);
-        $mobileno   = ($request->mobileno);
-        $logdetails = new LogDetail();
-        $logdetails->setConnection($ob->db);
 
+        $mobileno   = ($request->mobileno);
+        $logdetails = new LogDetail($ob->db);
         
-        $logDetailcheck = DB::connection($ob->db)->table('log_details')
+        $logDetailcheck = $logdetails
                         ->join('user_details', 'user_details.user_code', '=', 'log_details.user_code')
                         ->where('user_details.user_mobile','=', $mobileno)
+                        ->select('log_details.log_type as logtype','log_details.log_data as logdata','log_details.created_at as createdat','log_details.updated_at as updatedat',
+                                'user_details.user_code as usercode','user_details.user_name as username','user_details.user_email as usermail',
+                                'user_details.user_district as userdistrict','user_details.user_state as userstate','user_details.user_mobile as usermobile' )
                         ->first();
-
         if(empty($logDetailcheck)){
             return redirect()->back()->with('alertdangers', 'Sorry no data...!');
         }
 
-        $logDetail =  DB::connection($ob->db)->table('log_details')
+        $logDetail =  $logdetails
                         ->join('user_details', 'user_details.user_code', '=', 'log_details.user_code')
-                        ->where('user_details.user_code','=', $logDetailcheck->user_code)
-                        ->where('log_details.created_at', '>=',$request->fromdate)
-                        ->select('log_details.log_type as logtype',
-                            'log_details.log_data as logdata',
-                            'log_details.created_at as createdat',
-                            'log_details.updated_at as updatedat',
-                            'user_details.user_code as usercode',
-                            'user_details.user_name as username',
-                            'user_details.user_email as usermail',
-                            'user_details.user_district as userdistrict',
-                            'user_details.user_state as userstate','user_details.user_mobile as usermobile' )
-                        ->get();
-
+                        ->where('user_details.user_mobile','=', $mobileno)
+                        ->select('log_details.log_type as logtype','log_details.log_data as logdata','log_details.created_at as createdat','log_details.updated_at as updatedat',
+                            'user_details.user_code as usercode','user_details.user_name as username','user_details.user_email as usermail',
+                            'user_details.user_district as userdistrict','user_details.user_state as userstate','user_details.user_mobile as usermobile' )
+                        ->paginate(20);
         return view('aspirant.logdetails.userlogview',  ['role' => $ob, 'output' => '', 'v' => '18', 'pageName' => 'Log Details | Userwise', 'categories' =>$logDetail]);
     }
 

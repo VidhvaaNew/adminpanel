@@ -33,7 +33,7 @@
 
    <!-- EndCoding-->
   <div class="card shadow mb-4">
-  <form role="form" id = "adminform" method = "POST" action = "{{url('aspirant/logdetails/adminwise/viewuser')}}" onsubmit="return checkform();">
+  <form role="form" id = "sh_form" method = "POST" action = "{{url('aspirant/logdetails/adminwise/viewuser')}}" >
         <div class="card-body">
               
                 <div class="row height d-flex justify-content-center align-items-center">
@@ -44,13 +44,6 @@
                              <input type="text"  name="mobileno" class="form-control" pattern="[1-9]{1}[0-9]{9}" title="Enter 10 digit mobile number" placeholder="Enter mobile no" id="phone_number"  required><span id="validation_status"></span>
                     </div>
                 </div>
-                <div class="col-3">
-                        <label style="font-size:18px;font-family:Times New Romen;">Date :</label>
-                             <div class="mb-3 search">
-                               <!--<i class="fa fa-search"></i>-->
-                                <input type="date"  name="fromdate" class="form-control" id = "fromdate" placeholder="YYYY-MM-DD"  pattern="\d{4}-\d{2}-\d{2}"  required>
-                           </div>
-                    </div>
                 
         </div>
     <br> <center><!-- <button type="submit" value="normal" class="btn btn-primary" name="view">Search</button>-->
@@ -72,15 +65,7 @@
     <script type="text/javascript">
         
 $(document).ready(function() {
-     function checkform()
-      {
-        var fdate=document.getElementById("fromdate").value;
-        var date1 = new Date(fdate);
-        
-    document.getElementById("adminform").reset();
-      }
-
-
+    
     $(".fromdate").datepicker({
      changeMonth: true,
         changeYear: true,
