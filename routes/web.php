@@ -24,6 +24,7 @@ Route::get('view-pdf', 'Aspirant\PdfViewController@index');
 Route::post('whatsapp-reply', 'Aspirant\WhatsappController@getData');
 Route::post('whatsapp-biblereply', 'Bible\WhatsappController@getData');
 
+
 Route::post('digital/push_notification/send', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'nodePushNotificationSend'] );
 Route::get('digital/push_notification', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'nodePushNotificationData'] );
 //50 Days qualified
