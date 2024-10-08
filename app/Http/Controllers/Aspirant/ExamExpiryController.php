@@ -49,7 +49,7 @@ class ExamExpiryController extends Controller
                $ch = curl_init($url);
                
                // Prepare the JSON data
-               $data = json_encode(['Number' => $mobileNum]);
+               $data = json_encode(['userNumber' => $mobileNum]);
                
                // Set cURL options
                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
