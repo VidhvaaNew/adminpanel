@@ -71,6 +71,7 @@
               </tbody>
             </table>
 
+
             
             <div id="results">
               </div>
@@ -92,6 +93,7 @@
                
               </tbody>
             </table>
+
 
           </div>
       </div>
@@ -183,7 +185,9 @@ $(document).ready(function()
             data: {"user_code": uCode, "_token": "{{ csrf_token() }}"},
             success: function(response){
 
+
               $( "#accordion" ).accordion();
+
 
                 if(response.Status){
                       var str  = "";
