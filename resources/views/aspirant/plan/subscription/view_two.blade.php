@@ -138,7 +138,7 @@
                   </div>
               </div>
               <div class="table-responsive">
-              <table class="table table-striped align-items-center mb-0">
+              <table id="data_table" class="table table-striped align-items-center mb-0">
                   <thead>
                     <tr>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
@@ -200,9 +200,13 @@
 
 @stop
 @section('scripts')
+
+ <script src="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css"></script>
+  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
 <script>
 $(document).ready(function() 
 {
+  let table = new DataTable('#data_table');
   $('#tbl_body').delegate('button', 'click', function(e) {
         e.preventDefault();
         var gid=this.id;
