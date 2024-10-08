@@ -201,8 +201,10 @@
 @stop
 @section('scripts')
 
- <script src="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css"></script>
-  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+ <!-- <script src="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css"></script> -->
+  <!-- <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script> -->
+  <script src="{{ asset('assets/js/dataTables.min.js') }}"></script>
+  <link href="{{asset('assets/css/dataTables.min.css')}}" rel="stylesheet" />
 <script>
 $(document).ready(function() 
 {
