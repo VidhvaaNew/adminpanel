@@ -70,7 +70,7 @@
             -->
 
               <h5>PAID USER LIST</h5>
-              <table class="table table-striped align-items-center mb-0">
+              <table id="data_table" class="table table-striped align-items-center mb-0">
                   <thead>
                     <tr>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
@@ -116,9 +116,12 @@
 
 @stop
 @section('scripts')
+<script src="{{ asset('assets/js/dataTables.min.js') }}"></script>
+  <link href="{{asset('assets/css/dataTables.min.css')}}" rel="stylesheet" />
 <script>
 $(document).ready(function() 
 {
+  let table = new DataTable('#data_table');
   //loadData();
   /*  setTimeout(
       function() 
