@@ -44,7 +44,7 @@ class FirebaseExamResultController extends Controller
                         ->withDatabaseUri('https://nbmedia-d6c7b-default-rtdb.firebaseio.com/');
 
         $database = $factory->createDatabase();
-        $newPost  = $database->getReference('PLA202409D94_SE50008');
+        $newPost  = $database->getReference('PLA202409D94_SE50009');
         $userData = $newPost->getvalue();
 
         $str = "<!doctype html>
