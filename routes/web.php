@@ -40,10 +40,9 @@ Route::post('digital/skipped50days/send', [App\Http\Controllers\Aspirant\NodePus
 Route::get('digital/plan-expiry', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpiry']);
 Route::post('digital/plan-expiry-send', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpirySend']);
 
-
-//For Filter 
-Route::post('plan/subscribe/view/two', 'Aspirant\PlanSubscribedUserController@filter');
-
+//
+Route::get('digital/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'index']);
+Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
 
 Route::get('/route-cache', function() {
     Artisan::call('route:cache');

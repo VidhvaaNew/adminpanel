@@ -185,6 +185,14 @@
           </div>
         </div>
     </div>
+    <br>
+    <div class="row">
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('digital/check-result')}}">Check Result</a>
+          </div>
+        </div>
+    </div>
 
       <div class="row mt-4">
         
