@@ -380,7 +380,6 @@ Route::post('digital/user/get-detail', 'Aspirant\DmUserController@getDetail');
 Route::post('digital/user/get-plan-detail', 'Aspirant\DmUserController@getPlanDetail');
 
 Route::get('digital/Whatsapp/send/one', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'index'] );
-Route::get('digital/push_notification/send', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'nodepushnotification'] );
 Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'sendData'] );
 
 Route::get('exam/question/check/one', [App\Http\Controllers\Aspirant\ExamQuestionCheckController::class,'index'] );
@@ -551,6 +550,10 @@ Route::get('plan/not-reg-user/eight', [App\Http\Controllers\Aspirant\PlanRegiste
 Route::get('plan/not-reg-user/nine', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndNine']);
 Route::get('plan/not-reg-user/ten', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTen']);
 
-Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
+//Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
 Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
 Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);
+Route::get('get-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getSummary']);
+Route::get('get-all-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getAllSummary']);
+Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::class,'changeMarks']);
+Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'viewTwo']);

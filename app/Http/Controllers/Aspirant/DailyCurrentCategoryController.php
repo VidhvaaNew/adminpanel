@@ -45,7 +45,7 @@ class DailyCurrentCategoryController extends Controller
             $file         = $request->file('image_url');
             $uniqueCode   = $catCode.rand(10000,99999);
             $imageURL     = ImageUpload::addS3QuestionUpload($uniqueCode, $file, '/currentaffairs/categories/');
-            $insertStatus = $dailycategory->insert(['cat_code'       => $catCode,
+            $insertStatus = DB::connection($ob->db)->table('daily_current_affair_categories')->insert(['cat_code'       => $catCode,
 													'cat_name'       => $catName,
 													'cat_name_tamil' => $catNameTamil,
 													'cat_image_url'  => $imageURL,
