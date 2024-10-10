@@ -150,7 +150,7 @@ $(document).ready(function()
   $(document).on('change', '#plan_code', function(e){
       var planCode = $(this).val();
       
-alert(planCode);
+
       if(planCode != '-')
       {
         jQuery.ajax({
