@@ -40,6 +40,14 @@ Route::post('digital/skipped50days/send', [App\Http\Controllers\Aspirant\NodePus
 Route::get('digital/plan-expiry', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpiry']);
 Route::post('digital/plan-expiry-send', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpirySend']);
 
+// To compare Firebase with DB
+Route::get('digital/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'index']);
+Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
+// firebase 
+Route::get('aspirant/digital/firebase', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'selectPlan']);
+// ajax call to get sh_code
+Route::get('aspirant/schedule/result/getsh-code', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'getExamDate']);
+
 Route::get('/route-cache', function() {
     Artisan::call('route:cache');
     return "Route Cache is cleared";
