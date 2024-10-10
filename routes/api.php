@@ -43,3 +43,4 @@ Route::post('chat/send-message', [App\Http\Controllers\Chat\SendMessageControlle
 //SCHOOL
 Route::post('student/signup', [App\Http\Controllers\Dotnet\UserController::class, 'userRegistration']);
 Route::post('student/login', [App\Http\Controllers\Dotnet\UserController::class, 'userLogin']);
+Route::get('student/get-exams', [App\Http\Controllers\Dotnet\PlanExamController::class, 'getExamDetail']);

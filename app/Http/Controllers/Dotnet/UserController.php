@@ -53,7 +53,7 @@ class UserController extends Controller
                                                 'auth_token'    => $authToken,  'user_status'   => "1", 
                                                 'created_at'    => date("Y-m-d H:i:s"),     'updated_at'    => date("Y-m-d H:i:s")]);
 
-            return response()->json(['Status' => false, 'Message' => "Student entry is registered successfully...", 'passWord' => $passWord, 'AuthToken' => $authToken], 200); 
+            return response()->json(['Status' => true, 'Message' => "Student entry is registered successfully...", 'passWord' => $passWord, 'AuthToken' => $authToken], 200); 
         }
     }
 
