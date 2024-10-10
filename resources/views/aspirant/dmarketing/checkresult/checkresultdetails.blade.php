@@ -24,12 +24,7 @@
                   <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/subscribe/view/one')}}">Back</a>
                 </div>
               </div>
-           
-
               <br>
-
-
-             
             </div>
             <div class="card-body px-4 pt-2 pb-2">
               <div class="row">

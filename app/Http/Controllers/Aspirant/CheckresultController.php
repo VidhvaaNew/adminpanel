@@ -33,7 +33,7 @@ class CheckresultController extends Controller
 
     public function getUserResult(Request $request)
     {
-    	// dd(21243);
+    	
     	$ob = GetCommon::getUserDetails($request);
     	$db = "prod-asp-db";
     	$currentDate = date('Y-m-d');
@@ -63,7 +63,7 @@ class CheckresultController extends Controller
     				    'b.time_taken as orginal_time_taken',
     				    DB::raw('IF(a.not_answer != b.not_answer, "different", "same") as exact_time_taken')
     				)
-    				->leftJoin('admin_development.exam_results as b', function($join) {
+    				->leftJoin('admin_development.firebase_exam_results as b', function($join) {
        				$join->on('b.user_code', '=', 'a.user_code')
        				     ->on('b.exam_code', '=', 'a.sh_code');
    					})
@@ -94,97 +94,5 @@ class CheckresultController extends Controller
 
    		return view('aspirant.dmarketing.checkresult.checkresultdetails',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $this->pageType,'results'=> $results]);
 
-
-    	// return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $data], 200);
-    }
-
-    public function getPlanDetail(Request $request)
-    {
-    	$ob = GetCommon::getUserDetails($request);
-    	$db = "prod-asp-db";
-
-    	$userCode = trim($request->user_code);
-
-    	$query = "SELECT 
-					    a.plan_code,
-					    b.plan_name,
-					    b.plan_start_date,
-					    a.plan_registered_date,
-					    a.no_of_days,
-					    a.plan_expired_date,
-					    a.plan_status,
-					    c.register_no,
-					    a.user_code
-					FROM
-					    admin_development.user_plan_details AS a
-					     LEFT JOIN
-					    admin_development.plan_details AS b ON b.plan_code = a.plan_code
-					     LEFT JOIN
-					    admin_development.user_payment_details AS c ON c.pack_code = a.pack_code
-					WHERE
-					    a.user_code = '".$userCode."' ORDER BY a.plan_status ASC;";
-
-		$userPlans = DB::connection($db)->select($query);
-
-		if(empty($userPlans)){
-    		return response()->json(['Status' => false, 'Message' => 'No Data Found..'], 200);
-    	}
-
-    	$plans = array();
-		foreach($userPlans as $paid)
-        {
-        	array_push($plans, ['pCode'    => $paid->plan_code,
-        						'pName'    => $paid->plan_name,
-        						'stDate'   => $paid->plan_start_date,
-        						'rgDate'   => $paid->plan_registered_date,
-        						'noDays'   => $paid->no_of_days,
-        						'expDate'  => $paid->plan_expired_date,
-        						'plStatus' => $paid->plan_status,
-        						'regNo'    => $paid->register_no,
-        						'uCode'    => $paid->user_code,
-        						]);
-        }
-
-        // dd($plans);
-
-        $checkSchExam = DB::connection($db)->table('schedule_exam_results')
-    				   ->where('user_code', $userCode)
-    				   ->where('plan_code', '=', 'PLA202409D94')
-    				   ->orderBy('id', 'ASC')
-    				   ->get();
-    	// dd($checkSchExam);
-        $result = array();
-        foreach ($checkSchExam as $exam) {
- 			array_push($result,['examDate'      => $exam->exam_date,
- 								'correctAnswer' => $exam->correct_answer,
- 								'wrongAnswer'   => $exam->wrong_answer,
- 								'notAnswer'     => $exam->not_answer,
- 								'timeTaken'     => $exam->time_taken,
-
- 			]);
-        }
-        // dd($result);
-        $getCurrentDate = date('Y-m-d');
-        $query1    = DB::connection($db)->table('log_details')
-    				->where('user_code', $userCode)
-    				->where('created_at', '>=', $getCurrentDate)
-    				->orderBy('id', 'ASC')
-    				->get();
-
-		if(empty($query1)){
-    		return response()->json(['Status' => false, 'Message' => 'No Data Found..'], 200);
-    	}
-
-		$log = array();
-        foreach($query1 as $detail)
-        {
-                	array_push($log, [  'logType'     => $detail->log_type,
-                						'logData'     => $detail->log_data,
-                						'createdAt'   => $detail->created_at,
-                						'updatedAt'   => $detail->updated_at,
-                						]);
-        }
-
-    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['plans'=> $plans,'logs'=> $log, 'result'=>$result]], 200);
     }
 }
