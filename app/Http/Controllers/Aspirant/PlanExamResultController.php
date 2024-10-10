@@ -188,14 +188,13 @@ class PlanExamResultController extends Controller
 
         if($examType == "schedule")
         {
-            $results   = new ScheduleExamResult($ob->db);
-            $questions = new ScheduleExamQuestion($ob->db);
 
-            $examResults   = $results->where('plan_code', $planCode)->where('sh_code', $examCode)->where('user_code', $userCode)->first();
-            $examQuestions = $questions->where('sh_code', $examCode)->get();
+            $examResults   = DB::connection($ob->db)->table('schedule_exam_results')->where('plan_code', $planCode)->where('sh_code', $examCode)->where('user_code', $userCode)->first();
+            $examQuestions = DB::connection($ob->db)->table('schedule_exam_questions')->where('sh_code', $examCode)->get();
 
-            $allAnswer   = $examResults->all_answer;
-            $resultArray = unserialize(base64_decode($allAnswer));
+            //$allAnswer   = $examResults->all_answer;
+            //$resultArray = unserialize(base64_decode($allAnswer));
+            $resultArray = json_decode($examResults->all_answer);
         }
         else if($examType == "online")
         {

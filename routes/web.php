@@ -20,10 +20,10 @@ Route::get('login-mode', 'LoginController@getMode');
 Route::get('logout', 'LoginController@logout');
 
 Route::get('view-pdf', 'Aspirant\PdfViewController@index');
-Route::post('digital/push_notification/send', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'nodePushNotification'] );
-Route::get('digital/push_notification', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'nodePushNotification_Data'] );
+
 Route::post('whatsapp-reply', 'Aspirant\WhatsappController@getData');
 Route::post('whatsapp-biblereply', 'Bible\WhatsappController@getData');
+
 
 Route::post('digital/push_notification/send', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'nodePushNotificationSend'] );
 Route::get('digital/push_notification', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'nodePushNotificationData'] );
@@ -39,11 +39,6 @@ Route::post('digital/skipped50days/send', [App\Http\Controllers\Aspirant\NodePus
 // PlanExpiry
 Route::get('digital/plan-expiry', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpiry']);
 Route::post('digital/plan-expiry-send', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpirySend']);
-
-
-//For Filter 
-Route::post('plan/subscribe/view/two', 'Aspirant\PlanSubscribedUserController@filter');
-
 
 Route::get('/route-cache', function() {
     Artisan::call('route:cache');

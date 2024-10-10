@@ -62,9 +62,12 @@ class DailyCurrentController extends Controller
             $id       = floatval($examId) +1;
             $moreCode = "MRA".$id;
         }
-       	
+       	$qsImageUrl = "https://vidhvaa.in/CA/test.jpg";
         if(is_file($request->file('image_url')) )
         {
+
+            $file       = $request->file('image_url');
+            $qsImageUrl = ImageUpload::addS3CAUpload($curCode, $file, '/CA/' . $curDate. "/");
             /*$file      = $request->file('image_url');
             $imageName = date('d-m-Y')."-".rand(1000, 9999).'.'.$file->extension();
             $file->move(public_path('uploadkyc'), $imageName);
@@ -108,7 +111,7 @@ class DailyCurrentController extends Controller
                                                                 'cur_date'       => $curDate,
                                                                 'ln_code'        => $lngCode,
                                                                 'cur_title'      => "-",
-                                                                'cur_image_url'  => "https://vidhvaa.in/CA/".$responseArr['result'],
+                                                                'cur_image_url'  => $qsImageUrl ,
                                                                 'cur_content'    => $curContent,
                                                                 'cur_status'     => '2',
                                                                 'created_at'     => date('Y-m-d H:i:s'),

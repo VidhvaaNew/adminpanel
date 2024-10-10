@@ -14,3 +14,5 @@ class LogDetail extends Model
 
 }
 
+
+

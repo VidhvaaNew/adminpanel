@@ -62,6 +62,18 @@ class ImageUpload
         return $cdnUrl;
     }
 
+    public static function addS3CAUpload($imageId, $file, $s3FolderName)
+    {
+        $uniqueCode  = $imageId.rand(10000,99999);
+        $imageName   = $uniqueCode.'_CA.'.$file->extension();
+        $filePath    =  $s3FolderName . $imageName;
+
+        $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
+
+        return $cdnUrl;
+    }
+
     public static function addS3ImgUpload($imageId, $file, $s3FolderName)
     {
         $uniqueCode  = $imageId.rand(10000,99999);

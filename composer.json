@@ -12,6 +12,8 @@
         "guzzlehttp/guzzle": "^7.4",
         "imagekit/imagekit": "^2.0",
         "jenssegers/mongodb": "*",
+        "kreait/firebase-php": "^7.0",
+        "kreait/laravel-firebase": "^5.8",
         "laravel/framework": "^9.0",
         "laravel/helpers": "^1.5",
         "laravel/passport": "^10.3",

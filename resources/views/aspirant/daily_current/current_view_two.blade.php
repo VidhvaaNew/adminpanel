@@ -87,7 +87,7 @@
                                     }
                                 }
 
-                                $str = $str . "<td>".$catName."</td>";
+                                $str = $str . "<td>".$d->cat_code."-".$catName."</td>";
                                 $str = $str . "<td>".$d->cur_image_url."</td>";
 
                                 $str = $str . "<td><img src='".$d->cur_image_url."' style = 'width:300px;height:auto' class='img-fluid' /></td>";

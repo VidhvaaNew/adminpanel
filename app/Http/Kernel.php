@@ -72,6 +72,5 @@ class Kernel extends HttpKernel
         'validQbank' => \App\Http\Middleware\Qbank::class,
         'validBible' => \App\Http\Middleware\Bible::class,
         'validSchoolV2' => \App\Http\Middleware\SchoolV2::class,
-        // 'cors' => \App\Http\Middleware\CorsMiddleware::class,
     ];
 }
