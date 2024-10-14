@@ -52,11 +52,27 @@ class PlanExamController extends Controller
             $data['examName']    = $exam->exam_name;
             $data['examDate']    = $exam->exam_date ." ".$exam->exam_time;
             $data['endTime']     = $exam->exam_end_time;
-            $data['languages']   = $exam->exam_language;
+
+            $data['languages']   = array();
+            $langCodes   = explode("-", $exam->exam_language);
+            if(sizeof($langCodes) > 0){
+                foreach($langCodes as $ln) {
+                    $lx   = explode(":", $ln);
+                    if($lx[0] == "LN01"){
+                        array_push($data['languages'], ['LanguageCode' => $lx[0], 'LanguageName' => "TAMIL", 'LanguageStatus' => ($lx[1] == "1") ? true : false]);
+                    }
+                    else if($lx[0] == "LN02"){
+                        array_push($data['languages'], ['LanguageCode' => $lx[0], 'LanguageName' => "ENGLISH", 'LanguageStatus' => ($lx[1] == "1") ? true : false]);
+                    }
+                }
+            }
             $data['shuffleQues'] = $exam->shuffle_question;
 
-            array_push($examLists, $data);
-            $isAvailable = true;
+            if(strtotime(date('Y-m-d H:i:s')) <= strtotime($data['examDate'])){
+                array_push($examLists, $data);
+                $isAvailable = true;
+            }
+            
         }
 
         if($isAvailable){

@@ -1,6 +1,8 @@
 @extends('layouts.school_new')
 @section('styles')  
     <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/42.0.0/ckeditor5.css">
+    <!-- include summernote css/js -->
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote.min.css" rel="stylesheet">
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -191,6 +193,7 @@
 
 @stop
 @section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <?php
     if(session()->has('Result'))
@@ -232,7 +235,7 @@
         ClassicEditor, Essentials, Paragraph, Bold, Code, Italic, Strikethrough, Subscript, 
         Superscript, Underline, Font, Alignment, SourceEditing } from 'ckeditor5';
 
-    ClassicEditor
+    /*ClassicEditor
         .create( document.querySelector( '#ques_question' ), {
             plugins: [ SourceEditing, Essentials, Paragraph, Bold, Code, Italic, Strikethrough, Subscript, Superscript, Underline, Font, Alignment  ],
             toolbar: [ 'SourceEditing', 'bold', 'italic', 'underline', 'strikethrough', 'code', 'subscript', 'superscript', '|', 
@@ -240,7 +243,7 @@
                 'bulletedList', 'numberedList', 'alignment', 'undo', 'redo' ]
         } )
         .then( editor => { window.quesEditor = editor; } )
-        .catch( error => { console.error( error ); } );
+        .catch( error => { console.error( error ); } );*/
 
     ClassicEditor
         .create( document.querySelector( '#ans_1' ), {
@@ -296,6 +299,8 @@
 
 $(document).ready(function() 
 {
+
+    $('#ques_question').summernote();
     $('#btn_submit').on('click',function(e)
     {
         e.preventDefault();

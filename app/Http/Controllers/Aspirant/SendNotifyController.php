@@ -137,7 +137,7 @@ $client = new \GuzzleHttp\Client;;
         $jsonData = $this->loadJsonData();
 
         $planCode = "PLA202409D94";
-        $examCode = "SE50011";
+        $examCode = "SE50013";
         $path     = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
         $token    = $this->getAccessToken($path);
         $dataNotfication = array (
@@ -253,11 +253,10 @@ $client = new \GuzzleHttp\Client;;
 
       $array = array(
     array("val0"=>"Dhanushya Sri Sankar", "val1"=>"etH4YOxHThGY_x1drxZCGX:APA91bF7_khRZ5DiKjd106ie6Vzu6yxeLeyTOs8_EnpdVtVkvPNAFE6XXiwPm7iKRRJ2JmUP-7cNw0Oz_CvbT9KD9Ps_mRsvfUXdU2ZiTE979Y0oOPMjxvnav0T9_4joexoJWS8PWWUJ"),
-    array("val0"=>"P.Gokularani", "val1"=>"eqiEq5TQR3-zJNRZ_uD5Di:APA91bEQW0av0-lw_G_UQfnwMLfeRTIS6UJuLnE31lYAJX25nVlc2TuvJd5J8xfRsjcRso6H-U-gyrVYnycrEPdRJw2jJEulV-3YlQjqY-PxKKaKYJDaf38jBQaiyY4sgK38lFU4YVA5"),
-    array("val0"=>"Vimaladevi", "val1"=>"cFIspxPRQKul8P02RRBbZA:APA91bHVPlQFiZ84ZTJhUURfZ56omunx1l4PM43zsx_qu61kJYAucsZ-KGJ8LZZSZ4CXtWhuzB2TeGtvID_mtCXbqbRlvdL0knpC_5ID_DLJUf8OsbtCl1R3qRWWVuqJ65Q6cbtdjPDh"),
-    array("val0"=>"Gayathri J", "val1"=>"dmJKzZzrTAmKsgGTBKvDUE:APA91bE0KrcQsnbwiPQKO4Gt3rYikG6BFoTPE9bsRUVry9e5RbA4JUinf301RCMR0G62dC3ia816idu3hk1mA-wa_bRoGmA2WTQfm509ZhfW55eFYuGWfUeCctvoACRD0OQtLWNTFpJK"),
-    array("val0"=>"AVINASH V", "val1"=>"fC0sTP_7T_Cu8XGoopKt1k:APA91bE7in75TW1n9Rr3wpn91ObQS-X8x5U_3gKmLBLq1BkWSYD-E-rg-4asogukHQlGWOaPuEhOV5uq99ETf-DcBcZer9q1sTwyPvLWZC36DFhjLA7lS0GJ9mYs1Q3pJ7Q-ym838fND"),
-    array("val0"=>"Saranya Bala", "val1"=>"eYTl-dDaQN-ihk55E2BSUI:APA91bHC0KDjP1kxuZvUckaAJXF3tQqjlKccxUQqG2sJjILbdvd3sAFGxcW-JWAwA2JcaPSbqMXQBwT5Emf-gmB8Vq7RvqnVd9fXvuc-BldaGbrClB4roa62oC9hOMIm8smFUHNxTCbr")
+    array("val0"=>"Nandhini.M", "val1"=>"eVBBGT0ZTeSmA0UjQT5dYP:APA91bEFpFo9iYBuPHr0CNNWoSmnzvfIFZv8qng-VVH7efZuGEPTeuED3pIDViUbYGvSFdV2GOpn2jU58aemY_z4k0-fJeYwzZp_og5Bj5_mbloqZuy4pwHiYm_K9dwjHQBbJE1j5Zif"),
+    array("val0"=>"sowmiya R", "val1"=>"duXzg0-iQDyzHXr6Upmwa_:APA91bEhra7hs4gNpMQ-O70bK-kW6GLOjsBTf3q3tYcUR4_BPTRXhYnv5xcQ6GIVsk4uIu2aJLXqwF_DOsHBW90R8QRjnjpVZ59S2HwQoN9h4lK0JC6-dYZwJ1qBP82bsURppYTHSnbC"),
+    array("val0"=>"S Sathiya Priya", "val1"=>"fvwvRCq5TIK4MfWLfoLuxF:APA91bGUeVRPVQveXkQRCCHZD4Gmi6HrD7DjLC8LWMYiq1KLue2awN7vE0YkHG4ZNY40Df1hQk6sdn-kmcnRPPiHy29tUQRHuKJf4UpUtO0yvyVo_vbIjQfTQnml9ZRIDAI_Mf3IXmXo"),
+    array("val0"=>"Sivashmi Aswina", "val1"=>"fWPgXCkcQuGYAcVpINK6WK:APA91bFJ-JitAm2vG7QXdD-soYuHikLEspYZOOc7iBy920jda5iIfHIotKeOwT5w-KJLNdJDv78Pggw4t0KXuJsGnD10dT0Jgy4x3KWFmN2Il8ZaHJ3zzi_dZrMqwax48sPwMfuxEw_j"),
 );
         return $array;
     }
