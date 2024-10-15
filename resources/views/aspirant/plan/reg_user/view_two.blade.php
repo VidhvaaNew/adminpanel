@@ -155,14 +155,11 @@
 @stop
 @section('scripts')
 
- <!--<script src="{{ asset('assets/js/dataTables.min.js') }}"></script>
-  <link href="{{asset('assets/css/dataTables.min.css')}}" rel="stylesheet" />-->
 
 <script>
 $(document).ready(function() 
 {
 
-  //let table = new DataTable('#data_table');
   //loadData();
   /*  setTimeout(
       function() 
@@ -192,7 +189,7 @@ $(document).ready(function()
               },
               error: function (xhr, b, c) {
                   console.log("xhr=" + xhr + " b=" + b + " c=" + c);
-                  //alert(xhr.responseText);
+                  alert(xhr.responseText);
               }
           });
       }

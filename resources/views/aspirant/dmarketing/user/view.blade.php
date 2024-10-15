@@ -180,7 +180,7 @@ $(document).ready(function()
             dataType: "json",
             data: {"user_code": uCode, "_token": "{{ csrf_token() }}"},
             success: function(response){
-           
+              $( "#accordion" ).accordion();
                 if(response.Status){
                       var str  = "";
                       var hdr  = "";
