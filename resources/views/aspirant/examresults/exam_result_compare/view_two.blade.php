@@ -21,7 +21,7 @@
                   <h6 class="mb-0">ScheduleExam vs Exam Result</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/subscribe/view/one')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exams/result-compare')}}">Back</a>
                 </div>
               </div>
               <br>

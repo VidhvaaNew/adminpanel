@@ -142,7 +142,7 @@ class FirebaseExamResultController extends Controller
 
         }
 
-         return view('aspirant.examresults.firebase_view.view_two',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'results' => $data1,'planCode' => $planCode]);
+         return view('aspirant.examresults.firebase_view.view_two',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'results' => $data1,'planCode' => $planCode,'examDate'=>$examDate]);
 
 
        
@@ -202,5 +202,4 @@ class FirebaseExamResultController extends Controller
         echo $str;
     }
 
-    
 }
