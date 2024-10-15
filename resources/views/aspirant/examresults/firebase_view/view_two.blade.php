@@ -21,7 +21,7 @@
                   <h6 class="mb-0">Users Result</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/subscribe/view/one')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exams/fb-result')}}">Back</a>
                 </div>
               </div>
               <br>
@@ -30,7 +30,7 @@
               <div class="row">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 align-items-left">
                   <label style="font-size: 18px;"> Plan Code : {{@$planCode}} </label> <br>
-                  <!-- <label style="font-size: 18px;"> Plan Name : {{@$planName}} </label> <br> -->
+                  <label style="font-size: 18px;"> Exam Date : {{@$examDate}} </label> <br>
                   <input type = "hidden" id = "plan_code" name = "plan_code" value = "{{base64_encode(@$planCode)}}" />
                 </div>
                 <div class="col-6 text-end">

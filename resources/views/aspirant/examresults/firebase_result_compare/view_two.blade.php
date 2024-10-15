@@ -21,7 +21,7 @@
                   <h6 class="mb-0">ScheduleExam vs FB result</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/subscribe/view/one')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exams/fb_result-com')}}">Back</a>
                 </div>
               </div>
               <br>
