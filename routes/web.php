@@ -40,13 +40,27 @@ Route::post('digital/skipped50days/send', [App\Http\Controllers\Aspirant\NodePus
 Route::get('digital/plan-expiry', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpiry']);
 Route::post('digital/plan-expiry-send', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpirySend']);
 
-// To compare Firebase with DB
-Route::get('digital/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'index']);
-Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
+// Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
+
+
+
+
+//Exams DashBoard
+Route::get('aspirant/exams/dashboard', 'Aspirant\ExamDashboardController@index');
+
+
 // firebase 
-Route::get('aspirant/digital/firebase', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'selectPlan']);
+Route::get('aspirant/exams/fb-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'selectPlan']);
 // ajax call to get sh_code
 Route::get('aspirant/schedule/result/getsh-code', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'getExamDate']);
+// TO COMPARE SCHEDULE WITH EXAM RESULT
+Route::get('aspirant/exams/result-compare', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'checkPlan']);
+Route::get('aspirant/exams/check-result', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'compareExamResult']);
+// TO COMPARE SCHEDULE WITH FB
+Route::get('aspirant/exams/fb_result-com', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'checkPlanFb']);
+Route::get('aspirant/exams/checkfb-result', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'compareExamResult1']);
+
+
 
 Route::get('/route-cache', function() {
     Artisan::call('route:cache');
