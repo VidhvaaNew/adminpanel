@@ -39,16 +39,8 @@ Route::post('digital/skipped50days/send', [App\Http\Controllers\Aspirant\NodePus
 // PlanExpiry
 Route::get('digital/plan-expiry', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpiry']);
 Route::post('digital/plan-expiry-send', [App\Http\Controllers\Aspirant\ExamExpiryController::class,'planExpirySend']);
-
-// Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
-
-
-
-
 //Exams DashBoard
 Route::get('aspirant/exams/dashboard', 'Aspirant\ExamDashboardController@index');
-
-
 // firebase 
 Route::get('aspirant/exams/fb-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'selectPlan']);
 // ajax call to get sh_code
