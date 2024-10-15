@@ -27,13 +27,41 @@ use Kreait\Firebase\Database;
 
 
 class FirebaseExamResultController extends Controller
-{
+{   
+    public $version = '9';
+    public $pageName = "Find User";
+    public $pageType = "Find User";
    
     public function __construct(){
+        $this->middleware('validAspirant');
+        $this->middleware('validRole:ADMIN,DMARKETING');
+    }
+
+    public function selectPlan(Request $request)
+    {
+
+        $ob = GetCommon::getUserDetails($request);
+        $db = "prod-asp-db";
+        $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory  = DB::connection($ob->db)->table('exams')->get();
+
+        return view('aspirant.examresults.firebase_view.view_one',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
+
+
     }
 
     public function viewTwo(Request $request)
     {
+        set_time_limit(600); //10mins For execution time limit
+        
+        $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','question_count','plan_code')->first();
+
+        $schedule_exam_code = $request->plan_code . '_' . $request->exam_code; # TO GET PLANCODE AND EXAMCODE
+        $examDate           = $getExamDate->exam_date;
+        $getQuestionCount   = $getExamDate->question_count;
+        $planCode           = $getExamDate->plan_code;
+        $examCode           = $request->exam_code;
+
         $ob = GetCommon::getUserDetails($request);
 
         $path = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
@@ -43,31 +71,17 @@ class FirebaseExamResultController extends Controller
                          ->withServiceAccount($path)
                         ->withDatabaseUri('https://nbmedia-d6c7b-default-rtdb.firebaseio.com/');
 
-        $planCode = "PLA202409D94";
-        $examCode = "SE50014";
-        $examDate = "2024-10-14";
-        $table    = $planCode ."_" . $examCode;
-
         $database = $factory->createDatabase();
-        $newPost  = $database->getReference($table);
+        $newPost  = $database->getReference($schedule_exam_code);
         $userData = $newPost->getvalue();
 
-        $str = "<!doctype html>
-<html lang='en'>
-  <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC' crossorigin='anonymous'>
-    <title>Vidhvaa</title>
-  </head>
-  <body><div class = 'container'><table class='table table-bordered'><tr><th>No</th><th>Code</th><th>Correct Answer</th><th>Wrong Answer</th>";
 
         $i = 1;
         $data1 = array();
         foreach($userData as $key => $data){
             $correct = 0;
             $wrong   = 0;
-            $not     = 30;
+            $not     = $getQuestionCount;
             $tiTaken = 0;
             foreach($data as $d){
                 $cAns = (array_key_exists("ca", $d)) ? $d['ca'] : "";
@@ -96,13 +110,95 @@ class FirebaseExamResultController extends Controller
             array_push($data1, ['user_code' => $key, 'exam_code' => $examCode, 'plan_code' => $planCode, 'exam_date' => $examDate,
                                 'correct_answer' => $correct, 'wrong_answer' => $wrong, 'not_answer' => $not,
                                 'time_taken' => $tiTaken, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')]);
-
-            $str .= "<tr><td>" . ($i++) . "</td><td>" . $key . "</td><td>" . $correct . "</td><td>" . $wrong . "</td><td>" . $not . "</td><td>" . $tiTaken . "</td></tr>";
+            
         }
+
+
+
+        if($request->insert_status == 1){
+
+           $check_exam = DB::connection("prod-asp-db")->table("firebase_exam_results")->where('plan_code',$request->plan_code)->where('exam_code',$request->exam_code)->first();
+
+           if (!$check_exam){
+
+             DB::connection($ob->db)->table('firebase_exam_results')->updateOrInsert(
+                [
+                    'user_code' => $key, // assumes user_code is the key for the user
+                ],
+                [
+                    'exam_code'     => $examCode, 
+                    'plan_code'     => $planCode,
+                    'exam_date'     => $examDate,
+                    'correct_answer'=> $correct,
+                    'wrong_answer'  => $wrong,
+                    'not_answer'    => $not,
+                    'time_taken'    => $tiTaken,
+                    'created_at'    => now(),
+                    'updated_at'    => now() 
+                ]);
+            }
 
         //$iStatus = DB::connection("prod-asp-db")->table("firebase_exam_results")->insert($data1);
 
-        echo $iStatus ."-Inserted...";
+        }
+
+         return view('aspirant.examresults.firebase_view.view_two',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'results' => $data1,'planCode' => $planCode]);
+
+
+       
+    }
+
+
+    public function getExamDate(Request $request)
+
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        $planCode = trim($request->plan_code);
+
+        $examDates   = DB::connection($ob->db)->table('plan_schedule_exams')->where('plan_code', $planCode)->get();
+        $onlineDates = DB::connection($ob->db)->table('plan_online_exams')->where('plan_code', $planCode)->get();
+        $dailyDates  = DB::connection($ob->db)->table('plan_daily_tasks')->where('plan_code', $planCode)->get();
+        $modelDates  = DB::connection($ob->db)->table('plan_model_exams')->where('plan_code', $planCode)->get();
+
+        $str = "<option value = ''>-----Select Date-----</option>";
+
+        foreach($examDates as $dates)
+        {
+            $dateAndTime = $dates->exam_date." ".$dates->exam_time;
+            $currentDate = date('Y-m-d H:i:s');
+
+            $str .= "<option value ='".$dates->schedule_exam_code."'>Schedule-".$dates->exam_name."-".$dateAndTime."</option>";
+
+        }
+
+        foreach($onlineDates as $dates)
+        {
+            $dateAndTime = $dates->exam_date." ".$dates->exam_time;
+            $currentDate = date('Y-m-d H:i:s');
+
+            $str .= "<option value ='".$dates->id."'>Online-".$dates->exam_name."-".$dateAndTime."</option>";
+
+        }
+
+        foreach($dailyDates as $dates)
+        {
+            $dateAndTime = $dates->exam_date." ".$dates->exam_time;
+            $currentDate = date('Y-m-d H:i:s');
+
+            $str .= "<option value ='".$dates->id."'>DailyTask-".$dates->exam_name."-".$dateAndTime."</option>";
+
+        }
+
+        /*foreach($modelDates as $dates)
+        {
+            $dateAndTime = $dates->exam_date." ".$dates->exam_time;
+            $currentDate = date('Y-m-d H:i:s');
+
+            $str .= "<option value ='".$dates->id."'>Model Exam-".$dates->exam_name."-".$dateAndTime."</option>";
+
+        }*/
+
         echo $str;
     }
 
