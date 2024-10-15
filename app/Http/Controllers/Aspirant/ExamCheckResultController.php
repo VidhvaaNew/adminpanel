@@ -52,7 +52,8 @@ class ExamCheckResultController extends Controller
     }
 
     public function compareExamResult(Request $request)
-    {
+    {   
+
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
         $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','plan_code')->first();
@@ -64,7 +65,7 @@ class ExamCheckResultController extends Controller
 
 
 
-        $results =  DB::connection($db)->table('admin_development.schedule_exam_results as a')
+        $query  =  DB::connection($db)->table('admin_development.schedule_exam_results as a')
                     ->select(
                         'c.user_name',
                         'c.user_mobile',
@@ -90,16 +91,21 @@ class ExamCheckResultController extends Controller
                         $join->on('c.user_code','=', 'a.user_code');
                     })
                     ->where('a.plan_code', $planCode)
-                    ->where('a.sh_code', $examCode)
-                    ->whereNotNull('b.correct_answer')
-                    ->having('result', 'different')
+                    ->where('a.sh_code', $examCode);
+                    if($request->status == 2){
+                       $query->whereNull('b.correct_answer');
+                    }else if ($request->status == 3){
+                       $query->whereNotNull('b.correct_answer');
+                    }
+
+                $query->having('result', 'different')
                     ->orHaving('correct_result', 'different')
                     ->orHaving('not_ans_result', 'different')
                     ->orHaving('exact_time_taken', 'different')
                     ->orderBy('result')
                     ->orderBy('correct_result')
-                    ->orderBy('not_ans_result')
-                    ->get();
+                    ->orderBy('not_ans_result');
+                $results = $query->get();
                     // dd($results);
 
                 /*foreach ($results as $result) {
@@ -135,6 +141,7 @@ class ExamCheckResultController extends Controller
 
     public function compareExamResult1(Request $request)
     {
+        //To compare schedule with FB result
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
         $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','plan_code')->first();
