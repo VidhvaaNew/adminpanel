@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Http\Controllers\SchoolNew;
+use App\Http\Controllers\Controller;
+
+use App\Models\School\Exam\DemoDetail;
+use Illuminate\Http\Request;
+use App\Libraries\GetCommon;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\DataImport;
+use App\Models\SchoolV2\PlanScheduleExam;
+use Maatwebsite\Excel\Excel as ExcelType;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
+use Carbon\Carbon;
+
+use DB;
+
+class ImportExcelController extends Controller
+{
+    //
+    public function __construct()
+    {
+        $this->middleware('validSchoolV2');
+    }
+
+    public function index(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+    	return view('newschool.details_view', ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Details']);
+    }
+
+    public function uploadExcel(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $excelData = Excel::toArray(new DataImport, $request->file('file'));
+
+       foreach($excelData as $data){
+        foreach($data as $key => $value){
+            
+            $count = $key + 1;
+            $date = trim($value['date']);
+            $formattedDate = $this->formatDate($date);
+
+            
+            $currentTime = now(); // Get the current time
+            $timeformat = $currentTime->format('H:i:s');
+            $updatedTime = Date("H:i:s", strtotime("30 minutes", strtotime($currentTime))); // Add 30 minutes
+
+            
+        $daily = new PlanScheduleExam($ob->db);
+                       $insertData[] = [
+                                        'plan_code'     => "PLSBE25010",
+                                        'exam_name'     => "TEST " .$count,
+                                        'schedule_exam_code'    => "",
+                                        'ct_code' => "EXCT02E",
+                                        'ex_code'    => "SBE10",
+                                        'exam_date'  => $formattedDate,
+                                        'exam_time' => "18:00:00",
+                                        'exam_end_time'  => '30',
+                                        'publish_date'     => $formattedDate,
+                                        'publish_time'      => "21:00:00",
+                                        'delay_exam_store_result'   => '1',
+                                        'retest_allow_status'   => '1',
+                                        'missed_message_alert_status'   => '1',
+                                        'missed_message_alert_message'   => 'You have missed or completed exam. Please wait for Revision',
+                                        'sub_title'   => '<p><strong><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri"></span>&nbsp;</span></span></strong></p><p><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['subject'].'</span>&nbsp;</span></span></p>',
+                                        'sub_title_tamil'   => '<p><strong><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">nan</span>&nbsp;</span></span></strong></p><p><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['title'] = null ? $value['subject'] : $value['subject'].'</span>&nbsp;</span></span></p>',
+                                        'shuffle_question'   => '1',
+                                        'leader_board_action_name'   => 'VIEW RESULT - VIEW RANK',
+                                        'star_count'   => '5',
+                                        'question_count'   => '100',
+                                        'exam_language'   => $value['language'],
+                                        'created_at'    => now(),
+                                        'updated_at'    => now()
+                                    
+                                    ];
+
+        }
+
+          }
+
+            // Insert in batches
+            $batchSize = 100; // Adjust the batch size as needed
+            for ($i = 0; $i < count($insertData); $i += $batchSize) {
+            DB::connection($ob->db)->table('plan_schedule_exams')->insert(array_slice($insertData, $i, $batchSize));
+            // Optional: Add a small delay to reduce load
+            usleep(500000); // 500ms delay
+    }
+
+    	return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Data Stored successfully.."]);
+    }
+
+    private function formatDate($date)
+    {
+        // Check if the date is in Excel date format
+        if (is_numeric($date)) {
+            return Date::excelToDateTimeObject($date)->format('Y-m-d'); // Format as needed
+        }
+
+        // Fallback to normal parsing if necessary
+        return \Carbon\Carbon::parse($date)->format('Y-m-d'); // Adjust the format as needed
+    }
+}

@@ -1,0 +1,403 @@
+<?php
+
+namespace App\Http\Controllers\Aspirant;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Libraries\GetCommon;
+use DB;
+
+class WhatsappSendController extends Controller
+{
+	public $version = '9';
+    public $pageName = "Whatsapp Send";
+    private $mdb = "careermatedb";
+    public function __construct()
+    {
+        $this->middleware('validAspirant');
+        $this->middleware('validRole:ADMIN,DMARKETING');
+    }
+
+    public function index(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
+       	return view('aspirant.dmarketing.whatsapp.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
+                                                                'templateDetail' => $templateDetail]);    
+    }
+
+    public function sendData(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        $tempName    = trim($request->template_name);
+        $headerAvail = trim($request->header_parameter);
+        $headerType  = trim($request->header_parameter_type);
+        $headerValue = trim($request->header_parameter_value);
+        $mobileNos   = trim($request->mobile_nos);
+        $passWord    = trim($request->pass_word);
+
+        if($passWord != "2421"){
+            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        }
+
+        $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->where('template_name',$tempName)->first();
+
+        if(empty($templateDetail)){
+            return "No Data Available";
+        }
+
+        $langCode = $templateDetail['language'];
+        $mobileId = $templateDetail['mobile_id'];
+        $apiToken = $templateDetail['api_token'];
+        $mobileNos2 = explode("\n" , $mobileNos);
+
+        if(count($mobileNos2) <= 0){
+            return "No Mobile Number Available";
+        }
+
+        $userResult = array();
+        foreach($mobileNos2 as $mobile)
+        {
+            $mobile = trim($mobile);
+            $isHeader = ($headerAvail == "YES") ? true : false;
+            
+            if($tempName == "78_independence_day_winners"){
+                $response = $this->sendWinnerMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
+            else if($tempName == "except_top_1000"){
+                $response = $this->sendExcept1000Message($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
+            else{
+                $response = $this->sendHeaderMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
+            array_push($userResult, ['mB' => $mobile , 'rS' => $response]);
+        }
+
+        return view('aspirant.dmarketing.whatsapp.send_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
+                                                                'tempName' => $tempName, 'userResult' => $userResult]);  
+    }
+
+    public function sendHeaderMessage($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    {
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
+        $whMobileNo = "919384093936";
+        
+        if($isHeader)
+        {
+            $headerParams = [];
+            $components   = [];
+            switch ($HeaderType) {
+                case 'IMAGE':
+                    array_push($headerParams, ["type" => "image", "image" => [ "link" => $imageUrl]  ]);
+                    array_push($components, ["type" => "header", "parameters" => $headerParams]);
+                    break;
+                case 'VIDEO':
+                    array_push($headerParams, ["type" => "video", "video" => [ "link" => $imageUrl]  ]);
+                    array_push($components, ["type" => "header", "parameters" => $headerParams]);
+                    break;
+                case 'TEXT':
+                    array_push($headerParams, ["type" => "text", "text" => $imageUrl ]);
+                    array_push($components, ["type" => "header", "parameters" => $headerParams]);
+                    break;
+                
+                default:
+                    // code...
+                    break;
+            }
+            $template = array( "name" => $templateName, "language" => array("code" => $langCode), "components" => $components );
+        }
+        else{
+            $template = array( "name" => $templateName, "language" => array("code" => $langCode) );
+        }
+        
+        $msgData  = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", 
+                                                                                        "template" => $template);
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+    
+        curl_close($curl);
+
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $insertStatus =DB::connection($this->mdb)->table('whatsapp_messages')
+                                        ->insert([ 'mobile_id' => $whMobileId, 'mobile_no'   => $whMobileNo,
+                                                "user_mobile" => $mobileNo,    "msg_id"      => $msgId,
+                                                 "msg_type"   => "text",       "msg_img_id"  => "",
+                                                 "msg_date"   => $dateTime,    "msg_mode"    => "SEND",
+                                                 "msg_data"   => $templateName,
+                                                 "created_at" => $dateTime,    "updated_at"  => $dateTime ]);
+
+            return $msgId;
+        }
+
+        return "Not Send..";
+    }
+
+    public function sendWinnerMessage($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
+        $whMobileNo = "919384093936";
+
+         $query = "SELECT 
+                        b.user_code,
+                        b.user_name,
+                        b.user_mobile,
+                        b.user_email,
+                        b.user_district, 
+                        b.user_state, 
+                        b.user_mpin,
+                        a.user_rank,
+                        a.user_mark
+                    FROM
+                        admin_development.leader_board_details as a
+                        left join user_details as b on b.user_code = a.user_code
+                    WHERE a.plan_code = 'PLA202407D91' AND b.user_mobile =".$orgMobile;
+
+        $userList = DB::connection("prod-asp-db")->select($query);
+        $userRank = "";
+        $userMark = "";
+        if(count($userList) > 0){
+            $userRank = $userList[0]->user_rank;
+            $userMark = $userList[0]->user_mark;
+        }
+
+        if($userRank == ""){
+            $query = "SELECT 
+                        b.user_code,
+                        b.user_name,
+                        b.user_mobile,
+                        b.user_email,
+                        b.user_district, 
+                        b.user_state, 
+                        b.user_mpin,
+                        a.user_rank,
+                        a.user_mark
+                    FROM
+                        admin_development.leader_board_toppers as a
+                        left join user_details as b on b.user_code = a.user_code
+                    WHERE b.user_mobile =".$orgMobile;
+
+            $userList = DB::connection("prod-asp-db")->select($query);
+
+            if(count($userList) > 0){
+                $userRank = $userList[0]->user_rank;
+                $userMark = $userList[0]->user_mark;
+            }
+
+        }
+
+        if($userRank != ""){
+
+            $params   = [];
+            array_push($params, ["type" => "text", "text" => "(" . $userMark ." Marks)". $userRank ]);
+            $headerParams = [];
+            array_push($headerParams, ["type" => "video", "video" => [ "link" => "https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/1920x1080.mp4"]  ]);
+            $components = [];
+            array_push($components, ["type" => "header", "parameters" => $headerParams]);
+            array_push($components, ["type" => "body", "parameters" => $params]);
+            $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+            $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => $apiUrl,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => json_encode($msgData),
+                CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+            ));
+
+            $response  = curl_exec($curl);
+            $curlError = curl_errno($curl);
+
+            if ($curlError) {
+                $errorMsg = curl_error($curl);
+                return "Whatsapp Error :".$errorMsg."\n";
+            }
+
+            $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        
+            curl_close($curl);
+
+            if($httpcode == 200)
+            {
+                $result    = json_decode($response);
+                $reply     = $result->messages;
+                $replyData = $reply[0];
+                $msgId     = $replyData->id;
+                $dateTime = date('Y-m-d H:i:s');
+
+                $insertStatus =DB::connection($this->mdb)->table('whatsapp_messages')
+                                            ->insert([ 'mobile_id' => $whMobileId, 'mobile_no'   => $whMobileNo,
+                                                    "user_mobile" => $mobileNo,    "msg_id"      => $msgId,
+                                                     "msg_type"   => "text",       "msg_img_id"  => "",
+                                                     "msg_date"   => $dateTime,    "msg_mode"    => "SEND",
+                                                     "msg_data"   => $templateName,
+                                                     "created_at" => $dateTime,    "updated_at"  => $dateTime ]);
+
+                return $msgId;
+            }
+
+        }
+
+        
+        
+
+        return "Not Send..";
+    }
+
+    public function sendExcept1000Message($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
+        $whMobileNo = "919384093936";
+
+        $query = "SELECT 
+                        b.user_code,
+                        b.user_name,
+                        b.user_mobile,
+                        b.user_email,
+                        b.user_district, 
+                        b.user_state, 
+                        b.user_mpin,
+                        a.user_rank,
+                        a.user_mark
+                    FROM
+                        admin_development.leader_board_details as a
+                        left join admin_development.user_details as b on b.user_code = a.user_code
+                    WHERE a.plan_code = 'PLA202407D91' AND b.user_mobile ='".$orgMobile ."'";
+
+        $userList = DB::connection("prod-asp-db")->select($query);
+        $userRank = "";
+        $userMark = "";
+        if(count($userList) > 0){
+            $userRank = $userList[0]->user_rank;
+            $userMark = $userList[0]->user_mark;
+        }
+
+        if($userRank == ""){
+            $query = "SELECT 
+                        b.user_code,
+                        b.user_name,
+                        b.user_mobile,
+                        b.user_email,
+                        b.user_district, 
+                        b.user_state, 
+                        b.user_mpin,
+                        a.user_rank,
+                        a.user_mark
+                    FROM
+                        admin_development.leader_board_toppers as a
+                        left join admin_development.user_details as b on b.user_code = a.user_code
+                    WHERE b.user_mobile ='".$orgMobile ."'";
+
+            $userList = DB::connection("prod-asp-db")->select($query);
+
+            if(count($userList) > 0){
+                $userRank = $userList[0]->user_rank;
+                $userMark = $userList[0]->user_mark;
+            }
+
+        }
+
+        if($userRank != ""){
+
+            $params   = [];
+            array_push($params, ["type" => "text", "text" => "(" . $userMark ." Marks)". $userRank ]);
+            $headerParams = [];
+            array_push($headerParams, ["type" => "video", "video" => [ "link" => "https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/1920x1080.mp4"]  ]);
+            $components = [];
+            array_push($components, ["type" => "header", "parameters" => $headerParams]);
+            array_push($components, ["type" => "body", "parameters" => $params]);
+            $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+            $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+            $curl = curl_init();
+
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => $apiUrl,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => json_encode($msgData),
+                CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+            ));
+
+            $response  = curl_exec($curl);
+            $curlError = curl_errno($curl);
+
+            if ($curlError) {
+                $errorMsg = curl_error($curl);
+                return "Whatsapp Error :".$errorMsg."\n";
+            }
+
+            $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        
+            curl_close($curl);
+
+            if($httpcode == 200)
+            {
+                $result    = json_decode($response);
+                $reply     = $result->messages;
+                $replyData = $reply[0];
+                $msgId     = $replyData->id;
+                $dateTime = date('Y-m-d H:i:s');
+
+                $insertStatus =DB::connection($this->mdb)->table('whatsapp_messages')
+                                            ->insert([ 'mobile_id' => $whMobileId, 'mobile_no'   => $whMobileNo,
+                                                    "user_mobile" => $mobileNo,    "msg_id"      => $msgId,
+                                                     "msg_type"   => "text",       "msg_img_id"  => "",
+                                                     "msg_date"   => $dateTime,    "msg_mode"    => "SEND",
+                                                     "msg_data"   => $templateName,
+                                                     "created_at" => $dateTime,    "updated_at"  => $dateTime ]);
+
+                return $msgId;
+            }
+
+        }
+
+        return "Not Send..";
+    }
+
+    
+}
