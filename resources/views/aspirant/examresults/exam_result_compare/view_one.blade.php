@@ -80,9 +80,9 @@
                         <label>Status </label>
                         <div class="mb-3">
                           <select class="form-control" id= "status" name = "status">
-                             <option value = '1'>ALL</option>
-                             <option value = '2'>NULL</option>
-                             <option value = '3'>NOT NULL</option>
+                             <option value ='1'>ALL</option>
+                             <option value ='2'>NULL</option>
+                             <!-- <option value ='3'>NOT NULL</option> -->
                           </select>
                         </div>
                     </div>
