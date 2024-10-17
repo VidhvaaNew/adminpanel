@@ -31,11 +31,13 @@
       <form action="{{ route('excel.upload') }}" method="POST" enctype="multipart/form-data">
     @csrf
     <input type="file" name="file" accept=".xlsx,.xls" required class="file-input">
-            <button type="submit" class="upload-button">Upload</button>
-</form>
-      </div>
-      <br>
-      
+      <div class="row">
+        <div class="col-6">
+          <button type="submit" class="btn btn-outline-info text-info text-gradient font-weight-bold">Upload</button>
+        </div>
+        </div>
+        </form>
+        </div>
     </div>
 
 
