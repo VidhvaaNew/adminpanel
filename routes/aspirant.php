@@ -556,12 +556,5 @@ Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::
 Route::get('get-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getSummary']);
 Route::get('get-all-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getAllSummary']);
 Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::class,'changeMarks']);
+
 Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'viewTwo']);
-
-//Store Schedule Exam Result data to Schedule Exam Plan Result
-Route::get('schedule/exam/result', 'Aspirant\ScheduleExamResultController@index');
-Route::post('schedule/exam/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
-
-
-Route::get('details/list', 'Aspirant\ScheduleExamResultController@detailList');
-
