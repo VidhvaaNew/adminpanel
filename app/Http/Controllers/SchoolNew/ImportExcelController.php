@@ -34,6 +34,7 @@ class ImportExcelController extends Controller
         $ob = GetCommon::getUserDetails($request);
         $excelData = Excel::toArray(new DataImport, $request->file('file'));
 
+        dd($excelData);
        foreach($excelData as $data){
         foreach($data as $key => $value){
             if($value['date'] != null){
@@ -60,8 +61,10 @@ class ImportExcelController extends Controller
                              'retest_allow_status'   => '1',
                              'missed_message_alert_status'   => '1',
                              'missed_message_alert_message'   => 'You have missed or completed exam. Please wait for Revision',
-                             'sub_title'   => '<p><strong><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri"></span>&nbsp;</span></span></strong></p><p><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['subject'].'</span>&nbsp;</span></span></p>',
-                             'sub_title_tamil'   => '<p><strong><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">nan</span>&nbsp;</span></span></strong></p><p><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['title'] = null ? $value['subject'] : $value['subject'].'</span>&nbsp;</span></span></p>',
+                             'sub_title'   => '<p><strong><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['subject'].'
+                             </span>&nbsp;</span></span></strong></p><p><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['title'] = null ? $value['subject'] : $value['title'].'</span>&nbsp;</span></span></p>',
+                             'sub_title_tamil'   => '<p><strong><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['subject1'].'
+                             </span>&nbsp;</span></span></strong></p><p><span style="font-size:13px"><span style="color:black"><span style="font-family:Calibri">'.$value['title1'] = null ? $value['subject1'] : $value['title1'].'</span>&nbsp;</span></span></p>',
                              'shuffle_question'   => '1',
                              'leader_board_action_name'   => 'VIEW RESULT - VIEW RANK',
                              'star_count'   => '5',
@@ -86,8 +89,10 @@ class ImportExcelController extends Controller
             usleep(500000); // 500ms delay
     }
 
-    	return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Data Stored successfully.."]);
+    return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Data Stored successfully.."]);
     }
+
+
 
     private function formatDate($date)
     {
