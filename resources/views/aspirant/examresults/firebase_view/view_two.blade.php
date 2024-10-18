@@ -39,7 +39,6 @@
               </div>
               <br>
               <div class="table-responsive">
-              <form role="form" id="paid_form" method = "POST" action = "{{url('digital/update/check-result')}}">
               <table id="data_table" class="table table-striped align-items-center mb-0">
                   <thead>
                     <tr>
@@ -68,7 +67,6 @@
                    
                   </tbody>
                 </table>
-              </form>
               </div>
             </div>
           </div>
