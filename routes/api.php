@@ -46,3 +46,4 @@ Route::post('student/login', [App\Http\Controllers\Dotnet\UserController::class,
 Route::get('student/get-exams', [App\Http\Controllers\Dotnet\PlanExamController::class, 'getExamDetail']);
 Route::post('student/get-instruction', [App\Http\Controllers\Dotnet\PlanInstructionController::class, 'getInsDetail']);
 Route::post('student/get-questions', [App\Http\Controllers\Dotnet\PlanQuestionController::class, 'getQuestionDetail']);
+Route::post('student/store-result', [App\Http\Controllers\Dotnet\ExamResultController::class, 'storeResult']);
