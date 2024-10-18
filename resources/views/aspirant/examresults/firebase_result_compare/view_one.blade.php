@@ -75,6 +75,17 @@
                         </div>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                        <label>Status</label>
+                        <div class="mb-3">
+                          <select class="form-control" id= "status" name = "status">
+                              <option value = '1'>All</option>
+                              <option value = '2'>NULL</option>
+                          </select>
+                        </div>
+                    </div>
+                </div>
                 <hr>
                 <div class="row">
                     <div class="col-6">
