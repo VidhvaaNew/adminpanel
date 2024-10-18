@@ -34,7 +34,6 @@ class ImportExcelController extends Controller
         $ob = GetCommon::getUserDetails($request);
         $excelData = Excel::toArray(new DataImport, $request->file('file'));
 
-        dd($excelData);
        foreach($excelData as $data){
         foreach($data as $key => $value){
             if($value['date'] != null){
@@ -44,7 +43,7 @@ class ImportExcelController extends Controller
             
             $currentTime = now(); // Get the current time
             $timeformat = $currentTime->format('H:i:s');
-            $updatedTime = Date("H:i:s", strtotime("30 minutes", strtotime($currentTime))); // Add 30 minutes
+            $updatedTime = Date("H:i:s", strtotime("1 Hour", strtotime($currentTime))); // Add 30 minutes
             
             $insertData[] = [
                              'plan_code'  => $value['plancode'],
