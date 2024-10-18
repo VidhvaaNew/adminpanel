@@ -63,8 +63,8 @@ class ExamCheckResultController extends Controller
         $examCode           = $request->exam_code;
 
 
-
-        $results =  DB::connection($db)->table('admin_development.schedule_exam_results as a')
+        if($request->status == 1){
+            $results =  DB::connection($db)->table('admin_development.schedule_exam_results as a')
                     ->select(
                         'c.user_name',
                         'c.user_mobile',
@@ -78,9 +78,11 @@ class ExamCheckResultController extends Controller
                         'a.not_answer',
                         'b.not_answer as res_notans',
                         DB::raw('IF(a.not_answer != b.not_answer, "different", "same") as not_ans_result'),
+
                         'a.time_taken',
                         'b.time_taken as orginal_time_taken',
                         DB::raw('IF(a.not_answer != b.not_answer, "different", "same") as exact_time_taken')
+
                     )
                     ->leftJoin('admin_development.exam_results as b', function($join) {
                     $join->on('b.user_code', '=', 'a.user_code')
@@ -95,12 +97,36 @@ class ExamCheckResultController extends Controller
                     ->having('result', 'different')
                     ->orHaving('correct_result', 'different')
                     ->orHaving('not_ans_result', 'different')
-                    ->orHaving('exact_time_taken', 'different')
                     ->orderBy('result')
                     ->orderBy('correct_result')
                     ->orderBy('not_ans_result')
                     ->get();
-                    // dd($results);
+        }
+        else if ($request->status == 2) {
+            $query = "SELECT a.user_code, 
+                         c.user_name,
+                         c.user_mobile, 
+                         a.correct_answer, 
+                         b.correct_answer as new_answer, 
+                         a.wrong_answer,
+                         b.wrong_answer as new_wrong_ans, 
+                         a.not_answer,
+                         b.not_answer as res_notans, 
+                         b.time_taken, 
+                         IF(a.correct_answer != b.correct_answer, 'DIFF', 'SAME') AS result,
+                         IF(a.wrong_answer != b.wrong_answer, 'DIFF', 'SAME') AS correct_result,
+                         IF(a.not_answer != b.not_answer, 'DIFF', 'SAME') AS not_ans_result
+                      FROM admin_development.schedule_exam_results as a 
+                      LEFT JOIN admin_development.exam_results as b ON b.user_code = a.user_code AND b.exam_code = a.sh_code 
+                      LEFT JOIN admin_development.user_details as c ON c.user_code = a.user_code 
+                      WHERE a.sh_code = '" . $examCode . "'
+                      AND a.all_answer != '-'
+                      AND b.correct_answer IS NULL
+                      ORDER BY result ASC";
+
+            $results = DB::connection("prod-asp-db")->select($query);
+            // dd($results);
+        }
 
                 /*foreach ($results as $result) {
                          DB::connection($db)->table('admin_development.schedule_exam_results')
@@ -128,13 +154,14 @@ class ExamCheckResultController extends Controller
         $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-        return view('aspirant.examresults.exam_result_compare.view_one',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
+        return view('aspirant.examresults.firebase_result_compare.view_one',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
 
 
     }
 
     public function compareExamResult1(Request $request)
     {
+        //To compare schedule with FB result
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
         $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','plan_code')->first();

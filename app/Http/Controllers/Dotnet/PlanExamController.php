@@ -48,6 +48,7 @@ class PlanExamController extends Controller
         $isAvailable = false;
         foreach($planExams as $exam){
 
+            $data['planCode']    = $exam->plan_code;
             $data['examCode']    = $exam->exam_code;
             $data['examName']    = $exam->exam_name;
             $data['examDate']    = $exam->exam_date ." ".$exam->exam_time;
