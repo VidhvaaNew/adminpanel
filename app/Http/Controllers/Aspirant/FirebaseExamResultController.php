@@ -119,9 +119,9 @@ class FirebaseExamResultController extends Controller
 
            $check_exam = DB::connection("prod-asp-db")->table("firebase_exam_results")->where('plan_code',$request->plan_code)->where('exam_code',$request->exam_code)->first();
 
-           if (!$check_exam){
+           if (empty($check_exam)){
 
-             DB::connection($ob->db)->table('firebase_exam_results')->updateOrInsert(
+            /* DB::connection("prod-asp-db")->table('firebase_exam_results')->updateOrInsert(
                 [
                     'user_code' => $key, // assumes user_code is the key for the user
                 ],
@@ -135,10 +135,10 @@ class FirebaseExamResultController extends Controller
                     'time_taken'    => $tiTaken,
                     'created_at'    => now(),
                     'updated_at'    => now() 
-                ]);
+                ]);*/
+               $iStatus = DB::connection("prod-asp-db")->table("firebase_exam_results")->insert($data1);
             }
 
-        //$iStatus = DB::connection("prod-asp-db")->table("firebase_exam_results")->insert($data1);
 
         }
 

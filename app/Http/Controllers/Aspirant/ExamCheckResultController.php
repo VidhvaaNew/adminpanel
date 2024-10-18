@@ -149,7 +149,7 @@ class ExamCheckResultController extends Controller
         $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-        return view('aspirant.examresults.exam_result_compare.view_one',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
+        return view('aspirant.examresults.firebase_result_compare.view_one',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
 
 
     }
