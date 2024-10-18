@@ -81,7 +81,9 @@ class ExamCheckResultController extends Controller
 
                         'a.time_taken',
                         'b.time_taken as orginal_time_taken',
+
                         DB::raw('IF(a.not_answer != b.not_answer, "different", "same") as exact_time_taken')
+
 
                     )
                     ->leftJoin('admin_development.exam_results as b', function($join) {
@@ -188,7 +190,7 @@ class ExamCheckResultController extends Controller
                         DB::raw('IF(a.not_answer != b.not_answer, "different", "same") as not_ans_result'),
                         'a.time_taken',
                         'b.time_taken as orginal_time_taken',
-                        DB::raw('IF(a.not_answer != b.not_answer, "different", "same") as exact_time_taken')
+                        DB::raw('IF(a.time_taken != b.time_taken, "different", "same") as exact_time_taken')
                     )
                     ->leftJoin('admin_development.firebase_exam_results as b', function($join) {
                     $join->on('b.user_code', '=', 'a.user_code')

@@ -12,6 +12,7 @@ use App\Models\SchoolV2\SubjectDetail;
 use App\Models\SchoolV2\ChapterDetail;
 use App\Models\SchoolV2\GeneralStudySubject;
 
+
 class GeneralSubjectController extends Controller
 {
 	public function __construct()
