@@ -17,10 +17,18 @@
   </ol>
   <h6 class="font-weight-bolder mb-0">Digital Marketting</h6>
 </nav>
+
 @stop
 @section('content')
 <div class="container-fluid py-4">
-    
+<div class="row">
+     <div class="col-6 d-flex align-items-center">
+       <h6 class="mb-0">Import Excel</h6>
+     </div>
+     <div class="col-6 text-end">
+       <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-v2/plan/dashboard')}}">Back</a>
+     </div>
+     </div>
       <div class="row mt-4">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
@@ -70,7 +78,6 @@
      
       
     </div>
-
 
 @stop
 @section('scripts')
