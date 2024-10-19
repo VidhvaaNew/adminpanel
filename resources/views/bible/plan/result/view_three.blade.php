@@ -28,7 +28,7 @@
               <br>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-              <table class="table table-striped align-items-center mb-0" width="100%">
+              <table id="data_table" class="table table-striped align-items-center mb-0" width="100%">
                   <thead>
                     <tr>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
@@ -217,8 +217,11 @@
 
 @stop
 @section('scripts')
+<script src="{{ asset('assets/js/dataTables.min.js') }}"></script>
+<link href="{{asset('assets/css/dataTables.min.css')}}" rel="stylesheet" />
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.0/es5/tex-mml-chtml.min.js"></script>
 <script>
+  let table = new DataTable('#data_table');
 $(document).ready(function() 
 {
   
