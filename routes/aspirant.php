@@ -550,6 +550,11 @@ Route::get('plan/not-reg-user/eight', [App\Http\Controllers\Aspirant\PlanRegiste
 Route::get('plan/not-reg-user/nine', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndNine']);
 Route::get('plan/not-reg-user/ten', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTen']);
 
+Route::get('diwali/dashboard', [App\Http\Controllers\Aspirant\DiwaliController::class,'dashboard']);
+Route::get('diwali/enquired-app-download', [App\Http\Controllers\Aspirant\DiwaliController::class,'index']);
+Route::get('diwali/enquired-app-not-download', [App\Http\Controllers\Aspirant\DiwaliController::class,'notDownload']);
+Route::get('diwali/enquired-app-paid', [App\Http\Controllers\Aspirant\DiwaliController::class,'appPaid']);
+
 //Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
 Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
 Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);

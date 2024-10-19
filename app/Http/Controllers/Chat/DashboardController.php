@@ -59,7 +59,7 @@ class DashboardController extends Controller
 
             case 'admin':
 
-                $msgDetails = DB::connection($this->db)->table('message_details')->where('to_user_mobile', $userMobile)->orderBy('created_at', 'DESC')->limit(20)->get();
+                $msgDetails = DB::connection($this->db)->table('message_details')->where('to_user_mobile', $userMobile)->orderBy('created_at', 'DESC')->limit(200)->get();
 
                 $msgData = array();
                 foreach($msgDetails as $msg){

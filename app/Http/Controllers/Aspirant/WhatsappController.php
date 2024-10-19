@@ -115,6 +115,11 @@ class WhatsappController extends Controller
                                                         'msg_mode' => 'WHATSAPP', 'msg_type' => $msgType, 'msg_img_id' => $imgId, 
                                                         'msg_data' => $message, 'app_type'=> '1', 'msg_status' => 1,
                                                         "created_at"  => date('Y-m-d H:i:s'), "updated_at"  => date('Y-m-d H:i:s')]);
+
+                //SEND DIWALI AUTOMATED MESSAGE
+                if (str_contains($message, 'How To Register this')) { 
+                    $response = $this->sendDiwaliStory($cusMobData);
+                }
             }
 
             
@@ -138,6 +143,73 @@ class WhatsappController extends Controller
         }
 
         
+    }
+
+    public function sendDiwaliStory($mobileNo)
+    {
+
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/233602513163523/messages";
+        $whMobileNo = "919384093936";
+        $templateName = "diwali_plan_story";
+        $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
+
+        $params   = [];
+        array_push($params, ["type" => "text", "text" => "https://www.youtube.com/watch?v=cPshkHuh5Qg"]);
+        $headerParams = [];
+        array_push($headerParams, ["type" => "video", "video" => [ "link" => "https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/diwali_challenge_video.mp4"]  ]);
+        $components = [];
+        array_push($components, ["type" => "header", "parameters" => $headerParams]);
+        array_push($components, ["type" => "body", "parameters" => $params]);
+        $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        curl_close($curl);
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $irStatus = DB::connection($this->chdb)->table('message_details')
+                                            ->insert(['from_user_code' => "UCR10", 'from_user_name' => "careemateadmin", 'from_user_mobile' => "9384093936", 
+                                                        'from_profile_photo' => "-", 'to_user_code' => "-", 'to_user_name' => "-", 
+                                                        'to_user_mobile' => $orgMobile, 'to_profile_photo' => "-", 
+                                                        'msg_mode' => 'WHATSAPP', 'msg_type' => "SEND", 'msg_img_id' => $msgId, 
+                                                        'msg_data' => $templateName, 'app_type'=> '1', 'msg_status' => 1,
+                                                        "created_at"  => date('Y-m-d H:i:s'), "updated_at"  => date('Y-m-d H:i:s')]);
+
+            return $msgId;
+        }
+
+        return "Not Send..";
     }
 
 }
