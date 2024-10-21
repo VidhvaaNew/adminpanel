@@ -73,6 +73,12 @@ class WhatsappSendController extends Controller
             }
             else if($tempName == "diwali_payment"){
                 $response = $this->sendDiwaliPayment($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }else if($tempName == "diwali_pay_app_download"){
+                $response = $this->sendDiwaliPayment($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }else if($tempName == "diwali_app_download"){
+                $response = $this->sendDiwaliPayment($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }else if($tempName == "diwali_direct_pay"){
+                $response = $this->sendDiwaliPayment($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
             else{
                 $response = $this->sendHeaderMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
@@ -177,7 +183,7 @@ class WhatsappSendController extends Controller
         $whMobileNo = "919384093936";
 
          $query = "SELECT 
-                        b.user_code,
+			b.user_code,
                         b.user_name,
                         b.user_mobile,
                         b.user_email,
