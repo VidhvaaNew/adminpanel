@@ -159,10 +159,9 @@ class ImageUpload
         // $cdnUrl = "https://djkhjrjky0a0s.cloudfront.net/vidhvaa-careermate".$filePath;
 
         $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
-        $cdnUrl = "https://djkhjrjky0a0s.cloudfront.net/vidhvaa-careermate".$filePath;
+        $cdnUrl = "https://djkhjrjky0a0s.cloudfront.net".$filePath;
 
         return $cdnUrl;
     }
     
-
 }
