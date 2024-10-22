@@ -160,10 +160,11 @@ class ImageUpload
 
         $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
         $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
-        
+
 
         // $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
         // $cdnUrl = "https://djkhjrjky0a0s.cloudfront.net/vidhvaa-careermate".$filePath;
+
 
 
         return $cdnUrl;
