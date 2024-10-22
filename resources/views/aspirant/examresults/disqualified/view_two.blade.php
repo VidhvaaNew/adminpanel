@@ -42,6 +42,7 @@
               <form role="form" id="paid_form" method = "POST" action = "{{url('digital/update/check-result')}}">
                 <h4> NOT ATTENDED = {{ $cNot }}</h4>   
               <table id="data_table" class="table table-striped align-items-center mb-0">
+                  <input type="hidden" id="not_atn_data" name="not_atn_data" value='@json($notAttend)'>
                   <thead>
                     <tr>
                       <!-- <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th> -->
@@ -64,10 +65,16 @@
                     @endforeach
                    
                   </tbody>
+                  <div class="row">
+                      <div class="col-6">
+                           <button type="button" id ="nattn" class="btn btn-outline-info text-info text-gradient font-weight-bold">Disqualify</button>
+                      </div>
+                  </div>                  
                 </table>
                 <br><br>
                 <h4> SKIPPED = {{ $cSkip }} </h4>
                 <table id="data_table" class="table table-striped align-items-center mb-0">
+                  <input type="hidden" id="skipped_data" name="skipped_data" value='@json($skipped)'>
                   <thead>
                     <tr>
                       <!-- <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th> -->
@@ -90,10 +97,16 @@
                     @endforeach
                    
                   </tbody>
+                <div class="row">
+                    <div class="col-6">
+                         <button type="button" id ="skipped" class="btn btn-outline-info text-info text-gradient font-weight-bold">Disqualify</button>
+                    </div>
+                </div>
                 </table>
                 <br><br>
                 <h4> MISSED = {{ $cMis }}</h4>
                 <table id="data_table" class="table table-striped align-items-center mb-0">
+                  <input type="hidden" id="missed_data" name="missed_data" value='@json($missed)'>
                   <thead>
                     <tr>
                       <!-- <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th> -->
@@ -116,6 +129,11 @@
                     @endforeach
                    
                   </tbody>
+                  <div class="row">
+                    <div class="col-6">
+                       <button type="button" id ="missed" class="btn btn-outline-info text-info text-gradient font-weight-bold">Disqualify</button>
+                    </div>
+                  </div>
                 </table>
               </form>
               </div>
@@ -128,24 +146,80 @@
 @stop
 @section('scripts')
 
-<!-- <script>
-$(document).ready(function() 
-{
-  $('#tbl_body').delegate('button', 'click', function(e) {
-        e.preventDefault();
-        var gid=this.id;
-        var plan = $('#plan_code').val();
-        var exam = $('#exam_code').val();
-        var nid=gid.split("view_");
-        if(nid.length>1)
-        {
-            var code = nid[1];
-            window.location.href = "<?php echo url('/'); ?>/aspirant/schedule/result/individual/" + plan + "/" + exam + "/" + code;
-        }
+<script>
+    $(document).ready(function() {
+      //TO UPDATE USER DETAILS FOR SKIPPED USERS
+        $("#skipped").click(function() {
 
-       
-        
+            var skippedData = $("#skipped_data").val();
+            var parsedSkippedData = JSON.parse(skippedData);
+            $.ajax({
+                url: '/toupdate-skipped',
+                method: 'POST',
+                data: {
+                    skipped_data: parsedSkippedData,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                  console.log('Data sent successfully:', response);
+                    $('#skipped').prop('disabled', true);
+                    if(response.status){alert(response.message); } 
+                        else {alert('Failed to deactivate users.');}
+                },
+                error: function(xhr, status, error) {
+                    console.error('An error occurred:', error);
+                }
+            });
+        });
+
+//TO UPDATE USER DETAILS FOR MISSED USERS
+        $("#missed").click(function() {
+
+            var missedData = $("#missed_data").val();
+            var parsedMissedData = JSON.parse(missedData);
+            $.ajax({
+                url: '/toupdate-missed',
+                method: 'POST',
+                data: {
+                    missed_data: parsedMissedData,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                  console.log('Data sent successfully:', response);
+                    $('#missed').prop('disabled', true);
+                    if(response.status){alert(response.message); } 
+                        else {alert('Failed to deactivate users.');}
+                },
+                error: function(xhr, status, error) {
+                    console.error('An error occurred:', error);
+                }
+            });
+        });
+
+//TO UPDATE USER DETAILS FOR NOT ATTEND USERS
+        $("#nattn").click(function() {
+
+            var naData = $("#not_atn_data").val();
+            var parsedNAData = JSON.parse(naData);
+            $.ajax({
+                url: '/toupdate-nattend',
+                method: 'POST',
+                data: {
+                    notattend_data: parsedNAData,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                  console.log('Data sent successfully:', response);
+                    $('#nattn').prop('disabled', true);
+                    if(response.status){alert(response.message); } 
+                        else {alert('Failed to deactivate users.');}
+                },
+                error: function(xhr, status, error) {
+                    console.error('An error occurred:', error);
+                }
+            });
+          });
+
     });
-}); 
-</script> -->
+</script>
 @stop
