@@ -141,6 +141,8 @@ class ScheduleExamQuestionController extends Controller
 
     public function store(Request $request)
     {
+
+        
         $ob = GetCommon::getUserDetails($request);
 
         $quesCode   = "-";
@@ -193,7 +195,7 @@ class ScheduleExamQuestionController extends Controller
         if(is_file($request->file('ques_image_url')) )
         {
             $file       = $request->file('ques_image_url');
-            $qsImageUrl = ImageUpload::addAzureUpload($quesCode, $file, '/questions_Images/classmate/scheduleexams/');
+            $qsImageUrl = ImageUpload::addAzureUpload($quesCode, $file, '/vidhvaa-careermate/questions_Images/classmate/scheduleexams/');
 
             $imgSrc     = '<img src = "'.$qsImageUrl.'" style = "max-width:100%;height:auto;" alt = "image" />';
             $qsQuestion = str_replace("*image*", $imgSrc, $qsQuestion);
@@ -202,7 +204,7 @@ class ScheduleExamQuestionController extends Controller
         if(is_file($request->file('ans_1_url')) )
         {
             $file       = $request->file('ans_1_url');
-            $ansOneUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/questions_Images/classmate/scheduleexams/');
+            $ansOneUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/vidhvaa-careermate/questions_Images/classmate/scheduleexams/');
 
             $imgSrc     = '<img src = "'.$ansOneUrl.'" style = "max-width:100%;height:auto;" alt = "image" />';
             $qsAnsOne   = str_replace("*image*", $imgSrc, $qsAnsOne);
@@ -211,7 +213,7 @@ class ScheduleExamQuestionController extends Controller
         if(is_file($request->file('ans_2_url')) )
         {
             $file       = $request->file('ans_2_url');
-            $ansTwoUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/questions_Images/classmate/scheduleexams/');
+            $ansTwoUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/vidhvaa-careermate/questions_Images/classmate/scheduleexams/');
 
             $imgSrc     = '<img src = "'.$ansTwoUrl.'" style = "max-width:100%;height:auto;" alt = "image" />';
             $qsAnsTwo   = str_replace("*image*", $imgSrc, $qsAnsTwo);
@@ -220,7 +222,7 @@ class ScheduleExamQuestionController extends Controller
         if(is_file($request->file('ans_3_url')) )
         {
             $file       = $request->file('ans_3_url');
-            $ansTeeUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/questions_Images/classmate/scheduleexams/');
+            $ansTeeUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/vidhvaa-careermate/questions_Images/classmate/scheduleexams/');
 
             $imgSrc     = '<img src = "'.$ansTeeUrl.'" style = "max-width:100%;height:auto;" alt = "image" />';
             $qsAnsThree = str_replace("*image*", $imgSrc, $qsAnsThree);
@@ -229,7 +231,7 @@ class ScheduleExamQuestionController extends Controller
         if(is_file($request->file('ans_4_url')) )
         {
             $file       = $request->file('ans_4_url');
-            $ansForUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/questions_Images/classmate/scheduleexams/');
+            $ansForUrl  = ImageUpload::addAzureUpload($quesCode, $file, '/vidhvaa-careermate/questions_Images/classmate/scheduleexams/');
 
             $imgSrc     = '<img src = "'.$ansForUrl.'" style = "max-width:100%;height:auto;" alt = "image" />';
             $qsAnsFour  = str_replace("*image*", $imgSrc, $qsAnsFour);
@@ -238,7 +240,7 @@ class ScheduleExamQuestionController extends Controller
         if(is_file($request->file('ques_explain_url')) )
         {
             $file       = $request->file('ques_explain_url');
-            $explainUrl = ImageUpload::addAzureUpload($quesCode, $file, '/questions_Images/classmate/scheduleexams/');
+            $explainUrl = ImageUpload::addAzureUpload($quesCode, $file, '/vidhvaa-careermate/questions_Images/classmate/scheduleexams/');
 
             $imgSrc     = '<img src = "'.$explainUrl.'" style = "max-width:100%;height:auto;" alt = "image" />';
             $qsExplain  = str_replace("*image*", $imgSrc, $qsExplain);
