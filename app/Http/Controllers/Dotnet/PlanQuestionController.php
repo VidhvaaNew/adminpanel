@@ -51,6 +51,7 @@ class PlanQuestionController extends Controller
         $taskTime          = "";
         $examType          = "schedule";
 
+        $data['planCode']       = $planCode;
         $data['examCode']       = $examCode;
         $data['examDate']       = $planonlineexam->exam_date;
         $data['examTime']       = $planonlineexam->exam_time;
@@ -58,6 +59,7 @@ class PlanQuestionController extends Controller
                                                         strtotime($planonlineexam->exam_date. " ".$planonlineexam->exam_time)));
         $data['shuffleStatus']  = $planonlineexam->shuffle_question;
         $data['taskTime']       = '';
+        $data['diffSeconds']    = "";
         $data['currentStatus']  = false;
         $data['isTimerLoad']    = false;
         $examDateTime           = $planonlineexam->exam_date . ' ' . $planonlineexam->exam_time;
@@ -69,6 +71,7 @@ class PlanQuestionController extends Controller
             if(strtotime(date('Y-m-d H:i:s', strtotime($examDateTime))) > strtotime(date('Y-m-d H:i:s'))) {                      
                 $data['isTimerLoad'] = true;
                 $data['taskTime'] = date('Y-m-d H:i:s', strtotime($examDateTime));
+                $data['diffSeconds'] = strtotime($examDateTime) - strtotime(date('Y-m-d H:i:s'));
             }
         } 
 

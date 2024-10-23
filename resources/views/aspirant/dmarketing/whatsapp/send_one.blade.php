@@ -34,7 +34,7 @@
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
                 @foreach($templateDetail as $cat)
-                    @if($cat['template_name'] == "diwali_plan")
+                    @if($cat['template_name'] == "diwali_plan_story")
                         <option value = "{{$cat['template_name']}}" selected>{{$cat['template_name']}}</option>
                     @else
                         <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>

@@ -51,7 +51,9 @@ Route::get('aspirant/exams/check-result', [App\Http\Controllers\Aspirant\ExamChe
 // TO COMPARE SCHEDULE WITH FB
 Route::get('aspirant/exams/fb_result-com', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'checkPlanFb']);
 Route::get('aspirant/exams/checkfb-result', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'compareExamResult1']);
-
+// TO DISQUALIFY USERS
+Route::get('aspirant/exams/disqualify', [App\Http\Controllers\Aspirant\DisqualifiedController::class,'viewOne']);
+Route::get('aspirant/exams/disqualify-result', [App\Http\Controllers\Aspirant\DisqualifiedController::class,'viewTwo']);
 
 
 // Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);

@@ -67,6 +67,9 @@ class WhatsappSendController extends Controller
             else if($tempName == "except_top_1000"){
                 $response = $this->sendExcept1000Message($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
+            else if($tempName == "diwali_plan_story"){
+                $response = $this->sendDiwaliStory($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
             else{
                 $response = $this->sendHeaderMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
@@ -394,6 +397,70 @@ class WhatsappSendController extends Controller
                 return $msgId;
             }
 
+        }
+
+        return "Not Send..";
+    }
+
+    public function sendDiwaliStory($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
+        $whMobileNo = "919384093936";
+
+        $params   = [];
+        array_push($params, ["type" => "text", "text" => "https://www.youtube.com/watch?v=cPshkHuh5Qg"]);
+        $headerParams = [];
+        array_push($headerParams, ["type" => "video", "video" => [ "link" => $imageUrl]  ]);
+        $components = [];
+        array_push($components, ["type" => "header", "parameters" => $headerParams]);
+        array_push($components, ["type" => "body", "parameters" => $params]);
+        $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        curl_close($curl);
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $insertStatus =DB::connection($this->mdb)->table('whatsapp_messages')
+                                        ->insert([ 'mobile_id' => $whMobileId, 'mobile_no'   => $whMobileNo,
+                                                "user_mobile" => $mobileNo,    "msg_id"      => $msgId,
+                                                 "msg_type"   => "text",       "msg_img_id"  => "",
+                                                 "msg_date"   => $dateTime,    "msg_mode"    => "SEND",
+                                                 "msg_data"   => $templateName,
+                                                 "created_at" => $dateTime,    "updated_at"  => $dateTime ]);
+
+            return $msgId;
         }
 
         return "Not Send..";
