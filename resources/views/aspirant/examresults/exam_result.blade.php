@@ -26,7 +26,11 @@
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
+<<<<<<< HEAD
               <form role="form" method = "GET" action = "{{url('aspirant/exams/disqualify-result')}}">
+=======
+              <form role="form" method = "POST" action = "{{url('aspirant/exam/schedule/result/list')}}">
+>>>>>>> a73bb834 (Merged in sathyavan (pull request #22))
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
