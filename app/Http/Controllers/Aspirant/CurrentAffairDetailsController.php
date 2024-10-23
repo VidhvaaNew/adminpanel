@@ -16,7 +16,7 @@ class CurrentAffairDetailsController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-    	return view('aspirant.current_affair.view_one',  ['role' => $ob, 'v' => '3', 'pageName' => 'Current Affair Detais' ]);
+    	return view('aspirant.current_affair.view_one',  ['role' => $ob, 'v' => '11', 'pageName' => 'Current Affair Detais' ]);
     }
 
     public function getDetails(Request $request)
@@ -41,7 +41,7 @@ class CurrentAffairDetailsController extends Controller
         ->first();
     
 
-    	return response()->json(['status' => true, 'role' => $ob, 'v' => '3', 'pageName' => 'Current Affair Detais', 'currentAffairCount' => $curAffairCounts]);
+    	return response()->json(['status' => true, 'role' => $ob, 'v' => '11', 'pageName' => 'Current Affair Detais', 'currentAffairCount' => $curAffairCounts]);
 
     
     }
@@ -79,7 +79,7 @@ class CurrentAffairDetailsController extends Controller
         ->where('cur_date', $request->date)
         ->first();
 
-    	return response()->json(['status' => true, 'role' => $ob, 'v' => '3', 'pageName' => 'Current Affair Detais', 'currentAffairCount' => $curAffairCounts, 'message' => "Status Changed Successfully"]);
+    	return response()->json(['status' => true, 'role' => $ob, 'v' => '11', 'pageName' => 'Current Affair Detais', 'currentAffairCount' => $curAffairCounts, 'message' => "Status Changed Successfully"]);
 
     }
     
