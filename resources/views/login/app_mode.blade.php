@@ -62,6 +62,7 @@
                     <option value="BIBLE">BIBLE</option>
                     <option value="SCHOOL">SCHOOL</option>
                     <option value="SCHOOL-V2">SCHOOL-V2</option>
+                    <option value="DOT-NET-VID-SCH">SCHOOL-APPLICATION (DOT-NET)</option>
                     <option value="QUETIONBANK">QUETIONBANK</option>
                     <option value="TELECALLING">TELECALLING</option>
                   </select>

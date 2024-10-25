@@ -62,9 +62,13 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/schoolv2.php'));
 
-             Route::prefix('bible')
+            Route::prefix('bible')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/bible.php'));
+
+            Route::prefix('school-result')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/schoolResult.php'));
         });
     }
 
