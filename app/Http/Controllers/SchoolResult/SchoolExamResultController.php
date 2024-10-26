@@ -37,7 +37,8 @@ class SchoolExamResultController extends Controller
 
         if($password != 2421){
 
-            return response()->json(['status' => false, 'Message' => 'Invalid Password!']);
+        return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Invalid Password!"]);
+       
         }
 
        $getResult = DB::connection($ob->db)
@@ -51,7 +52,7 @@ class SchoolExamResultController extends Controller
        
        if(count($getResult) == 0){
 
-        return response()->json(['status' => false, 'Message' => 'Record Not Fopund!']);
+        return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Record Not Found!"]);
 
        }
      
