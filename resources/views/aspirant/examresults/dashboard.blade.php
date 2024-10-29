@@ -39,6 +39,16 @@
             <a class="btn btn-high4" href ="{{url('aspirant/exams/fb_result-com')}}">Comparision with FB Result</a>
           </div>
         </div>
+
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high" href ="{{url('aspirant/exam/schedule/result')}}">Move from Schedule to Schedule Plan</a>
+          </div>
+        </div>
+      </div>
+        <br>
+        <div class="row mt-4">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-high" href ="{{url('aspirant/exams/disqualify')}}">Disqualified Users</a>
@@ -46,6 +56,14 @@
         </div>
       </div>
       <br>
+
+      <div class="row mt-4">
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high" href ="{{url('aspirant/exam/currentaffair')}}">Daily Current Affair Details</a>
+          </div>
+        </div>
+      </div>
   
     <!-- <div class="row">
       <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">

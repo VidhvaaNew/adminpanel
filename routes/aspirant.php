@@ -558,3 +558,12 @@ Route::get('get-all-summary', [App\Http\Controllers\Aspirant\SendNotifyControlle
 Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::class,'changeMarks']);
 
 Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'viewTwo']);
+
+//Store Schedule Exam Result data to Schedule Exam Plan Result
+Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index');
+Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
+
+//Daily Current Affair Details
+Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
+Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsController@getDetails');
+Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');

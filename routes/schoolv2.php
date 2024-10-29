@@ -140,6 +140,7 @@ Route::post('demo/code/store', 'SchoolNew\DemoExamController@store');
 Route::get('demo/code/edit/{code}', 'SchoolNew\DemoExamController@edit');
 Route::post('demo/code/update', 'SchoolNew\DemoExamController@update');
 
+//EXCEL IMPORT
 Route::get('import/excel', 'SchoolNew\ImportExcelController@index');
 Route::post('import/excel/store', 'SchoolNew\ImportExcelController@uploadExcel')->name('excel.upload');
 

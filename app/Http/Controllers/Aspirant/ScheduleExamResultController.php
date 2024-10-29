@@ -23,7 +23,7 @@ class ScheduleExamResultController extends Controller
         $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-    	return view('aspirant.schedule.exam_result',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
+    	return view('aspirant.examresults.exam_result',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
     public function viewResult(Request $request)
@@ -178,13 +178,5 @@ class ScheduleExamResultController extends Controller
     }
 
     }
-
-    public function detailList(Request $request)
-    {
-        $ob = GetCommon::getUserDetails($request);
-    	return view('aspirant.schedule.details_view', ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Details']);
-    }
-
-   
 
 }

@@ -23,21 +23,30 @@
   </ol>
   <h6 class="font-weight-bolder mb-0">Excel Upload</h6>
 </nav>
+
 @stop
 @section('content')
 <div class="container-fluid py-4">
-    
+<div class="row">
+     <div class="col-6 d-flex align-items-center">
+       <h6 class="mb-0">Import Excel</h6>
+     </div>
+     <div class="col-6 text-end">
+       <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-v2/plan/dashboard')}}">Back</a>
+     </div>
+     </div>
       <div class="row mt-4">
       <form action="{{ route('excel.upload') }}" method="POST" enctype="multipart/form-data">
     @csrf
     <input type="file" name="file" accept=".xlsx,.xls" required class="file-input">
-            <button type="submit" class="upload-button">Upload</button>
-</form>
-      </div>
-      <br>
-      
+      <div class="row">
+        <div class="col-6">
+          <button type="submit" class="btn btn-outline-info text-info text-gradient font-weight-bold">Upload</button>
+        </div>
+        </div>
+        </form>
+        </div>
     </div>
-
 
 @stop
 @section('scripts')

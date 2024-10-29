@@ -154,13 +154,14 @@ class ImageUpload
         $uniqueCode  = $imageId.rand(10000,99999);
         $imageName   = $uniqueCode.'_IMG.'.$file->extension();
         $filePath    =  $s3FolderName . $imageName;
+        
+        // $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
+        // $cdnUrl = "https://djkhjrjky0a0s.cloudfront.net/vidhvaa-careermate".$filePath;
 
-        $path = Storage::disk('azure')->put($filePath, file_get_contents($file));
-
-        $cdnUrl = "https://vidhvaa.blob.core.windows.net/vidhvaa-careermate".$filePath;
-
+        $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
+        
         return $cdnUrl;
     }
     
-
 }

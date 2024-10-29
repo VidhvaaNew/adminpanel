@@ -39,7 +39,7 @@
               </div>
               <br>
               <div class="table-responsive">
-              <form role="form" id="paid_form" method = "POST" action = "{{url('digital/update/check-result')}}">
+             
               <table id="data_table" class="table table-striped align-items-center mb-0">
                   <thead>
                     <tr>
@@ -56,6 +56,7 @@
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">NOT ANSWER</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">EXCAT NOT ANSWER</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">RESULT</th>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder">ACTION</th>
                     </tr>
                   </thead>
                   <tbody id="tbl_body">
@@ -76,13 +77,22 @@
                             <td>{{ $res->not_answer}}</td>
                             <td>{{ $res->res_notans}}</td>
                             <td>{{ $res->not_ans_result}}</td>
+                            <!-- <td><button class="btn btn-primary font-weight-bold modify1"  data-user-code="{{ $res->user_code }}" data-correct-ans="{{ $res->new_answer }}"data-wrong-ans="{{ $res->new_wrong_ans }}"  data-not-ans="{{ $res->res_notans }}">modify</button></td> -->
+                            <td>
+                              <?php if($status== 2) { ?>
+                              <button class="btn btn-primary font-weight-bold modify" data-user-code="{{ $res->user_code }}"data-plan-code="{{ $planCode }}"data-exam-code="{{ $examCode }}" >Send</button>
+                              <?php } if($examType == 1 && $status== 1){ ?>
+                              <button class="btn btn-primary font-weight-bold modify1"  data-user-code="{{ $res->user_code }}" data-correct-ans="{{ $res->new_answer }}"data-wrong-ans="{{ $res->new_wrong_ans }}"  data-not-ans="{{ $res->res_notans }}">modify</button>
+                              <?php } ?>
+                            </td>
+                
                         </tr>
                         @php ($j++)
                     @endforeach
                    
                   </tbody>
                 </table>
-              </form>
+              
               </div>
             </div>
           </div>
@@ -93,24 +103,93 @@
 @stop
 @section('scripts')
 
-<!-- <script>
-$(document).ready(function() 
-{
-  $('#tbl_body').delegate('button', 'click', function(e) {
-        e.preventDefault();
-        var gid=this.id;
-        var plan = $('#plan_code').val();
-        var exam = $('#exam_code').val();
-        var nid=gid.split("view_");
-        if(nid.length>1)
-        {
-            var code = nid[1];
-            window.location.href = "<?php echo url('/'); ?>/aspirant/schedule/result/individual/" + plan + "/" + exam + "/" + code;
-        }
+<script>
+$(document).ready(function() {
+$(".modify1").click(function(){
+ var userCode = $(this).data('user-code');
+ var cAns = $(this).data('correct-ans');
+ var wAns = $(this).data('wrong-ans');
+ var nAns = $(this).data('not-ans');
+ var pCode = $(this).data('not-ans');
 
-       
-        
-    });
+
+        jQuery.ajax({
+            url:"{{url('aspirant/result/update')}}",
+              type: 'GET',
+              data:{'correct_ans':cAns,
+                    'wrong_ans':wAns,
+                    'not_ans':nAns,
+                    'user_code':userCode,
+                    'plan_code':pCode},
+             
+              success: function( response ){
+                  if (response.message) {
+                      iziToast.success({
+                          title: 'Success!',
+                          position: 'center',
+                          message: response.message // Display the success message
+                      });
+                  } else {
+                      iziToast.error({
+                          title: 'Error!',
+                          position: 'center',
+                          message: 'An unexpected error occurred.'
+                      });
+                  }
+              },
+              error: function (xhr, b, c) {
+                  console.log("xhr=" + xhr + " b=" + b + " c=" + c);
+              }
+          });
+
+  
+});
 }); 
-</script> -->
+
+
+$(document).ready(function() {
+$(".modify").click(function(){
+ var userCode = $(this).data('user-code');
+ var planCode = $(this).data('plan-code');
+ var examCode = $(this).data('exam-code');
+
+        jQuery.ajax({
+            url:"{{url('aspirant/send/notification')}}",
+              type: 'GET',
+              data:{
+                    'user_code':userCode,
+                    'plan_code':planCode,
+                    'exam_code':examCode,
+                   },
+             
+              success: function(response) {
+                  if (response.message) {
+                      iziToast.success({
+                          title: 'Success!',
+                          position: 'center',
+                          message: response.message // Display the success message
+                      });
+                  } else {
+                      iziToast.error({
+                          title: 'Error!',
+                          position: 'center',
+                          message: 'An unexpected error occurred.'
+                      });
+                  }
+              },
+              error: function(xhr, status, error) {
+                  // Handle errors here
+                  iziToast.error({
+                      title: 'Error!',
+                      position: 'center',
+                      message: 'Request failed: ' + error
+                  });
+              }
+          });
+
+  
+});
+}); 
+
+</script>
 @stop
