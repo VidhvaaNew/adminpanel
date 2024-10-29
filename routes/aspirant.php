@@ -514,15 +514,6 @@ Route::get('digital/razor/two', 'Aspirant\DmPaidWebController@callDataNew');
 Route::get('digital/qr/one', 'Aspirant\DmQrPaymentController@viewOne');
 Route::post('digital/qr/two', 'Aspirant\DmQrPaymentController@viewTwo');
 
-//Store Schedule Exam Result data to Schedule Exam Plan Result
-Route::get('exam/schedule/result', [App\Http\Controllers\Aspirant\ScheduleExamResultController::class,'index']);
-Route::post('exam/schedule/result/list', [App\Http\Controllers\Aspirant\ScheduleExamResultController::class,'viewResult']);
-
-//Daily Current Affair Details
-Route::get('exam/currentaffair', [App\Http\Controllers\Aspirant\CurrentAffairDetailsController::class,'index']);
-Route::post('exam/currentaffair/details', [App\Http\Controllers\Aspirant\CurrentAffairDetailsController::class,'getDetails']);
-Route::post('exam/currentaffair/statusChange', [App\Http\Controllers\Aspirant\CurrentAffairDetailsController::class,'changeStatus']);
-
 Route::get('upi/test', [App\Http\Controllers\Aspirant\UpiCollectController::class,'index'] );
 Route::get('upi/direct', [App\Http\Controllers\Aspirant\UpiCollectController::class,'directUpi'] );
 Route::get('upi/whatsapp-test', [App\Http\Controllers\Aspirant\UpiCollectController::class,'sendWhatsAppData'] );
@@ -568,3 +559,11 @@ Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::
 
 Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'viewTwo']);
 
+//Store Schedule Exam Result data to Schedule Exam Plan Result
+Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index');
+Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
+
+//Daily Current Affair Details
+Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
+Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsController@getDetails');
+Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
