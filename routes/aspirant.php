@@ -568,4 +568,3 @@ Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::
 
 Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'viewTwo']);
 
-
