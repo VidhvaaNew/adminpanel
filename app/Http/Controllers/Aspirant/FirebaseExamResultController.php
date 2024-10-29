@@ -62,6 +62,7 @@ class FirebaseExamResultController extends Controller
 
         $schedule_exam_code = $request->plan_code . '_' . $request->exam_code; # TO GET PLANCODE AND EXAMCODE
         $examDate           = $getExamDate->exam_date;
+        dd($examDate);
         $getQuestionCount   = @$getExamDate->question_count; #total question count for schedule
         $getQuestionCount   = @$getExamDate->total_question; #total question count for online
         $planCode           = $getExamDate->plan_code;
