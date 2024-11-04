@@ -98,6 +98,9 @@
 @stop
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
+<!---------------------------------- THIS CDN IS  FOR SELECT2  ------------------------------------->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 <?php
     if(session()->has('Result'))
     {
@@ -219,6 +222,10 @@ $(document).ready(function()
             });
           }
       });
+  $('#exam_code').select2({
+       placeholder: "Select Exam Code", // Placeholder text
+       allowClear: true // Allow clearing the selection
+   });
 }); 
 </script>
 @stop

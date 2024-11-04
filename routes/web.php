@@ -76,6 +76,10 @@ Route::get('aspirant/result/update', [App\Http\Controllers\Aspirant\ExamCheckRes
 //AJAX CALL FOR SEND NOTIFICATION TO UPDATE MARKS
 Route::get('aspirant/send/notification', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'getAllSummary']);
 
+// AJAX CALL THROUGH USER
+Route::post('aspirant/digital/user/get-result', [App\Http\Controllers\Aspirant\DmUserController::class,'getResult']);
+Route::post('aspirant/digital/user/get-log', [App\Http\Controllers\Aspirant\DmUserController::class,'getLog']);
+
 // Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
 
 
