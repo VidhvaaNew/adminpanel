@@ -15,6 +15,29 @@
 @stop
 
 @section('content')
+<style>
+    .table {
+        width: auto; /* Changed to auto to prevent full-width */
+        margin: 20px 10px; /* Adjusted margin */
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    .table th, .table td {
+        padding: 10px; /* Reduced padding */
+        font-size: 16px;
+    }
+    .table-header {
+        background-color: #cce5cc; /* Light green background */
+        color: #155724; /* Darker green text */
+    }
+    .btn {
+        transition: background-color 0.3s, color 0.3s;
+    }
+    .btn:hover {
+        opacity: 0.8;
+    }
+</style>
+
 <div class="row"> 
     <div class="col-12">
         <div class="card mb-4">
@@ -24,51 +47,55 @@
             </div>
             <div class="card-body">
                 <form id="affairForm" class="mb-4">
-                    <div class="mb-3">
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                         <label for="date" class="form-label">Select Date</label>
                         <input type="text" id="date" class="form-control" placeholder="YYYY-MM-DD" required>
                     </div>
-                    <div class="mb-3">
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                         <label for="pwd" class="form-label">Password</label>
                         <input type="password" id="pwd" class="form-control" placeholder="Enter your password" required>
                     </div>
+                    <hr>
                     <button type="button" id="getDetail" class="btn btn-primary">Get Details</button>
                 </form>
                 <div class="affairCount">
-                    <div class="row mb-2">
-                        <div class="col text-start" style="padding-left: 15px;">
-                            <p><strong>Number of Active Count in Tamil:</strong> <span id="active_count_tamil">0</span></p>
-                        </div>
-                        <div class="col text-start" style="padding-left: 15px;">
-                            <p><strong>Number of Active Count in English:</strong> <span id="active_count_english">0</span></p>
-                        </div>
-                       
-                    </div>
-                    
-                    <div class="row mb-2">
-                    <div class="col" style="padding-right: 15px;">
-                            <p><strong>Number of Inactive Count in English:</strong> <span id="inactive_count_english">0</span></p>
-                        </div>
-                        
-                        <div class="col" style="padding-right: 10px;">
-                            <p><strong>Number of Inactive Count in Tamil:</strong> <span id="inactive_count_tamil">0</span></p>
-                        </div>
-                    </div>
+    <table class="table table-bordered table-striped">
+        <thead class="table-header">
+            <tr>
+                <th scope="col">Description</th>
+                <th scope="col">Count</th>
+                <th scope="col">Description</th>
+                <th scope="col">Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>No of Current Affair Active Count in Tamil:</strong></td>
+                <td id="active_count_tamil">0</td>
+                <td><strong>No of Current Affair Active Count in English:</strong></td>
+                <td id="active_count_english">0</td>
+            </tr>
+            <tr>
+                <td><strong>No of Current Affair Inactive Count in Tamil:</strong></td>
+                <td id="inactive_count_tamil">0</td>
+                <td><strong>No of Current Affair Inactive Count in English:</strong></td>
+                <td id="inactive_count_english">0</td>
+            </tr>
+            
+        </tbody>
+    </table>
 
-                    <div class="row">
-                    <div class="col-6 d-flex justify-content-center">
-                        <button type="submit" class="btn btn-outline-info text-info text-gradient font-weight-bold me-2 changeStatus" data-id="active">Active</button>
-                        <button type="submit" class="btn btn-outline-info text-info text-gradient font-weight-bold changeStatus" data-id="inactive">In-Active</button>
-                    </div>
-                   </div>
-                  
+    <hr>
+    <div class="d-flex justify-content-start mt-3">
+        <button type="submit" class="btn btn-outline-success text-success font-weight-bold me-2 changeStatus" data-id="active">Activate</button>
+        <button type="submit" class="btn btn-outline-danger text-danger font-weight-bold changeStatus" data-id="inactive">Deactivate</button>
+    </div>
+</div>
 
-                </div>
             </div>
         </div>
     </div>
 </div>
-
 
 @stop
 

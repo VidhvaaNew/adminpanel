@@ -514,15 +514,6 @@ Route::get('digital/razor/two', 'Aspirant\DmPaidWebController@callDataNew');
 Route::get('digital/qr/one', 'Aspirant\DmQrPaymentController@viewOne');
 Route::post('digital/qr/two', 'Aspirant\DmQrPaymentController@viewTwo');
 
-//Store Schedule Exam Result data to Schedule Exam Plan Result
-Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index');
-Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
-
-//Daily Current Affair Details
-Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
-Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsController@getDetails');
-Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
-
 Route::get('upi/test', [App\Http\Controllers\Aspirant\UpiCollectController::class,'index'] );
 Route::get('upi/direct', [App\Http\Controllers\Aspirant\UpiCollectController::class,'directUpi'] );
 Route::get('upi/whatsapp-test', [App\Http\Controllers\Aspirant\UpiCollectController::class,'sendWhatsAppData'] );
@@ -559,21 +550,14 @@ Route::get('plan/not-reg-user/eight', [App\Http\Controllers\Aspirant\PlanRegiste
 Route::get('plan/not-reg-user/nine', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndNine']);
 Route::get('plan/not-reg-user/ten', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTen']);
 
-Route::get('diwali/dashboard', [App\Http\Controllers\Aspirant\DiwaliController::class,'dashboard']);
-Route::get('diwali/enquired-app-download', [App\Http\Controllers\Aspirant\DiwaliController::class,'index']);
-Route::get('diwali/enquired-app-not-download', [App\Http\Controllers\Aspirant\DiwaliController::class,'notDownload']);
-Route::get('diwali/enquired-app-paid', [App\Http\Controllers\Aspirant\DiwaliController::class,'appPaid']);
-
 //Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
 Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
 Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);
 Route::get('get-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getSummary']);
 Route::get('get-all-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getAllSummary']);
 Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::class,'changeMarks']);
+
 Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'viewTwo']);
-
-<<<<<<< HEAD
-
 
 //Store Schedule Exam Result data to Schedule Exam Plan Result
 Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index');
@@ -583,7 +567,3 @@ Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@
 Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
 Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsController@getDetails');
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
-
-=======
-
->>>>>>> a73bb834 (Merged in sathyavan (pull request #22))

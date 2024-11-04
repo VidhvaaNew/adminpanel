@@ -144,3 +144,5 @@ Route::get('noti-one', 'School\NotificationAutoController@index');
 
 
 
+
+

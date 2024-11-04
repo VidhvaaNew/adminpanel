@@ -15,13 +15,13 @@ class ExamResultController extends Controller
         if(empty($authToken)) {
             return response()->json(['Status' => false, 'Message' => 'Authentication Failure'], 401);
         }
-        $userDetail = DB::connection($this->db)->table('user_details')->select('user_code', 'user_name')->where('auth_token', $authToken)->first();
+        $userDetail = DB::connection($this->db)->select('user_code', 'user_name')->where('auth_token', $authToken)->first();
         if(empty($userDetail)){
             return response()->json(['Status' => false, 'Message' => 'Authentication Failure'], 401);
         }
 
         $validator = Validator::make($request->all(), [
-            'planCode'     => 'required',
+            'planCode'     => 'required'
             'examCode'     => 'required',
             'languageCode' => 'required',
             'correctAnswer'=> 'required',
@@ -52,7 +52,7 @@ class ExamResultController extends Controller
         $dateTime      = date('Y-m-d H:i:s');
 		$examResult    = DB::connection($this->db)->table('exam_results')->select('user_code')
         															->where('user_code', $userCode)->where('plan_code', $planCode)
-        															->where('exam_code', $examCode)->where('ln_code', $languageCode)->first();
+        															->where('on_code', $examCode)->where('ln_code', $languageCode)->first();
 		if(empty($examResult)) {
 
 			$transId = $userCode.'E'.date('Ymd').rand(100,999);
@@ -69,9 +69,9 @@ class ExamResultController extends Controller
         else
         {
         	//Existing User  - Update Process
-        	$updateStatus = DB::connection($this->db)->table('exam_results')
+        	$updateStatus = DB::connection($this->db)->table('exam_results')->
         								->where('user_code', $userCode)->where('plan_code', $planCode)
-        								->where('exam_code', $examCode)->where('ln_code', $languageCode)
+        								->where('on_code', $examCode)->where('ln_code', $languageCode)
         								->update([ 'correct_answer' => $correctAnswer, 'wrong_answer' => $wrongAnswer,
 						                    'not_answer' => $notAnswer, 'all_answer'=> ($allAnswer != "") ? json_encode($allAnswer) : "",
 						                    'time_taken' => $timeTaken, 'updated_at'=> $dateTime ]);

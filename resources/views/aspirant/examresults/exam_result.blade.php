@@ -8,17 +8,17 @@
     <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="javascript:;">Vidhvaa</a></li>
     <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Aspirant</li>
   </ol>
-  <h6 class="font-weight-bolder mb-0">Plan</h6>
+  <h6 class="font-weight-bolder mb-0">Schedule Exam Plan</h6>
 </nav>
 @stop
 @section('content')
-<div class="row">
+<div class="row"> 
         <div class="col-12">
           <div class="card mb-4">
             <div class="card-header pb-0">
               <div class="row">
                 <div class="col-6 d-flex align-items-center">
-                  <h6 class="mb-0">Disqualified</h6>
+                  <h6 class="mb-0">Exam Results</h6>
                 </div>
                 <div class="col-6 text-end">
                   <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exams/dashboard')}}">Back</a>
@@ -26,11 +26,7 @@
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-<<<<<<< HEAD
-              <form role="form" method = "GET" action = "{{url('aspirant/exams/disqualify-result')}}">
-=======
               <form role="form" method = "POST" action = "{{url('aspirant/exam/schedule/result/list')}}">
->>>>>>> a73bb834 (Merged in sathyavan (pull request #22))
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
@@ -73,7 +69,7 @@
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                         <label>Exam Date </label>
                         <div class="mb-3">
-                          <select class="form-control" id= "exam_date" name = "exam_code">
+                          <select class="form-control" id= "exam_date" name = "exam_date">
                              
                           </select>
                         </div>
@@ -94,6 +90,44 @@
 
 @stop
 @section('scripts')
+<?php
+    if(session()->has('Result'))
+    {
+        $result  = session('Result');
+        $status  = $result['Status'];
+        $message = $result['Message'];
+        if($status)
+        {
+            echo "<script>
+            $(document).ready(function() 
+            {
+                iziToast.success({
+                    title: 'OK',
+                    position: 'center',
+                    backgroundColor: '#cb0c9f',
+                    titleColor: '#ffffff',
+                    messageColor: '#ffffff',
+                    message: '".$message."',
+                });
+            });
+            </script>";
+        }
+        else 
+        {
+            echo "<script>
+            $(document).ready(function() 
+            {
+                iziToast.error({
+                    title: 'Error!',
+                    position: 'center',
+                    message: '".$message."',
+                });
+            });
+            </script>";
+        }
+        session()->forget('Result');
+    }
+?>
 <script>
 $(document).ready(function() 
 {
@@ -158,7 +192,7 @@ $(document).ready(function()
       if(planCode != '-')
       {
         jQuery.ajax({
-              url:"{{url('aspirant/schedule/result/getsh-code')}}",
+              url:"{{url('aspirant/schedule/result/getExamDates')}}",
               type: 'GET',
               data:{'plan_code':planCode},
              

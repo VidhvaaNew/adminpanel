@@ -474,3 +474,4 @@ Route::post('logdetails/adminwise/viewuser', 'SchoolNew\LogController@viewuser')
 
 Route::get('wha-test', 'SchoolNew\TestWhatsappController@sendAptitudeData');
 Route::get('wha-send', 'SchoolNew\TestWhatsappController@sendIndivMessage');
+

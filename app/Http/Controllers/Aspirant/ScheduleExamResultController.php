@@ -23,7 +23,7 @@ class ScheduleExamResultController extends Controller
         $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-    	return view('aspirant.examresults.exam_result',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
+    	return view('aspirant.examresults.exam_result',  ['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
     public function viewResult(Request $request)
