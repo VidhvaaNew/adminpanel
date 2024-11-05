@@ -43,7 +43,7 @@ class DashboardController extends Controller
     	$userPlans  = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
     									->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
 
-    	$curPlan = 'PLA202410D95';
+    	$curPlan = 'PLA202411D98';
 
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
     	$cOnetitle = "Subscription";

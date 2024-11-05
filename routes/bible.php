@@ -88,6 +88,8 @@ Route::get('digital/mongo/enquiry/register/one', [App\Http\Controllers\Bible\Mon
 Route::post('digital/mongo/enquiry/register/two', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'registerview']);
 Route::get('digital/mongo/enquiry/notregister/one', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'notregisterindex']);
 Route::post('digital/mongo/enquiry/notregister/two', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'notregisterview']);
+Route::get('digital/app/not/download/one', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'appindex']);
+Route::post('digital/app/not/download/two', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'appview']);
 
 Route::get('digital/razor/one', [App\Http\Controllers\Bible\DmPaidWebController::class,'index']);
 Route::get('digital/razor/two', [App\Http\Controllers\Bible\DmPaidWebController::class,'callDataNew']);
