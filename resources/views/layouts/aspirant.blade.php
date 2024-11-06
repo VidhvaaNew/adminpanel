@@ -245,6 +245,19 @@
         </li>
 
         @endif
+
+        @if($role->role == "ADMIN" || $role->role == "SUPPORT")
+
+        <li class="nav-item">
+          <a class="nav-link  {{  $v === '12' ? 'active' : '' }}" href="{{url('aspirant/wfh/dashboard')}}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '12' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="fa-solid fa-dollar-sign"  style="color: black !important"></i>
+            </div>
+            <span class="nav-link-text ms-1" >Support</span>
+          </a>
+        </li>
+
+        @endif
         
       </ul>
     </div>

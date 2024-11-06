@@ -55,15 +55,26 @@ class FirebaseExamResultController extends Controller
         set_time_limit(600); //10mins For execution time limit
         
         if($request->exam_type == 1){
+ 
             $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','question_count','plan_code')->first();
+            if ($getExamDate) {
+                   $getQuestionCount = $getExamDate->question_count;
+               } else {
+                   return response()->json(['error' => 'No exam found for the provided plan_code and exam_code in schedule exams.'], 404);
+            }
+
         }else{
-            $getExamDate = DB::connection("prod-asp-db")->table("plan_online_exams")->where('plan_code',$request->plan_code)->where('online_exam_code',$request->exam_code)->select('exam_date','total_question','plan_code')->first();
+
+             $getExamDate = DB::connection("prod-asp-db")->table("plan_online_exams")->where('plan_code',$request->plan_code)->where('online_exam_code',$request->exam_code)->select('exam_date','total_question','plan_code')->first();
+               if ($getExamDate) {
+                      $getQuestionCount = $getExamDate->total_question;
+                  } else {
+                      return response()->json(['error' => 'No exam found for the provided plan_code and exam_code in online exams.'], 404);
+                }
         }
 
         $schedule_exam_code = $request->plan_code . '_' . $request->exam_code; # TO GET PLANCODE AND EXAMCODE
         $examDate           = $getExamDate->exam_date;
-        $getQuestionCount   = @$getExamDate->question_count; #total question count for schedule
-        $getQuestionCount   = @$getExamDate->total_question; #total question count for online
         $planCode           = $getExamDate->plan_code;
         $examCode           = $request->exam_code;
 

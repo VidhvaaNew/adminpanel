@@ -32,6 +32,7 @@
                   <label style="font-size: 18px;"> Plan Code : {{@$planCode}} </label> <br>
                   <label style="font-size: 18px;"> Exam Date : {{@$examDate}} </label> <br>
                   <input type = "hidden" id = "plan_code" name = "plan_code" value = "{{base64_encode(@$planCode)}}" />
+                  <input type = "hidden" id = "exam_code" name = "exam_code" value = "{{(@$examCode)}}" />
                 </div>
                 <div class="col-6 text-end">
                   
@@ -56,11 +57,12 @@
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">NOT ANSWER</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">EXCAT NOT ANSWER</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">RESULT</th>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder">TIME TAKEN</th>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder">CORRECT TIME TAKEN</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">ACTION</th>
                     </tr>
                   </thead>
                   <tbody id="tbl_body">
-                    
                     @php ($j = 1)
                     @foreach($results as $res)
                         <tr>
@@ -77,12 +79,14 @@
                             <td>{{ $res->not_answer}}</td>
                             <td>{{ $res->res_notans}}</td>
                             <td>{{ $res->not_ans_result}}</td>
+                            <td>{{ $res->time_taken}}</td>
+                            <td>{{ $res->c_time_taken}}</td>
                             <!-- <td><button class="btn btn-primary font-weight-bold modify1"  data-user-code="{{ $res->user_code }}" data-correct-ans="{{ $res->new_answer }}"data-wrong-ans="{{ $res->new_wrong_ans }}"  data-not-ans="{{ $res->res_notans }}">modify</button></td> -->
                             <td>
                               <?php if($status== 2) { ?>
                               <button class="btn btn-primary font-weight-bold modify" data-user-code="{{ $res->user_code }}"data-plan-code="{{ $planCode }}"data-exam-code="{{ $examCode }}" >Send</button>
                               <?php } if($examType == 1 && $status== 1){ ?>
-                              <button class="btn btn-primary font-weight-bold modify1"  data-user-code="{{ $res->user_code }}" data-correct-ans="{{ $res->new_answer }}"data-wrong-ans="{{ $res->new_wrong_ans }}"  data-not-ans="{{ $res->res_notans }}">modify</button>
+                              <button class="btn btn-primary font-weight-bold modify1"  data-user-code="{{ $res->user_code }}" data-correct-ans="{{ $res->new_answer }}"data-wrong-ans="{{ $res->new_wrong_ans }}"  data-not-ans="{{ $res->res_notans }}" data-time-taken="{{ $res->c_time_taken }}" data-exam-code = "">modify</button>
                               <?php } ?>
                             </td>
                 
@@ -110,8 +114,11 @@ $(".modify1").click(function(){
  var cAns = $(this).data('correct-ans');
  var wAns = $(this).data('wrong-ans');
  var nAns = $(this).data('not-ans');
+ var tt = $(this).data('time-taken');
  var pCode = $(this).data('not-ans');
+ var eCode = $('#exam_code').val();
 
+alert(eCode);
 
         jQuery.ajax({
             url:"{{url('aspirant/result/update')}}",
@@ -120,6 +127,8 @@ $(".modify1").click(function(){
                     'wrong_ans':wAns,
                     'not_ans':nAns,
                     'user_code':userCode,
+                    'time_taken':tt,
+                    'exam_code':eCode,
                     'plan_code':pCode},
              
               success: function( response ){
