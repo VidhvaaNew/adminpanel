@@ -61,6 +61,7 @@ class WhatsappSendController extends Controller
         $data = array();
         foreach($mobileNos2 as $mobile)
         {
+            $mobile = trim($mobile);
             $isHeader = ($headerAvail == "YES") ? true : false;
             if($tempName == '30_days_challenge'){
                 list($response, $data) = $this->send30DaysChallenge($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
@@ -178,17 +179,9 @@ class WhatsappSendController extends Controller
         $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
         $curl = curl_init();
 
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => $apiUrl,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'POST',
-            CURLOPT_POSTFIELDS => json_encode($msgData),
-            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        curl_setopt_array($curl, array( CURLOPT_URL => $apiUrl, CURLOPT_RETURNTRANSFER => true, CURLOPT_ENCODING => '', CURLOPT_MAXREDIRS => 10, CURLOPT_TIMEOUT => 0, 
+                                    CURLOPT_FOLLOWLOCATION => true, CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1, CURLOPT_CUSTOMREQUEST => 'POST', CURLOPT_POSTFIELDS => json_encode($msgData),
+                                        CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
         ));
 
         $response  = curl_exec($curl);
@@ -209,7 +202,7 @@ class WhatsappSendController extends Controller
                                                         'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
                                                         'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName, 
                                                         'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
-            sleep(3);
+            
 
             //second Message Template
             $templateName1 = "30_days_challenge_new";
@@ -229,31 +222,25 @@ class WhatsappSendController extends Controller
             $response1  = curl_exec($curl1);
             $curlError1 = curl_errno($curl1);
             $httpcode1  = curl_getinfo($curl1, CURLINFO_HTTP_CODE);
+            $result1    = json_decode($response1);
+            $reply1     = $result1->messages;
+            $replyData1 = $reply1[0];
+            $msgId1     = $replyData1->id;
+
+            $irStatus1 = DB::connection($this->chtdb)->table('message_details')
+                                        ->insert(['from_user_code' => 'UCR17', 'from_user_name' => 'messengeradmiin', 'from_user_mobile' => "9940724636", 
+                                                    'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
+                                                    'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
+                                                    'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName1, 
+                                                    'msg_data' => $msgId1, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+
+            return array($msgId ."<--->" . $msgId1, $response);
+
             curl_close($curl1);
-          
-
-            if($httpcode1 == 200)
-            {
-                $result1    = json_decode($response1);
-                $reply1     = $result1->messages;
-                $replyData1 = $reply1[0];
-                $msgId1     = $replyData1->id;
-
-                $irStatus1 = DB::connection($this->chtdb)->table('message_details')
-                                            ->insert(['from_user_code' => 'UCR17', 'from_user_name' => 'messengeradmiin', 'from_user_mobile' => "9940724636", 
-                                                        'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
-                                                        'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
-                                                        'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName1, 
-                                                        'msg_data' => $msgId1, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
-
-                return array($msgId ."<--->" . $msgId1, $response);
-            }
-
-
-            
-
            
         }
+
+        return array("NODATA SENT<--->SECOND MESSAGE IS NOT SENT", $response);
 
       
     }
