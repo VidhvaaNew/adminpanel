@@ -161,6 +161,72 @@ class DmUserController extends Controller
     	                						]);
     	        }
 
-    	    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['plans'=> $plans,'logs'=> $log, 'result'=>$result]], 200);
+    	    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['plans'=> $plans,'logs'=> $log, 'result'=>$result, 'userCode' => $userCode]], 200);
+    }
+    	public function getResult(Request $request)
+    {
+    	$ob = GetCommon::getUserDetails($request);
+    	$db = "prod-asp-db";
+
+    	$userCode = trim($request->user_code);
+
+		$planCode = trim($request->plan_code);
+		// dd($planCode);
+		$checkOnlineExam = DB::connection($db)->table('online_exam_results')
+		->select(DB::raw("DATE_FORMAT(start_time, '%Y-%m-%d') as examDate"),'correct_answer as correctAnswer','wrong_answer as wrongAnswer','not_answer as notAnswer','time_taken as timeTaken')
+		->where('plan_code', $planCode)
+		->where('user_code', $userCode)
+		->orderBy('id', 'ASC')
+		->get();
+		// dd($checkOnlineExam);
+		$checkSchExam = DB::connection($db)->table('schedule_exam_results')
+		->select(DB::raw("DATE_FORMAT(start_time, '%Y-%m-%d') as examDate"),'correct_answer as correctAnswer','wrong_answer as wrongAnswer','not_answer as notAnswer','time_taken as timeTaken')
+		->where('plan_code', $planCode)
+		->where('user_code', $userCode)
+		->orderBy('id', 'ASC')
+		->get();
+		// dd($checkSchExam);
+		$checkDailyExam = DB::connection($db)->table('daily_task_results')
+		->select(DB::raw("DATE_FORMAT(start_time, '%Y-%m-%d') as examDate"),'correct_answer as correctAnswer','wrong_answer as wrongAnswer','not_answer as notAnswer','time_taken as timeTaken')
+		->where('plan_code', $planCode)
+		->where('user_code', $userCode)
+		->orderBy('id', 'ASC')
+		->get();
+		// dd(count($checkDailyExam),count($checkSchExam),count($checkOnlineExam));
+		if(count($checkOnlineExam) != 0){
+
+			$result = $checkOnlineExam;
+
+		}elseif(count($checkSchExam) != 0){
+// dd(123);
+			$result = $checkSchExam;
+
+		}elseif(count($checkDailyExam) != 0){
+
+			$result = $checkDailyExam;
+
+		}else{
+			$result = [];
+
+		}
+
+// dd($result);
+    	    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['result'=>$result, 'userCode' => $userCode]], 200);
+    }
+
+	public function getLog(Request $request)
+    {
+    	$ob = GetCommon::getUserDetails($request);
+    	$db = "prod-asp-db";
+
+    	$userCode = trim($request->user_code);
+    	$logDate = trim($request->date);
+
+    	$getLogs = DB::connection($db)->table('log_details')->where('user_code', $userCode)
+    	->whereDate('created_at', $logDate)
+    	->orderBy('id', 'ASC')
+    	->get();
+
+    	    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['logs'=>$getLogs, 'userCode' => $userCode]], 200);
     }
 }

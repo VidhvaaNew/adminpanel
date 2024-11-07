@@ -54,7 +54,31 @@ Route::get('aspirant/exams/checkfb-result', [App\Http\Controllers\Aspirant\ExamC
 // TO DISQUALIFY USERS
 Route::get('aspirant/exams/disqualify', [App\Http\Controllers\Aspirant\DisqualifiedController::class,'viewOne']);
 Route::get('aspirant/exams/disqualify-result', [App\Http\Controllers\Aspirant\DisqualifiedController::class,'viewTwo']);
+//TO AJAX CALL TO UPDATE USERS DATA
+Route::post('/toupdate-skipped', [App\Http\Controllers\Aspirant\DisqualifiedController::class,'updateSuser']);
+Route::post('/toupdate-missed', [App\Http\Controllers\Aspirant\DisqualifiedController::class,'updateMuser']);
+Route::post('/toupdate-nattend', [App\Http\Controllers\Aspirant\DisqualifiedController::class,'updateNAuser']);
+//Exams DashBoard
+Route::get('aspirant/exams/dashboard', 'Aspirant\ExamDashboardController@index');
 
+// firebase 
+Route::get('aspirant/exams/fb-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'selectPlan']);
+// ajax call to get sh_code
+Route::get('aspirant/schedule/result/getsh-code', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'getExamDate']);
+// TO COMPARE SCHEDULE WITH EXAM RESULT
+Route::get('aspirant/exams/result-compare', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'checkPlan']);
+Route::get('aspirant/exams/check-result', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'compareExamResult']);
+// TO COMPARE SCHEDULE WITH FB
+Route::get('aspirant/exams/fb_result-com', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'checkPlanFb']);
+Route::get('aspirant/exams/checkfb-result', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'compareExamResult1']);
+//AJAX CALL FOR UPDATE MARKS
+Route::get('aspirant/result/update', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'updateMark']);
+//AJAX CALL FOR SEND NOTIFICATION TO UPDATE MARKS
+Route::get('aspirant/send/notification', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'getAllSummary']);
+
+// AJAX CALL THROUGH USER
+Route::post('aspirant/digital/user/get-result', [App\Http\Controllers\Aspirant\DmUserController::class,'getResult']);
+Route::post('aspirant/digital/user/get-log', [App\Http\Controllers\Aspirant\DmUserController::class,'getLog']);
 
 // Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
 
@@ -63,8 +87,6 @@ Route::get('aspirant/exams/disqualify-result', [App\Http\Controllers\Aspirant\Di
 
 //Exams DashBoard
 Route::get('aspirant/exams/dashboard', 'Aspirant\ExamDashboardController@index');
-
-
 // firebase 
 Route::get('aspirant/exams/fb-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'selectPlan']);
 // ajax call to get sh_code

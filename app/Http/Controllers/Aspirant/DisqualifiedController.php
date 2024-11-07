@@ -20,15 +20,12 @@ class DisqualifiedController extends Controller
 
     public function viewOne(Request $request)
     {
-
-
         $ob = GetCommon::getUserDetails($request);
         $db = "prod-asp-db";
         $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
         return view('aspirant.examresults.disqualified.view_one',['role' => $ob, 'v' => '11', 'pageName' => 'Exam Results', 'category' => $examCategory, 'subCategory' =>$subCategory]);
-
 
     }
 
@@ -37,7 +34,6 @@ class DisqualifiedController extends Controller
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
         $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','plan_code')->first();
-
 
         $examDate           = $getExamDate->exam_date;
         $planCode           = $request->plan_code;
@@ -112,6 +108,59 @@ class DisqualifiedController extends Controller
             $cMis = (count($missed));
 
         return view('aspirant.examresults.disqualified.view_two',  ['role' => $ob, 'v' => '11', 'pageName' => $this->pageName, 'pageType' => $this->pageType, 'notAttend'=> $notAttend,'skipped' =>$skipped, 'missed'=>$missed, 'examDate'=>$examDate, 'planCode'=>$planCode,'cNot'=> $cNot,'cSkip' =>$cSkip,'cMis'=>$cMis]);
+
+    }
+
+    public function updateSuser(Request $request)
+    {
+        $db = "prod-asp-db";
+        $ob = GetCommon::getUserDetails($request);
+        $sData = $request->skipped_data;
+        $userCode= array_column($sData,'user_code');
+        
+        //TO EXPIRY THE USER PLAN DETAILS
+         DB::table('user_plan_details')->whereIn('user_code',$userCode)->where('plan_code','PLA202409D94')
+            ->update(['plan_status' => 2,'updated_at' => now()]);
+               
+         DB::table('user_details')->whereIn('user_code',$userCode)->update(['user_type' => 'GUEST','updated_at'  => now()]);
+
+       
+        return response()->json(['status' => true, 'message' => 'User deactivated successfully.']);
+
+    }
+
+    public function updateMuser(Request $request)
+    {
+        $db = "prod-asp-db";
+        $ob = GetCommon::getUserDetails($request);
+        $mData = $request->missed_data;
+        $userCode= array_column($mData,'user_code');
+        
+        //TO EXPIRY THE USER PLAN DETAILS
+         DB::table('user_plan_details')->whereIn('user_code',$userCode)->where('plan_code','PLA202409D94')
+            ->update(['plan_status' => 2,'updated_at' => now()]);
+               
+         DB::table('user_details')->whereIn('user_code',$userCode)->update(['user_type' => 'GUEST','updated_at'  => now()]);
+
+       
+        return response()->json(['status' => true, 'message' => 'User deactivated successfully.']);
+
+    }
+
+    public function updatNAuser(Request $request)
+    {
+        $db = "prod-asp-db";
+        $ob = GetCommon::getUserDetails($request);
+        $naData = $request->notattend_data;
+        $userCode= array_column($naData,'user_code');
+        
+        //TO EXPIRY THE USER PLAN DETAILS
+         DB::table('user_plan_details')->whereIn('user_code',$userCode)->where('plan_code','PLA202409D94')
+            ->update(['plan_status' => 2,'updated_at' => now()]);
+               
+         DB::table('user_details')->whereIn('user_code',$userCode)->update(['user_type' => 'GUEST','updated_at'  => now()]);
+
+        return response()->json(['status' => true, 'message' => 'User deactivated successfully.']);
 
     }
 }

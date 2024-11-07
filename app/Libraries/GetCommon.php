@@ -87,6 +87,13 @@ class GetCommon
                 $ob->db = "dev-sch-db";
             }
         }
+        else if($ob->mode == "DOT-NET-VID-SCH")
+        {
+            if($ob->cate == "PRODUCTION")
+            {
+                $ob->db = "school-result-db";
+            }
+        }
         else if($ob->mode == "QUETIONBANK")
         {
             $ob->db = "qbank-db";
