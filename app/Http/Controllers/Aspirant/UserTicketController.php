@@ -22,7 +22,7 @@ class UserTicketController extends Controller
     	$ob = GetCommon::getUserDetails($request);
 
 
-    	return view('aspirant\support\user_tickets\view_one',  ['role' => $ob, 'v' => '12', 'pageName' => 'Support Details']);
+    	return view('aspirant.support.user_tickets.view_one',  ['role' => $ob, 'v' => '12', 'pageName' => 'Support Details']);
     }
     
     public function viewTwo(Request $request)
@@ -46,6 +46,6 @@ class UserTicketController extends Controller
             ->get();
 
 // dd($results);
-        return view('aspirant\support\user_tickets\view_two',  ['role' => $ob, 'v' => '12', 'pageName' => 'Support Details','results'=>$results]);
+        return view('aspirant.support.user_tickets.view_two',  ['role' => $ob, 'v' => '12', 'pageName' => 'Support Details','results'=>$results]);
     }
 }
