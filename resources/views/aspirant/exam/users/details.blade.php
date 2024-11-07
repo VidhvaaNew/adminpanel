@@ -21,7 +21,7 @@
                   <h6 class="mb-0">Exam Users</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exams/dashboard')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/dashboard')}}">Back</a>
                 </div>
               </div>
             </div>
@@ -32,8 +32,8 @@
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                         <label>Plan Code</label>
                         <div class="mb-3">
-                        <select class="form-control" id= "plan_code" name = "plan_code">
-                              <option value = '-'>-----Select Plan-----</option>
+                        <select class="form-control" id="plan_code" name="plan_code">
+                              <option value = ''>-----Select Plan-----</option>
                               @foreach($plan as $value)
                                 <option value = '{{$value->plan_code}}'>{{$value->plan_name}}</option>
                               @endforeach
@@ -43,12 +43,12 @@
                 </div>
 
                 <div class="row">
-                    <div class="col-12 col-sm-12 col-md-4 col-lg-4">
-                        <label>Limit</label>
-                        <div class="mb-3">
-                          <input type = "text" class="form-control" id= "limit" name = "limit" />
-                        </div>
-                    </div>
+                   <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                       <label for="limit">Limit</label>
+                   <div class="mb-3">
+                     <input type="number" class="form-control" id="limit" name="limit" />
+                   </div>
+                </div>
                 </div>
 
                 <hr>
@@ -78,7 +78,7 @@ $(document).ready(function()
               limit  : "required"
           },                    
           messages: {
-              plan_code  : "Plan Code Field is is Empty",
+              plan_code  : "Please Select Plan Code",
               limit  : "Limit is Empty"
           },
           highlight: function(element) {

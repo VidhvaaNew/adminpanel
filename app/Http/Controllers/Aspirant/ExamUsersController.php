@@ -10,7 +10,7 @@ class ExamUsersController extends Controller
 {
 	  public function __construct() {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,DMARKETING');
+        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
     }
 
     public function index(Request $request)
@@ -53,7 +53,6 @@ class ExamUsersController extends Controller
 
         $buttonCount = ($buttonCount == 0) ? 1 : $buttonCount;
        
-
         $result = [];
         $firstId = '';
         $lastId = '';
@@ -117,6 +116,7 @@ class ExamUsersController extends Controller
                 $result[$i]['lastId'] = $lastId;
 
             }
+
             
         }
 
@@ -134,6 +134,7 @@ class ExamUsersController extends Controller
         $examType = "online";
         $startId = $request->startId;
         $endId = $request->endId;
+        $limit = $request->limit;
 
         $examCode     = "";
         $examName     = "";
@@ -179,13 +180,13 @@ class ExamUsersController extends Controller
                                 WHERE
                                     c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                        order by a.id limit 100";
+                        order by a.id limit $limit";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
         $totalCount   = floatval($paidCount);
 
-        return view('aspirant.plan.not_reg_user.view_two',  ['role' => $ob, 'v' => '', 'pageName' => 'Exam Registered Users List', 
+        return view('aspirant.plan.not_reg_user.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Registered Users List', 
                                                             'planCode' => $planCode, 'examName' => $examName, 'examCode' => $examCode,
                                                             'usersCount' => $totalCount, 'examType' => $examType,
                                                             'examDate' => $examDate, 'paidUsers' => $paidUserList]);
