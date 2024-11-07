@@ -20,7 +20,7 @@ class SupportDashboardController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-    	return view('aspirant\support\dashboard',  ['role' => $ob, 'v' => '12', 'pageName' => 'Support Details']);
+    	return view('aspirant.support.dashboard',  ['role' => $ob, 'v' => '12', 'pageName' => 'Support Details']);
     }
     
 }
