@@ -61,6 +61,12 @@
           </div>
         </div>
 
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('aspirant/exam/users')}}">Exam Users</a>
+          </div>
+        </div>
+
       </div>
       <br>
 
