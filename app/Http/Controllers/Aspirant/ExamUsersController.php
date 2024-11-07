@@ -16,7 +16,18 @@ class ExamUsersController extends Controller
     public function index(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
-        $plan = DB::connection($ob->db)->table('plan_details')->where('plan_status',2)->where('online_exam_status',1)->get();
+        $plan = DB::connection($ob->db)->table('plan_details')->where('plan_status', 2)->where('online_exam_status', 1)->get();
+
+        foreach ($plan as $key => $value) {
+            // Get the count of users associated with the current plan
+            $totalCount = DB::connection($ob->db)->table('user_payment_details')
+                ->where('plan_code', $value->plan_code)
+                ->count();
+        
+            // Since $value is an object, you need to use object notation to add new properties
+            $value->users_count = $totalCount;
+        }
+
        	return view('aspirant.exam.users.details',  ['role' => $ob, 'v' => '5', 'plan' => $plan, 'pageName' => 'Exam Users']);      
     }
 
