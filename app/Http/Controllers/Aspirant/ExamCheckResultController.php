@@ -75,6 +75,8 @@ class ExamCheckResultController extends Controller
                         'c.user_mobile',
                         'a.user_code',
                         'b.plan_code',
+                        'b.time_taken as c_time_taken',
+                        'a.time_taken',
                         'a.correct_answer',
                         'b.correct_answer as new_answer',
                         DB::raw('IF(a.correct_answer != b.correct_answer, "different", "same") as result'),
@@ -115,6 +117,8 @@ class ExamCheckResultController extends Controller
                                 'c.user_mobile',
                                 'a.user_code',
                                 'b.plan_code',
+                                'b.time_taken as c_time_taken',
+                                'a.time_taken',
                                 'a.correct_answer',
                                 'b.correct_answer as new_answer',
                                 DB::raw('IF(a.correct_answer != b.correct_answer, "different", "same") as result'),
@@ -150,6 +154,8 @@ class ExamCheckResultController extends Controller
             $query = "SELECT a.user_code, 
                          c.user_name,
                          c.user_mobile, 
+                         b.time_taken as c_time_taken,
+                         a.time_taken,
                          a.correct_answer, 
                          b.correct_answer as new_answer, 
                          a.wrong_answer,
@@ -171,6 +177,8 @@ class ExamCheckResultController extends Controller
                 $query = "SELECT a.user_code, 
                          c.user_name,
                          c.user_mobile, 
+                         b.time_taken as c_time_taken,
+                         a.time_taken,
                          a.correct_answer, 
                          b.correct_answer as new_answer, 
                          a.wrong_answer,
@@ -382,7 +390,7 @@ class ExamCheckResultController extends Controller
                      ]);
                     }*/
 
-        return view('aspirant.examresults.firebase_result_compare.view_two',  ['role' => $ob, 'v' => '11', 'pageName' => $this->pageName, 'pageType' => $this->pageType, 'results'=> $results, 'examDate'=>$examDate, 'planCode'=>$planCode]);
+        return view('aspirant.examresults.firebase_result_compare.view_two',  ['role' => $ob, 'v' => '11', 'pageName' => $this->pageName, 'pageType' => $this->pageType, 'results'=> $results, 'examDate'=>$examDate, 'planCode'=>$planCode,'exam_code'=> $examCode]);
 
     }
 
@@ -396,13 +404,15 @@ class ExamCheckResultController extends Controller
         $wrong_ans         = $request->wrong_ans;
         $not_ans           = $request->not_ans;
         $user_code         = $request->user_code;
-        $plan_code         = $request->plan_code;
+        $time_taken        = $request->time_taken;
+        // $plan_code         = $request->plan_code;
+        $examCode          = $request->exam_code;
 
 
-        $getExamDate = DB::connection("prod-asp-db")->table("schedule_exam_results")->where('user_code',$user_code)->update(['correct_answer' => $correct_ans,'wrong_answer' => $wrong_ans,'not_answer' => $not_ans ]);
+        $getExamDate = DB::connection("prod-asp-db")->table("schedule_exam_results")->where('user_code',$user_code)->where('sh_code',$examCode)->update(['correct_answer' => $correct_ans,'wrong_answer' => $wrong_ans,'not_answer' => $not_ans,'time_taken'=>$time_taken ]);
 
 
-       // $getExamDate = DB::connection("prod-asp-db")->table("online_exam_results")->where('user_code',$user_code)->update(['correct_answer' => $correct_ans,'wrong_answer' => $wrong_ans,'not_answer' => $not_ans ]);
+       // $getExamDate = DB::connection("prod-asp-db")->table("online_exam_results")->where('user_code',$user_code)->where('user_code',$examCode)->update(['correct_answer' => $correct_ans,'wrong_answer' => $wrong_ans,'not_answer' => $not_ans ]);
    
 
         return response()->json(["status" => true, "message" => 'Updated Successfully' ]);
