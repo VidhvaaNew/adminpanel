@@ -118,8 +118,6 @@ $(".modify1").click(function(){
  var pCode = $(this).data('not-ans');
  var eCode = $('#exam_code').val();
 
-alert(eCode);
-
         jQuery.ajax({
             url:"{{url('aspirant/result/update')}}",
               type: 'GET',
