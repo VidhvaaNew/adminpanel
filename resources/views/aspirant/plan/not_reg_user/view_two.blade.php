@@ -27,7 +27,7 @@
             
                 <div class="col-6 text-end">
                   <a class="btn btn-outline-success btn-sm mb-0" href ="{{$dwnUrl}}">Download Excel</a>
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/not-reg-user/one')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exam/users')}}">Back</a>
                 </div>
               </div>
 
@@ -121,7 +121,7 @@
 <script>
 $(document).ready(function() 
 {
-  let table = new DataTable('#data_table');
+  // let table = new DataTable('#data_table');
   //loadData();
   /*  setTimeout(
       function() 
