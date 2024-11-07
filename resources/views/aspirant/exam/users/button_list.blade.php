@@ -4,37 +4,16 @@
     <meta http-equiv="refresh" content="25"> 
     <style type="text/css">
       /* Common button styles */
-      .btn-custom {
-        height: 60px !important;
-        color: white !important;
-        font-size: 16px;
-        font-weight: bold;
-        text-transform: uppercase;
-        border: none;
-        border-radius: 10px;
-        transition: all 0.3s ease-in-out;
-        width: 100%;
-      }
+      .btn-custom {height: 60px !important;color: white !important;font-size: 16px;font-weight: bold;text-transform: uppercase;border: none;border-radius: 10px;transition: all 0.3s ease-in-out;width: 100%;}
 
       /* Hover effects */
-      .btn-custom:hover {
-        transform: scale(1.05);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      }
+      .btn-custom:hover {transform: scale(1.05);box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);}
 
       /* Randomized color classes */
-      .btn-color-1 { background-color: #943DB9; }
-      .btn-color-2 { background-color: #3D8AB9; }
-      .btn-color-3 { background-color: #DF3F1F; }
-      .btn-color-4 { background-color: #A99E19; }
-      .btn-color-5 { background-color: #5CC52B; }
+      .btn-color-1 { background-color: #943DB9; }.btn-color-2 { background-color: #3D8AB9; }.btn-color-3 { background-color: #DF3F1F; }.btn-color-4 { background-color: #A99E19; }.btn-color-5 { background-color: #5CC52B; }
 
       /* Optional layout spacing */
-      .card {
-        padding: 20px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        border-radius: 15px;
-      }
+      .card {padding: 20px;box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);border-radius: 15px;}
     </style>
 @stop
 
@@ -50,6 +29,15 @@
 
 @section('content')
 <div class="container-fluid py-4">
+      <div class="row">
+         <div class="col-6 d-flex align-items-center">
+             <h6 class="mb-0"></h6>
+         </div>
+             <div class="col-6 text-end">
+                <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/dashboard')}}">Back</a>
+              </div>
+      </div>
+    </div>
     <?php $j = 1; ?>
     @foreach($result as $key => $value)
         @if($j == 1)
@@ -70,7 +58,7 @@
                 </form>
             </div>
         </div>
-        
+
         <?php $j++; ?>
         @if($j == 5)
             </div>

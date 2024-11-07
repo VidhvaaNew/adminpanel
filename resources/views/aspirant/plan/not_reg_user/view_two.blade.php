@@ -23,11 +23,10 @@
                 @php($plnCode = base64_encode($planCode))
                 @php($exmCode = base64_encode($examCode))
                 @php($exmType = base64_encode($examType))
-                <?php $dwnUrl  = url('/')."/aspirant/plan/reg-user/download/".$plnCode."/".$exmCode."/".$examType; ?>
+                <?php $dwnUrl  = url('/')."/aspirant/plan/reg-user/download/".$plnCode."/".$exmCode."/".$examType;?>
             
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-success btn-sm mb-0" href ="{{$dwnUrl}}">Download Excel</a>
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exam/users')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" onclick="history.back()" >Back</a>
                 </div>
               </div>
 
