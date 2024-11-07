@@ -105,7 +105,8 @@ class ScheduleExamResultController extends Controller
         ->where('a.sh_code', $examCode)
         ->where('a.exam_date', $examDate)
         ->where('a.all_answer', '!=', '-')
-        ->orderBy('a.correct_answer', 'DESC')
+        ->orderBy('a.correct_answer', 'DESC')    
+        
         ->orderBy('a.time_taken', 'ASC')
         ->get();
        
