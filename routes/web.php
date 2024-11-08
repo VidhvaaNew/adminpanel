@@ -98,6 +98,9 @@ Route::get('aspirant/exams/check-result', [App\Http\Controllers\Aspirant\ExamChe
 // TO COMPARE SCHEDULE WITH FB
 Route::get('aspirant/exams/fb_result-com', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'checkPlanFb']);
 Route::get('aspirant/exams/checkfb-result', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'compareExamResult1']);
+//WATSAPP NOTIFICATION 
+Route::get('aspirant/digital/watsapp-msg', [App\Http\Controllers\Aspirant\NodeWatsappController::class,'nodeWatsAppData'] );
+Route::post('aspirant/digital/watsapp-msg/send', [App\Http\Controllers\Aspirant\NodeWatsappController::class,'nodeWatsAppSend'] );
 
 
 

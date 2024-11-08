@@ -190,14 +190,10 @@
     <div class="row">
       <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high4" href ="{{url('digital/check-result')}}">Check Result</a>
+            <a class="btn btn-high4" href ="{{url('aspirant/digital/watsapp-msg')}}">Node Whatsapp Send</a>
           </div>
         </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/firebase')}}">FireBase Result</a>
-          </div>
-        </div>
+        
     </div>
 
 
