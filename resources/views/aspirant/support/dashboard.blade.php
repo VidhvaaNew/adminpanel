@@ -34,15 +34,15 @@
           </div>
         </div>
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-high" href ="{{url('aspirant/plan/subscribe/view/one')}}">Plan Subscribed Users</a>
           </div>
-        </div>
+        </div> -->
 
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">MongoDB Enquired Users</a>
+            <a class="btn btn-high3" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Website Enquiry</a>
           </div>
         </div>
       </div>
