@@ -14,85 +14,22 @@
 @section('content')
 
  <div class="container-fluid py-4">
-    
-      <div class="row mt-4">
-       
-       
+    <div class="row">
+      <div class="col-sm-12 col-xs-12 col-md-3 col-lg-3">
+          <div class="card"><a class="btn btn-danger" href ="{{url('bible/digital/mongo/enquiry/one')}}">Enquired Users</a></div>
       </div>
-      <div class="row">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/digital/mongo/enquiry/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Enquired Users</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  {{$totEnqCount}} </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-money-coins text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-          
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/digital/mongo/enquiry/register/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Enquired Users (Subscribed)</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  &nbsp; </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-world text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/digital/mongo/enquiry/notregister/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Enquired Users (Not-Subscribed)</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  &nbsp; </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-paper-diploma text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/plan/subscribe/view/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Subscribed Users</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  &nbsp; </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-paper-diploma text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-         
-        </div>
-        
+      <div class="col-sm-12 col-xs-12 col-md-3 col-lg-3">
+          <div class="card"><a class="btn btn-danger" href ="{{url('bible/digital/mongo/enquiry/register/one')}}">Enquired Subscribed Users</a></div>
       </div>
-      <br>
+      <div class="col-sm-12 col-xs-12 col-md-3 col-lg-3">
+          <div class="card"><a class="btn btn-danger" href ="{{url('bible/digital/mongo/enquiry/notregister/one')}}">Enquired Not Subscribed Users</a></div>
+      </div>
+      <div class="col-sm-12 col-xs-12 col-md-3 col-lg-3">
+          <div class="card"><a class="btn btn-danger" href ="{{url('bible/plan/subscribe/view/one')}}">Plan Subscribed Users</a></div>
+      </div>
+    </div>
+
+    <br>
        <div class="row">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
@@ -141,7 +78,7 @@
       </div>
        <br>
       <div class="row">
-         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-danger" style="background-color:blue;" href ="{{url('bible/digital/payment/failure')}}">Payment Failure</a>
           </div>
@@ -175,6 +112,15 @@
         
         
         
+      </div>
+      <br>
+       <br>
+      <div class="row">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" style="background-color:blue;" href ="{{url('bible/digital/app/not/download/one')}}">Subscribed-But-App-Not-download_user</a>
+          </div>
+        </div>
       </div>
 
      
