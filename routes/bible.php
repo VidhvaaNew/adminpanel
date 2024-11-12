@@ -103,6 +103,9 @@ Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Bible\WhatsappSen
 Route::get('digital/autoopen/view/one', [App\Http\Controllers\Bible\DmAutoOpenResultController::class,'index'] );
 Route::get('digital/autoopen/view/two', [App\Http\Controllers\Bible\DmAutoOpenResultController::class,'viewTwo'] );
 
+Route::get('digital/app-not-download/one', [App\Http\Controllers\Bible\DmAppNotDownloadController::class,'viewOne'] );
+Route::get('digital/app-not-download/two', [App\Http\Controllers\Bible\DmAppNotDownloadController::class,'viewTwo'] );
+
 
 //PLAN 
 Route::get('plan/dashboard', [App\Http\Controllers\Bible\PlanDashboardController::class, 'index']);
