@@ -19,7 +19,7 @@ class NodeWatsappController extends Controller
         $this->middleware('validRole:ADMIN,DMARKETING');
     }
 
-	public function nodeWatsAppData(Request $request)
+	public function nodeWatsData(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
         $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
@@ -79,7 +79,7 @@ class NodeWatsappController extends Controller
            
     }*/
 
-      public function nodeWatsAppSend(Request $request)
+      public function nodePushNotificationSend(Request $request)
     {
        $passWord = $request->input('pass_word');
 
