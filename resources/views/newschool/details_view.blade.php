@@ -38,7 +38,7 @@
       <div class="row mt-4">
       <form action="{{ route('excel.upload') }}" method="POST" enctype="multipart/form-data">
     @csrf
-    <input type="file" name="file" accept=".xlsx,.xls" required class="file-input">
+    <input type="file" name="file" accept=".xlsx,.xls,.csv" required class="file-input">
       <div class="row">
         <div class="col-6">
           <button type="submit" class="btn btn-outline-info text-info text-gradient font-weight-bold">Upload</button>

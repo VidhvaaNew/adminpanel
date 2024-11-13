@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 
 class LoginController extends Controller
 {
@@ -27,6 +29,31 @@ class LoginController extends Controller
         }
 
         return redirect()->back()->with('data', [ 'output' => "Invalid User..."]);
+
+
+        /*$userName = trim($request->user_name);
+        $userPwd  = trim($request->user_pwd);
+
+          // Check if the user is already logged in to avoid multiple sessions
+          if (Session::has('user_logged_in') && Session::get('user_logged_in') === $userName) {
+              return redirect()->route('home'); // Redirect to home or dashboard if already logged in
+          }
+
+          // Query to find user details from the database
+          $staffDetail = DB::connection($this->db)->table('staff')
+              ->where('user_name', $userName)
+              ->where('user_status', '1')  // Active users only
+              ->first();
+
+          if (!empty($staffDetail)) {
+              // Successful login
+              Session::put('user_logged_in', $userName);  // Set session for the logged-in user
+              return view('login.app_mode', ['userName' => $userName]);
+             // dd($staffDetail); 
+          }
+
+          // Handle invalid login attempt
+          return redirect()->back()->with('data', ['output' => 'Invalid User or Password...']);*/
 
     }
 

@@ -80,10 +80,11 @@ Route::get('aspirant/send/notification', [App\Http\Controllers\Aspirant\ExamChec
 Route::post('aspirant/digital/user/get-result', [App\Http\Controllers\Aspirant\DmUserController::class,'getResult']);
 Route::post('aspirant/digital/user/get-log', [App\Http\Controllers\Aspirant\DmUserController::class,'getLog']);
 
-// Route::get('digital/user/check-result', [App\Http\Controllers\Aspirant\CheckresultController::class,'getUserResult']);
-
-
-
+//SUPPORT DASHBOARD
+Route::get('aspirant/support/dashboard', 'Aspirant\SupportDashboardController@index');
+// SUPPORT TICKET
+Route::get('aspirant/support/user-ticket', 'Aspirant\UserTicketController@viewOne');
+Route::get('aspirant/support/get-ticket', 'Aspirant\UserTicketController@viewTwo');
 
 //Exams DashBoard
 Route::get('aspirant/exams/dashboard', 'Aspirant\ExamDashboardController@index');
@@ -97,6 +98,9 @@ Route::get('aspirant/exams/check-result', [App\Http\Controllers\Aspirant\ExamChe
 // TO COMPARE SCHEDULE WITH FB
 Route::get('aspirant/exams/fb_result-com', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'checkPlanFb']);
 Route::get('aspirant/exams/checkfb-result', [App\Http\Controllers\Aspirant\ExamCheckResultController::class,'compareExamResult1']);
+//WATSAPP NOTIFICATION 
+Route::get('aspirant/digital/watsapp-msg', [App\Http\Controllers\Aspirant\NodeWatsappController::class,'nodeWatsAppData'] );
+Route::post('aspirant/digital/watsapp-msg/send', [App\Http\Controllers\Aspirant\NodeWatsappController::class,'nodeWatsAppSend'] );
 
 
 

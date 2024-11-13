@@ -537,6 +537,7 @@ Route::post('digital/email/send/two', [App\Http\Controllers\Aspirant\DmEmailSend
 //Route::get('send-yadhava-users', 'Aspirant\DmWhatsappGopiController@sendGopiData');
 
 Route::get('send-independence-regno', [App\Http\Controllers\Aspirant\DmWhatsappIndController::class,'sendGopiData'] );
+
 Route::get('plan/not-reg-user/one', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndOne']);
 Route::get('plan/not-reg-user/two', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTwo']);
 Route::get('plan/not-reg-user/three', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndThree']);
@@ -562,6 +563,9 @@ Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultC
 //Store Schedule Exam Result data to Schedule Exam Plan Result
 Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index');
 Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
+Route::get('exam/users', [App\Http\Controllers\Aspirant\ExamUsersController::class,'index']);
+Route::get('exam/users/buttons-list', [App\Http\Controllers\Aspirant\ExamUsersController::class,'usersLimitCount']);
+Route::get('plan/users_list/{id}', [App\Http\Controllers\Aspirant\ExamUsersController::class,'planUserLists']);
 
 //Daily Current Affair Details
 Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
