@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Aspirant;
+namespace App\Http\Controllers\Bible;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
@@ -12,10 +12,11 @@ class NodeWatsappController extends Controller
 {
 	public $version = '9';
     public $pageName = "Whatsapp Send";
-    private $mdb = "careermatedb";
+    private $db = "prayer-db";
+    private $mdb = "jesusdb";
     public function __construct()
     {
-        $this->middleware('validAspirant');
+        $this->middleware('validBible');
         $this->middleware('validRole:ADMIN,DMARKETING');
     }
 
@@ -23,7 +24,7 @@ class NodeWatsappController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
         $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
-        return view('aspirant.watsapp.send_one',  
+        return view('bible.dmarketing.whatsapp_new.send_one',  
             ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName,'templateDetail' => $templateDetail]);
     }
 
@@ -81,79 +82,80 @@ class NodeWatsappController extends Controller
 
       public function nodeWatsAppSend(Request $request)
     {
-            $passWord = $request->input('pass_word');
+       $passWord = $request->input('pass_word');
 
-            if ($passWord != "2421") {
-                return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
-            }
+       if ($passWord != "2421") {
+           return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+       }
 
-            $templateName   = trim($request->template_name);
-            $type           = trim($request->header_parameter_type);
-            $url            = trim($request->header_parameter_value);
-            $mobileNum      = explode("\n", $request->input('mobile_nos'));
+       $templateName = trim($request->template_name);
+       $type = trim($request->header_parameter_type);
+       $url_video = trim($request->header_parameter_value);
+       $mobileNum = explode("\n", $request->input('mobile_nos'));
 
-            $url = 'http://192.168.0.27:5000/api/Whatsapp-career';
-            // $url = 'https://online.vidhvaa.in/api/Whatsapp-career';
-            $data = [
-                'templateName'  => $templateName,
-                'type'          => $type,
-                'url'           => $url,
-                'mobileNum'     => $mobileNum,
-            ];
+       // The URL you're sending the POST request to
+       $url = 'https://online.vidhvaa.in/api/Whatsapp-jesus';
 
-            // Initialize cURL session
-            $ch = curl_init($url);
+       // Prepare the data to be sent in the request
+       $data = [
+           'templateName' => $templateName,
+           'type' => $type,
+           'url' => $url_video,
+           'mobileNo' => $mobileNum,
+       ];
 
-            // Prepare the JSON data
-            $jsonData = json_encode($data);
+       // Convert the data array to JSON
+       $dataJson = json_encode($data);
 
-            // Set cURL options
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
-             // dd($ch);
-            curl_setopt($ch, CURLOPT_POST, true); // Set method to POST
-            curl_setopt($ch, CURLOPT_POSTFIELDS, $jsonData); // Attach the JSON data
-            curl_setopt($ch, CURLOPT_HTTPHEADER, [
-                'Content-Type: application/json', // Set content type
-                'Content-Length: ' . strlen($jsonData), // Set content length
-            ]);
+       // Initialize cURL session
+       $ch = curl_init($url);
 
-            // Increase timeout to 30 seconds (or more as necessary)
-            curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-            // Execute cURL request
-            $response = curl_exec($ch);
-           
-            // Check for cURL errors
-            /*if (curl_errno($ch)) {
-                \Log::error('Error in nodeWatsAppSend: ' . curl_error($ch));
-                return redirect()->back()->with('Result', [
-                    'status' => false,
-                    'message' => 'An error occurred while processing your request.'
-                ]);
-            }*/
+       // Set cURL options
+       curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+       curl_setopt($ch, CURLOPT_POST, true);
+       curl_setopt($ch, CURLOPT_POSTFIELDS, $dataJson);
+       curl_setopt($ch, CURLOPT_HTTPHEADER, [
+           'Content-Type: application/json', // Set Content-Type to application/json
+           'Content-Length: ' . strlen($dataJson), // Set Content-Length to the size of the JSON data
+       ]);
 
-            // Check for HTTP response code
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            \Log::info('HTTP Response Code: ' . $httpCode);
+       // Execute the cURL request and get the response
+       $response = curl_exec($ch);
 
-            // Decode JSON response
-            $responseData = json_decode($response, true);
+       // Check for cURL errors
+       if ($response === false) {
+           $errorMsg = curl_error($ch);
+           \Log::error('cURL Error: ' . $errorMsg);
+           return redirect()->back()->with('Result', [
+               'status' => false,
+               'message' => 'An error occurred while processing your request.'
+           ]);
+       }
 
-            // Close cURL session
-            curl_close($ch);
-dd($responseData);
-            // Check the response status
-            if (isset($responseData['status']) && $responseData['status'] === true) {
-                return redirect('/aspirant/digital/watsapp-msg')->with('Result', [
-                    'status' => $responseData['status'],
-                    'successMessage' => $responseData['successMessage'],
-                    'failureMessage' => $responseData['failureMessage']
-                ]);
-            } else {
-                return redirect()->back()->with('Result', [
-                    'status' => false,
-                    'message' => 'Request failed with status ' . ($responseData['status'] ?? 'unknown')
-                ]);
-            }
+       // Get the HTTP response code
+       $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+       \Log::info('HTTP Response Code: ' . $httpCode);
+
+       // Decode the JSON response
+       $responseData = json_decode($response, true);
+       dd($responseData);
+       // Close the cURL session
+       curl_close($ch);
+
+       // Check the response status
+       if (isset($responseData['status']) && $responseData['status'] === true) {
+           return redirect('/bible/digital/watsapp-msg')->with('Result', [
+               'status' => $responseData['status'],
+               'successMessage' => $responseData['successMessage'],
+               'failureMessage' => $responseData['failureMessage']
+           ]);
+       } else {
+           return redirect()->back()->with('Result', [
+               'status' => false,
+               'message' => 'Request failed with status ' . ($responseData['status'] ?? 'unknown')
+           ]);
+       }
+
 }
 
     public function notification50DaysQualifiedUser(Request $request)

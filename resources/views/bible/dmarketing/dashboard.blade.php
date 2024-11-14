@@ -172,7 +172,11 @@
            <a class="btn btn-danger" href ="{{url('bible/digital/autoopen/view/one')}}">Plan Auto Open Result</a>
           </div>
         </div>
-        
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+           <a class="btn btn-danger" href ="{{url('bible/digital/watsapp-msg')}}">Node WhatsApp Send</a>
+          </div>
+        </div>
         
         
       </div>
