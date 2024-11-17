@@ -147,7 +147,7 @@ class DisqualifiedController extends Controller
 
     }
 
-    public function updatNAuser(Request $request)
+    public function updateNAuser(Request $request)
     {
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
