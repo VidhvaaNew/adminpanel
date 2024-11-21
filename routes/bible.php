@@ -12,6 +12,7 @@ Route::get('get-exam-dates', [App\Http\Controllers\Bible\BoardController::class,
 
 Route::get('dashboard', [App\Http\Controllers\Bible\DashboardController::class, 'index']);
 Route::get('get-today-subscribe', [App\Http\Controllers\Bible\DashboardController::class, 'getTodaySubscription'] );
+Route::get('get-last-whatsapp', [App\Http\Controllers\Bible\DashboardController::class, 'getLastMsgDetail'] );
 Route::get('material/dashboard', [App\Http\Controllers\Bible\MaterialController::class, 'index']);
 
 //dailyquote
@@ -192,6 +193,8 @@ Route::post('schedule/question/update', [App\Http\Controllers\Bible\ScheduleExam
 Route::get('notification/send/one', [App\Http\Controllers\Bible\PushNotificationController::class, 'index']);
 Route::post('notification/send/two', [App\Http\Controllers\Bible\PushNotificationController::class, 'viewTwo'] );
 Route::post('notification/send/three', [App\Http\Controllers\Bible\PushNotificationController::class, 'sendNotification'] );
+Route::get('whatsapp-send-new', [App\Http\Controllers\Bible\NotifyRegisterController::class, 'dataSend'] );
+
 
 
 //NOTIFICATION
@@ -214,13 +217,12 @@ Route::post('whatsapp/send/individual/two', [App\Http\Controllers\Bible\DmWhatsa
 Route::get('digital/user/view', [App\Http\Controllers\Bible\DmUserController::class,'index']);
 Route::post('digital/user/get-detail', [App\Http\Controllers\Bible\DmUserController::class,'getDetail']);
 Route::post('digital/user/get-plan-detail',  [App\Http\Controllers\Bible\DmUserController::class,'getPlanDetail']);
+Route::post('digital/user/get-plan-result',  [App\Http\Controllers\Bible\DmUserController::class,'getPlanResults']);
 
 Route::get('whatsapp/may-26-exam', [App\Http\Controllers\Bible\DmNewWhatsappController::class,'sendMessage']);
-
 Route::get('digital/payment/failure', [App\Http\Controllers\Bible\PaymentFailureController::class,'index']);
-
-
-
 Route::get('digital/paid/check', [App\Http\Controllers\Bible\DmEnquiryController::class,'viewPending'] );
-
 Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'index'] );
+
+//30 days exam
+Route::get('challenge/exam/view-two', [App\Http\Controllers\Bible\ChallengeController::class,'viewTwo']);

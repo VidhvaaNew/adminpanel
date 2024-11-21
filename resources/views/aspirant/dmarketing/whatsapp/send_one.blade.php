@@ -73,7 +73,7 @@
             <label>Header Parameter Value</label>
             <div class="mb-3">
 
-              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/diwali_challenge_video.mp4" />
+              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/dashboard_slider/careermate/cons_day.jpg" />
 
             </div>
         </div>

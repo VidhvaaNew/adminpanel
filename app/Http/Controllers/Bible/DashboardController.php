@@ -14,6 +14,7 @@ class DashboardController extends Controller
 {
     private $db = "prayer-db";
     private $mdb = "mongodb";
+    private $chtdb = "chat-db";
     public function __construct() {
         $this->middleware('validBible');
     }
@@ -167,6 +168,19 @@ class DashboardController extends Controller
                                                     'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,
                                                     'n1' => $n1count
                                                      ], 200);
+    }
+
+    public function getLastMsgDetail(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
+                                                                    ->where('to_user_mobile', '9940724636')
+                                                                    ->where('app_type', '2')
+                                                                    ->orderBy('id', 'DESC')->limit(10)
+                                                                    ->get();
+
+
+        return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $msgDetail], 200);
     }
 
 }

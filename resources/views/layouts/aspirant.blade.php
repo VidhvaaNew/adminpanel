@@ -207,20 +207,6 @@
 
         @endif
 
-        @if($role->role == "ADMIN" || $role->role == "DMARKETING")
-
-
-        <li class="nav-item">
-          <a class="nav-link  {{  $v === '15' ? 'active' : '' }}" href="{{url('aspirant/diwali/dashboard')}}">
-            <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '15' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">
-              <i class="fa-solid fa-dollar-sign"  style="color: black !important"></i>
-            </div>
-            <span class="nav-link-text ms-1" > Diwali Plan </span>
-          </a>
-        </li>
-
-        @endif
-
         @if($role->role == "ADMIN" || $role->role == "DMARKETING" || $role->role == "SUPPORT")
 
 

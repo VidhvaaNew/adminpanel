@@ -66,6 +66,9 @@ class WhatsappSendController extends Controller
             if($tempName == '30_days_challenge'){
                 list($response, $data) = $this->send30DaysChallenge($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
+            if($tempName == '30_days_challenge_latest'){
+                list($response, $data) = $this->send30DaysLatest($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
             else {
                  $response = $this->sendHeaderMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
@@ -238,6 +241,56 @@ class WhatsappSendController extends Controller
 
             curl_close($curl1);
            
+        }
+
+        return array("NODATA SENT<--->SECOND MESSAGE IS NOT SENT", $response);
+
+      
+    }
+
+    public function send30DaysLatest($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
+        $whMobileNo = "919940724636";
+
+        $params1   = [];
+        array_push($params1, ["type" => "text", "text" => $orgMobile]);
+        $headerParams = [];
+        array_push($headerParams, ["type" => "video", "video" => [ "link" => $imageUrl]  ]);
+        $components = [];
+        array_push($components, ["type" => "header", "parameters" => $headerParams]);
+        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params1]);
+        $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array( CURLOPT_URL => $apiUrl, CURLOPT_RETURNTRANSFER => true, CURLOPT_ENCODING => '', CURLOPT_MAXREDIRS => 10, CURLOPT_TIMEOUT => 0, 
+                                    CURLOPT_FOLLOWLOCATION => true, CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1, CURLOPT_CUSTOMREQUEST => 'POST', CURLOPT_POSTFIELDS => json_encode($msgData),
+                                        CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+        curl_close($curl);
+        $dateTime = date('Y-m-d H:i:s');
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            
+            $irStatus = DB::connection($this->chtdb)->table('message_details')
+                                            ->insert(['from_user_code' => 'UCR17', 'from_user_name' => 'messengeradmiin', 'from_user_mobile' => "9940724636", 
+                                                        'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
+                                                        'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
+                                                        'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName, 
+                                                        'msg_data' => $msgId, 'app_type'=> '2', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+            
+            return array($msgId, $response);
         }
 
         return array("NODATA SENT<--->SECOND MESSAGE IS NOT SENT", $response);
