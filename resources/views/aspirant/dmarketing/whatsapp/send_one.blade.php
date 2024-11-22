@@ -34,7 +34,7 @@
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
                 @foreach($templateDetail as $cat)
-                    @if($cat['template_name'] == "diwali_plan_story")
+                    @if($cat['template_name'] == "constitution_day_quiz")
                         <option value = "{{$cat['template_name']}}" selected>{{$cat['template_name']}}</option>
                     @else
                         <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>
@@ -63,8 +63,8 @@
             <label>Header Parameter Type</label>
             <div class="mb-3">
             <select class="form-control" id= "header_parameter_type" name = "header_parameter_type">
-                <option value = 'IMAGE'>IMAGE</option>
-                <option value = 'VIDEO' selected>VIDEO</option>
+                <option value = 'IMAGE' selected>IMAGE</option>
+                <option value = 'VIDEO' >VIDEO</option>
                 <option value = 'TEXT'>TEXT</option>
             </select>
           </div>
@@ -72,7 +72,9 @@
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Header Parameter Value</label>
             <div class="mb-3">
-              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/diwali_video.mp4" />
+
+              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/dashboard_slider/careermate/cons_day.jpg" />
+
             </div>
         </div>
     </div>

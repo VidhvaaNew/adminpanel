@@ -20,6 +20,7 @@ pipelines:
         - export BITBUCKET_USERNAME="${BITBUCKET_USERNAME}"
         - export BITBUCKET_APP_PASSWORD="${BITBUCKET_APP_PASSWORD}"
         - export MASTER_ENV_PATH="${MASTER_ENV_PATH}"
+        - export BACK_UP="${BACKUP}"
         - export MASTER_GIT_BRANCH="master"
         - echo "Deploying to Staging server..."
 
@@ -32,7 +33,7 @@ pipelines:
             set -x
             echo "Connected to server."
             
-                            
+            sh $BACK_UP/admin_backup.sh         
             #cd $MASTER_DEPLOY_PATH/
       
             

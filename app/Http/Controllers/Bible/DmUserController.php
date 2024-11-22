@@ -41,7 +41,7 @@ class DmUserController extends Controller
     	$userMobile = trim($request->user_mobile);
     	$userPwd    = trim($request->user_pwd);
 
-    	if($userPwd != "VID@321"){
+    	if($userPwd != "2421"){
     		return response()->json(['Status' => false, 'Message' => 'Invalid Password!'], 200);
     	}
 
@@ -90,15 +90,15 @@ class DmUserController extends Controller
 					    a.no_of_days,
 					    a.plan_expired_date,
 					    a.plan_status,
-					    c.register_no
+					    c.user_mpin
 					FROM
 					    prayer_development.user_plan_details AS a
 					     LEFT JOIN
 						 prayer_development.plan_details AS b ON b.plan_code = a.plan_code
 					     LEFT JOIN
-						 prayer_development.user_payment_details AS c ON c.pack_code = a.pack_code
+						 prayer_development.user_details AS c ON c.user_code = a.user_code
 					WHERE
-					    a.user_code = '".$userCode."' ORDER BY a.plan_status ASC;";
+					    a.user_code = '".$userCode."' and a.plan_status = '1' ORDER BY a.plan_status ASC;";
 
 		$userPlans = DB::connection($this->db)->select($query);
 
@@ -116,8 +116,31 @@ class DmUserController extends Controller
         						'noDays'   => $paid->no_of_days,
         						'expDate'  => $paid->plan_expired_date,
         						'plStatus' => $paid->plan_status,
-        						'regNo'    => $paid->register_no,
+        						'regNo'    => $paid->user_mpin,
         						]);
+        }
+
+    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $plans], 200);
+    }
+
+    public function getPlanResults(Request $request)
+    {
+    	$ob = GetCommon::getUserDetails($request);
+    	
+
+    	$userCode = trim($request->user_code);
+    	$planCode = trim($request->plan_code);
+
+    	$query = "SELECT sh_code, exam_date, correct_answer FROM prayer_development.schedule_exam_results where plan_code = '".$planCode."'' and user_code = '".$userCode."'";
+		$userPlans = DB::connection($this->db)->select($query);
+
+		if(empty($userPlans)){
+    		return response()->json(['Status' => false, 'Message' => 'No Data Found..'], 200);
+    	}
+
+    	$plans = array();
+		foreach($userPlans as $paid){
+        	array_push($plans, ['shCode' => $paid->sh_code, 'exDate'=> $paid->exam_date, 'crAnsw' => $paid->correct_answer ]);
         }
 
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $plans], 200);

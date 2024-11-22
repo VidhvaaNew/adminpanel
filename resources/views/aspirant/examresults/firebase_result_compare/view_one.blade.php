@@ -77,6 +77,18 @@
                 </div>
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                        <label>Type</label>
+                        <div class="mb-3">
+                          <select class="form-control" id= "exam_type" name = "exam_type">
+                            <option value = '-'>---Select Exam Type---</option>
+                             <option value ='1'>Schedule</option>
+                             <option value ='2'>Online</option>
+                          </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                         <label>Status</label>
                         <div class="mb-3">
                           <select class="form-control" id= "status" name = "status">

@@ -19,7 +19,7 @@ class DmPaidWebController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-       $this->middleware('validRole:ADMIN,DMARKETING,TYPING');
+       $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
     }
 
     public function viewOne(Request $request)

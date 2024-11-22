@@ -176,7 +176,7 @@
 <script>
 $(document).ready(function() 
 {
-  let table = new DataTable('#data_table');
+  //let table = new DataTable('#data_table');
   $('#tbl_body').delegate('button', 'click', function(e) {
         e.preventDefault();
         var gid=this.id;
