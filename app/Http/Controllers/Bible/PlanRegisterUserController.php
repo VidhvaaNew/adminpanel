@@ -66,8 +66,8 @@ class PlanRegisterUserController extends Controller
             $examCodes1 = DB::connection($this->db)->table('plan_schedule_exams')->where('plan_code', $planCode)->where('id', $examId)->first();
             if(!empty($examCodes1)){
                 $examCode = $examCodes1->schedule_exam_code;
-                $examName = $examCodes->exam_name;
-                $examDate = $examCodes->exam_date;
+                $examName = $examCodes1->exam_name;
+                $examDate = $examCodes1->exam_date;
             }
         }
 
@@ -78,7 +78,9 @@ class PlanRegisterUserController extends Controller
         $query = "SELECT user_code, user_name, user_mobile, user_district, user_state, user_mpin, ln_code
                             FROM prayer_development.user_details 
                             WHERE user_code in (SELECT distinct(user_code) FROM prayer_development.log_details 
-                            where log_type = 'QUESTIONS' AND log_data = '".$planCode ."-". $examCode ."' order by created_at DESC) ";
+                            where log_type = 'QUESTIONS' AND log_data = '".$planCode ."-". $examCode ."-LN01' order by created_at DESC) ";
+
+        //echo $query;
 
         $regUserDetails = DB::connection($this->db)->select($query);
         $paidUserList   = array();

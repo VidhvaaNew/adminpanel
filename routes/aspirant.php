@@ -20,6 +20,7 @@ Route::get('/', function () {
 Route::get('dashboard', 'Aspirant\DashboardController@index');
 Route::get('bookback/view', 'Aspirant\BookBackController@index');
 Route::get('get-today-subscribe', 'Aspirant\DashboardController@getTodaySubscription');
+Route::get('get-last-whatsapp', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastMsgDetail'] );
 
 
 //COMMON

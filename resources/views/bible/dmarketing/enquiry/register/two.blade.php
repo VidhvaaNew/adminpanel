@@ -18,17 +18,63 @@
             <div class="card-header pb-0">
               <div class="row">
                 <div class="col-6 d-flex align-items-center">
-                  <h6 class="mb-0">Enquiry Not Subscribed Users</h6><br>
+                  <h6 class="mb-0">{{$planCode}} Enquiry Subscribed Users</h6><br>
                   
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('bible/digital/enquiry/register/one')}}">Back</a>&nbsp;&nbsp;
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('bible/digital/mongo/enquiry/register/one')}}">Back</a>&nbsp;&nbsp;
                   <label style="font-size: 10px;"><span style="font-size: 60px">{{$totalCount}} </span></label> 
                 </div>
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
               <h6 class="mb-0"></h6>
+
+              <div class="row">
+                <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                    <div class="card">
+                      <div class="card-body p-3">
+                          <div class="row">
+                            <div class="col-8">
+                              <div class="numbers">
+                                <p class="text-sm mb-0 text-capitalize font-weight-bold">Total Users</p>
+                                <h5 class="font-weight-bolder mb-0">{{$totalCount}}
+                                    <span class="text-success text-sm font-weight-bolder">+55%</span>
+                                </h5>
+                              </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
+                                  <i class="ni ni-money-coins text-lg opacity-10" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                          </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                    <div class="card">
+                      <div class="card-body p-3">
+                          <div class="row">
+                            <div class="col-8">
+                              <div class="numbers">
+                                <p class="text-sm mb-0 text-capitalize font-weight-bold">Subscribed Users</p>
+                                <h5 class="font-weight-bolder mb-0">{{$paid}}
+                                    <span class="text-success text-sm font-weight-bolder">+5%</span>
+                                </h5>
+                              </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
+                                  <i class="ni ni-world text-lg opacity-10" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                          </div>
+                      </div>
+                    </div>
+                </div>
+              </div>
+
               <div class="table-responsive">
                 <table class="table table-striped align-items-center mb-0">
                     <thead>
@@ -37,6 +83,7 @@
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">User Name</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Mobile</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Email</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Parish</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Date</th>
                       </tr>
                     </thead>
@@ -45,15 +92,11 @@
                         @foreach($payments as $user)
                             <tr>
                                 <td>{{ $j }}</td>
-                                <td>{{ $user['uN'] }}</td>
-                                <td>{{ $user['uM'] }}</td>
-                                <td>{{ $user['uE'] }}</td>
-                                @if(array_key_exists('uP', $user))
-                                    <td>{{ $user['uP'] }}</td>
-                                @else
-                                    <td>-</td>
-                                @endif
-                                <td>{{ $user['uD'] }}</td>
+                                <td>{{ $user['name'] }}</td>
+                                <td>{{ $user['mobile'] }}</td>
+                                <td>{{ $user['email'] }}</td>
+                                <td>{{ $user['parish'] }}</td>
+                                <td>{{ $user['created_at'] }}</td>
                             </tr>
 
                             @php ($j++)
