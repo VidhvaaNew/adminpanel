@@ -11,7 +11,7 @@ class ScheduleDashboardController extends Controller
 	private $db = "prayer-db";
     public function __construct() {
          $this->middleware('validBible');
-         $this->middleware('validRole:ADMIN,TYPING,WFH');
+         $this->middleware('validRole:ADMIN,TYPING,MATERIAL');
     }
 
 	public function index(Request $request)
