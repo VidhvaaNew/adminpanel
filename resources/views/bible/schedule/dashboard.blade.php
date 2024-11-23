@@ -25,14 +25,14 @@
        
       </div>
       <div class="row">
-         @if($role->role == "ADMIN" || $role->role == "TYPING" )
+         @if($role->role == "ADMIN" || $role->role == "TYPING" || $role->role == "MATERIAL" )
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card" id = "blk">
               <a class="btn btn-style" href ="{{url('bible/schedule/code/view')}}">Add Question Code</a>
           </div>
         </div>
          @endif
-         @if($role->role == "ADMIN" || $role->role == "TYPING" ||  $role->role == "WFH")
+         @if($role->role == "ADMIN" || $role->role == "TYPING" ||  $role->role == "MATERIAL" )
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
               <a class="btn btn-style" href ="{{url('bible/schedule/question/view/one')}}">Add Question</a>
