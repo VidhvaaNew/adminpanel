@@ -29,6 +29,52 @@
             </div>
             <div class="card-body px-4 pt-2 pb-2">
               <h6 class="mb-0"></h6>
+
+              <div class="row">
+                <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                    <div class="card">
+                      <div class="card-body p-3">
+                          <div class="row">
+                            <div class="col-8">
+                              <div class="numbers">
+                                <p class="text-sm mb-0 text-capitalize font-weight-bold">Subscribed Users</p>
+                                <h5 class="font-weight-bolder mb-0">{{$paid}}
+                                    <span class="text-success text-sm font-weight-bolder">+55%</span>
+                                </h5>
+                              </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
+                                  <i class="ni ni-money-coins text-lg opacity-10" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                          </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                    <div class="card">
+                      <div class="card-body p-3">
+                          <div class="row">
+                            <div class="col-8">
+                              <div class="numbers">
+                                <p class="text-sm mb-0 text-capitalize font-weight-bold">UnSubscribed Users</p>
+                                <h5 class="font-weight-bolder mb-0">{{$unPaid}}
+                                    <span class="text-success text-sm font-weight-bolder">+5%</span>
+                                </h5>
+                              </div>
+                            </div>
+                            <div class="col-4 text-end">
+                                <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
+                                  <i class="ni ni-world text-lg opacity-10" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                          </div>
+                      </div>
+                    </div>
+                </div>
+              </div>
+
               <div class="table-responsive">
                 <table class="table table-striped align-items-center mb-0">
                     <thead>
@@ -40,6 +86,7 @@
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Email</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Parish</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Date</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Paid Status</th>
                       </tr>
                     </thead>
                     <tbody id="tbl_body">
@@ -62,6 +109,17 @@
                                   //$time = date_format(date_create($user['created_at']), 'Y-m-d H:i:s');
                                   echo $user['created_at']->toDateTime()->format("Y-m-d H:i:s");
                                 ?>
+                               </td>
+                               <td>
+                                 <?php 
+                                    $status = (in_array($user['user_mobile'], $paidUsers)) ? true : false;
+                                    if($status){
+                                      echo "<span class='badge bg-gradient-success'>SUBSCRIBED</span>";
+                                    }
+                                    else {
+                                      echo "<span class='badge bg-gradient-danger'>NOT</span>";
+                                    }
+                                 ?>
                                </td>
                           </tr>
 

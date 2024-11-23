@@ -39,7 +39,7 @@ class PlanOpenController extends Controller
         $payId        = trim($request->payment_id);
         $passWord     = trim($request->user_pwd);
 
-        if($passWord != "dMark@2022"){
+        if($passWord != "2421"){
             return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
         }
 

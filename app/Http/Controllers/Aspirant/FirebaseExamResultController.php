@@ -54,11 +54,27 @@ class FirebaseExamResultController extends Controller
     {
         set_time_limit(600); //10mins For execution time limit
         
-        $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','question_count','plan_code')->first();
+        if($request->exam_type == 1){
+ 
+            $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','question_count','plan_code')->first();
+            if ($getExamDate) {
+                   $getQuestionCount = $getExamDate->question_count;
+               } else {
+                   return response()->json(['error' => 'No exam found for the provided plan_code and exam_code in schedule exams.'], 404);
+            }
+
+        }else{
+
+             $getExamDate = DB::connection("prod-asp-db")->table("plan_online_exams")->where('plan_code',$request->plan_code)->where('online_exam_code',$request->exam_code)->select('exam_date','total_question','plan_code')->first();
+               if ($getExamDate) {
+                      $getQuestionCount = $getExamDate->total_question;
+                  } else {
+                      return response()->json(['error' => 'No exam found for the provided plan_code and exam_code in online exams.'], 404);
+                }
+        }
 
         $schedule_exam_code = $request->plan_code . '_' . $request->exam_code; # TO GET PLANCODE AND EXAMCODE
         $examDate           = $getExamDate->exam_date;
-        $getQuestionCount   = $getExamDate->question_count;
         $planCode           = $getExamDate->plan_code;
         $examCode           = $request->exam_code;
 
@@ -107,7 +123,7 @@ class FirebaseExamResultController extends Controller
 
             $not = $not - (floatval($correct) + floatval($wrong));
 
-            array_push($data1, ['user_code' => $key, 'exam_code' => $examCode, 'plan_code' => $planCode, 'exam_date' => $examDate,
+            array_push($data1, ['user_code' => $key, 'exam_code' => $examCode, 'plan_code' => $planCode, 'exam_date' => @$examDate,
                                 'correct_answer' => $correct, 'wrong_answer' => $wrong, 'not_answer' => $not,
                                 'time_taken' => $tiTaken, 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')]);
             
@@ -177,7 +193,7 @@ class FirebaseExamResultController extends Controller
             $dateAndTime = $dates->exam_date." ".$dates->exam_time;
             $currentDate = date('Y-m-d H:i:s');
 
-            $str .= "<option value ='".$dates->id."'>Online-".$dates->exam_name."-".$dateAndTime."</option>";
+            $str .= "<option value ='".$dates->online_exam_code."'>Online-".$dates->exam_name."-".$dateAndTime."</option>";
 
         }
 

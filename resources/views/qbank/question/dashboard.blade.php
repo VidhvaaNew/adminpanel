@@ -37,7 +37,15 @@
         </div>
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-warning" href ="{{url('qbank/question/move/view-detail')}}">Question Move Detail</a>
+            <a class="btn btn-danger" href ="{{url('qbank/question/move/view-detail')}}">Question Move Detail</a>
+          </div>
+        </div>
+      </div>
+      <br>
+      <div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" href ="{{url('qbank/question/year-add/one')}}">Question Year Add</a>
           </div>
         </div>
       </div>
