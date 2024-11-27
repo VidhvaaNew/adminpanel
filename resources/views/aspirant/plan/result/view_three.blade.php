@@ -124,13 +124,13 @@
 
                       @foreach($resultData as $result)
 
-                            @php($code    = $result->questionCode)
+                            @php($code    = $result->qC)
                             @php($userAns = "")
                             @php($status  = false)
                             @php($uSeconds = ($result->userTime / 1000))
 
                             @foreach($examQuestions as $question)
-                               @if( $result->questionCode == $question->on_ques_id )
+                               @if( $result->qC == $question->on_ques_id )
 
                                 <tr>
                                 <td>{{ $j }}</td>
@@ -153,17 +153,17 @@
                                     @php($correct = $question->on_ans_4)
                                 @endif
 
-                                @if($result->userAnswer == "1")
+                                @if($result->uA == "1")
                                   @php($userAns = $question->on_ans_1)
-                                @elseif( $result->userAnswer == "2" )
+                                @elseif( $result->uA == "2" )
                                   @php($userAns = $question->on_ans_2)
-                                @elseif( $result->userAnswer == "3" )
+                                @elseif( $result->uA == "3" )
                                   @php($userAns = $question->on_ans_3)
-                                @elseif( $result->userAnswer == "4" )
+                                @elseif( $result->uA == "4" )
                                   @php($userAns = $question->on_ans_4)
                                 @endif
 
-                                @if($result->userAnswer == $question->on_correct_ans)
+                                @if($result->uA == $question->on_correct_ans)
                                   @php($status =true)
                                   @php ($total++)
                                 @endif
