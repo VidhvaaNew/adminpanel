@@ -127,7 +127,7 @@
                             @php($code    = $result->qC)
                             @php($userAns = "")
                             @php($status  = false)
-                            @php($uSeconds = ($result->userTime / 1000))
+                            @php($uSeconds = ($result->uT / 1000))
 
                             @foreach($examQuestions as $question)
                                @if( $result->qC == $question->on_ques_id )
