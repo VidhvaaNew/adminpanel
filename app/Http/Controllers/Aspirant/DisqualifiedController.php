@@ -131,6 +131,7 @@ class DisqualifiedController extends Controller
 
     public function updateMuser(Request $request)
     {
+        // dd(123);
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
         $mData = $request->missed_data;

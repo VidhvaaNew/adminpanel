@@ -52,9 +52,9 @@
             <label>Header Parameter Type</label>
             <div class="mb-3">
             <select class="form-control" id= "header_parameter_type" name = "header_parameter_type">
-                <option value = 'IMAGE'>IMAGE</option>
-                <option value = 'VIDEO' selected>VIDEO</option>
-                <option value = 'TEXT'>TEXT</option>
+                <option value = 'image'>IMAGE</option>
+                <option value = 'video' selected>VIDEO</option>
+                <option value = 'text'>TEXT</option>
             </select>
           </div>
         </div>

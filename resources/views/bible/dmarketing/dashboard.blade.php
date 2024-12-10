@@ -84,6 +84,105 @@
     </div>
 
 
+    <br>
+       <div class="row">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" href ="{{url('bible/digital/razor/direct/pay/one')}}">Daily Razorpay Payments</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" href ="{{url('bible/digital/razor/check/one')}}">Razor-Pay Check Payment</a>
+          </div>
+        </div>
+        
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" href ="{{url('bible/plan/exam/result/one')}}">Exam Results</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+          <div class="card">
+            <a class="btn btn-danger" href ="{{url('bible/plan/renew/entry')}}">Plan Renewal</a>
+          </div>
+        </div>
+      </div>
+      <br>
+       <div class="row">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" href ="{{url('bible/logdetails/adminwise')}}">All Log Details</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" href ="{{url('bible/digital/user/view')}}">User Detail</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+           <a class="btn btn-danger" href ="{{url('bible/plan/instr/view/one')}}">Exam Instructions</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6">
+          <div class="card">
+            
+          </div>
+        </div>
+      </div>
+       <br>
+      <div class="row">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" style="background-color:blue;" href ="{{url('bible/digital/payment/failure')}}">Payment Failure</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-info" href ="{{url('bible/digital/paid/one')}}">Enquired Paid Users</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+         <div class="card">
+            <a class="btn btn-info" href ="{{url('bible/enquiry/all/view')}}">Plan Open</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="card">
+             <a class="btn btn-danger" href ="{{url('bible/whatsapp/view/one')}}">Whatsapp Messages</a>
+          </div>
+        </div>
+        <br>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+           <a class="btn btn-danger" href ="{{url('bible/digital/Whatsapp/send/one')}}">Whatsapp Send Message</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+           <a class="btn btn-danger" href ="{{url('bible/digital/autoopen/view/one')}}">Plan Auto Open Result</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+           <a class="btn btn-danger" href ="{{url('bible/digital/watsapp-msg')}}">Node WhatsApp Send</a>
+          </div>
+        </div>
+        
+        
+      </div>
+      <br>
+       <br>
+      <div class="row">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" style="background-color:blue;" href ="{{url('bible/digital/app/not/download/one')}}">Subscribed-But-App-Not-download_user</a>
+          </div>
+        </div>
+      </div>
+
+
   
     <div class="row mt-4">
       <div class="col-lg-8">

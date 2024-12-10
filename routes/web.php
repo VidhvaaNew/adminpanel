@@ -101,6 +101,10 @@ Route::get('aspirant/exams/checkfb-result', [App\Http\Controllers\Aspirant\ExamC
 //WATSAPP NOTIFICATION 
 Route::get('aspirant/digital/watsapp-msg', [App\Http\Controllers\Aspirant\NodeWatsappController::class,'nodeWatsAppData'] );
 Route::post('aspirant/digital/watsapp-msg/send', [App\Http\Controllers\Aspirant\NodeWatsappController::class,'nodeWatsAppSend'] );
+//BIBLE WATSAPP  NOTIFICATION 
+Route::get('bible/digital/watsapp-msg', [App\Http\Controllers\Bible\NodeWatsappController::class,'nodeWatsAppData'] );
+Route::post('bible/digital/watsapp-msg/send', [App\Http\Controllers\Bible\NodeWatsappController::class,'nodeWatsAppSend'] );
+
 
 
 
