@@ -79,6 +79,9 @@ class WhatsappSendController extends Controller
             else if($tempName == "50_days_winners_video"){
                 list($response, $data) = $this->send50DaysWinnersVideo($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
+            else if($tempName == "tnpsc_mission_25_coupon"){
+                list($response, $data) = $this->sendTnpscMission25Coupon($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
             else{
                  list($response, $data) = $this->sendHeaderMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
