@@ -423,7 +423,7 @@
                            str +='<img src="../assets/img/small-logos/logo-slack.svg" class="avatar avatar-sm me-3" alt="team7"></div>';
                         }
                         str += '<div class="d-flex flex-column justify-content-center"><h6 class="mb-0 text-sm">';
-                        str += data.code + '-' + data.name +'</h6></div></div></td>';
+                        str += data.code + '-' + data.name + '- ' + data.stitle +'</h6></div></div></td>';
                         str += '<td>' + data.tcount +  '</td>';
                         str += '<td class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
                         str += '<td class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
