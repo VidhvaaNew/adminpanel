@@ -32,6 +32,7 @@ class ImportExcelController extends Controller
     public function uploadExcel(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
+       
         $excelData = Excel::toArray(new DataImport, $request->file('file'));
         
         foreach($excelData as $data){
@@ -90,7 +91,7 @@ class ImportExcelController extends Controller
             // Insert in batches
             $batchSize = 100; // Adjust the batch size as needed
             for ($i = 0; $i < count($insertData); $i += $batchSize) {
-            DB::connection($ob->db)->table('plan_schedule_exams')->insert(array_slice($insertData, $i, $batchSize));
+            DB::connection('prod-asp-db')->table('plan_schedule_exams')->insert(array_slice($insertData, $i, $batchSize));
             // Optional: Add a small delay to reduce load
             usleep(500000); // 500ms delay
     }

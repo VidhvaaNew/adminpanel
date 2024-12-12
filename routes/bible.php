@@ -15,6 +15,7 @@ Route::get('get-today-subscribe', [App\Http\Controllers\Bible\DashboardControlle
 Route::get('get-last-whatsapp', [App\Http\Controllers\Bible\DashboardController::class, 'getLastMsgDetail'] );
 Route::get('material/dashboard', [App\Http\Controllers\Bible\MaterialController::class, 'index']);
 
+
 //dailyquote
 Route::get('material/dailyquote', [App\Http\Controllers\Bible\MaterialController::class, 'dailyquoteindex']);
 Route::get('material/dailyquote/entry', [App\Http\Controllers\Bible\MaterialController::class, 'dailyquotecreate']);
@@ -226,3 +227,12 @@ Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'in
 
 //30 days exam
 Route::get('challenge/exam/view-two', [App\Http\Controllers\Bible\ChallengeController::class,'viewTwo']);
+
+//Dashboard Material
+Route::get('dashboard/material', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'index']);
+Route::get('dashboard/material/entry', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashboardMaterialcreate']);
+Route::post('dashboard/material/storeUpdate', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashMaterialStoreUpdate']);
+Route::get('dashboard/material/edit/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashboardMaterialedit']);
+Route::post('dashboard/material/update/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dailygoodupdate']);
+
+Route::get('dashboard/materials/{type}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'getMaterials']);

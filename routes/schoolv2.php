@@ -140,6 +140,10 @@ Route::post('demo/code/store', 'SchoolNew\DemoExamController@store');
 Route::get('demo/code/edit/{code}', 'SchoolNew\DemoExamController@edit');
 Route::post('demo/code/update', 'SchoolNew\DemoExamController@update');
 
+//EXCEL IMPORT
+Route::get('import/excel', 'SchoolNew\ImportExcelController@index');
+Route::post('import/excel/store', 'SchoolNew\ImportExcelController@uploadExcel')->name('excel.upload');
+
 //DAILY TASK EXAM QUESTION
 Route::get('demo/question/view/one', 'SchoolNew\DemoQuestionController@index');
 Route::get('demo/question/view/two', 'SchoolNew\DemoQuestionController@viewTwo');
@@ -470,3 +474,7 @@ Route::post('logdetails/adminwise/viewuser', 'SchoolNew\LogController@viewuser')
 
 Route::get('wha-test', 'SchoolNew\TestWhatsappController@sendAptitudeData');
 Route::get('wha-send', 'SchoolNew\TestWhatsappController@sendIndivMessage');
+
+Route::get('/users/coupon', [App\Http\Controllers\SchoolNew\UserController::class,'userCouponDetails']);
+
+Route::get('/digital/user/get-detail', [App\Http\Controllers\SchoolNew\UserController::class,'getDetail']);

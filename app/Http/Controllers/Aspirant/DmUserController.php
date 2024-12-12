@@ -52,16 +52,25 @@ class DmUserController extends Controller
     	}
 
     	$userDetail  = DB::connection($db)->table('user_details')->where('user_mobile', $userMobile)->first();
+
+		$couponDetail  = DB::connection($db)->table('coupon_details')->where('user_code', $userDetail->user_code)->select('coupon_code')->first();
+
     	if(empty($userDetail)){
     		return response()->json(['Status' => false, 'Message' => 'No Data Found..'], 200);
     	}
 
     	$logDetail = DB::connection($db)->table('log_details')->where('user_code', $userDetail->user_code)->where('log_type', 'VERSION')->first();
-    	$logData   = "";
+    	$logData   = "-";
 
     	if(!empty($logDetail)){
     		$logData   = $logDetail->log_data;
     	}
+
+		$couponCode = "";
+
+		if($couponDetail != null){
+			$couponCode = $couponDetail->coupon_code;
+		}
 
     	$data = array();
     	$data['code']   = $userDetail->user_code;
@@ -73,6 +82,7 @@ class DmUserController extends Controller
     	$data['type']   = $userDetail->user_type;
     	$data['otp']    = $userDetail->user_otp;
     	$data['mpin']   = $userDetail->user_mpin;
+		$data['couponCode']   = $couponCode;
     	$data['ver']    = $logData;
 
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $data], 200);
