@@ -40,7 +40,7 @@
                               <option value = 'CURRENTAFFAIRS'>CURRENTAFFAIRS</option>
                               <option value = 'CAREERMATE'>CAREERMATE</option>
                               @foreach($Enquiries as $cat)
-                                <option value = '{{$cat->plan_code}}'>{{$cat->plan_name}}</option>
+                                <option value = '{{$cat->plan_code}}'>{{$cat->plan_code}} - {{$cat->plan_name}} - {{$cat->sub_title}}</option>
                               @endforeach
                           </select>
                         </div>

@@ -69,11 +69,9 @@ class ChallengeController extends Controller
                         return count(array_intersect_assoc($criteria, $person)) == count($criteria);
                     });
 
-                    if(!empty($results))
-                    {
+                    if(!empty($results)){
                         foreach($results as $rs){
                             array_push($examData, ['inD' => $i, 'exC' => $examCode, 'cA' => $rs['cAns'], 'nA' => $rs['nAns'] ]);
-                            //echo $rs['uCode'] ."--" .$rs['eCode'] ."--" . $rs['cAns'] ."--" .$rs['nAns'] ."<br>";;
                         }
                     }
                     $i++;
@@ -85,45 +83,6 @@ class ChallengeController extends Controller
             }
             
         }
-
-       
-       /* $str = "<table border = 1 cellspacing = 0 cellpadding =4>";
-
-        foreach($finalData as $dt){
-            $str .= "<tr>";
-            $str .= "<td>" .$dt['uCode'] . "</td>";
-            $str .= "<td>" .$dt['uName'] . "</td>";
-            $str .= "<td>" .$dt['uMobile'] . "</td>";
-            $ex  = $dt['exams'];
-
-            $obj = array_column($ex, null, 'inD')[1] ?? false;
-            if($obj != false){
-                $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-            }
-            else{
-                $str .= "<td>-</td>";
-            }
-
-            $obj = array_column($ex, null, 'inD')[2] ?? false;
-            if($obj != false){
-                $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-            }
-            else{
-                $str .= "<td>-</td>";
-            }
-
-            $obj = array_column($ex, null, 'inD')[3] ?? false;
-            if($obj != false){
-                $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-            }
-            else{
-                $str .= "<td>-</td>";
-            }
-            $str .= "</tr>";
-        }
-
-        echo $str;*/
-        
 
     	return view('bible.challenge.view_two',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Challenge Exams', 'finalData' => $finalData ]);
     }

@@ -10,6 +10,7 @@ class OnlineDashboardController extends Controller
 	public function __construct()
     {
         $this->middleware('validBible');
+        $this->middleware('validRole:ADMIN,TYPING,MATERIAL');
     }
 
 	public function index(Request $request)

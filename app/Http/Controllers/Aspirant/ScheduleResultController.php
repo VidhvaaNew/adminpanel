@@ -71,20 +71,20 @@ class ScheduleResultController extends Controller
 
         if($exType == "schedule"){
             $planDetail = DB::connection($ob->db)
-                        ->select("SELECT A.plan_code, A.plan_name FROM plan_exam_details as B
+                        ->select("SELECT A.plan_code, A.plan_name, A.sub_title FROM plan_exam_details as B
                                     LEFT JOIN plan_details as A ON A.plan_code = B.plan_code
                                     WHERE B.ct_code = '".$catCode."' and B.ex_code = '".$exCode."' 
                                             and A.schedule_exam_status = '1' ");
         }
         else if($catCode == "" && $exCode == "" && $exType == "all"){
             $planDetail = DB::connection($ob->db)
-                        ->select("SELECT A.plan_code, A.plan_name FROM plan_exam_details as B
+                        ->select("SELECT A.plan_code, A.plan_name, A.sub_title FROM plan_exam_details as B
                                     LEFT JOIN plan_details as A ON A.plan_code = B.plan_code
                                     ");
         }
         else if($exType == "all"){
             $planDetail = DB::connection($ob->db)
-                        ->select("SELECT A.plan_code, A.plan_name FROM plan_exam_details as B
+                        ->select("SELECT A.plan_code, A.plan_name, A.sub_title FROM plan_exam_details as B
                                     LEFT JOIN plan_details as A ON A.plan_code = B.plan_code
                                     WHERE B.ct_code = '".$catCode."' and B.ex_code = '".$exCode."' ");
         }
@@ -93,7 +93,7 @@ class ScheduleResultController extends Controller
         $str = "<option value = ''>-----Select Plan-----</option>";
         foreach($planDetail as $plan)
         {
-            $str .= "<option value ='".$plan->plan_code."'>".$plan->plan_code."-".$plan->plan_name."</option>";
+            $str .= "<option value ='".$plan->plan_code."'>".$plan->plan_code."-".$plan->plan_name."-".$plan->sub_title."</option>";
         }
 
         echo $str;

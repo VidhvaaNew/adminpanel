@@ -227,6 +227,7 @@ Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'in
 
 //30 days exam
 Route::get('challenge/exam/view-two', [App\Http\Controllers\Bible\ChallengeController::class,'viewTwo']);
+
 Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'index'] );
 
 /*Route::get('exams/dashboard', [App\Http\Controllers\Bible\ExamDashboardController::class,'index'] );
@@ -254,6 +255,7 @@ Route::post('logdetails/adminwise/viewuser', [App\Http\Controllers\Bible\LogCont
 // Route::get('logdetails/userwise', 'Aspirant\LogController@userwiseindex');
 // Route::get('logdetails/adminwise/viewadmin', 'Aspirant\LogController@viewadmin');
 // Route::post('logdetails/adminwise/viewuser', 'Aspirant\LogController@viewuser');
+
 
 Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'index'] );
 

@@ -117,7 +117,7 @@
                   <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
                 </div>
               </div>
-              <h6 class="ms-2 mt-4 mb-0"> Constitution Day Quiz </h6>
+              <h6 class="ms-2 mt-4 mb-0"> TNPSC MISSION 2025 </h6>
               <p class="text-sm ms-2"> (<span class="font-weight-bolder">+23%</span>) than last week </p>
               <div class="container border-radius-lg">
                 <div class="row">
@@ -423,7 +423,7 @@
                            str +='<img src="../assets/img/small-logos/logo-slack.svg" class="avatar avatar-sm me-3" alt="team7"></div>';
                         }
                         str += '<div class="d-flex flex-column justify-content-center"><h6 class="mb-0 text-sm">';
-                        str += data.code + '-' + data.name +'</h6></div></div></td>';
+                        str += data.code + '-' + data.name + '- ' + data.stitle +'</h6></div></div></td>';
                         str += '<td>' + data.tcount +  '</td>';
                         str += '<td class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
                         str += '<td class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';

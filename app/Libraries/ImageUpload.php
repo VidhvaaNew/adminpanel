@@ -116,10 +116,12 @@ class ImageUpload
         $imageName   = $uniqueCode.'_'.date("Y-m-d").'.'.$file->extension();
         $filePath    =  $s3FolderName . $imageName;
 
-        $path = Storage::disk('gcs')->put($filePath, file_get_contents($file));
+        // $path = Storage::disk('gcs')->put($filePath, file_get_contents($file));
+        // $cdnUrl = "https://storage.googleapis.com/vid-careermate".$filePath;
 
-        $cdnUrl = "https://storage.googleapis.com/vid-careermate".$filePath;
-
+        $path = Storage::disk('s3')->put($filePath, file_get_contents($file));
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net".$filePath;
+        
         return $cdnUrl;
     }
 

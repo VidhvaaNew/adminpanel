@@ -35,13 +35,11 @@
                 <table id="data_table" class="table table-striped align-items-center mb-0">
                     <thead>
                       <tr>
-                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
-                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">User Code</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">User Name</th>
-                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Mobile</th>
+                        
 
                         <?php 
-                          for($x = 1; $x <= 15; $x++){
+                          for($x = 1; $x <= 30; $x++){
                             echo "<th class='text-uppercase text-secondary text-xxs font-weight-bolder'>$x</th>";
                           }
 
@@ -54,131 +52,27 @@
                            $j=1;
                          foreach($finalData as $dt){
                               $str .= "<tr>";
-                               $str .= "<td>" .($j++) . "</td>";
-                              $str .= "<td>" .$dt['uCode'] . "</td>";
-                              $str .= "<td>" .$dt['uName'] . "</td>";
-                              $str .= "<td>" .$dt['uMobile'] . "</td>";
+                              $str .= "<td>" .$dt['uMobile']."-".$dt['uName'] . "</td>";
                               $ex  = $dt['exams'];
 
-                              $obj = array_column($ex, null, 'inD')[1] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[2] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[3] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
+                              for($k = 1; $k <= 30; $k++)
+                              {
+                                  $obj = array_column($ex, null, 'inD')[$k] ?? false;
+                                  if($obj != false){ 
+                                      if(intval($obj['nA']) > 3){
+                                          $str .= "<td style = 'background-color:#fdebd0;color:000000;'>" .$obj['cA'] . "</td>";
+                                      }
+                                      else {
+                                          $str .= "<td style = 'background-color:#ffffff;color:#000000;'>" .$obj['cA'] . "</td>";
+                                      }
+                                  }
+                                  else {
+                                      $str .= "<td>-</td>";
+                                  }
+                                  
                               }
 
-                              $obj = array_column($ex, null, 'inD')[4] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[5] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[6] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[7] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[8] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[9] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[10] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[11] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[12] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[13] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[14] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
-
-                              $obj = array_column($ex, null, 'inD')[15] ?? false;
-                              if($obj != false){
-                                  $str .= "<td>" .$obj['cA'] ."/". $obj['nA'] . "</td>";
-                              }
-                              else{
-                                  $str .= "<td>-</td>";
-                              }
+                             
                               $str .= "</tr>";
                           }
 

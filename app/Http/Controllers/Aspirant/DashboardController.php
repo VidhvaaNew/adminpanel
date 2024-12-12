@@ -38,13 +38,13 @@ class DashboardController extends Controller
     	$toDate    = Date('Y-m-d')." 23:59:59";
     	
 
-        $planDetail = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name')
+        $planDetail = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name', 'sub_title')
                                                 ->where('plan_status', '2')->where('plan_subscribe_date', '>=', date('Y-m-d H:i:s'))->get();
 
     	$userPlans  = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
     									->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
 
-    	$curPlan = 'PLA202411D98';
+    	$curPlan = 'PLA202411D107';
 
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
     	$cOnetitle = "Subscription";
@@ -93,6 +93,7 @@ class DashboardController extends Controller
     	{
     		$plCode = $plan->plan_code;
     		$plName = $plan->plan_name;
+    		$sTitle = $plan->sub_title;
 
     		$plCount1 = 0;
     		$plCount2 = 0;
@@ -107,7 +108,7 @@ class DashboardController extends Controller
 
     		$diff = floatval($plCount2) - floatval($plCount1);
 
-    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'tcount' => $plCount2, 'ycount' => $plCount1]);
+    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1]);
 
     	}
 
