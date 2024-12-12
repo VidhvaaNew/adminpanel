@@ -347,4 +347,52 @@ class UserController extends Controller
 		return response()->json($arr, 200);
     }
 
+	public function userCouponDetails(Request $request){
+
+		$ob = GetCommon::getUserDetails($request);
+
+    	return view('newschool.userCoupon.view',  ['role' => $ob, 'v' => '8', 'pageName' => 'Plan']);
+
+	}
+
+	public function getDetail(Request $request){
+
+		$ob = GetCommon::getUserDetails($request);
+    	$db = "prod-asp-db";
+
+    	$userMobile = trim($request->user_mobile);
+    	$userPwd    = trim($request->user_pwd);
+
+    	if($userPwd != "2421"){
+    		return response()->json(['Status' => false, 'Message' => 'Invalid Password!'], 200);
+    	}
+
+    	$userDetail  = DB::connection($db)->table('user_details')->where('user_mobile', $userMobile)->first();
+    	if(empty($userDetail)){
+    		return response()->json(['Status' => false, 'Message' => 'No Data Found..'], 200);
+    	}
+
+    	$logDetail = DB::connection($db)->table('log_details')->where('user_code', $userDetail->user_code)->where('log_type', 'VERSION')->first();
+    	$logData   = "";
+
+    	if(!empty($logDetail)){
+    		$logData   = $logDetail->log_data;
+    	}
+
+    	$data = array();
+    	$data['code']   = $userDetail->user_code;
+    	$data['name']   = $userDetail->user_name;
+    	$data['mobile'] = $userDetail->user_mobile;
+    	$data['email']  = $userDetail->user_email;
+    	$data['dist']   = $userDetail->user_district;
+    	$data['state']  = $userDetail->user_state;
+    	$data['type']   = $userDetail->user_type;
+    	$data['otp']    = $userDetail->user_otp;
+    	$data['mpin']   = $userDetail->user_mpin;
+    	$data['ver']    = $logData;
+
+    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $data], 200);
+
+	}
+
 }

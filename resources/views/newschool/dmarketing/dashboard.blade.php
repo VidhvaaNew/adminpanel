@@ -88,6 +88,14 @@
           </div>
         </div>
       </div>
+      <br>
+      <div class="row">
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-info" href ="{{url('school-v2/users/coupon')}}">Users Coupon Details</a>
+          </div>
+        </div>
+        </div>
       <div class="row mt-4">
         
         <div class="col-lg-8">

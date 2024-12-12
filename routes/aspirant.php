@@ -566,7 +566,6 @@ Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index'
 Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
 Route::get('exam/users', [App\Http\Controllers\Aspirant\ExamUsersController::class,'index']);
 Route::get('exam/users/buttons-list', [App\Http\Controllers\Aspirant\ExamUsersController::class,'usersLimitCount']);
-Route::get('plan/users_list/{id}', [App\Http\Controllers\Aspirant\ExamUsersController::class,'planUserLists']);
 
 //Daily Current Affair Details
 Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');

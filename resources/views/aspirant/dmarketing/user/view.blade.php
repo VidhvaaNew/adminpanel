@@ -48,7 +48,7 @@
 
     <br>
     <div class="row">
-      <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12 ">
+      <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12">
           <div class="table-responsive">
             <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
               <tbody id = "tbl_body">
@@ -175,6 +175,7 @@ $(document).ready(function()
                       str += "<tr><th>OTP</th><td>" + item['otp'] + "</td></tr>";
                       str += "<tr><th>MODE</th><td>" + item['type'] + "</td></tr>";
                       str += "<tr><th>M-PIN</th><td>" + item['mpin'] + "</td></tr>";
+                      str += "<tr><th>USERCOUPON</th><td>" + item['couponCode'] + "</td></tr>";
                       str += "<tr><th>ANDROID VERSION</th><td>" + item['ver'] + "&nbsp;&nbsp;&nbsp;";
                       str += "<span class='badge bg-gradient-primary'>Current Version : 45</span></td></tr>";
                       str += "<tr><th>PACKAGES</th><td><button class='btn btn-success btn-small' id='view_" + item['code'] + "' ";
