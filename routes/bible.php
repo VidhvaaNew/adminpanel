@@ -156,7 +156,7 @@ Route::get('notification/get-chart', [App\Http\Controllers\Bible\NotificationDas
 //EXAM INSTRUCTION
 Route::get('plan/instr/view/one', [App\Http\Controllers\Bible\ExamInstructionController::class, 'index'] );
 Route::get('plan/instr/view/two', [App\Http\Controllers\Bible\ExamInstructionController::class, 'viewTwo']);
-Route::get('plan/instr/edit/{ctCode}/{exCode}/{exType}/{insId}', [App\Http\Controllers\Bible\ExamInstructionController::class, 'edit'] );
+Route::get('plan/instr/edit/{planCode}/{lnCode}/{exType}/{insId}', [App\Http\Controllers\Bible\ExamInstructionController::class, 'edit'] );
 Route::post('plan/instr/update', [App\Http\Controllers\Bible\ExamInstructionController::class, 'update'] );
 Route::get('plan/instr/add', [App\Http\Controllers\Bible\ExamInstructionController::class, 'add'] );
 Route::post('plan/instr/store', [App\Http\Controllers\Bible\ExamInstructionController::class, 'store'] );
