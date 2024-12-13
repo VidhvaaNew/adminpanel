@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Aspirant;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
+use App\Libraries\SendSms;
 use DB;
 use Session;
 
@@ -91,16 +92,19 @@ class CouponController extends Controller
 
                 ]);
 
-           
-               /* $userMobile = $value->user_mobile;
-                $content1 = "1500 Rupees Discount";
+
+                }
+                /*$content1 = "1500 Rupees Discount";
                 $content2 = "TNPSC MISSION 2025 - Full package";
                 $content3 = "500 Rupees";
 
                 $msgContent = "Congratulations!
                 Use the coupon code $referalCoupon to enjoy an exclusive $content1 on your $content2.
                 Refer your friends to earn $content3 -VIDHVAA";*/
-                }
+                $couponCode= 'Coupon Code';
+                $msgContent = "Dear Subscriber, Your $couponCode $referalCoupon is now Available -VIDHVAA.";
+
+                 SendSms::sendSpringEdgeSms($msgContent, $userMobile);
  
                 $data = array();
                 $data['Ccode']  = $referalCoupon;
