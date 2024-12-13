@@ -571,3 +571,10 @@ Route::get('exam/users/buttons-list', [App\Http\Controllers\Aspirant\ExamUsersCo
 Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
 Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsController@getDetails');
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
+
+//COUPON
+Route::get('digital/coupon/dashboard', 'Aspirant\CouponController@index');
+Route::get('digital/coupon/generate-coupon', 'Aspirant\CouponController@viewOne');
+Route::post('digital/coupon/get-coupon', 'Aspirant\CouponController@generateCoupon');
+
+Route::get('digital/coupon-details','Aspirant\CouponController@viewCoupon');
