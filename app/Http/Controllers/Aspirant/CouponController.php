@@ -32,7 +32,6 @@ class CouponController extends Controller
     }
     public function generateCoupon(Request $request)
     {
-            // dd($request->all());
             $ob = GetCommon::getUserDetails($request);
             $userMobile = $request->user_mobile;
             $passWord   = $request->user_pwd;
@@ -107,6 +106,8 @@ class CouponController extends Controller
                 $data['Ccode']  = $referalCoupon;
                 $data['name']   = $user->user_name;
                 $data['mobile'] = $user->user_mobile;
+            }else{
+                return response()->json(['Status' => false, 'Message' => 'No User Found..'], 200);
             }
             return response()->json(['Status' => true, 'Message' => 'success','Data' => $data], 200);
 
