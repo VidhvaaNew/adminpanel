@@ -258,7 +258,17 @@
         </li>
 
         @endif
-        
+
+         @if($role->role == "ADMIN" || $role->role == "SUPPORT" || $role->role == "DMARKETING" )
+         <li class="nav-item">
+          <a class="nav-link  {{  $v === '14' ? 'active' : '' }}" href="{{url('aspirant/digital/coupon/dashboard')}}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '14' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="fa-solid fa-dollar-sign"  style="color: black !important"></i>
+            </div>
+            <span class="nav-link-text ms-1" >Coupon</span>
+          </a>
+        </li>
+         @endif
       </ul>
     </div>
     
