@@ -8,7 +8,8 @@ use DB;
 use Session;
 
 class PaymentFailureController extends Controller
-{
+{   
+    public $version = '9';
     private $db = "prayer-db";
     public function __construct()
     {

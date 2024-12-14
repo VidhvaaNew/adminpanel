@@ -69,6 +69,7 @@ class CouponController extends Controller
                  'coupon_code'       => $referalCoupon,
                  'user_code'         => $userCode,
                  'coupon_type'       => 'COMMON',
+                 'coupon_mode'       => 'ALL',
                  'plan_code'         => 'PLA202411D107',
                  'coupon_percentage' => '20',
                  'referal_coupon_percentage' => '20',
