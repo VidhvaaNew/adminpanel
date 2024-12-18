@@ -156,7 +156,7 @@
   <div class="col-12">
     <div class="card">
       <div class="card-header text-white bg-primary">
-        <h5 class="mb-0">Daily Task Codes</h5>
+        <h5 class="mb-0">User Coupon Credits</h5>
       </div>
       <div class="card-body">
         <!-- Tabs -->
