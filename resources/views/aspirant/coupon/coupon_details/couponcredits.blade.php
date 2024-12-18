@@ -1,0 +1,415 @@
+@extends('layouts.aspirant')
+
+@section('styles')
+<style>
+  /* Primary Colors */
+  :root {
+    --primary-color: #EB4787; /* Dark Pink */
+    --hover-color: #ebcf6b; /* Slightly darker yellow on hover */
+    --text-light: #fff;
+    --text-dark: #333;
+  }
+
+  .bg-primary {
+    background-color: #ebcf6b !important;
+}
+
+  /* Global Styles */
+  body {
+    background-color: #f8f9fa;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  .card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-header {
+    border-radius: 10px 10px 0 0;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 1rem;
+  }
+
+  /* Tabs Styles */
+  .nav-tabs {
+    border-bottom: none;
+  }
+
+  .nav-tabs .nav-link {
+    color: var(--text-dark);
+    font-weight: 500;
+    border-radius: 5px 5px 0 0;
+    border: none;
+  }
+
+  .nav-tabs .nav-link.active {
+    color: var(--text-light);
+    background-color: var(--primary-color);
+    border: none;
+    font-weight: bold;
+  }
+
+  /* Table Styles */
+  .table {
+    margin-bottom: 0;
+  }
+
+  .table th, .table td {
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  .table-header {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+  }
+
+  .table tbody tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+  }
+
+  /* Button Styles */
+  .btn-action {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: 0.3s ease-in-out;
+  }
+
+  .btn-action:hover {
+    background-color: var(--hover-color);
+    color: var(--text-dark);
+  }
+
+  /* Pagination */
+  .pagination {
+    justify-content: center;
+  }
+
+  .pagination .page-link {
+    color: var(--primary-color);
+    transition: 0.3s ease;
+  }
+
+  .pagination .page-link:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+  }
+
+  /* Modal */
+  .modal-content {
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .modal-header {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-radius: 10px 10px 0 0;
+    padding: 1rem;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+  }
+
+  /* Toast */
+  .toast-success {
+    background-color: var(--primary-color) !important;
+    font-weight: bold;
+  }
+
+  .toast-error {
+    background-color: #f44336 !important; /* Red for error */
+    font-weight: bold;
+  }
+
+  /* Styling for the image inside the modal */
+  #imagePreview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
+  }
+  /* For the larger preview modal */
+  .preview-modal img {
+    max-width: 90%;
+    max-height: 80vh;
+    margin: auto;
+    display: block;
+  }
+</style>
+@stop
+
+@section('content')
+<div class="row">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header text-white bg-primary">
+        <h5 class="mb-0">Daily Task Codes</h5>
+      </div>
+      <div class="card-body">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs justify-content-start" id="userTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="amount-not-sent-tab" data-bs-toggle="tab" data-bs-target="#amount-not-sent" type="button" role="tab" aria-controls="amount-not-sent" aria-selected="true">
+              Pending Users
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="amount-sent-tab" data-bs-toggle="tab" data-bs-target="#amount-sent" type="button" role="tab" aria-controls="amount-sent" aria-selected="false">
+              Sent Users
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content mt-3" id="userTabsContent">
+          <!-- Pending Users Tab -->
+          <div class="tab-pane fade show active" id="amount-not-sent" role="tabpanel" aria-labelledby="amount-not-sent-tab">
+            <div class="table-responsive">
+              <input type="hidden" id="paymentType" name="paymentType">
+              <table class="table table-bordered table-striped align-items-center">
+                <thead class="table-header">
+                  <tr>
+                    <th>#</th>
+                    <th>User Name</th>
+                    <th>Referral Code</th>
+                    <th>Coupon Used Count</th>
+                    <th>Amount Earned</th>
+                    <th>Preview</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @foreach($amountNotSentUsers as $index => $user)
+                  <tr>
+                    <td>{{ $index + 1 + (($amountNotSentUsers->currentPage() - 1) * $amountNotSentUsers->perPage()) }}</td>
+                    <td>{{ $user->user_name }}</td>
+                    <td>{{ $user->referal_coupon }}</td>
+                    <td>{{ $user->coupon_used_count }}</td>
+                    <td>₹{{ number_format($user->amount_earned, 2) }}</td>
+                    <td>
+                      <img src="{{ $user->payment_image_url }}" alt="User Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
+                    </td>
+                    <td>
+                      <button type="button" 
+                        data-id="1" 
+                        class="btn btn-action btn-sm" 
+                        data-bs-toggle="modal" 
+                        data-bs-target="#sendAmountModal" 
+                        data-user-id="{{ $user->user_code }}" 
+                        data-image-url="{{ $user->payment_image_url }}" 
+                        data-description="{{ $user->description }}">
+                        <i class="fa-solid fa-paper-plane"> </i> Send Payment
+                      </button>
+                    </td>
+                  </tr>
+                  @endforeach
+                </tbody>
+              </table>
+              <div class="d-flex justify-content-end mt-3">
+                {{ $amountNotSentUsers->links('pagination::bootstrap-4') }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Sent Users Tab -->
+          <div class="tab-pane fade" id="amount-sent" role="tabpanel" aria-labelledby="amount-sent-tab">
+            <div class="table-responsive">
+              <table class="table table-bordered table-striped align-items-center">
+                <thead class="table-header">
+                  <tr>
+                    <th>#</th>
+                    <th>User Name</th>
+                    <th>Referral Code</th>
+                    <th>Coupon Used Count</th>
+                    <th>Amount Earned</th>
+                    <th>Preview</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @foreach($amountSentUsers as $index => $user)
+                  <tr>
+                    <td>{{ $index + 1 + (($amountSentUsers->currentPage() - 1) * $amountSentUsers->perPage()) }}</td>
+                    <td>{{ $user->user_name }}</td>
+                    <td>{{ $user->referal_coupon }}</td>
+                    <td>{{ $user->coupon_used_count }}</td>
+                    <td>₹{{ number_format($user->amount_earned, 2) }}</td>
+                    <td>
+                      <img src="{{$user->payment_image_url}}" alt="Payment Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
+                    </td>
+                    <td>
+                      <div class="btn-group">
+                        <button type="button" 
+                          data-id="0" 
+                          class="btn btn-action btn-sm" 
+                          data-bs-toggle="modal" 
+                          data-bs-target="#sendAmountModal" 
+                          data-user-id="{{ $user->user_code }}" 
+                          data-image-url="{{ $user->payment_image_url }}" 
+                          data-description="{{ $user->description }}">
+                          <i class="fas fa-undo-alt me-2"></i>Revert Payment
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  @endforeach
+                </tbody>
+              </table>
+              <div class="d-flex justify-content-end mt-3">
+                {{ $amountSentUsers->links('pagination::bootstrap-4') }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for Image Preview -->
+<div class="modal fade" id="imagePreviewModal" tabindex="-1" aria-labelledby="imagePreviewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content preview-modal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="imagePreviewModalLabel">Image Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="mb-3" id="imagePreviewContainer">
+            <label for="imagePreview" class="form-label">Preview Image</label>
+            <div id="imagePreview" class="text-center"> 
+              <!-- Image will be shown here -->
+            </div>
+          </div>
+      
+    </div>
+  </div>
+</div>
+
+<!-- Modal for Sending Amount -->
+<div class="modal fade" id="sendAmountModal" tabindex="-1" aria-labelledby="sendAmountModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="sendAmountModalLabel">Send Amount</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="sendAmountForm">
+          <div class="mb-3">
+            <label for="paymentImage" class="form-label">Upload Image</label>
+            <input type="file" class="form-control" id="paymentImage" name="paymentImage" accept="image/*">
+          </div>
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+          </div>
+          <!-- Image Preview Section -->
+          <!-- <div class="mb-3" id="imagePreviewContainer">
+            <label for="imagePreview" class="form-label">Preview Image</label>
+            <div id="imagePreview" class="text-center"> -->
+              <!-- Image will be shown here -->
+            <!-- </div>
+          </div> -->
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-action" id="sendAmountBtn">Send Amount</button>
+      </div>
+    </div>
+  </div>
+</div>
+@stop
+
+<!-- Include jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+
+<!-- Include Toastr CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+
+<!-- Include Toastr JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+@section('scripts')
+<script>
+$(document).ready(function() {
+  // Toastr configuration
+  toastr.options = {
+    "closeButton": true,
+    "progressBar": true,
+    "positionClass": "toast-top-right",
+    "timeOut": "5000",
+    "extendedTimeOut": "1000"
+  };
+
+  // Handle image click event for preview
+  $('#preview-img').on('click', function() {
+    var imageUrl = $(this).data('image');  // Get the image URL from data attribute
+    // $('#imagePreview').attr('src', imageUrl); // Set it in the modal
+    $('#imagePreview').html(`<img src="${imageUrl}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`);
+  });
+
+  let selectedUserId;
+
+  // Open the modal and set user ID
+  $('#sendAmountModal').on('show.bs.modal', function (event) {
+    $('#description').val('');
+    $('#paymentImage').val('');
+    $('#imagePreview').html(''); // Clear previous image preview
+
+    const button = $(event.relatedTarget); // Button that triggered the modal
+    selectedUserId = button.data('user-id'); // Extract user ID from data attribute
+
+    // Get the user image dynamically from the button data
+    const userImage = button.data('image-url');
+    const userDescription = button.data('description');
+
+    // Populate the image and description fields if available
+    // if (userImage) {
+    //   $('#imagePreview').html(`<img src="${userImage}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`);
+    // }
+
+    if (userDescription) {
+      $('#description').val(userDescription);
+    }
+  });
+  
+
+  // Handle form submission for sending amount
+  $('#sendAmountBtn').click(function() {
+    const formData = new FormData($('#sendAmountForm')[0]);
+    formData.append('userId', selectedUserId);
+    formData.append('_token', "{{ csrf_token() }}");
+
+    $.ajax({
+      url: "{{ url('/aspirant/change/amount/status') }}",
+      method: "POST",
+      data: formData,
+      contentType: false,
+      processData: false,
+      success: function(response) {
+        toastr.success(response.message || 'Amount sent successfully.', 'Success');
+        location.reload();  // Reload the page to update the user list
+      },
+      error: function(err) {
+        toastr.error('Error sending the amount. Please try again.', 'Error');
+      }
+    });
+
+    $('#sendAmountModal').modal('hide'); // Close modal after submit
+  });
+});
+</script>
+@stop
