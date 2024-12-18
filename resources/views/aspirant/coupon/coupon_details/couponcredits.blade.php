@@ -376,6 +376,8 @@ $(document).ready(function() {
     const userImage = button.data('image-url');
     const userDescription = button.data('description');
 
+    $('#paymentType').val(button.data('id'));
+    var paymentType = $('#paymentType').val();
     // Populate the image and description fields if available
     // if (userImage) {
     //   $('#imagePreview').html(`<img src="${userImage}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`);
@@ -390,7 +392,9 @@ $(document).ready(function() {
   // Handle form submission for sending amount
   $('#sendAmountBtn').click(function() {
     const formData = new FormData($('#sendAmountForm')[0]);
+    var paymentType = $('#paymentType').val();
     formData.append('userId', selectedUserId);
+    formData.append('paymentType', paymentType);
     formData.append('_token', "{{ csrf_token() }}");
 
     $.ajax({
@@ -400,7 +404,7 @@ $(document).ready(function() {
       contentType: false,
       processData: false,
       success: function(response) {
-        toastr.success(response.message || 'Amount sent successfully.', 'Success');
+        toastr.success(response.Message, 'Success');
         location.reload();  // Reload the page to update the user list
       },
       error: function(err) {

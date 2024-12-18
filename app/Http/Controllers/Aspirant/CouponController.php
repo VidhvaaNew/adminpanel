@@ -203,8 +203,12 @@ class CouponController extends Controller
 
             }
            
+            if($paymentType == 0){
+                return response()->json(['Status' => true, 'Message' => 'Amount Revert successfully']);
+            }else{
+                return response()->json(['Status' => true, 'Message' => 'Amount Send successfully']);
+            }
 
-        return response()->json(['Status' => true, 'Message' => 'Amount updated successfully']);
     }
 
 }
