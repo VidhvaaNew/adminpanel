@@ -366,7 +366,6 @@ class PlanOpenController extends Controller
             }
             return "DIWALI".$finalNo;
 
-
         }*/
 
 
