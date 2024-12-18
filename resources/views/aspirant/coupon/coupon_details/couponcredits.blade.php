@@ -12,7 +12,7 @@
 
   .bg-primary {
     background-color: #ebcf6b !important;
-}
+  }
 
   /* Global Styles */
   body {
@@ -141,6 +141,7 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     margin-top: 10px;
   }
+
   /* For the larger preview modal */
   .preview-modal img {
     max-width: 90%;
@@ -287,12 +288,10 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="mb-3" id="imagePreviewContainer">
-            <label for="imagePreview" class="form-label">Preview Image</label>
-            <div id="imagePreview" class="text-center"> 
-              <!-- Image will be shown here -->
-            </div>
-          </div>
-      
+        <div id="imagePreview" class="text-center"> 
+          <!-- Image will be shown here -->
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -315,13 +314,6 @@
             <label for="description" class="form-label">Description</label>
             <textarea class="form-control" id="description" name="description" rows="3"></textarea>
           </div>
-          <!-- Image Preview Section -->
-          <!-- <div class="mb-3" id="imagePreviewContainer">
-            <label for="imagePreview" class="form-label">Preview Image</label>
-            <div id="imagePreview" class="text-center"> -->
-              <!-- Image will be shown here -->
-            <!-- </div>
-          </div> -->
         </form>
       </div>
       <div class="modal-footer">
@@ -347,52 +339,50 @@
 $(document).ready(function() {
   // Toastr configuration
   toastr.options = {
-    "closeButton": true,
-    "progressBar": true,
-    "positionClass": "toast-top-right",
-    "timeOut": "5000",
-    "extendedTimeOut": "1000"
+    closeButton: true,
+    progressBar: true,
+    positionClass: "toast-top-right",
+    timeOut: "5000",
+    extendedTimeOut: "1000"
   };
 
   // Handle image click event for preview
-  $('#preview-img').on('click', function() {
-    var imageUrl = $(this).data('image');  // Get the image URL from data attribute
-    // $('#imagePreview').attr('src', imageUrl); // Set it in the modal
-    $('#imagePreview').html(`<img src="${imageUrl}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`);
+  $('table').on('click', 'img[data-bs-target="#imagePreviewModal"]', function() {
+    const imageUrl = $(this).data('image');
+    $('#imagePreview').html(
+      `<img src="${imageUrl}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`
+    );
   });
 
   let selectedUserId;
 
   // Open the modal and set user ID
-  $('#sendAmountModal').on('show.bs.modal', function (event) {
+  $('#sendAmountModal').on('show.bs.modal', function(event) {
     $('#description').val('');
     $('#paymentImage').val('');
     $('#imagePreview').html(''); // Clear previous image preview
 
-    const button = $(event.relatedTarget); // Button that triggered the modal
-    selectedUserId = button.data('user-id'); // Extract user ID from data attribute
-
-    // Get the user image dynamically from the button data
+    const button = $(event.relatedTarget);
+    selectedUserId = button.data('user-id');
     const userImage = button.data('image-url');
     const userDescription = button.data('description');
-
     $('#paymentType').val(button.data('id'));
-    var paymentType = $('#paymentType').val();
-    // Populate the image and description fields if available
-    // if (userImage) {
-    //   $('#imagePreview').html(`<img src="${userImage}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`);
-    // }
 
-    // if (userDescription) {
-    //   $('#description').val(userDescription);
-    // }
+    // Populate the image and description fields if available
+    if (userImage) {
+      $('#imagePreview').html(
+        `<img src="${userImage}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`
+      );
+    }
+    if (userDescription) {
+      $('#description').val(userDescription);
+    }
   });
-  
 
   // Handle form submission for sending amount
   $('#sendAmountBtn').click(function() {
     const formData = new FormData($('#sendAmountForm')[0]);
-    var paymentType = $('#paymentType').val();
+    const paymentType = $('#paymentType').val();
     formData.append('userId', selectedUserId);
     formData.append('paymentType', paymentType);
     formData.append('_token', "{{ csrf_token() }}");
@@ -405,15 +395,30 @@ $(document).ready(function() {
       processData: false,
       success: function(response) {
         toastr.success(response.Message, 'Success');
-        location.reload();  // Reload the page to update the user list
+        location.reload(); // Reload the page to update the user list
       },
       error: function(err) {
         toastr.error('Error sending the amount. Please try again.', 'Error');
       }
     });
 
-    $('#sendAmountModal').modal('hide'); // Close modal after submit
+    $('#sendAmountModal').modal('hide');
+  });
+
+  // Image upload preview
+  $('#paymentImage').change(function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        $('#imagePreview').html(
+          `<img src="${event.target.result}" alt="Uploaded Image" class="img-fluid" style="max-width: 100%; height: auto;">`
+        );
+      };
+      reader.readAsDataURL(file);
+    }
   });
 });
 </script>
 @stop
+
