@@ -383,9 +383,9 @@ $(document).ready(function() {
     //   $('#imagePreview').html(`<img src="${userImage}" alt="Payment Image" class="img-fluid" style="max-width: 100%; height: auto;">`);
     // }
 
-    if (userDescription) {
-      $('#description').val(userDescription);
-    }
+    // if (userDescription) {
+    //   $('#description').val(userDescription);
+    // }
   });
   
 
