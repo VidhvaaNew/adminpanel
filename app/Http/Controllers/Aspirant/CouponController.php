@@ -74,6 +74,7 @@ class CouponController extends Controller
                  'plan_code'         => 'PLA202411D107',
                  'coupon_percentage' => '20',
                  'referal_coupon_percentage' => '20',
+                 'expiry_date'       => '2025-06-30 22:00:00',
                  'coupon_amount'     => '0',
                  'coupon_status'     => '1',
                  'coupon_ref_type'   => '1',
