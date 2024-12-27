@@ -559,6 +559,8 @@ Route::get('get-summary', [App\Http\Controllers\Aspirant\SendNotifyController::c
 Route::get('get-all-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getAllSummary']);
 Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::class,'changeMarks']);
 
+
+
 Route::get('firebase-result', [App\Http\Controllers\Aspirant\FirebaseExamResultController::class,'viewTwo']);
 
 //Store Schedule Exam Result data to Schedule Exam Plan Result
@@ -566,7 +568,6 @@ Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index'
 Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
 Route::get('exam/users', [App\Http\Controllers\Aspirant\ExamUsersController::class,'index']);
 Route::get('exam/users/buttons-list', [App\Http\Controllers\Aspirant\ExamUsersController::class,'usersLimitCount']);
-Route::get('plan/users_list/{id}', [App\Http\Controllers\Aspirant\ExamUsersController::class,'planUserLists']);
 
 //Daily Current Affair Details
 Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
@@ -579,3 +580,6 @@ Route::get('digital/coupon/generate-coupon', 'Aspirant\CouponController@viewOne'
 Route::post('digital/coupon/get-coupon', 'Aspirant\CouponController@generateCoupon');
 
 Route::get('digital/coupon-details','Aspirant\CouponController@viewCoupon');
+
+Route::get('digital/coupon-credits', [App\Http\Controllers\Aspirant\CouponController::class,'couponCredits']);
+Route::post('change/amount/status', [App\Http\Controllers\Aspirant\CouponController::class,'changeAmountStatus']);

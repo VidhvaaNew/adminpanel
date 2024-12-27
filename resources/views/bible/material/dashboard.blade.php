@@ -35,17 +35,33 @@
             <a class="btn btn" style="background-color:#2d3333;color:white;padding: 20px;" href ="{{url('bible/material/dailysaint/')}}">Daily Saint / இன்றைய புனிதர் <br> ഇന്നത്തെ വിശുദ്ധർ</a>
           </div>
         </div>
-       
-      </div><br>
-      <div class="row" >
-          <div class="col-xl-3 col-sm-6">
+
+        <div class="col-xl-3 col-sm-6">
              <div class="card"><bR>
                <a class="btn btn-" style="background-color: #97805E ;color:white;padding: 20px;" href ="{{url('bible/material/dailygood/')}}">Daily Good News / இன்றைய நற்செய்தி <br> ഇന്നത്തെ നർപ്പതി</a>
            </div>
         </div>
-      </div>
+       
+      </div><br>
+      <div class="row" >
+          
+
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+             <div class="card"><bR>
+               <a class="btn btn-" style="background-color: #97805E ;color:white;padding: 20px;" href ="{{url('bible/dashboard/material/')}}">Dashboard Button Material</a>
+           </div>
+        </div>
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+             <div class="card"><bR>
+               <a class="btn btn-" style="background-color: #97805E ;color:white;padding: 20px;" href ="{{url('bible/slider/material/')}}">Dashboard Slider Material</a>
+           </div>
+        </div>
 
       <br>
+
+      
        <!--<div class="row">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">

@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\SendSms;
+use App\Libraries\ImageUpload;
 use DB;
 use Session;
 
@@ -135,6 +136,86 @@ class CouponController extends Controller
         $couponTransactions = DB::connection($ob->db)->table('user_referal_transactions')->get();
 
         return view('aspirant.coupon.coupon_details.view_two',  ['role' => $ob, 'v' => '14', 'pageName' => 'Coupon Details','coupon' => $couponTransactions]);
+    }
+
+
+    public function couponCredits(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        
+        $amountSentUsers = DB::connection($ob->db)->table('user_referal_transactions')->leftJoin('user_details','user_details.user_code','user_referal_transactions.user_code')->where('status','1')->where('amount_earned','!=',0)->select('user_referal_transactions.id','user_name','user_details.user_code','referal_coupon','coupon_used_count','amount_earned','payment_image_url','description')->orderBy('amount_earned','desc')->paginate(25);
+
+        $amountNotSentUsers = DB::connection($ob->db)->table('user_referal_transactions')->leftJoin('user_details','user_details.user_code','user_referal_transactions.user_code')->where('status','0')->where('amount_earned','!=',0)->select('user_referal_transactions.id','user_name','user_details.user_code','referal_coupon','coupon_used_count','amount_earned','payment_image_url','description')->orderBy('amount_earned','desc')->paginate(25);
+
+
+        $subCategories = DB::connection($ob->db)->table('user_referal_details')->leftJoin('user_details','user_details.user_code','user_referal_details.referal_user_code')->select('user_referal_details.id','referal_user_code','user_name','user_referal_details.user_code','referal_coupon','self','amount_earned','plan_code')->orderBy('user_referal_details.created_at','desc')->get();
+
+        
+        foreach($subCategories as $value){
+            $userDetails = DB::connection($ob->db)->table('user_details')->where('user_code',$value->user_code)->select('user_name')->first();
+
+            $planDetails = DB::connection($ob->db)->table('plan_details')->where('plan_code',$value->plan_code)->select('plan_name')->first();
+
+            $value->couponUsedUser = $userDetails->user_name;
+            $value->planName = $planDetails->plan_name;
+        }
+        return view('aspirant.coupon.coupon_details.couponcredits',  ['role' => $ob, 'v' => '14', 'pageName' => 'Coupon Details','amountSentUsers' => $amountSentUsers , 'amountNotSentUsers' => $amountNotSentUsers, 'subCategories' => $subCategories]);
+    }
+    
+
+    public function changeAmountStatus(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $dateTime   = date("Y-m-d H:i:s");
+
+        $userCode = $request->userId;
+        $paymentType = $request->paymentType;
+       
+        $imageUrl = '';
+        $imgCode  = "101".rand(10000, 99999);
+
+        if(is_file($request->file('paymentImage')) )
+        {
+            $file       = $request->file('paymentImage');
+            $imageUrl = ImageUpload::addS3ImgUpload($imgCode, $file, '/carrermate/userPayment/');
+        }
+
+            DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code', $userCode)->update([
+
+            'amount_status' => '1',
+            'updated_at' => $dateTime
+
+            ]);
+
+            if($imageUrl == ''){
+
+                DB::connection($ob->db)->table('user_referal_transactions')->where('user_code',$userCode)->update([
+
+                    'status'            => $paymentType,
+                    'description'       => $request->description,
+                    'updated_at'        => $dateTime
+        
+                    ]);
+
+            }else{
+
+                DB::connection($ob->db)->table('user_referal_transactions')->where('user_code',$userCode)->update([
+
+                    'status'            => $paymentType,
+                    'payment_image_url' => $imageUrl,
+                    'description'       => $request->description,
+                    'updated_at'        => $dateTime
+        
+                    ]);
+
+            }
+           
+            if($paymentType == 0){
+                return response()->json(['Status' => true, 'Message' => 'Amount Revert successfully']);
+            }else{
+                return response()->json(['Status' => true, 'Message' => 'Amount Send successfully']);
+            }
+
     }
 
 }
