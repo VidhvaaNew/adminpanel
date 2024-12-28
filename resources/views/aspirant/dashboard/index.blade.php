@@ -117,7 +117,7 @@
                   <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
                 </div>
               </div>
-              <h6 class="ms-2 mt-4 mb-0"> Diwali Quiz Contest </h6>
+              <h6 class="ms-2 mt-4 mb-0"> TNPSC MISSION 2025 </h6>
               <p class="text-sm ms-2"> (<span class="font-weight-bolder">+23%</span>) than last week </p>
               <div class="container border-radius-lg">
                 <div class="row">
@@ -290,68 +290,15 @@
         <div class="col-lg-4 col-md-6">
           <div class="card h-100">
             <div class="card-header pb-0">
-              <h6>Requirement overview</h6>
+              <h6>Whatsapp Replies</h6>
               <p class="text-sm">
                 <i class="fa fa-arrow-up text-success" aria-hidden="true"></i>
                 <span class="font-weight-bold">24%</span> this month
               </p>
             </div>
             <div class="card-body p-3">
-              <div class="timeline timeline-one-side">
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-bell-55 text-success text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">$2400, Design changes</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">22 DEC 7:20 PM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-html5 text-danger text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">New Requirement #1832412</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">21 DEC 11 PM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-cart text-info text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">Questions Updated in Feb</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">21 Feb 9:34 PM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-credit-card text-warning text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">New card added for order #4395133</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">20 DEC 2:20 AM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-key-25 text-primary text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">Unlock packages for development</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">18 DEC 4:54 AM</p>
-                  </div>
-                </div>
-                <div class="timeline-block">
-                  <span class="timeline-step">
-                    <i class="ni ni-money-coins text-dark text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">New package #9583120</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">17 DEC</p>
-                  </div>
-                </div>
+              <div class="timeline timeline-one-side" id = "what_data">
+        
               </div>
             </div>
           </div>
@@ -389,6 +336,22 @@
       </footer>
     </div>
 
+<div class="modal fade" id="modal-default" tabindex="-1" role="dialog" aria-labelledby="modal-default" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered " role="document"  style="width:1250px !important;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="modal-title-default">Image </h6>
+        <button type="button" class="btn-close text-dark" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <iframe id="iframeModalWindow" height="900px" width="900px" src="" name="iframe_modal"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 @stop
 @section('scripts')
@@ -398,6 +361,7 @@
       
       loadData();
       loadUserData();
+      loadWhatsappData();
 
     
       function loadData()
@@ -459,7 +423,7 @@
                            str +='<img src="../assets/img/small-logos/logo-slack.svg" class="avatar avatar-sm me-3" alt="team7"></div>';
                         }
                         str += '<div class="d-flex flex-column justify-content-center"><h6 class="mb-0 text-sm">';
-                        str += data.code + '-' + data.name +'</h6></div></div></td>';
+                        str += data.code + '-' + data.name + '- ' + data.stitle +'</h6></div></div></td>';
                         str += '<td>' + data.tcount +  '</td>';
                         str += '<td class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
                         str += '<td class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
@@ -724,6 +688,74 @@
             });
 
       }
+
+      function loadWhatsappData()
+    {
+      $.ajaxSetup({
+            headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
+        });
+        jQuery.ajax({
+            url:'get-last-whatsapp',
+            type: 'GET',
+            dataType: "json",
+            success: function( response ){
+               if(!response.Status) {
+                 return false;
+               }
+
+              var result = response.Data;
+              var str = "";
+              var i =0;
+
+              result.forEach(data => 
+              {
+                str += '<div class="timeline-block mb-3"><span class="timeline-step">';
+                if( (i % 2) == 0){
+                  str +='<i class="ni ni-bell-55 text-success text-gradient"></i>';
+                }
+                else if( (i % 3) == 0){
+                   str +='<i class="ni ni-html5 text-danger text-gradient"></i>';
+                }
+                else if( (i % 4) == 0){
+                   str +='<i class="ni ni-cart text-info text-gradient"></i>';
+                }
+                else if( (i % 5) == 0){
+                   str +='<i class="ni ni-credit-card text-warning text-gradient"></i>';
+                }
+                else if( (i % 6) == 0){
+                   str +='<i class="ni ni-key-25 text-primary text-gradient"></i>';
+                }
+                else if( (i % 7) == 0){
+                   str +='<i class="ni ni-money-coins text-dark text-gradient"></i>';
+                }
+                str += '</span><div class="timeline-content">';
+                if(data.msg_type == 'text'){
+                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
+                }
+                else if(data.msg_type == 'image'){
+                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">IMAGE<button class="btn btn-small btn-warning" id="view_'+ data.msg_img_id +'">View Image</button></td></h6>';
+                }                    
+                str += '<p class="text-secondary font-weight-bold text-xs mt-1 mb-0">'+ data.from_user_name + '-' + data.from_user_mobile + '-' + data.created_at +'</p>';
+                str += '</div></div>';
+                i++;
+              });
+              $('#what_data').html(str);
+            },
+            error: function (xhr, b, c) {
+                console.log("xhr=" + xhr + " b=" + b + " c=" + c);
+            }
+        });
+    }
+
+     $(document).on('click', '.btn-warning', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/image?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
 
      
 

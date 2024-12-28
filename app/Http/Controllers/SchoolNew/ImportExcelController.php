@@ -32,10 +32,10 @@ class ImportExcelController extends Controller
     public function uploadExcel(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
+       
         $excelData = Excel::toArray(new DataImport, $request->file('file'));
         
-       
-       foreach($excelData as $data){
+        foreach($excelData as $data){
         foreach($data as $key => $value){
             if($value['date'] != null){
             $count = $key + 1;
@@ -48,10 +48,10 @@ class ImportExcelController extends Controller
 
             $toTime = Date("H:i:s", strtotime("2 hours", strtotime($fromTime))); // Add 30 minutes
            
-            $subject = trim($value['subject']);
-            $title = trim($value['title']);
-            $subject1 = trim($value['subject1']);
-            $title1 = trim($value['title1']);
+            $subject = trim($value['english_subject']);
+            $title = trim($value['english_title']);
+            $subject1 = trim($value['tamil_subject']);
+            $title1 = trim($value['tamil_title']);
             
             $insertData[] = [
                              'plan_code'  => trim($value['plancode']),
@@ -75,7 +75,7 @@ class ImportExcelController extends Controller
                              'shuffle_question'   => '1',
                              'leader_board_action_name'   => 'VIEW RESULT - VIEW RANK',
                              'star_count'   => '5',
-                             'question_count'   => '100',
+                             'question_count'   => trim($value['question_count']),
                              'exam_language'   => trim($value['language']),
                              'created_at'    => now(),
                              'updated_at'    => now()
@@ -91,7 +91,7 @@ class ImportExcelController extends Controller
             // Insert in batches
             $batchSize = 100; // Adjust the batch size as needed
             for ($i = 0; $i < count($insertData); $i += $batchSize) {
-            DB::connection($ob->db)->table('plan_schedule_exams')->insert(array_slice($insertData, $i, $batchSize));
+            DB::connection('prod-asp-db')->table('plan_schedule_exams')->insert(array_slice($insertData, $i, $batchSize));
             // Optional: Add a small delay to reduce load
             usleep(500000); // 500ms delay
     }

@@ -110,12 +110,18 @@
         </div>
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
+            <a class="btn btn-style" href ="{{url('aspirant/exam/users')}}">Exam Plan Users</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
             
           </div>
         </div>
       </div>
+       <br>
+      
       <div class="row mt-4">
-        
         <div class="col-lg-8">
           <div class="card z-index-2">
             <div class="card-header pb-0">

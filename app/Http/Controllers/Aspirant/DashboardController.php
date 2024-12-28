@@ -17,6 +17,7 @@ use DB;
 class DashboardController extends Controller
 {
     //
+    private $chtdb = "chat-db";
     public function __construct() {
         $this->middleware('validAspirant');
     }
@@ -37,13 +38,13 @@ class DashboardController extends Controller
     	$toDate    = Date('Y-m-d')." 23:59:59";
     	
 
-        $planDetail = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name')
+        $planDetail = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name', 'sub_title')
                                                 ->where('plan_status', '2')->where('plan_subscribe_date', '>=', date('Y-m-d H:i:s'))->get();
 
     	$userPlans  = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
     									->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
 
-    	$curPlan = 'PLA202410D95';
+    	$curPlan = 'PLA202411D107';
 
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
     	$cOnetitle = "Subscription";
@@ -92,6 +93,7 @@ class DashboardController extends Controller
     	{
     		$plCode = $plan->plan_code;
     		$plName = $plan->plan_name;
+    		$sTitle = $plan->sub_title;
 
     		$plCount1 = 0;
     		$plCount2 = 0;
@@ -106,7 +108,7 @@ class DashboardController extends Controller
 
     		$diff = floatval($plCount2) - floatval($plCount1);
 
-    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'tcount' => $plCount2, 'ycount' => $plCount1]);
+    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1]);
 
     	}
 
@@ -177,5 +179,18 @@ class DashboardController extends Controller
     												'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,
     												'n1' => $n1count, 'planName' => 'Diwali Quiz Contest'
     												 ], 200);
+    }
+
+    public function getLastMsgDetail(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
+                                                                    ->where('to_user_mobile', '9384093936')
+                                                                    ->where('app_type', '1')
+                                                                    ->orderBy('id', 'DESC')->limit(10)
+                                                                    ->get();
+
+
+        return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $msgDetail], 200);
     }
 }

@@ -98,4 +98,9 @@ class DmDashboardController extends Controller
 
 		return response()->json($arr, 200);
     }
+    public function get30DaysRecords(Request $request)
+    {
+    	$ob = GetCommon::getUserDetails($request);
+
+    }
 }

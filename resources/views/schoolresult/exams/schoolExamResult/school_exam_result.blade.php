@@ -1,4 +1,4 @@
-@extends('layouts.aspirant')
+@extends('layouts.school_result')
 @section('styles')
 
 @stop
@@ -8,7 +8,7 @@
   <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="javascript:;">Vidhvaa</a></li>
   <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Aspirant</li>
 </ol>
-<h6 class="font-weight-bolder mb-0">Digital Marketing</h6>
+<h6 class="font-weight-bolder mb-0">Exam Result</h6>
 </nav>
 @stop
 @section('content')
@@ -19,30 +19,31 @@
   <div class="card-header pb-0">
     <div class="row">
       <div class="col-6 d-flex align-items-center">
-        <h6 class="mb-0">User Enquiry</h6>
+        <h6 class="mb-0">School Exam Result</h6>
       </div>
       <div class="col-6 text-end">
-        <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/dashboard')}}">Back</a>
+        <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-result/exam/dashboard')}}">Back</a>
       </div>
     </div>
   </div>
   <div class="card-body px-4 pt-2 pb-2">
+  <form role="form" method = "POST" action = "{{url('school-result/result/list')}}">
     <div class="row">
         <div class="col-12 col-sm-12 col-md-3 col-lg-3">
-            <label>Mobile Number</label>
+            <label>Exam Code</label>
             <div class="mb-3">
-              <input type = "number" class="form-control" id= "user_mobile" name = "user_mobile" />
+              <input type = "text" class="form-control" id= "exam_code" name = "exam_code" />
             </div>
         </div>
         <div class="col-12 col-sm-12 col-md-3 col-lg-3">
             <label>Password</label>
             <div class="mb-3">
-              <input type = "password" class="form-control" id= "user_pwd" name = "user_pwd" />
+              <input type = "password" class="form-control" id= "password" name = "password" />
             </div>
         </div>
         <div class="col-12 col-sm-12 col-md-3 col-lg-3">
           <br>
-           <button class="btn btn-primary font-weight-bold" id = "getDetail">Get Details</button>
+           <button class="btn btn-primary font-weight-bold">Get Result</button>
         </div>
     </div>
 
@@ -94,7 +95,7 @@
           </div>
       </div>
     </div>
-
+</form>
   </div>
 
 </div>
@@ -104,10 +105,49 @@
 
 @stop
 @section('scripts')
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <link href="{{asset('assets/css/jquery-ui.css')}}" rel="stylesheet" />
   <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
   <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js"></script>
+  <?php
+    if(session()->has('Result'))
+    {
+        $result  = session('Result');
+        $status  = $result['Status'];
+        $message = $result['Message'];
+        if($status)
+        {
+            echo "<script>
+            $(document).ready(function() 
+            {
+                iziToast.success({
+                    title: 'OK',
+                    position: 'center',
+                    backgroundColor: '#cb0c9f',
+                    titleColor: '#ffffff',
+                    messageColor: '#ffffff',
+                    message: '".$message."',
+                });
+            });
+            </script>";
+        }
+        else 
+        {
+            echo "<script>
+            $(document).ready(function() 
+            {
+                iziToast.error({
+                    title: 'Error!',
+                    position: 'center',
+                    message: '".$message."',
+                });
+            });
+            </script>";
+        }
+        session()->forget('Result');
+    }
+?>
 <script>
 $(document).ready(function() 
 {
@@ -164,116 +204,6 @@ $(document).ready(function()
             }
         });
   });
-
-  $('#tbl_body').delegate('button', 'click', function(e) {
-      e.preventDefault();
-      var gid=this.id;
-      var nid=gid.split("view_");
-      if(nid.length<=1) {
-          return false;
-      } 
-
-      var uCode = nid[1];
-      $.ajax({
-            url: "{{url('aspirant/digital/user/get-plan-detail')}}",
-            type: "POST",
-            dataType: "json",
-            data: {"user_code": uCode, "_token": "{{ csrf_token() }}"},
-            success: function(response){
-              $( "#accordion" ).accordion();
-                if(response.Status){
-                      var str  = "";
-                      var hdr  = "";
-                      var j = 1;
-                      
-                      for(var i = 0; i < response.Data.plans.length; i++)
-                      {
-                          var item = response.Data.plans[i];
-                          var stat = "EXPIRED";
-                          if(item['plStatus'] == "1"){
-                              stat = "LIVE";
-                          }
-                          str += "<tr>";
-                          str += "<td>" + (j++) + "</td>";
-                          str += "<td>" + item['pCode'] + "</td>";
-                          str += "<td>" + item['pName'] + "</td>";
-                          str += "<td>" + item['regNo'] + "</td>";
-                          str += "<td>" + item['rgDate'] + "</td>";
-                          str += "<td>" + item['expDate'] + "</td>";
-                          str += "<td>" +  stat + "</td>";
-                          str += "</tr>";
-                      }
-
-                      hdr += "<tr><th>No</th><th>Plan Code</th>";
-                      hdr += "<th>Plan Name</th><th>Register No</th><th>Registered Date</th>";
-                      hdr += "<th>End Date</th><th>Status</th></tr>";
-                      $('#tbl_head_plan').html(hdr);
-                      $('#tbl_body_plan').html(str);
-                      $('#plans').html("<h3>Plans</h3>");
-
-
-                      //examresult
-
-                      var resStr = "";
-                      var reshdr  = "";
-                      var j = 1;
-                      for (var i = 0; i < response.Data.result.length; i++)
-                      {
-                         var result = response.Data.result[i];
-                         resStr += "<tr>";
-                         resStr += "<td text-align-center>" + (j++) + "</td>";
-                         resStr += "<td text-align-center>" + result['examDate'] + "</td>";
-                         resStr += "<td text-align-center>" + result['correctAnswer'] + "</td>";
-                         resStr += "<td text-align-center>" + result['wrongAnswer'] + "</td>";
-                         resStr += "<td text-align-center>" + result['notAnswer'] + "</td>";
-                         resStr += "<td text-align-center>" + result['timeTaken'] + "</td>";
-                         resStr += "</tr>";
-                      }
-
-                      reshdr += "<tr><th>No</th><th>Exam Date</th>";
-                      reshdr += "<th>Correct Answer</th><th>Wrong Answer</th><th>Not Answer</th>";
-                      reshdr += "<th>Time Taken</th> </tr> <hr>"
-
-                     $('#tbl_head_res').html(reshdr);
-                     $('#tbl_body_res').html(resStr); 
-                     $('#results').html("<h3>Results</h3>");
-                       // Process logs
-                      var logStr = "";
-                      var loghdr  = "";
-                      var k = 1;
-                      for (var i = 0; i < response.Data.logs.length; i++)
-                      {
-                         var logItem = response.Data.logs[i];
-                         logStr += "<tr>";
-                         logStr += "<td>" + (k++) + "</td>";
-                         logStr += "<td>" + logItem['logType'] + "</td>";
-                         logStr += "<td>" + logItem['logData'] + "</td>";
-                         logStr += "<td>" + logItem['createdAt'] + "</td>";
-                         logStr += "<td>" + logItem['updatedAt'] + "</td>";
-                         logStr += "</tr>";
-                      }
-
-                      loghdr += "<tr><th>No</th><th>Log Type</th>";
-                      loghdr += "<th>Log Data</th><th>created At</th><th>updated At</th></tr>";
-                      
-                     $('#tbl_head_log').html(loghdr);
-                     $('#tbl_body_log').html(logStr); 
-                     $('#logs').html("<h3>Logs</h3>");
-                      
-                      return false;
-                }
-
-                iziToast.error({ title: 'Error!', position: 'center', message: response.Message});
-            },
-            error: function(error){
-                 console.log("Error:");
-                 console.log(error);
-            }
-        });
-                  
-  });
-  
-  
+ 
 }); 
 </script>
-@stop

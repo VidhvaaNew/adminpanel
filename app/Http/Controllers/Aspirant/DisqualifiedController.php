@@ -131,6 +131,7 @@ class DisqualifiedController extends Controller
 
     public function updateMuser(Request $request)
     {
+        // dd(123);
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
         $mData = $request->missed_data;
@@ -147,7 +148,7 @@ class DisqualifiedController extends Controller
 
     }
 
-    public function updatNAuser(Request $request)
+    public function updateNAuser(Request $request)
     {
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);

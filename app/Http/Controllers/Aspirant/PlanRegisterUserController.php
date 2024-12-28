@@ -333,8 +333,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -347,6 +347,7 @@ class PlanRegisterUserController extends Controller
 
         $examCodes = DB::connection($ob->db)->table('plan_online_exams')->where('plan_code', $planCode)->where('id', $examId)->first();
 
+       
         if(!$examCodes){
             return "No Record Found..";
         }
@@ -372,7 +373,6 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 10 and 24976 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -381,7 +381,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -397,8 +397,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -436,7 +436,6 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 24976 AND 25747 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -445,7 +444,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 200";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -461,8 +460,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -500,7 +499,6 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 25747 AND 26048 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -509,7 +507,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 400";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -525,8 +523,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -564,7 +562,6 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 26048 AND 26573 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -573,7 +570,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 600";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -589,8 +586,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -628,7 +625,6 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 26573 AND 27878 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -637,7 +633,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 800";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -653,8 +649,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -692,7 +688,6 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 27878 AND 28183 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -701,7 +696,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 1000";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -717,8 +712,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -756,7 +751,6 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 28183 AND 29378 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -765,7 +759,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 1200";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -781,8 +775,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -820,7 +814,7 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 29378 AND 29879 and
+                        -- a.id between 29378 AND 29879 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -829,7 +823,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 1400";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -845,8 +839,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -884,7 +878,7 @@ class PlanRegisterUserController extends Controller
                         admin_development.user_payment_details as a
                         left join user_details as b on b.user_code = a.user_code
                     WHERE
-                        a.id between 29879 AND 30219 and
+                        -- a.id between 29879 AND 30219 and
                         a.plan_code = '".$planCode."'
                             AND a.user_code NOT IN (SELECT 
                                 c.user_code
@@ -893,7 +887,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 1600";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);
@@ -909,8 +903,8 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $planCode = "PLA202407D91";
-        $examId   = "92";
+        $planCode = "PLA202410D95";
+        $examId   = "99";
         $examType = "online";
 
         $examCode     = "";
@@ -957,7 +951,7 @@ class PlanRegisterUserController extends Controller
                             WHERE
                                 c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."') 
 
-                    order by a.id limit 300";
+                    order by a.id limit 200 offset 1800";
 
         $paidUserList = DB::connection($ob->db)->select($query);
         $paidCount    = count($paidUserList);

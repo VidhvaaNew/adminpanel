@@ -48,7 +48,7 @@
 
     <br>
     <div class="row">
-      <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4 ">
+      <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12 ">
           <div class="table-responsive">
             <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
               <tbody id = "tbl_body">
@@ -57,8 +57,16 @@
             </table>
           </div>
       </div>
+    </div>
 
-      <div class="col-sm-12 col-xs-12 col-md-8 col-lg-8 ">
+    <div class="row" id = "id_plans">
+      <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12 text-center">
+          <span class="btn font-weight-bold bg-gradient-danger">Plans</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12 ">
           <div class="table-responsive">
             <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
               <thead id = "tbl_head_plan">
@@ -67,6 +75,23 @@
               <tbody id = "tbl_body_plan">
                
               </tbody>
+            </table>
+          </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-12 col-xs-12 col-md-6 col-lg-6 ">
+          <div class="table-responsive">
+            <table class="table table-striped" width="100%" cellspacing="0" id = "tbl_marks">
+              
+            </table>
+          </div>
+      </div>
+      <div class="col-sm-12 col-xs-12 col-md-6 col-lg-6 ">
+          <div class="table-responsive">
+            <table class="table table-striped" width="100%" cellspacing="0" id = "tbl_logs">
+              
             </table>
           </div>
       </div>
@@ -85,6 +110,8 @@
 <script>
 $(document).ready(function() 
 {
+
+  $("#id_plans").hide();
   
   $("#getDetail").click(function(e){
       e.preventDefault();
@@ -110,19 +137,22 @@ $(document).ready(function()
             success: function(response){
 
                 if(response.Status){
+                      str = "<tr><th>CODE</th><th>NAME</th><th>MOBILE</th><th>EMAIL</th><th>DISTRICT</th><th>STATE</th><th>OTP</th><th>MODE</th><th>REG.NO</TH><th>ANDROID VERSION</TH>";
+                      str += "<th>PACKAGES</th></tr>";
+
                       var item = response.Data;
-                      str  = "<tr><th>CODE</th><td id='cd_" + item['code'] +"'>" + item['code'] + "</td></tr>";
-                      str += "<tr><th>NAME</th><td>" + item['name'] + "</td></tr>";
-                      str += "<tr><th>MOBILE</th><td>" + item['mobile'] + "</td></tr>";
-                      str += "<tr><th>EMAIL ID</th><td>" + item['email'] + "</td></tr>";
-                      str += "<tr><th>DISTRICT</th><td>" + item['dist'] + "</td></tr>";
-                      str += "<tr><th>STATE</th><td>" + item['state'] + "</td></tr>";
-                      str += "<tr><th>OTP</th><td>" + item['otp'] + "</td></tr>";
-                      str += "<tr><th>MODE</th><td>" + item['type'] + "</td></tr>";
-                      str += "<tr><th>M-PIN</th><td>" + item['mpin'] + "</td></tr>";
-                      str += "<tr><th>ANDROID VERSION</th><td>" + item['ver'] + "&nbsp;&nbsp;&nbsp;";
-                      str += "<span class='badge bg-gradient-primary'>Current Version : 45</span></td></tr>";
-                      str += "<tr><th>PACKAGES</th><td><button class='btn btn-success btn-small' id='view_" + item['code'] + "' ";
+                      str += "<tr><td id='cd_" + item['code'] +"'>" + item['code'] + "</td>";
+                      str += "<td>" + item['name'] + "</td>";
+                      str += "<td>" + item['mobile'] + "</td>";
+                      str += "<td>" + item['email'] + "</td>";
+                      str += "<td>" + item['dist'] + "</td>";
+                      str += "<td>" + item['state'] + "</td>";
+                      str += "<td>" + item['otp'] + "</td>";
+                      str += "<td>" + item['type'] + "</td>";
+                      str += "<td>" + item['mpin'] + "</td>";
+                      str += "<td>" + item['ver'] + "&nbsp;&nbsp;&nbsp;";
+                      str += "<span class='badge bg-gradient-primary'>Current Version : 6</span></td>";
+                      str += "<td><button class='btn btn-success btn-small' id='view_" + item['code'] + "' ";
                       str += "style = 'padding:3px 8px !important; margin-bottom:2px !important;'>VIEW</button></td>";
                       str += "</tr>";
                       $('#tbl_body').html(str);
@@ -156,6 +186,7 @@ $(document).ready(function()
             success: function(response){
 
                 if(response.Status){
+                      $("#id_plans").show('slow');
                       var str  = "";
                       var hdr  = "";
                       var j = 1;
@@ -175,12 +206,14 @@ $(document).ready(function()
                           str += "<td>" + item['rgDate'] + "</td>";
                           str += "<td>" + item['expDate'] + "</td>";
                           str += "<td>" +  stat + "</td>";
+                          str += "<td><button class='btn btn-danger' id='view_" + item['pCode'] + "' ";
+                          str += "style = 'padding:3px 8px !important; margin-bottom:2px !important;'>VIEW</button></td>";
                           str += "</tr>";
                       }
 
                       hdr += "<tr><th>No</th><th>Plan Code</th>";
                       hdr += "<th>Plan Name</th><th>Register No</th><th>Registered Date</th>";
-                      hdr += "<th>End Date</th><th>Status</th></tr>";
+                      hdr += "<th>End Date</th><th>Status</th><th>View</th></tr>";
                       $('#tbl_head_plan').html(hdr);
                       $('#tbl_body_plan').html(str);
                       
@@ -194,6 +227,68 @@ $(document).ready(function()
                  console.log(error);
             }
         });
+                  
+  });
+
+  $('#tbl_body_plan').delegate('button', 'click', function(e) {
+      e.preventDefault();
+      var gid=this.id;
+      var nid=gid.split("view_");
+      if(nid.length<=1) {
+          return false;
+      } 
+
+      var uCode = nid[1];
+      alert(uCode);
+      /*$.ajax({
+            url: "{{url('bible/digital/user/get-plan-detail')}}",
+            type: "POST",
+            dataType: "json",
+            data: {"user_code": uCode, "_token": "{{ csrf_token() }}"},
+            success: function(response){
+
+                if(response.Status){
+                      $("#id_plans").show('slow');
+                      var str  = "";
+                      var hdr  = "";
+                      var j = 1;
+                      
+                      for(var i = 0; i < response.Data.length; i++)
+                      {
+                          var item = response.Data[i];
+                          var stat = "EXPIRED";
+                          if(item['plStatus'] == "1"){
+                              stat = "LIVE";
+                          }
+                          str += "<tr>";
+                          str += "<td>" + (j++) + "</td>";
+                          str += "<td>" + item['pCode'] + "</td>";
+                          str += "<td>" + item['pName'] + "</td>";
+                          str += "<td>" + item['regNo'] + "</td>";
+                          str += "<td>" + item['rgDate'] + "</td>";
+                          str += "<td>" + item['expDate'] + "</td>";
+                          str += "<td>" +  stat + "</td>";
+                          str += "<td><button class='btn btn-danger' id='view_" + item['pCode'] + "' ";
+                          str += "style = 'padding:3px 8px !important; margin-bottom:2px !important;'>VIEW</button></td>";
+                          str += "</tr>";
+                      }
+
+                      hdr += "<tr><th>No</th><th>Plan Code</th>";
+                      hdr += "<th>Plan Name</th><th>Register No</th><th>Registered Date</th>";
+                      hdr += "<th>End Date</th><th>Status</th><th>View</th></tr>";
+                      $('#tbl_head_plan').html(hdr);
+                      $('#tbl_body_plan').html(str);
+                      
+                      return false;
+                }
+
+                iziToast.error({ title: 'Error!', position: 'center', message: response.Message});
+            },
+            error: function(error){
+                 console.log("Error:");
+                 console.log(error);
+            }
+        });*/
                   
   });
   

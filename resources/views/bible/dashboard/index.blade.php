@@ -290,68 +290,15 @@
         <div class="col-lg-4 col-md-6">
           <div class="card h-100">
             <div class="card-header pb-0">
-              <h6>Requirement overview</h6>
+              <h6>Whatsapp Replies</h6>
               <p class="text-sm">
                 <i class="fa fa-arrow-up text-success" aria-hidden="true"></i>
                 <span class="font-weight-bold">24%</span> this month
               </p>
             </div>
             <div class="card-body p-3">
-              <div class="timeline timeline-one-side">
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-bell-55 text-success text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">$2400, Design changes</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">22 DEC 7:20 PM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-html5 text-danger text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">New Requirement #1832412</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">21 DEC 11 PM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-cart text-info text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">Questions Updated in Feb</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">21 Feb 9:34 PM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-credit-card text-warning text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">New card added for order #4395133</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">20 DEC 2:20 AM</p>
-                  </div>
-                </div>
-                <div class="timeline-block mb-3">
-                  <span class="timeline-step">
-                    <i class="ni ni-key-25 text-primary text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">Unlock packages for development</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">18 DEC 4:54 AM</p>
-                  </div>
-                </div>
-                <div class="timeline-block">
-                  <span class="timeline-step">
-                    <i class="ni ni-money-coins text-dark text-gradient"></i>
-                  </span>
-                  <div class="timeline-content">
-                    <h6 class="text-dark text-sm font-weight-bold mb-0">New package #9583120</h6>
-                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">17 DEC</p>
-                  </div>
-                </div>
+              <div class="timeline timeline-one-side" id = "what_data">
+  
               </div>
             </div>
           </div>
@@ -389,163 +336,307 @@
       </footer>
     </div>
 
+<div class="modal fade" id="modal-default" tabindex="-1" role="dialog" aria-labelledby="modal-default" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered " role="document"  style="width:1250px !important;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="modal-title-default">Image </h6>
+        <button type="button" class="btn-close text-dark" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal-body">
+          <iframe id="iframeModalWindow" height="900px" width="900px" src="" name="iframe_modal"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 @stop
 @section('scripts')
 <script>
-   $(document).ready(function() 
-   {
-      
-    
-  loadData();
-      loadUserData();
+$(document).ready(function() 
+{
+    loadData();
+    loadUserData();
+    loadWhatsappData();
 
-    
-      function loadData()
-      {
-          $.ajaxSetup({
-              headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
-          });
-          jQuery.ajax({
-              url:'get-today-subscribe',
-              type: 'GET',
-              dataType: "json",
-              success: function( response ){
-                 if(response.Status)
-                 {
-                    var result = response.Data;
+    $(document).on('click', '.btn-warning', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/image?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
 
-                    $('#plOne').text(response.cOneTitle);
-                    $('#plOneValue').html(response.cOneValue);
+    $(".btn-warning").on('click', function(event){
+        
+    });
+    function loadData()
+    {
+        $.ajaxSetup({
+            headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
+        });
+        jQuery.ajax({
+            url:'get-today-subscribe',
+            type: 'GET',
+            dataType: "json",
+            success: function( response ){
+               if(response.Status)
+               {
+                  var result = response.Data;
 
-                    $('#plTwo').text(response.cTwoTitle);
-                    $('#plTwoValue').html(response.cTwoValue);
+                  $('#plOne').text(response.cOneTitle);
+                  $('#plOneValue').html(response.cOneValue);
 
-                    $('#plTee').text(response.cTeeTitle);
-                    $('#plTeeValue').html(response.cTeeValue);
+                  $('#plTwo').text(response.cTwoTitle);
+                  $('#plTwoValue').html(response.cTwoValue);
 
-                    $('#plFor').text(response.cForTitle);
-                    $('#plForValue').html(response.cForValue);
+                  $('#plTee').text(response.cTeeTitle);
+                  $('#plTeeValue').html(response.cTeeValue);
 
-                    var str = "";
-                    var i =0;
-                    result.forEach(data => 
-                    {
-                         var dev = parseFloat( data.tcount) - parseFloat( data.ycount);
-                        var neg = false;
-                        if(dev < 0){
-                          neg = true;
-                          dev = Math.abs(dev);
-                        }
+                  $('#plFor').text(response.cForTitle);
+                  $('#plForValue').html(response.cForValue);
 
-                        var per1 = 0;
-                        var per2 = 0;
+                  var str = "";
+                  var i =0;
+                  result.forEach(data => 
+                  {
+                       var dev = parseFloat( data.tcount) - parseFloat( data.ycount);
+                      var neg = false;
+                      if(dev < 0){
+                        neg = true;
+                        dev = Math.abs(dev);
+                      }
 
-                        if (parseFloat(data.tcount) > 0){
-                          per1 = parseFloat(dev) / parseFloat(data.ycount);
-                          per1 = Math.round((per1 + Number.EPSILON) * 100) / 100;
-                          per2 = per1 * 100;
-                        }
+                      var per1 = 0;
+                      var per2 = 0;
 
-                        var pr = Math.floor(parseFloat(per2) / 10);
-                        pr = pr * 10;
-                        
+                      if (parseFloat(data.tcount) > 0){
+                        per1 = parseFloat(dev) / parseFloat(data.ycount);
+                        per1 = Math.round((per1 + Number.EPSILON) * 100) / 100;
+                        per2 = per1 * 100;
+                      }
 
-
-                        str += '<tr><td><div class="d-flex px-2 py-1"><div>';
-                        if( (i % 2) == 0){
-                          str +='<img src="../assets/img/small-logos/logo-xd.svg" class="avatar avatar-sm me-3" alt="xd"></div>';
-                        }
-                        else{
-                           str +='<img src="../assets/img/small-logos/logo-slack.svg" class="avatar avatar-sm me-3" alt="team7"></div>';
-                        }
-                        str += '<div class="d-flex flex-column justify-content-center"><h6 class="mb-0 text-sm">';
-                        str += data.code + '-' + data.name +'</h6></div></div></td>';
-                        str += '<td>' + data.tcount +  '</td>';
-                        str += '<td class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
-                        str += '<td class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
-                        str += '<div class="progress-percentage"><span class="text-xs font-weight-bold">' + per2 + '%</span></div></div>'
-                        str += '<div class="progress">';
-                        if(neg){
-                           str += '<div class="progress-bar bg-gradient-danger w-' +  pr  +'" role="progressbar" aria-valuenow="' + per2 +'" aria-valuemin="0" aria-valuemax="100"></div>';
-                        }
-                        else{
-                           str += '<div class="progress-bar bg-gradient-success w-' +  pr  +'" role="progressbar" aria-valuenow="' + per2 +'" aria-valuemin="0" aria-valuemax="100"></div>';
-                        }
-                       
-                        str += '</div></div></td></tr>';
-                        i++;
-                    });
-                    $('#tsub_body').html(str);
-
-                    callPaymentChart(response.n9, response.n8, response.n7, response.n6, response.n5, response.n4, response.n3, response.n2, response.n1)
+                      var pr = Math.floor(parseFloat(per2) / 10);
+                      pr = pr * 10;
+                      
 
 
-                 }
+                      str += '<tr><td><div class="d-flex px-2 py-1"><div>';
+                      if( (i % 2) == 0){
+                        str +='<img src="../assets/img/small-logos/logo-xd.svg" class="avatar avatar-sm me-3" alt="xd"></div>';
+                      }
+                      else{
+                         str +='<img src="../assets/img/small-logos/logo-slack.svg" class="avatar avatar-sm me-3" alt="team7"></div>';
+                      }
+                      str += '<div class="d-flex flex-column justify-content-center"><h6 class="mb-0 text-sm">';
+                      str += data.code + '-' + data.name +'</h6></div></div></td>';
+                      str += '<td>' + data.tcount +  '</td>';
+                      str += '<td class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
+                      str += '<td class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
+                      str += '<div class="progress-percentage"><span class="text-xs font-weight-bold">' + per2 + '%</span></div></div>'
+                      str += '<div class="progress">';
+                      if(neg){
+                         str += '<div class="progress-bar bg-gradient-danger w-' +  pr  +'" role="progressbar" aria-valuenow="' + per2 +'" aria-valuemin="0" aria-valuemax="100"></div>';
+                      }
+                      else{
+                         str += '<div class="progress-bar bg-gradient-success w-' +  pr  +'" role="progressbar" aria-valuenow="' + per2 +'" aria-valuemin="0" aria-valuemax="100"></div>';
+                      }
+                     
+                      str += '</div></div></td></tr>';
+                      i++;
+                  });
+                  $('#tsub_body').html(str);
+
+                  callPaymentChart(response.n9, response.n8, response.n7, response.n6, response.n5, response.n4, response.n3, response.n2, response.n1)
+
+
+               }
+            },
+            error: function (xhr, b, c) {
+                console.log("xhr=" + xhr + " b=" + b + " c=" + c);
+            }
+        });
+    }
+
+    function callPaymentChart(n9, n8, n7, n6, n5, n4, n3, n2, n1)
+    {
+        var d = new Date(); // today!
+        d.setDate(d.getDate() - 8);
+        var x9 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        d.setDate(d.getDate() - 7);
+        var x8 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        d.setDate(d.getDate() - 6);
+        var x7 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        d.setDate(d.getDate() - 5);
+        var x6 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        d.setDate(d.getDate() - 4);
+        var x5 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        d.setDate(d.getDate() - 3);
+        var x4 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        d.setDate(d.getDate() - 2);
+        var x3 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        d.setDate(d.getDate() - 1);
+        var x2 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        d = new Date();
+        var x1 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+
+        var ctx = document.getElementById("chart-bars").getContext("2d");
+        var myChart;
+
+
+      myChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: [x9, x8, x7, x6, x5, x4, x3, x2, x1],
+          datasets: [{
+            label: "Sales",
+            tension: 0.4,
+            borderWidth: 0,
+            borderRadius: 4,
+            borderSkipped: false,
+            backgroundColor: "#fff",
+            data: [n9, n8, n7, n6, n5, n4, n3, n2, n1],
+            maxBarThickness: 6
+          }, ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false,
+            }
+          },
+          interaction: {
+            intersect: false,
+            mode: 'index',
+          },
+          scales: {
+            y: {
+              grid: {
+                drawBorder: false,
+                display: false,
+                drawOnChartArea: false,
+                drawTicks: false,
               },
-              error: function (xhr, b, c) {
-                  console.log("xhr=" + xhr + " b=" + b + " c=" + c);
-              }
-          });
-      }
+              ticks: {
+                suggestedMin: 0,
+                suggestedMax: 500,
+                beginAtZero: true,
+                padding: 15,
+                font: {
+                  size: 14,
+                  family: "Open Sans",
+                  style: 'normal',
+                  lineHeight: 2
+                },
+                color: "#fff"
+              },
+            },
+            x: {
+              grid: {
+                drawBorder: false,
+                display: false,
+                drawOnChartArea: false,
+                drawTicks: false
+              },
+              ticks: {
+                display: false
+              },
+            },
+          },
+        },
+      });
+    }
 
-      function callPaymentChart(n9, n8, n7, n6, n5, n4, n3, n2, n1)
-      {
-           
+    function loadUserData()
+    {
+        $.ajaxSetup({
+            headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
+        });
+        jQuery.ajax({
+            url:'user/chart',
+            type: 'GET',
+            dataType: "json",
+            success: function( data ){
+                var res = data[0];
+                var ref = data[1];
+                var ret = data[2]
+                loadChartData(res, ref, ret);
+            },
+            error: function (xhr, b, c) {
+                console.log("xhr=" + xhr + " b=" + b + " c=" + c);
+            }
+        });
+    }
 
-            var d = new Date(); // today!
-            d.setDate(d.getDate() - 8);
-            var x9 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+    function loadChartData(res, ref, ret)
+    {
+          var ctx2 = document.getElementById("chart-line").getContext("2d");
 
-            d = new Date();
-            d.setDate(d.getDate() - 7);
-            var x8 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+          var gradientStroke1 = ctx2.createLinearGradient(0, 230, 0, 50);
 
-            d = new Date();
-            d.setDate(d.getDate() - 6);
-            var x7 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+          gradientStroke1.addColorStop(1, 'rgba(203,12,159,0.2)');
+          gradientStroke1.addColorStop(0.2, 'rgba(72,72,176,0.0)');
+          gradientStroke1.addColorStop(0, 'rgba(203,12,159,0)'); //purple colors
 
-            d = new Date();
-            d.setDate(d.getDate() - 5);
-            var x6 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+          var gradientStroke2 = ctx2.createLinearGradient(0, 230, 0, 50);
 
-            d = new Date();
-            d.setDate(d.getDate() - 4);
-            var x5 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
+          gradientStroke2.addColorStop(1, 'rgba(20,23,39,0.2)');
+          gradientStroke2.addColorStop(0.2, 'rgba(72,72,176,0.0)');
+          gradientStroke2.addColorStop(0, 'rgba(20,23,39,0)'); //purple colors
 
-            d = new Date();
-            d.setDate(d.getDate() - 3);
-            var x4 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 2);
-            var x3 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 1);
-            var x2 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            var x1 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            var ctx = document.getElementById("chart-bars").getContext("2d");
-            var myChart;
-
-
-          myChart = new Chart(ctx, {
-            type: "bar",
+          new Chart(ctx2, {
+            type: "line",
             data: {
-              labels: [x9, x8, x7, x6, x5, x4, x3, x2, x1],
+              labels: ref,
               datasets: [{
-                label: "Sales",
-                tension: 0.4,
-                borderWidth: 0,
-                borderRadius: 4,
-                borderSkipped: false,
-                backgroundColor: "#fff",
-                data: [n9, n8, n7, n6, n5, n4, n3, n2, n1],
-                maxBarThickness: 6
-              }, ],
+                  label: "Existing Users",
+                  tension: 0.4,
+                  borderWidth: 0,
+                  pointRadius: 0,
+                  borderColor: "#cb0c9f",
+                  borderWidth: 3,
+                  backgroundColor: gradientStroke1,
+                  fill: true,
+                  data: res,
+                  maxBarThickness: 6
+
+                },
+                {
+                  label: "New Users",
+                  tension: 0.4,
+                  borderWidth: 0,
+                  pointRadius: 0,
+                  borderColor: "#3A416F",
+                  borderWidth: 3,
+                  backgroundColor: gradientStroke2,
+                  fill: true,
+                  data: ret,
+                  maxBarThickness: 6
+                },
+                
+              ],
             },
             options: {
               responsive: true,
@@ -563,176 +654,106 @@
                 y: {
                   grid: {
                     drawBorder: false,
-                    display: false,
-                    drawOnChartArea: false,
+                    display: true,
+                    drawOnChartArea: true,
                     drawTicks: false,
+                    borderDash: [5, 5]
                   },
                   ticks: {
-                    suggestedMin: 0,
-                    suggestedMax: 500,
-                    beginAtZero: true,
-                    padding: 15,
+                    display: true,
+                    padding: 10,
+                    color: '#b2b9bf',
                     font: {
-                      size: 14,
+                      size: 11,
                       family: "Open Sans",
                       style: 'normal',
                       lineHeight: 2
                     },
-                    color: "#fff"
-                  },
+                  }
                 },
                 x: {
                   grid: {
                     drawBorder: false,
                     display: false,
                     drawOnChartArea: false,
-                    drawTicks: false
+                    drawTicks: false,
+                    borderDash: [5, 5]
                   },
                   ticks: {
-                    display: false
-                  },
+                    display: true,
+                    color: '#b2b9bf',
+                    padding: 20,
+                    font: {
+                      size: 11,
+                      family: "Open Sans",
+                      style: 'normal',
+                      lineHeight: 2
+                    },
+                  }
                 },
               },
             },
           });
-      }
 
+    }
 
-       function loadUserData()
-      {
-          $.ajaxSetup({
-              headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
-          });
-          jQuery.ajax({
-              url:'user/chart',
-              type: 'GET',
-              dataType: "json",
-              success: function( data ){
-                  var res = data[0];
-                  var ref = data[1];
-                  var ret = data[2]
-                  loadChartData(res, ref, ret);
-              },
-              error: function (xhr, b, c) {
-                  console.log("xhr=" + xhr + " b=" + b + " c=" + c);
-              }
-          });
-      }
+    function loadWhatsappData()
+    {
+      $.ajaxSetup({
+            headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
+        });
+        jQuery.ajax({
+            url:'get-last-whatsapp',
+            type: 'GET',
+            dataType: "json",
+            success: function( response ){
+               if(!response.Status) {
+                 return false;
+               }
 
-      function loadChartData(res, ref, ret)
-      {
-            var ctx2 = document.getElementById("chart-line").getContext("2d");
+              var result = response.Data;
+              var str = "";
+              var i =0;
 
-            var gradientStroke1 = ctx2.createLinearGradient(0, 230, 0, 50);
-
-            gradientStroke1.addColorStop(1, 'rgba(203,12,159,0.2)');
-            gradientStroke1.addColorStop(0.2, 'rgba(72,72,176,0.0)');
-            gradientStroke1.addColorStop(0, 'rgba(203,12,159,0)'); //purple colors
-
-            var gradientStroke2 = ctx2.createLinearGradient(0, 230, 0, 50);
-
-            gradientStroke2.addColorStop(1, 'rgba(20,23,39,0.2)');
-            gradientStroke2.addColorStop(0.2, 'rgba(72,72,176,0.0)');
-            gradientStroke2.addColorStop(0, 'rgba(20,23,39,0)'); //purple colors
-
-            new Chart(ctx2, {
-              type: "line",
-              data: {
-                labels: ref,
-                datasets: [{
-                    label: "Existing Users",
-                    tension: 0.4,
-                    borderWidth: 0,
-                    pointRadius: 0,
-                    borderColor: "#cb0c9f",
-                    borderWidth: 3,
-                    backgroundColor: gradientStroke1,
-                    fill: true,
-                    data: res,
-                    maxBarThickness: 6
-
-                  },
-                  {
-                    label: "New Users",
-                    tension: 0.4,
-                    borderWidth: 0,
-                    pointRadius: 0,
-                    borderColor: "#3A416F",
-                    borderWidth: 3,
-                    backgroundColor: gradientStroke2,
-                    fill: true,
-                    data: ret,
-                    maxBarThickness: 6
-                  },
-                  
-                ],
-              },
-              options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                  legend: {
-                    display: false,
-                  }
-                },
-                interaction: {
-                  intersect: false,
-                  mode: 'index',
-                },
-                scales: {
-                  y: {
-                    grid: {
-                      drawBorder: false,
-                      display: true,
-                      drawOnChartArea: true,
-                      drawTicks: false,
-                      borderDash: [5, 5]
-                    },
-                    ticks: {
-                      display: true,
-                      padding: 10,
-                      color: '#b2b9bf',
-                      font: {
-                        size: 11,
-                        family: "Open Sans",
-                        style: 'normal',
-                        lineHeight: 2
-                      },
-                    }
-                  },
-                  x: {
-                    grid: {
-                      drawBorder: false,
-                      display: false,
-                      drawOnChartArea: false,
-                      drawTicks: false,
-                      borderDash: [5, 5]
-                    },
-                    ticks: {
-                      display: true,
-                      color: '#b2b9bf',
-                      padding: 20,
-                      font: {
-                        size: 11,
-                        family: "Open Sans",
-                        style: 'normal',
-                        lineHeight: 2
-                      },
-                    }
-                  },
-                },
-              },
-            });
-
-      }
-
-
-    
-
-     
-
-
-   });
+              result.forEach(data => 
+              {
+                str += '<div class="timeline-block mb-3"><span class="timeline-step">';
+                if( (i % 2) == 0){
+                  str +='<i class="ni ni-bell-55 text-success text-gradient"></i>';
+                }
+                else if( (i % 3) == 0){
+                   str +='<i class="ni ni-html5 text-danger text-gradient"></i>';
+                }
+                else if( (i % 4) == 0){
+                   str +='<i class="ni ni-cart text-info text-gradient"></i>';
+                }
+                else if( (i % 5) == 0){
+                   str +='<i class="ni ni-credit-card text-warning text-gradient"></i>';
+                }
+                else if( (i % 6) == 0){
+                   str +='<i class="ni ni-key-25 text-primary text-gradient"></i>';
+                }
+                else if( (i % 7) == 0){
+                   str +='<i class="ni ni-money-coins text-dark text-gradient"></i>';
+                }
+                str += '</span><div class="timeline-content">';
+                if(data.msg_type == 'text'){
+                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
+                }
+                else if(data.msg_type == 'image'){
+                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">IMAGE<button class="btn btn-small btn-warning" id="view_'+ data.msg_img_id +'">View Image</button></td></h6>';
+                }                    
+                str += '<p class="text-secondary font-weight-bold text-xs mt-1 mb-0">'+ data.from_user_name + '-' + data.from_user_mobile + '-' + data.created_at +'</p>';
+                str += '</div></div>';
+                i++;
+              });
+              $('#what_data').html(str);
+            },
+            error: function (xhr, b, c) {
+                console.log("xhr=" + xhr + " b=" + b + " c=" + c);
+            }
+        });
+    }
+});
 </script>
-
 @stop

@@ -106,6 +106,9 @@ class LoginController extends Controller
             case 'SCHOOL-V2':
                 return redirect('school-v2/dashboard');
                 break;
+            case 'DOT-NET-VID-SCH':
+                return redirect('school-result/dashboard');
+                break;
             default:
                 return redirect('login');
                 break;

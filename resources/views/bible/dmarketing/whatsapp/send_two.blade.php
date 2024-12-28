@@ -1,6 +1,15 @@
 @extends('layouts.bible')
 @section('styles')  
-    
+    <style type="text/css">
+      p { font-size: 14px !important; }
+      td { font-size: 14px !important; }
+          .card-1 { background:#ffffff;padding: 5px 5px; max-width: 360px; border:0px; border-radius: 20px; margin: 3px auto; }
+          .highlight { font-weight: bold; color: #294; }
+          .shadow1 { box-shadow: 0 5px 10px rgba(154,160,185,.05), 0 15px 40px rgba(166,173,201,.2); }
+          .shadow2 { box-shadow: 0 7px 30px -10px rgba(150,170,180,0.5); }
+         
+          * { -webkit-user-select: none; }
+    </style>
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -36,6 +45,7 @@
                   <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
                   <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Mobile</th>
                   <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Result</th>     
+                  <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Data</th>     
                 </tr>
               </thead>
               <tbody id="tbl_body">
@@ -45,6 +55,7 @@
                           <td>{{ $j }}</td>
                           <td>{{ $user['mB'] }}</td>
                           <td>{{ $user['rS'] }}</td>
+                          <td><div class="text-wrap card-1 shadow2" > {{ $user['data'] }}</div></td>
                       </tr>
                       @php ($j++)
                   @endforeach

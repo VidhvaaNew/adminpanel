@@ -67,7 +67,7 @@
                   </tbody>
                   <div class="row">
                       <div class="col-6">
-                           <button type="button" id ="nattn" class="btn btn-outline-info text-info text-gradient font-weight-bold">Disqualify</button>
+                           <button type="button" id="nattn" class="btn font-weight-bold" style="background-color: pink; border-color: pink;">Disqualify</button>
                       </div>
                   </div>                  
                 </table>
@@ -99,7 +99,7 @@
                   </tbody>
                 <div class="row">
                     <div class="col-6">
-                         <button type="button" id ="skipped" class="btn btn-outline-info text-info text-gradient font-weight-bold">Disqualify</button>
+                         <button type="button" id ="skipped" class="btn font-weight-bold" style="background-color: pink; border-color: pink;">Disqualify</button>
                     </div>
                 </div>
                 </table>
@@ -131,7 +131,7 @@
                   </tbody>
                   <div class="row">
                     <div class="col-6">
-                       <button type="button" id ="missed" class="btn btn-outline-info text-info text-gradient font-weight-bold">Disqualify</button>
+                       <button type="button" id ="missed" class="btn font-weight-bold" style="background-color: pink; border-color: pink;">Disqualify</button>
                     </div>
                   </div>
                 </table>

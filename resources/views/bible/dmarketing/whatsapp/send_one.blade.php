@@ -34,7 +34,12 @@
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
                 @foreach($templateDetail as $cat)
-                  <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>
+                    @if($cat['template_name'] == "30_days_challenge")
+                        <option value = "{{$cat['template_name']}}" selected>{{$cat['template_name']}}</option>
+                    @else
+                        <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>
+                    @endif
+                    
                 @endforeach
             </select>
           </div>
@@ -58,7 +63,7 @@
             <div class="mb-3">
             <select class="form-control" id= "header_parameter_type" name = "header_parameter_type">
                 <option value = 'IMAGE'>IMAGE</option>
-                <option value = 'VIDEO'>VIDEO</option>
+                <option value = 'VIDEO' selected>VIDEO</option>
                 <option value = 'TEXT'>TEXT</option>
             </select>
           </div>
@@ -66,13 +71,13 @@
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Header Parameter Value</label>
             <div class="mb-3">
-              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" />
+              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value"  value = 'https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/prayer_2.mp4'/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-12 col-sm-12 col-md-12 col-lg-12">
-            <label>Mobile Numbers (separated By Comma)</label>
+            <label>Mobile Numbers</label>
             <div class="mb-3">
               <textarea class="form-control" id= "mobile_nos" name = "mobile_nos" rows="10"></textarea>
             </div>

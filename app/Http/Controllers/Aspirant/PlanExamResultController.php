@@ -31,6 +31,9 @@ class PlanExamResultController extends Controller
         $planCode = trim($request->plan_code);
         $examId   = trim($request->exam_date);
 
+        
+
+
         $examCodes = DB::connection($ob->db)->table('plan_schedule_exams')->where('plan_code', $planCode)->where('id', $examId)->first();
         $examType  = "-";
         $examDate  = "-";

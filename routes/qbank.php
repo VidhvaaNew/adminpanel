@@ -68,3 +68,7 @@ Route::get('question/move/view-detail', [App\Http\Controllers\Qbank\Move\Questio
 Route::get('prod/get-exam', [App\Http\Controllers\Qbank\Move\QuestionMoveController::class, 'getExam']);
 Route::get('prod/get-target-categories', [App\Http\Controllers\Qbank\Move\QuestionMoveController::class, 'getTargetCategory']);
 Route::get('prod/get-codes', [App\Http\Controllers\Qbank\Move\QuestionMoveController::class, 'getExamCodes']);
+
+Route::get('question/year-add/one', [App\Http\Controllers\Qbank\Question\YearAddController::class, 'index']);
+Route::get('question/year-add/two', [App\Http\Controllers\Qbank\Question\YearAddController::class, 'view']);
+Route::get('question/year-add/change/{code}/{newyear}', [App\Http\Controllers\Qbank\Question\YearAddController::class, 'getChange']);

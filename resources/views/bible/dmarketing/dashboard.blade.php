@@ -1,6 +1,9 @@
 @extends('layouts.bible')
 @section('styles')  
     <meta http-equiv="refresh" content="25" > 
+    <style type="text/css">
+      .big-font{font-size:16px !important}
+    </style>
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -12,87 +15,76 @@
 </nav>
 @stop
 @section('content')
+<div class="container-fluid py-4">
+    <div class="row">
+      <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+          <div class="card"><a class="btn btn-danger big-font" href ="{{url('bible/digital/mongo/enquiry/one')}}">Enquired Users</a></div>
+      </div>
+      <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+          <div class="card"><a class="btn btn-danger big-font" href ="{{url('bible/digital/mongo/enquiry/register/one')}}">Enquired Subscribed Users</a></div>
+      </div>
+      <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+          <div class="card"><a class="btn btn-danger big-font" href ="{{url('bible/digital/mongo/enquiry/notregister/one')}}">Enquired Not Subscribed Users</a></div>
+      </div>
+      <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+          <div class="card"><a class="btn btn-danger big-font" href ="{{url('bible/plan/subscribe/view/one')}}">Plan Subscribed Users</a></div>
+      </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/digital/app/not/download/one')}}">App Not Download Users</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/plan/instr/view/one')}}">Exam Instructions</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/challenge/exam/view-two')}}">30-days challenge Results</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/plan/exam/result/one')}}">Exam Results</a></div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-info big-font" href ="{{url('bible/digital/user/view')}}">User Detail</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-info big-font" href ="{{url('bible/logdetails/adminwise')}}">Log Detail</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-info big-font" href ="{{url('bible/whatsapp/view/one')}}">Whatsapp Messages</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-info big-font" href ="{{url('bible/digital/Whatsapp/send/one')}}">Whatsapp Send</a></div>
+        </div>
+    </div>
+    <br>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card z-index-2">
+            <div class="table-responsive">
+                <table class="table table-striped align-items-center mb-0">
+                   <thead>
+                      <tr>
+                        <?php 
+                          for($x = 1; $x <= 10; $x++){
+                            echo "<th class='text-uppercase text-secondary text-xxs font-weight-bolder'>DAY-$x</th>";
+                          }
+                        ?>
+                      </tr>
+                    </thead>
+                     <tbody id = "tbd_1">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+      </div>
+    </div>
 
- <div class="container-fluid py-4">
-    
-      <div class="row mt-4">
-       
-       
-      </div>
-      <div class="row">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/digital/mongo/enquiry/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Enquired Users</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  {{$totEnqCount}} </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-money-coins text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-          
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/digital/mongo/enquiry/register/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Enquired Users (Subscribed)</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  &nbsp; </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-world text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/digital/mongo/enquiry/notregister/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Enquired Users (Not-Subscribed)</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  &nbsp; </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-paper-diploma text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <a class="card"  style = "background: #F7F9F9 !important" href ="{{url('bible/plan/subscribe/view/one')}}">
-            <div class="card-body p-3">
-            <div class="row">
-            <div class="col-8">
-              <div class="numbers"> <p class="text-lg mb-0 text-capitalize font-weight-bold ">Subscribed Users</p> 
-                <h5 class="font-weight-bolder mb-0 text-danger">  &nbsp; </h5>
-              </div>
-            </div>
-            <div class="col-4 text-end">
-              <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                <i class="ni ni-paper-diploma text-lg opacity-10" aria-hidden="true"></i>
-              </div>
-            </div>
-            </div></div>
-          </a>
-         
-        </div>
-        
-      </div>
-      <br>
+
+    <br>
        <div class="row">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
@@ -141,7 +133,7 @@
       </div>
        <br>
       <div class="row">
-         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-danger" style="background-color:blue;" href ="{{url('bible/digital/payment/failure')}}">Payment Failure</a>
           </div>
@@ -172,74 +164,73 @@
            <a class="btn btn-danger" href ="{{url('bible/digital/autoopen/view/one')}}">Plan Auto Open Result</a>
           </div>
         </div>
-        
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+           <a class="btn btn-danger" href ="{{url('bible/digital/watsapp-msg')}}">Node WhatsApp Send</a>
+          </div>
+        </div>
         
         
       </div>
+      <br>
+       <br>
+      <div class="row">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-danger" style="background-color:blue;" href ="{{url('bible/digital/app/not/download/one')}}">Subscribed-But-App-Not-download_user</a>
+          </div>
+        </div>
+      </div>
 
-     
-      <div class="row mt-4">
-        
-        <div class="col-lg-8">
-          <div class="card z-index-2">
-            <div class="card-header pb-0">
-              <h6>Payment Overview</h6>
-              <p class="text-sm">
-                <i class="fa fa-arrow-up text-success"></i>
-                <span class="font-weight-bold">4% more</span> in 2022
-              </p>
-            </div>
-            <div class="card-body p-3">
-              <div class="chart">
-                <canvas id="chart-line" class="chart-canvas" height="300"></canvas>
-              </div>
+
+  
+    <div class="row mt-4">
+      <div class="col-lg-8">
+        <div class="card z-index-2">
+          <div class="card-header pb-0">
+            <h6>Payment Overview</h6>
+            <p class="text-sm"> <i class="fa fa-arrow-up text-success"></i><span class="font-weight-bold">4% more</span> in 2022</p>
+          </div>
+          <div class="card-body p-3">
+            <div class="chart">
+              <canvas id="chart-line" class="chart-canvas" height="300"></canvas>
             </div>
           </div>
         </div>
-
-         <div class="col-lg-4">
-
-         <div class="card h-100">
+      </div>
+      <div class="col-lg-4">
+          <div class="card h-100">
             <div class="card-header pb-0">
               <h6>Last Few Users</h6>
-              <p class="text-sm">
-                <i class="fa fa-arrow-up text-success" aria-hidden="true"></i>
-                <span class="font-weight-bold">24%</span> today
-              </p>
+              <p class="text-sm"><i class="fa fa-arrow-up text-success" aria-hidden="true"></i><span class="font-weight-bold">24%</span> today</p>
             </div>
             <div class="card-body p-3">
               <div class="timeline timeline-one-side">
-              @php($j = 1)
-                @foreach($lastUsers as $usr)
-                    <div class="timeline-block mb-3">
-                      <span class="timeline-step">
-                        @if($usr->payment_status == "true")
-                          <i class="fa-solid fa-circle-check text-success text-gradient" style="font-size: 26px"></i>
-                        @elseif ($usr->payment_status == "false")
-                          <i class="fa-solid fa-circle-xmark text-danger text-gradient" style="font-size: 26px"></i>
-                        @elseif ($usr->payment_status == "PENDING")
-                          <i class="fa-solid fa-bicycle text-info text-gradient" style="font-size: 26px"></i>
-                        @endif
-                      </span>
-                      <div class="timeline-content">
-                        <h6 class="text-dark text-sm font-weight-bold mb-0">{{$usr->user_code}} -{{$usr->user_name}} </h6>
-                        <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">{{$usr->plan_code}} - {{$usr->user_mobile}} -{{$usr->created_at}}</p>
+                  @php($j = 1)
+                  @foreach($lastUsers as $usr)
+                      <div class="timeline-block mb-3">
+                        <span class="timeline-step">
+                          @if($usr->payment_status == "true")
+                            <i class="fa-solid fa-circle-check text-success text-gradient" style="font-size: 26px"></i>
+                          @elseif ($usr->payment_status == "false")
+                            <i class="fa-solid fa-circle-xmark text-danger text-gradient" style="font-size: 26px"></i>
+                          @elseif ($usr->payment_status == "PENDING")
+                            <i class="fa-solid fa-bicycle text-info text-gradient" style="font-size: 26px"></i>
+                          @endif
+                        </span>
+                        <div class="timeline-content">
+                          <h6 class="text-dark text-sm font-weight-bold mb-0">{{$usr->user_code}} -{{$usr->user_name}} </h6>
+                          <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">{{$usr->plan_code}} - {{$usr->user_mobile}} -{{$usr->created_at}}</p>
+                        </div>
                       </div>
-                    </div>
-                  @php($j++)
-                @endforeach
+                    @php($j++)
+                  @endforeach
               </div>
             </div>
           </div>
       </div>
-
-
-      </div>
-
-     
-     
-      
     </div>
+</div>
 
 
 @stop
