@@ -184,8 +184,8 @@
                   <tr>
                     <th>#</th>
                     <th>User Name</th>
+                    <th>Mobile Number</th>
                     <th>Referral Code</th>
-                    <th>Coupon Used Count</th>
                     <th>Amount Earned</th>
                     <th>Preview</th>
                     <th>Actions</th>
@@ -195,9 +195,12 @@
                   @foreach($amountNotSentUsers as $index => $user)
                   <tr>
                     <td>{{ $index + 1 + (($amountNotSentUsers->currentPage() - 1) * $amountNotSentUsers->perPage()) }}</td>
-                    <td>{{ $user->user_name }}</td>
+                    <td>
+                    <a href="{{ route('user.details', ['user_id' => $user->user_code]) }}" class="text-decoration-none text-primary">
+                         {{ $user->user_name }}
+                    </a></td>
+                    <td>{{ $user->user_mobile }}</td>
                     <td>{{ $user->referal_coupon }}</td>
-                    <td>{{ $user->coupon_used_count }}</td>
                     <td>₹{{ number_format($user->amount_earned, 2) }}</td>
                     <td>
                       <img src="{{ $user->payment_image_url }}" alt="User Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
@@ -232,8 +235,8 @@
                   <tr>
                     <th>#</th>
                     <th>User Name</th>
+                    <th>Mobile Number</th>
                     <th>Referral Code</th>
-                    <th>Coupon Used Count</th>
                     <th>Amount Earned</th>
                     <th>Preview</th>
                     <th>Actions</th>
@@ -243,9 +246,11 @@
                   @foreach($amountSentUsers as $index => $user)
                   <tr>
                     <td>{{ $index + 1 + (($amountSentUsers->currentPage() - 1) * $amountSentUsers->perPage()) }}</td>
-                    <td>{{ $user->user_name }}</td>
+                    <td> <a href="{{ route('user.details', ['user_id' => $user->user_code]) }}" class="text-decoration-none text-primary">
+                         {{ $user->user_name }}
+                    </a></td>
+                    <td>{{ $user->user_mobile }}</td>
                     <td>{{ $user->referal_coupon }}</td>
-                    <td>{{ $user->coupon_used_count }}</td>
                     <td>₹{{ number_format($user->amount_earned, 2) }}</td>
                     <td>
                       <img src="{{$user->payment_image_url}}" alt="Payment Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
