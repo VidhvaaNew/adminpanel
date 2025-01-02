@@ -38,6 +38,15 @@
 
                 <div class="row">
                     <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4">
+                        <label>Coupn Code</label>
+                        <div class="mb-3">
+                          <input type="text" class="form-control" id = "coupon_code" name = "coupon_code">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4">
                         <label>Plan Options </label>
                         <div class="mb-3">
                           <select class="form-control" id= "plan_duration" name = "plan_duration">
@@ -164,6 +173,22 @@
   }
 ?>
 <script>
+        //TO RENDER COUPON CODE FOR PARTICULAR USER
+       $("#user_mobile").keyup(function() {
+            var userMobile = $("#user_mobile").val();
+            $.ajax({
+                url: '/getuser-coupon',
+                method: 'POST',
+                data: {
+                     userMobile: userMobile,
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                  $('#coupon_code').val(response);
+                },
+            });
+        });
+
 $(document).ready(function() 
 {
   $(document).on('change', '#plan_code', function(e){
