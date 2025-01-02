@@ -106,7 +106,6 @@
 </div>
 @stop
 
-
 @section('scripts')
 <script>
     $(document).ready(function () {
@@ -127,6 +126,7 @@
                                         <th>Title</th>
                                         <th>Category</th>
                                         <th>Status</th>
+                                        <th>Language</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -138,6 +138,7 @@
                                 <td>${item.title}</td>
                                 <td>${item.ct_name}</td>
                                 <td>${item.show_status === 1 ? 'Active' : 'Inactive'}</td>
+                                <td>${item.language}</td>
                                 <td>
                                     <a href="/bible/dashboard/material/edit/${item.id}" class="text-primary">
                                         <i class="fas fa-edit"></i>

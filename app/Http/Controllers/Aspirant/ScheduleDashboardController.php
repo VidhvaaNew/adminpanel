@@ -23,7 +23,7 @@ class ScheduleDashboardController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,TYPING,WFH');
+        $this->middleware('validRole:ADMIN,TYPING,MATERIAL');
     }
 
 	public function index(Request $request)

@@ -52,7 +52,7 @@
                            $j=1;
                          foreach($finalData as $dt){
                               $str .= "<tr>";
-                              $str .= "<td>" .$dt['uMobile']."-".$dt['uName'] . "</td>";
+                              $str .= "<td>" .$dt['uCode']."-".$dt['uMobile']."-".$dt['uName'] . "</td>";
                               $ex  = $dt['exams'];
 
                               for($k = 1; $k <= 30; $k++)

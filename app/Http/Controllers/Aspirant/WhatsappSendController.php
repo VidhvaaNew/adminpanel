@@ -29,6 +29,7 @@ class WhatsappSendController extends Controller
 
     public function sendData(Request $request)
     {
+        ini_set('max_execution_time', 200); 
         $ob = GetCommon::getUserDetails($request);
 
         $tempName    = trim($request->template_name);
@@ -81,6 +82,9 @@ class WhatsappSendController extends Controller
             }
             else if($tempName == "tnpsc_mission_25_coupon_new"){
                 list($response, $data) = $this->sendTnpscMission25Coupon($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
+            else if($tempName == "exam_postponed"){
+                list($response, $data) = $this->sendExamPostponed($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
             else{
                  list($response, $data) = $this->sendHeaderMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
@@ -665,6 +669,69 @@ class WhatsappSendController extends Controller
         $components = [];
         array_push($components, ["type" => "header", "parameters" => $headerParams]);
         array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
+        $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        curl_close($curl);
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $irStatus1 = DB::connection($this->chtdb)->table('message_details')
+                                        ->insert(['from_user_code' => 'UCR10', 'from_user_name' => 'careemateadmin', 'from_user_mobile' => "9384093936", 
+                                                    'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
+                                                    'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
+                                                    'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName, 
+                                                    'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+
+
+            return array($msgId, $response);
+        }
+
+        return array("Not Send..", $response);
+    }
+    public function sendExamPostponed($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
+        $whMobileNo = "919384093936";
+
+        $params   = [];
+        array_push($params, ["type" => "text", "text" => $orgMobile]);
+        $headerParams = [];
+        array_push($headerParams, ["type" => "image", "image" => [ "link" => $imageUrl]  ]);
+        $components = [];
+        array_push($components, ["type" => "header", "parameters" => $headerParams]);
+        #array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
         $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
         $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
         $curl = curl_init();

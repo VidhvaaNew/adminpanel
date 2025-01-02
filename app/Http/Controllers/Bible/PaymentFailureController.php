@@ -8,7 +8,10 @@ use DB;
 use Session;
 
 class PaymentFailureController extends Controller
-{
+{   
+    public $version = '9';
+    public $pageName = "Whatsapp User";
+	public $pageType = "Whatsapp User";
     private $db = "prayer-db";
     public function __construct()
     {

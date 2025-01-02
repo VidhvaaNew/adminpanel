@@ -38,10 +38,9 @@ class ImportExcelController extends Controller
         foreach($excelData as $data){
         foreach($data as $key => $value){
             if($value['date'] != null){
-            $count = $key + 1;
+            
             $date = trim($value['date']);
             $formattedDate = $this->formatDate($date);
-            
             // Example usage
             $time = trim($value['time']);
             $fromTime = $this->convertDecimalTimeToFormat($time);
@@ -52,10 +51,15 @@ class ImportExcelController extends Controller
             $title = trim($value['english_title']);
             $subject1 = trim($value['tamil_subject']);
             $title1 = trim($value['tamil_title']);
-            
+            if($key != 0){
+                 $count = $key + 1;
+                 $examName = "TEST " .$key;
+            }else{
+                 $examName = "";
+            }
             $insertData[] = [
                              'plan_code'  => trim($value['plancode']),
-                             'exam_name'     => "TEST " .$count,
+                             'exam_name'  => $examName,
                              'schedule_exam_code'    => "",
                              'ct_code' => trim($value['ctcode']),
                              'ex_code'    => trim($value['excode']),
