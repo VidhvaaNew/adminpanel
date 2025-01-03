@@ -186,13 +186,14 @@
                     <th>User Name</th>
                     <th>Mobile Number</th>
                     <th>Referral Code</th>
-                    <th>Amount Earned</th>
+                    <th>Pending Amount</th>
                     <th>Preview</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   @foreach($amountNotSentUsers as $index => $user)
+                 
                   <tr>
                     <td>{{ $index + 1 + (($amountNotSentUsers->currentPage() - 1) * $amountNotSentUsers->perPage()) }}</td>
                     <td>
@@ -201,7 +202,7 @@
                     </a></td>
                     <td>{{ $user->user_mobile }}</td>
                     <td>{{ $user->referal_coupon }}</td>
-                    <td>₹{{ number_format($user->amount_earned, 2) }}</td>
+                    <td>₹{{ number_format($user->pendingAmount, 2) }}</td>
                     <td>
                       <img src="{{ $user->payment_image_url }}" alt="User Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
                     </td>
@@ -251,7 +252,7 @@
                     </a></td>
                     <td>{{ $user->user_mobile }}</td>
                     <td>{{ $user->referal_coupon }}</td>
-                    <td>₹{{ number_format($user->amount_earned, 2) }}</td>
+                    <td>₹{{ number_format($user->pendingAmount, 2) }}</td>
                     <td>
                       <img src="{{$user->payment_image_url}}" alt="Payment Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
                     </td>
