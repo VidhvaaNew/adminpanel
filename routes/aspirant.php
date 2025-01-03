@@ -382,6 +382,7 @@ Route::post('digital/user/get-plan-detail', 'Aspirant\DmUserController@getPlanDe
 
 Route::get('digital/Whatsapp/send/one', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'index'] );
 Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'sendData'] );
+Route::get('digital/Whatsapp/enquiry-detail', [App\Http\Controllers\Aspirant\WhatsappEnquiryController::class,'index'] );
 
 Route::get('exam/question/check/one', [App\Http\Controllers\Aspirant\ExamQuestionCheckController::class,'index'] );
 Route::get('exam/question/check/two', [App\Http\Controllers\Aspirant\ExamQuestionCheckController::class,'viewData'] );
