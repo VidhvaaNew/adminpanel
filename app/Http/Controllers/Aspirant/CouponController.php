@@ -140,12 +140,24 @@ class CouponController extends Controller
 
         $amountNotSentUsers = DB::connection($ob->db)->table('user_referal_transactions')->leftJoin('user_details','user_details.user_code','user_referal_transactions.user_code')->where('status','0')->where('amount_earned','!=',0)->select('user_referal_transactions.id','user_name','user_mobile','user_details.user_code','referal_coupon','coupon_used_count','amount_earned','payment_image_url','description')->orderBy('amount_earned','desc')->paginate(25);
 
+        
+        foreach($amountSentUsers as $value){
 
-        $subCategories = DB::connection($ob->db)->table('user_referal_details')->leftJoin('user_details','user_details.user_code','user_referal_details.referal_user_code')->select('user_referal_details.id','referal_user_code','user_name','user_referal_details.user_code','referal_coupon','self','amount_earned','plan_code','amount_status')->orderBy('user_referal_details.created_at','desc')->get();
+        $pendingAmount = DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code',$value->user_code)->where('amount_status','0')->where('self',0)->sum('amount_earned');
+
+            $value->pendingAmount = $pendingAmount;
+        }
+
+        foreach($amountNotSentUsers as $val){
+
+            $pendingAmount = DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code',$val->user_code)->where('amount_status','0')->where('self',0)->sum('amount_earned');
+
+            $val->pendingAmount = $pendingAmount;
+
+        }
 
 
-
-        return view('aspirant.coupon.coupon_details.couponcredits',  ['role' => $ob, 'v' => '14', 'pageName' => 'Coupon Details','amountSentUsers' => $amountSentUsers , 'amountNotSentUsers' => $amountNotSentUsers, 'subCategories' => $subCategories]);
+        return view('aspirant.coupon.coupon_details.couponcredits',  ['role' => $ob, 'v' => '14', 'pageName' => 'Coupon Details','amountSentUsers' => $amountSentUsers , 'amountNotSentUsers' => $amountNotSentUsers, 'subCategories' => []]);
     }
     
 
@@ -218,11 +230,17 @@ class CouponController extends Controller
     $totalEarnedAmount = 0;
     
     foreach($subCategories as $value){
-        $userDetails = DB::connection($ob->db)->table('user_details')->where('user_code',$value->user_code)->select('user_name')->first();
+        $userDetails = DB::connection($ob->db)->table('user_details')->where('user_code',$value->user_code)->select('user_name','user_mobile')->first();
+
+        $couponDetails = DB::connection($ob->db)->table('coupon_details')->where('user_code',$value->user_code)->select('coupon_code','created_at')->first();
 
         $planDetails = DB::connection($ob->db)->table('plan_details')->where('plan_code',$value->plan_code)->select('plan_name')->first();
 
         $value->couponUsedUser = $userDetails->user_name;
+        $value->couponUsedUserNumber = $userDetails->user_mobile;
+        $value->userCouponCode = $couponDetails->coupon_code;
+        $value->userCouponCreatedAt = $couponDetails->created_at;
+        $value->planName = $planDetails->plan_name;
         $value->planName = $planDetails->plan_name;
 
         if($value->amount_status == 1){
