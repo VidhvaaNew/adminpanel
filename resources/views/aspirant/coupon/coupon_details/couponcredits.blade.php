@@ -252,7 +252,7 @@
                     </a></td>
                     <td>{{ $user->user_mobile }}</td>
                     <td>{{ $user->referal_coupon }}</td>
-                    <td>₹{{ number_format($user->pendingAmount, 2) }}</td>
+                    <td>₹{{ number_format($user->amount_earned, 2) }}</td>
                     <td>
                       <img src="{{$user->payment_image_url}}" alt="Payment Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
                     </td>
