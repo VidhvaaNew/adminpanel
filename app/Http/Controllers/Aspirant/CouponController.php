@@ -153,6 +153,12 @@ class CouponController extends Controller
         $pendingAmount = DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code',$value->user_code)->where('amount_status','0')->where('self',0)->sum('amount_earned');
 
             $value->pendingAmount = $pendingAmount;
+            if($value->payment_image_url == null){
+
+                $value->payment_image_url = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/istockphoto-1352945762-612x612.jpg";
+
+            }
+
         }
 
         foreach($amountNotSentUsers as $val){
@@ -160,6 +166,11 @@ class CouponController extends Controller
             $pendingAmount = DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code',$val->user_code)->where('amount_status','0')->where('self',0)->sum('amount_earned');
 
             $val->pendingAmount = $pendingAmount;
+            if($val->payment_image_url == null){
+
+                $val->payment_image_url = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/istockphoto-1352945762-612x612.jpg";
+
+            }
 
         }
 
