@@ -74,6 +74,13 @@ class WhatsappController extends Controller
                 $imageData  = $mesData['audio'];
                 $imgId     = $imageData['id'];
             }
+            else if($msgType == "interactive") 
+            {
+                $interData  = $mesData['interactive'];
+                $nfmReply   = $interData['nfm_reply'];
+                $formResp   = $nfmReply['response_json'];
+                $imgId      = $formResp;
+            }
 
             $iStatus = DB::connection($db)->table('whatsapp_messages')
                                             ->insert(['mobile_id' => $toMobId, 'mobile_no' =>$toMobile, 'user_mobile' => $cusMobile,
