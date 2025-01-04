@@ -107,7 +107,7 @@ class PlanOpenController extends Controller
 
                 $expireDate  = date('Y-m-d', strtotime($planDetails->plan_end_date));
                 $examType    = "online";
-                $planName    = $planDetails->plan_name;
+                $planName    = $planDetails->plan_name . $planDetails->sub_title;
                 $noOfDays    = $planDetails->no_of_days;
                 $plnAmount   = $planDetails->plan_amount;
 
@@ -402,7 +402,10 @@ class PlanOpenController extends Controller
 
                        $checkPlan = DB::table('plan_details')->where('plan_status', 2)->where('combo_plan_status', 1)->pluck('plan_code'); // Retrieve only the plan_code values as an array
                       
-                       $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderby('register_no', 'desc')->first();
+                    //    $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderby('id', 'desc')->first();
+
+                       $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderByRaw('CAST(SUBSTR(register_no, 3) AS UNSIGNED) DESC')->limit(1)->first();
+
                       
                    if(empty($checkPayment)){
                    return "TN0501";

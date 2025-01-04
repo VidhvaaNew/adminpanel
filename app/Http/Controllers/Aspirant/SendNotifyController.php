@@ -38,7 +38,7 @@ class SendNotifyController extends Controller
             return "Empty firebase id..";
         }*/
 
-        $fireBase = "f8NdDdbISkaEzRg_QZjQ_l:APA91bGGMQOEtur-xWeZDDxCXWBv_KHFU8So52c_llhRvdBQOlKNK1DOQVNjI0LM8R4MJi4FsMR1CrLplQ6plssHHSbHiRpMAcHhKPTGMV40bMsgr5R0FyTQovuDn-SRgh3OPwfYnlAt";
+        $fireBase = "eskD7-tGQFilaR5_83wcMT:APA91bGpjSUxkSwmvzrXm3H1ptKcUxwG2UlIxKeaPATzcJXGS5kNb989eE6RAjnt-bYFxP4CnKTpNwQxqZyeVizxHC3SWEYqB9BgDDyjHDjU6Yp0aqxD9cU";
 
         $path = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
 
@@ -46,16 +46,16 @@ class SendNotifyController extends Controller
 
         echo $token;
 
-        $dataNotfication = array (
-                                    'title'               => "50-days challenge", 
-                                    'message'             => "Material available!",
+        /*$dataNotfication = array (
+                                    'title'               => "Vidhvaa", 
+                                    'message'             => "Welcome to Vidhvaa",
                                     'background_color'    => "#f8c471",
                                     'title_color'         => "#000000",
                                     'message_color'       => '#000000',
                                     'title_size'          => '18',
                                     'message_size'        => '16',
                                     "open_direct"         => "1",
-                                    'flag'                => "50_days_challenge",
+                                    'flag'                => "dashboard",
                                     'type'                => "103",
                                     "planCode"            => "PLA202409D94",
                                     'action'              => 'okay',
@@ -71,7 +71,25 @@ class SendNotifyController extends Controller
 
  'data' => $dataNotfication
 
-];
+];*/
+
+
+$mpin      = "1338";
+$title = "TEST EXAM";
+$pushMessage  = "Thank you for subscribing to ".$title." <br>Your Registration Number : <b>".$mpin."</b> ";
+
+$backColor = "#FFFFFF";
+$textColor = "#000000";
+$examType  = "online";
+$mpin      = "1338";
+
+$message = ['token' => $fireBase, "notification" => array( 'title' => strip_tags($title), "body" => strip_tags($pushMessage)  ),
+                    'data' => array (  
+                                    'title'              => strip_tags($title),     'message'            => strip_tags($pushMessage),   "background_color"   => $backColor,
+                                    "title_color"        => $textColor,             "message_color"      => $textColor,             "title_size"         => "18",
+                                    "message_size"       => "16",                   "open_direct"        => "0",                    'flag'               => 'subscription',
+                                    'type'               => $examType,              'user_type'          => 'PAID',                 'action'             => 'okay', 'for' => 'careermate',
+                                    'open_direct'        => '1',                    'register'           => "REGISTER NO :".$mpin,  'notification_design_type'=>  '3'   )];
 
 $client = new \GuzzleHttp\Client;;
         $response = $client->post('https://fcm.googleapis.com/v1/projects/nbmedia-d6c7b/messages:send', [
@@ -84,7 +102,8 @@ $client = new \GuzzleHttp\Client;;
             ],
         ]);
 
-        return $response;
+        print "<pre>";
+        print_r($response);
 
          //$noteResult   = $this->sendMessage($token, "50-days challenge", "nbmedia-d6c7b", $message);
 
