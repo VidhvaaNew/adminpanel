@@ -41,8 +41,8 @@ class UserAttendenceController extends Controller
 
             if(!empty($user))
             {
-                $userPlans = DB::connection($ob->db) ->table('user_plan_details')->where('user_code', $user->user_code)
-                                    ->where('plan_code','PLA202410D95')->first();
+                $userPlans = DB::connection($ob->db) ->table('app_toppers')->where('user_code', $user->user_code)
+                                    ->where('open_status','1')->first();
                if (!empty($userPlans) ) {
                     DB::connection($ob->db)->table('user_attendence')->insert([
                     'plan_code'        => 'PLA202410D95',
