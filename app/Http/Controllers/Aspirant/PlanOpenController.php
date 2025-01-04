@@ -437,7 +437,15 @@ class PlanOpenController extends Controller
                }else{
 
 
-                   $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->orderby('id', 'desc')->first();
+                if($comboStatus == 1){
+
+                    $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->orderby('id', 'desc')->first();
+                   
+                     }else{
+        
+                    $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->orderby('id', 'desc')->first();
+                   
+                     }
 
 
                  if($payDetail == null){
@@ -455,7 +463,28 @@ class PlanOpenController extends Controller
                  }
                    return $payDetail->register_no;
                }
-           }
+           }elseif($comboStatus == 0){
+
+            if($planCode == "PLA202411D113"){
+                $payDetail = DB::table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
+                if(empty($payDetail)){
+                    return "EV0501";
+                }
+    
+                $oldRegNo = $payDetail->register_no;
+                $regNos   = explode("EV05", $oldRegNo);
+                $numVal   = floatval($regNos[1]);
+                $numVal   = floatval($numVal) + 1;
+                
+                $finalNo = "" . $numVal;
+                if($numVal < 10){
+                  $finalNo = "EV050" . $numVal;
+                }
+                
+                return $finalNo;
+            }
+    
+        }
 
 
 
