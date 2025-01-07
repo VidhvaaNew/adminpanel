@@ -86,8 +86,11 @@ class WhatsappSendController extends Controller
             else if($tempName == "exam_postponed"){
                 list($response, $data) = $this->sendExamPostponed($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
-             else if($tempName == "50_days_winners_function_one"){
+            else if($tempName == "50_days_winners_function_one"){
                 list($response, $data) = $this->sendWinnersFunction($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            }
+             else if($tempName == "tnpsc_mission_exam_coupon"){
+                list($response, $data) = $this->sendTnpscMission25Coupon($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
             else{
                  list($response, $data) = $this->sendHeaderMessage($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
@@ -668,7 +671,7 @@ class WhatsappSendController extends Controller
         $params   = [];
         array_push($params, ["type" => "text", "text" => $orgMobile]);
         $headerParams = [];
-        array_push($headerParams, ["type" => "image", "image" => [ "link" => $imageUrl]  ]);
+        array_push($headerParams, ["type" => "video", "video" => [ "link" => $imageUrl]  ]);
         $components = [];
         array_push($components, ["type" => "header", "parameters" => $headerParams]);
         array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);

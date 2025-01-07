@@ -25,7 +25,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard']);
+    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'TNPSC MISSION 2025 (FULL Package)']);
     }
 
     public function getTodaySubscription(Request $request)
@@ -170,6 +170,35 @@ class DashboardController extends Controller
     	}
 
 
+    	$overCoupon  = DB::connection($ob->db)->table('user_referal_transactions')->where('amount_earned' ,"!=","0")->count();
+    	$todayCoupon = DB::connection($ob->db)->table('user_referal_transactions')->where('amount_earned' ,"!=","0")
+    												->whereBetween('updated_at', [date('Y-m-d') ." 00:00:00", date('Y-m-d') ." 23:59:59"])->count();
+
+
+    	$query = "SELECT 
+					    a.plan_code,
+					    b.plan_name,
+					    b.sub_title,
+					    a.schedule_exam_code,
+					    a.exam_date,
+					    a.exam_time
+					FROM
+					    admin_development.plan_schedule_exams as a 
+					    left join admin_development.plan_details as b on b.plan_code = a.plan_code
+					WHERE
+					    exam_date = '".date('Y-m-d')."' ";
+
+		$todayExams = DB::connection($ob->db)->select($query);
+		$examDetail = array();
+		if(count($todayExams) > 0)
+		{
+			foreach($todayExams as $exam){
+				array_push($examDetail, ['pl' => $exam->plan_code ."-". $exam->plan_name ."-". $exam->sub_title, 
+										 'dt' => $exam->exam_date ." ". $exam->exam_time, 'ec' => $exam->schedule_exam_code]);
+			}
+		}
+
+
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $resultArray, 
     												'cOneValue' => $cOneValue, 'cOneTitle' => $cOnetitle,
     												'cTwoValue' => $cTwoValue, 'cTwoTitle' => $cTwotitle,
@@ -177,7 +206,8 @@ class DashboardController extends Controller
     												'cForValue' => $cForValue, 'cForTitle' => $cFortitle,
     												'n9' => $n9count, 'n8' => $n8count,  'n7' => $n7count, 'n6' => $n6count,
     												'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,
-    												'n1' => $n1count, 'planName' => 'Diwali Quiz Contest'
+    												'n1' => $n1count, 'planName' => 'TNPSC MISSION 2025 (FULL Package)', 'overCoupon' => $overCoupon, 
+    												'todayCoupon' => $todayCoupon, 'examDetail' => $examDetail
     												 ], 200);
     }
 
@@ -187,7 +217,7 @@ class DashboardController extends Controller
         $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
                                                                     ->where('to_user_mobile', '9384093936')
                                                                     ->where('app_type', '1')
-                                                                    ->orderBy('id', 'DESC')->limit(10)
+                                                                    ->orderBy('id', 'DESC')->limit(14)
                                                                     ->get();
 
 

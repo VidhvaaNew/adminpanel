@@ -476,11 +476,13 @@ class PlanOpenController extends Controller
                 $numVal   = floatval($regNos[1]);
                 $numVal   = floatval($numVal) + 1;
                 
-                $finalNo = "" . $numVal;
+
                 if($numVal < 10){
                   $finalNo = "EV050" . $numVal;
+                }else{
+                  $finalNo = "EV05" . $numVal;
                 }
-                
+
                 return $finalNo;
             }
     
