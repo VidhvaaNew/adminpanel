@@ -234,11 +234,11 @@ class PlanExamResultController extends Controller
         $examType = base64_decode($examType);
         $examDate = base64_decode($examDate);
 
-        $exams        = new PlanScheduleExam($ob->db);
-        $results      = new ScheduleExamResult($ob->db);
-        $onlineexams  = new PlanOnlineExam($ob->db);
-        $dailytasks   = new PlanDailyTask($ob->db);
-        $modelexams   = new PlanModelExam($ob->db);
+        // $exams        = new PlanScheduleExam($ob->db);
+        // $results      = new ScheduleExamResult($ob->db);
+        // $onlineexams  = new PlanOnlineExam($ob->db);
+        // $dailytasks   = new PlanDailyTask($ob->db);
+        // $modelexams   = new PlanModelExam($ob->db);  FOR Excel download
         $examResults  = [];
 
         if($examType == "schedule")

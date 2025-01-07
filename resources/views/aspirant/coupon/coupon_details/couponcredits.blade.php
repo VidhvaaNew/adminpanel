@@ -217,11 +217,11 @@
          </ul>
          
          <div class="d-flex justify-content-end mb-3 not-sent">
-           <a href="{{ route('export.users', 'not-sent') }}" class="btn btn-action" id="not-sent-report-btn">NOT-SENT EXCEL REPORT</a>
+           <a href="{{ route('export.users', 'not-sent') }}" class="btn btn-action" id="not-sent-report-btn">DOWNLOAD EXCEL</a>
          </div>
          
          <div class="d-flex justify-content-end mb-3 sent d-none">
-           <a href="{{ route('export.users', 'sent') }}" class="btn btn-action" id="sent-report-btn">SENT EXCEL REPORT</a>
+           <a href="{{ route('export.users', 'sent') }}" class="btn btn-action" id="sent-report-btn">DOWNLOAD EXCEL</a>
          </div>
 
 
