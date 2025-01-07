@@ -126,7 +126,7 @@
 }
 
 #imagePreview {
-  max-height: 300px;
+  max-height: 100%;
   width: auto;
   border: 2px solid #ddd;
   padding: 5px;
