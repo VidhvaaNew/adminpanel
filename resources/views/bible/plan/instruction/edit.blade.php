@@ -22,7 +22,7 @@
                 </div>
                 
                 <div class="col-6 text-end">
-                  <?php $dwnUrl  = url('/')."/aspirant/plan/instr/view/two?cat_code=".$ctCode."&ex_code=".$exCode."&ex_type=".$exType; ?>
+                  <?php $dwnUrl  = url('/')."/aspirant/plan/instr/view/two?plan_code=".$ctCode."&ln_code=".$exCode."&ex_type=".$exType; ?>
                   <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/plan/instr/add')}}">Add New Instruction</a>
                   <a class="btn btn-outline-primary btn-sm mb-0" href ="{{$dwnUrl}}">Back</a>
                 </div>
@@ -32,9 +32,9 @@
 
               <div class="row">
                 <div class="col-12 col-sm-12 col-md-6 col-lg-6 align-items-left">
-                  <label style="font-size: 18px;"> Category : {{$ctName}} </label> <br>
-                  <label style="font-size: 18px;"> Sub Category : {{$exName}} </label> <br>
-                  <label style="font-size: 18px;"> Exam Type : {{$typeName}} </label> 
+                  <label style="font-size: 18px;"> Plan Code : {{$planCode}} </label> <br>
+                  <label style="font-size: 18px;"> Language Code : {{$lnCode}} </label> <br>
+                  <label style="font-size: 18px;"> Exam Type : {{$exType}} </label> 
                 </div>
                 <div class="col-6 text-end">
                   
@@ -43,17 +43,17 @@
             </div>
             <div class="card-body px-4 pt-2 pb-2">
               <form role="form" id= "inst_form" method = "POST" action = "{{url('aspirant/plan/instr/update')}}">
-                <input type="hidden" name="_token"   value="{{ csrf_token() }}">
-                <input type = "hidden" id = "ct_code" name = "ct_code" value = "{{$ctCode}}" />
-                <input type = "hidden" id = "ex_code" name = "ex_code" value = "{{$exCode}}" />
-                <input type = "hidden" id = "ex_type" name = "ex_type" value = "{{$exType}}" />
-                <input type = "hidden" id = "in_id"   name = "in_id"   value = "{{$insId}}" />
+                    <input type="hidden" name="_token"   value="{{ csrf_token() }}">
+                    <input type = "hidden" id = "plan_code" name = "plan_code" value = "{{$planCode}}" />
+                    <input type = "hidden" id = "ln_code" name = "ln_code" value = "{{$lnCode}}" />
+                    <input type = "hidden" id = "ex_type" name = "ex_type" value = "{{$exType}}" />
+                    <input type = "hidden" id = "in_id"   name = "in_id"   value = "{{$insId}}" />
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-12 col-lg-12">
                         <label>Instruction</label>
                         <div class="mb-3">
                           <textarea class="form-control" id="ins_detail" name="ins_detail" placeholder="" rows="2" style = "font-size:16px;">
-                              {{$instructions->instructions}}
+                              {{$instructions->plan_instruction}}
                           </textarea>
                         </div>
                     </div>
@@ -84,29 +84,16 @@
         if($status)
         {
             echo "<script>
-            $(document).ready(function() 
-            {
-                iziToast.success({
-                    title: 'OK',
-                    position: 'center',
-                    backgroundColor: '#cb0c9f',
-                    titleColor: '#ffffff',
-                    messageColor: '#ffffff',
-                    message: '".$message."',
-                });
+            $(document).ready(function()  {
+                iziToast.success({ title: 'OK', position: 'center', backgroundColor: '#cb0c9f', titleColor: '#ffffff', messageColor: '#ffffff', message: '".$message."'});
             });
             </script>";
         }
         else 
         {
             echo "<script>
-            $(document).ready(function() 
-            {
-                iziToast.error({
-                    title: 'Error!',
-                    position: 'center',
-                    message: '".$message."',
-                });
+            $(document).ready(function()  {
+                iziToast.error({ title: 'Error!', position: 'center', message: '".$message."'});
             });
             </script>";
         }

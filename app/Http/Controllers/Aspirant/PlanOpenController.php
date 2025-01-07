@@ -56,6 +56,7 @@ class PlanOpenController extends Controller
         $payMode      = trim($request->pay_mode);
         $payId        = trim($request->payment_id);
         $passWord     = trim($request->user_pwd);
+        $couponCode   = trim($request->coupon_code);
 
         if($passWord != "2421"){
             return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
@@ -106,8 +107,9 @@ class PlanOpenController extends Controller
 
                 $expireDate  = date('Y-m-d', strtotime($planDetails->plan_end_date));
                 $examType    = "online";
-                $planName    = $planDetails->plan_name;
+                $planName    = $planDetails->plan_name . $planDetails->sub_title;
                 $noOfDays    = $planDetails->no_of_days;
+                $plnAmount   = $planDetails->plan_amount;
 
                 if($planCode == "PLA202110D48")
                 {
@@ -146,7 +148,7 @@ class PlanOpenController extends Controller
 
                 if(empty($userPaymentDetail))
                 {
-                    $resultStatus =  DB::connection($ob->db)->table('user_payment_details')->insert([ 'user_code'     => $userCode, 
+                    $resultStatus =  DB::connection($ob->db)->table('user_payment_details')->insert([ 'user_code'=> $userCode, 
                                                         'plan_code'         => $planCode, 
                                                         'pack_code'         => $packCode, 
                                                         'pack_status'       => '1',
@@ -162,7 +164,7 @@ class PlanOpenController extends Controller
                                                         'created_at'        => $dateTime , 
                                                         'updated_at'        => $dateTime ]);
 
-                    $resultOneStatus = DB::connection($ob->db)->table('user_plan_details')->insert(['user_code'          => $userCode,
+                    $resultOneStatus = DB::connection($ob->db)->table('user_plan_details')->insert(['user_code' => $userCode,
                                                         'pack_code'             => $packCode, 
                                                         'plan_code'             => $planCode,
                                                         'amount'                => $planAmount,
@@ -175,102 +177,112 @@ class PlanOpenController extends Controller
                                                         'updated_at'            => $dateTime]);
                     // for coupon 
 
-   /* $couponCount = CouponDetail::where('coupon_ref_type',1)->where('user_code',$userCode)->select('user_code')->get();
 
 
+                  $couponCount =  DB::connection($ob->db)->table('coupon_details')->where('coupon_ref_type',1)->where('user_code',$userCode)->select('user_code')->get();
 
-               
                if(count($couponCount) == 0){
-                if($planDetails->referal_type == 1){
-                    CouponDetail::insert([
-                        'coupon_code'       => $referalCoupon,
-                        'user_code'         => $userCode,
-                        'coupon_type'       => 'COMMON',
-                        'coupon_percentage' => '20',
-                        'referal_coupon_percentage' => '20',
-                        'coupon_amount'     => '0',
-                        'coupon_status'     => '1',
-                        'coupon_ref_type'   => '1',
-                        'plan_code'         => 'PLA202411D107',
-                        'created_at'        => $dateTime,
-                        'updated_at'        => $dateTime]);
 
+                  if($planDetails->referal_type == 1){
 
-                    UserReferalTransaction::insert([
-                      'user_code'         => $userCode,
-                      'referal_coupon'    => $referalCoupon,
-                      'coupon_used_count' => '0',
-                      'amount_earned'     => '0',
-                      'status'            => '0',
-                      'created_at'        => $dateTime,
-                      'updated_at'        => $dateTime]);
-           
-                      $content1 = "1500 Rupees Discount";
-                      $content2 = "TNPSC MISSION 2025 - Full package";
-                      $content3 = "500 Rupees";
-       
-       
-                      $msgContent = "Congratulations!
-                      Use the coupon code $referalCoupon to enjoy an exclusive $content1 on your $content2.
-                      Refer your friends to earn $content3 -VIDHVAA";
-       
-                   SendSms::sendSpringEdgeSms($msgContent, $userMobile);
+                         $oldRegNo     = $userDetail->id;
+                         $lastTwoChars = substr($oldRegNo, -2);
+                         $numVal       = floatval($lastTwoChars) + 1;
+                         $finalNo      = "" . $numVal;
+                         if($numVal < 10) {
+                            $finalNo = "0" . $numVal;
+                         }
+                         $rand = rand(10,99);
+                         $referalCoupon = "CU".$oldRegNo;
 
+                    DB::connection($ob->db)->table('coupon_details')->insert([
+                                        'coupon_code'       => $referalCoupon,
+                                        'user_code'         => $userCode,
+                                        'coupon_type'       => 'COMMON',
+                                        'coupon_percentage' => '20',
+                                        'referal_coupon_percentage' => '20',
+                                        'coupon_amount'     => '0',
+                                        'coupon_status'     => '1',
+                                        'coupon_ref_type'   => '1',
+                                        'plan_code'         => 'PLA202411D107',
+                                        'coupon_mode'       => 'ALL',
+                                        'created_at'        => $dateTime,
+                                        'updated_at'        => $dateTime]);
 
-                   $this->nodePushNotificationSend($userMobile, $referalCoupon);
+                   DB::connection($ob->db)->table('user_referal_transactions')->insert([
+                                        'user_code'         => $userCode,
+                                        'referal_coupon'    => $referalCoupon,
+                                        'coupon_used_count' => '0',
+                                        'amount_earned'     => '0',
+                                        'status'            => '0',
+                                        'created_at'        => $dateTime,
+                                        'updated_at'        => $dateTime]);
+                 
+                     
+                        $couponCodeStr= 'Coupon Code';
+                        $msgContent = "Dear Subscriber, Your $couponCodeStr $referalCoupon is now Available -VIDHVAA.";
+
+                        SendSms::sendSpringEdgeSms($msgContent, $userMobile);
+
                }
-
 
             }
 
-
-             
-
-
-               $couponDetails = CouponDetail::select('coupon_ref_type','coupon_percentage','referal_coupon_percentage','user_code')->where('coupon_code', @$couponCode)->first();
+            $couponDetails = DB::connection($ob->db)->table('coupon_details')->select('coupon_ref_type','coupon_percentage','referal_coupon_percentage','user_code')->where('coupon_code', @$couponCode)->first();
 
 
                
                if($couponDetails != null){
-               if($couponDetails->coupon_ref_type == 1){
-                $details = UserReferalTransaction::select('user_code','referal_coupon','coupon_used_count','amount_earned')->where('referal_coupon', $couponCode)->first();
-                $couponUsedCount   = $details->coupon_used_count;
-                $amountEarned      = $details->amount_earned;
-                $referalUserCode   = $details->user_code;
-                $couponUsedCount = $couponUsedCount + 1;
-                $couponPercent = $couponDetails->coupon_percentage;
-                $referalCouponPercent = $couponDetails->referal_coupon_percentage;
-                $discountAmount = (floatval($couponPercent) /100) * floatval($planAmount);
-                $percentAmount = (floatval($referalCouponPercent) /100) * floatval($planAmount);
-                $totalAmount = $percentAmount + $amountEarned;
+                    if($couponDetails->coupon_ref_type == 1){
+                            $details = DB::connection($ob->db)->table('user_referal_transactions')->select('user_code','referal_coupon','coupon_used_count','amount_earned')->where('referal_coupon', $couponCode)->first();
+                             $couponUsedCount   = $details->coupon_used_count;
+                             $amountEarned      = $details->amount_earned;
+                             $referalUserCode   = $details->user_code;
+                             $couponUsedCount   = $couponUsedCount + 1;
+                             $couponPercent     = $couponDetails->coupon_percentage;
+                             $referalCouponPercent = $couponDetails->referal_coupon_percentage;
+                             $discountAmount    = (floatval($couponPercent) /100) * floatval($plnAmount);
+                             $percentAmount     = (floatval($referalCouponPercent) /100) * floatval($plnAmount);
+                             $totalAmount       = round($percentAmount) + $amountEarned;
                
-                if($userCode != $couponDetails->user_code){
-                UserReferalDetails::insert([
-                    'user_code'         => $userCode,
-                    'plan_code'         => $planCode,
-                    'referal_user_code' => $referalUserCode,
-                    'referal_coupon'    => $couponCode,
-                    'amount_earned'     => $percentAmount,
-                    'actual_discount_amount' => $discountAmount,
-                    'amount_status'     => '0',
-                    'created_at'        => $dateTime,
-                    'updated_at'        => $dateTime
-                  ]);
+                         if($userCode == $referalUserCode){
 
+                                 DB::connection($ob->db)->table('user_referal_details')->insert([
+                                                             'user_code'         => $userCode,
+                                                             'plan_code'         => $planCode,
+                                                             'referal_user_code' => $referalUserCode,
+                                                             'referal_coupon'    => $couponCode,
+                                                             'amount_earned'     => 0,
+                                                             'actual_discount_amount' => $discountAmount,
+                                                             'amount_status'     => '0',
+                                                             'self'              => '1',
+                                                             'created_at'        => $dateTime,
+                                                             'updated_at'        => $dateTime ]);
 
+                          }else{
 
-                    UserReferalTransaction::where('user_code', $referalUserCode)->update([
-                    'coupon_used_count' => $couponUsedCount,
-                    'amount_earned'     => $totalAmount,
-                    'status'            => '0',
-                    'updated_at'        => $dateTime]);
+                                DB::connection($ob->db)->table('user_referal_details')->insert([
+                                                            'user_code'         => $userCode,
+                                                            'plan_code'         => $planCode,
+                                                            'referal_user_code' => $referalUserCode,
+                                                            'referal_coupon'    => $couponCode,
+                                                            'amount_earned'     => round($percentAmount),
+                                                            'actual_discount_amount' => $discountAmount,
+                                                            'amount_status'     => '0',
+                                                            'self'              => '0',
+                                                            'created_at'        => $dateTime,
+                                                            'updated_at'        => $dateTime ]);
 
+                                DB::connection($ob->db)->table('user_referal_transactions')->where('user_code', $referalUserCode)->update([
+                                                            'coupon_used_count' => $couponUsedCount,
+                                                            'amount_earned'     => $totalAmount,
+                                                            'status'            => '0',
+                                                            'updated_at'        => $dateTime ]);
 
-                }
-
+                    }
 
                }
-            }*/
+           }
 
                     //Push Notification
                     $title    = "Subscription";
@@ -390,7 +402,10 @@ class PlanOpenController extends Controller
 
                        $checkPlan = DB::table('plan_details')->where('plan_status', 2)->where('combo_plan_status', 1)->pluck('plan_code'); // Retrieve only the plan_code values as an array
                       
-                       $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderby('register_no', 'desc')->first();
+                    //    $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderby('id', 'desc')->first();
+
+                       $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderByRaw('CAST(SUBSTR(register_no, 3) AS UNSIGNED) DESC')->limit(1)->first();
+
                       
                    if(empty($checkPayment)){
                    return "TN0501";
@@ -422,7 +437,15 @@ class PlanOpenController extends Controller
                }else{
 
 
-                   $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->orderby('id', 'desc')->first();
+                if($comboStatus == 1){
+
+                    $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->orderby('id', 'desc')->first();
+                   
+                     }else{
+        
+                    $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->orderby('id', 'desc')->first();
+                   
+                     }
 
 
                  if($payDetail == null){
@@ -440,7 +463,30 @@ class PlanOpenController extends Controller
                  }
                    return $payDetail->register_no;
                }
-           }
+           }elseif($comboStatus == 0){
+
+            if($planCode == "PLA202411D113"){
+                $payDetail = DB::table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
+                if(empty($payDetail)){
+                    return "EV0501";
+                }
+    
+                $oldRegNo = $payDetail->register_no;
+                $regNos   = explode("EV05", $oldRegNo);
+                $numVal   = floatval($regNos[1]);
+                $numVal   = floatval($numVal) + 1;
+                
+
+                if($numVal < 10){
+                  $finalNo = "EV050" . $numVal;
+                }else{
+                  $finalNo = "EV05" . $numVal;
+                }
+
+                return $finalNo;
+            }
+    
+        }
 
 
 
@@ -817,6 +863,20 @@ class PlanOpenController extends Controller
             
         }
 
+    }
+    public function getCoupon(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $db = "prod-asp-db";
+
+        $mobileNo = $request->userMobile;
+        // dd($request->all());
+
+       $userCode = DB::table('user_details')->where('user_mobile',$mobileNo)->select('user_code')->first();
+
+       $getCoupon= DB::table('coupon_details')->where('user_code',$userCode->user_code)->select('coupon_code')->first();
+
+       return $getCoupon->coupon_code;
     }
 
 }

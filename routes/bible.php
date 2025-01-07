@@ -157,7 +157,7 @@ Route::get('notification/get-chart', [App\Http\Controllers\Bible\NotificationDas
 //EXAM INSTRUCTION
 Route::get('plan/instr/view/one', [App\Http\Controllers\Bible\ExamInstructionController::class, 'index'] );
 Route::get('plan/instr/view/two', [App\Http\Controllers\Bible\ExamInstructionController::class, 'viewTwo']);
-Route::get('plan/instr/edit/{ctCode}/{exCode}/{exType}/{insId}', [App\Http\Controllers\Bible\ExamInstructionController::class, 'edit'] );
+Route::get('plan/instr/edit/{planCode}/{lnCode}/{exType}/{insId}', [App\Http\Controllers\Bible\ExamInstructionController::class, 'edit'] );
 Route::post('plan/instr/update', [App\Http\Controllers\Bible\ExamInstructionController::class, 'update'] );
 Route::get('plan/instr/add', [App\Http\Controllers\Bible\ExamInstructionController::class, 'add'] );
 Route::post('plan/instr/store', [App\Http\Controllers\Bible\ExamInstructionController::class, 'store'] );
@@ -229,14 +229,6 @@ Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'in
 //30 days exam
 Route::get('challenge/exam/view-two', [App\Http\Controllers\Bible\ChallengeController::class,'viewTwo']);
 
-//Dashboard Material
-Route::get('dashboard/material', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'index']);
-Route::get('dashboard/material/entry', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashboardMaterialcreate']);
-Route::post('dashboard/material/storeUpdate', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashMaterialStoreUpdate']);
-Route::get('dashboard/material/edit/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashboardMaterialedit']);
-Route::post('dashboard/material/update/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dailygoodupdate']);
-
-Route::get('dashboard/materials/{type}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'getMaterials']);
 
 Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'index'] );
 
@@ -265,4 +257,43 @@ Route::post('logdetails/adminwise/viewuser', [App\Http\Controllers\Bible\LogCont
 // Route::get('logdetails/userwise', 'Aspirant\LogController@userwiseindex');
 // Route::get('logdetails/adminwise/viewadmin', 'Aspirant\LogController@viewadmin');
 // Route::post('logdetails/adminwise/viewuser', 'Aspirant\LogController@viewuser');
+
+
+Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'index'] );
+
+/*Route::get('exams/dashboard', [App\Http\Controllers\Bible\ExamDashboardController::class,'index'] );
+// firebase 
+Route::get('exams/fb-result', [App\Http\Controllers\Bible\FirebaseExamResultController::class,'selectPlan']);
+// TO COMPARE SCHEDULE WITH EXAM RESULT
+Route::get('exams/result-compare', [App\Http\Controllers\Bible\ExamCheckResultController::class,'checkPlan']);
+Route::get('exams/check-result', [App\Http\Controllers\Bible\ExamCheckResultController::class,'compareExamResult']);
+
+// TO DISQUALIFY USERS
+Route::get('bible/exams/disqualify', [App\Http\Controllers\Bible\DisqualifiedController::class,'viewOne']);
+Route::get('bible/exams/disqualify-result', [App\Http\Controllers\Bible\DisqualifiedController::class,'viewTwo']);
+//TO AJAX CALL TO UPDATE USERS DATA
+Route::post('/toupdate-skipped', [App\Http\Controllers\Bible\DisqualifiedController::class,'updateSuser']);
+Route::post('/toupdate-missed', [App\Http\Controllers\Bible\DisqualifiedController::class,'updateMuser']);
+Route::post('/toupdate-nattend', [App\Http\Controllers\Bible\DisqualifiedController::class,'updateNAuser']);*/
+
+
+//log details
+Route::get('logdetails/adminwise', [App\Http\Controllers\Bible\LogController::class,'adminwiseindex']);
+Route::get('logdetails/userwise', [App\Http\Controllers\Bible\LogController::class,'userwiseindex']);
+Route::get('logdetails/adminwise/viewadmin', [App\Http\Controllers\Bible\LogController::class,'viewadmin']);
+Route::post('logdetails/adminwise/viewuser', [App\Http\Controllers\Bible\LogController::class,'viewuser']);
+// Route::get('logdetails/adminwise', 'Aspirant\LogController@adminwiseindex');
+// Route::get('logdetails/userwise', 'Aspirant\LogController@userwiseindex');
+// Route::get('logdetails/adminwise/viewadmin', 'Aspirant\LogController@viewadmin');
+// Route::post('logdetails/adminwise/viewuser', 'Aspirant\LogController@viewuser');
+
+
+//Dashboard Material
+Route::get('dashboard/material', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'index']);
+Route::get('dashboard/material/entry', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashboardMaterialcreate']);
+Route::post('dashboard/material/storeUpdate', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashMaterialStoreUpdate']);
+Route::get('dashboard/material/edit/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashboardMaterialedit']);
+Route::post('dashboard/material/update/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dailygoodupdate']);
+
+Route::get('dashboard/materials/{type}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'getMaterials']);
 

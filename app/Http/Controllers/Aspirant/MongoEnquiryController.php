@@ -37,7 +37,7 @@ class MongoEnquiryController extends Controller
     public function index(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
-        $planDetail  = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name')->where('plan_status', '2')->get();
+        $planDetail  = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name', 'sub_title')->where('plan_status', '2')->get();
 
         return view('aspirant.dmarketing.enquiry.mongo_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail]);
     }
