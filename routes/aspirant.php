@@ -586,6 +586,8 @@ Route::get('digital/coupon-credits', [App\Http\Controllers\Aspirant\CouponContro
 Route::post('change/amount/status', [App\Http\Controllers\Aspirant\CouponController::class,'changeAmountStatus']);
 Route::get('/user/details/{user_id}', [App\Http\Controllers\Aspirant\CouponController::class,'showUserDetails'])->name('user.details');
 
+Route::get('/export-users/{type}', [App\Http\Controllers\Aspirant\CouponController::class,'excelExport'])->name('export.users');
+
 // USER ATTENDENCE
 Route::get('digital/user', 'Aspirant\UserAttendenceController@viewOne');
 Route::post('digital/user/attendence', 'Aspirant\UserAttendenceController@userAttedence');
