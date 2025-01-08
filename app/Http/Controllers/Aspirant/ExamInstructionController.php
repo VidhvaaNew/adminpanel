@@ -26,9 +26,12 @@ class ExamInstructionController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
+        $categories  = new ExamCategory();
+        $categories->setConnection($ob->db);
+        $exams  = new Exam();
+        $exams->setConnection($ob->db);
+        $examlist  = new VidhvaaExamList();
+        $examlist->setConnection($ob->db);
 
         $examCategory = $categories->get();
         $subCategory  = $exams->get();
@@ -47,10 +50,14 @@ class ExamInstructionController extends Controller
         $exCode = trim($request->ex_code);
         $exType = trim($request->ex_type);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $examinstr   = new ExamInstruction($ob->db);
+        $categories  = new ExamCategory();
+        $categories->setConnection($ob->db);
+        $exams  = new Exam();
+        $exams->setConnection($ob->db);
+        $examlist  = new VidhvaaExamList();
+        $examlist->setConnection($ob->db);
+        $examinstr   = new ExamInstruction();
+        $examinstr->setConnection($ob->db);
 
         $examCategory = $categories->where('ct_code', $ctCode)->first();
 
@@ -91,10 +98,14 @@ class ExamInstructionController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $languages   = new Language($ob->db);
+        $categories  = new ExamCategory();
+        $categories->setConnection($ob->db);
+        $exams  = new Exam();
+        $exams->setConnection($ob->db);
+        $examlist  = new VidhvaaExamList();
+        $examlist->setConnection($ob->db);
+        $languages   = new Language();
+        $languages->setConnection($ob->db);
 
         $examCategory = $categories->get();
         $subCategory  = $exams->get();
@@ -110,10 +121,14 @@ class ExamInstructionController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $examinstr   = new ExamInstruction($ob->db);
+        $categories  = new ExamCategory();
+        $categories->setConnection($ob->db);
+        $exams  = new Exam();
+        $exams->setConnection($ob->db);
+        $examlist  = new VidhvaaExamList();
+        $examlist->setConnection($ob->db);
+        $examinstr   = new ExamInstruction();
+        $examinstr->setConnection($ob->db);
 
         $examCategory = $categories->where('ct_code', $ctCode)->first();
 
@@ -193,10 +208,14 @@ class ExamInstructionController extends Controller
         $lnCode  = trim($request->ln_code);
         $inDetail = trim($request->ins_detail);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $examinstr   = new ExamInstruction($ob->db);
+        $categories  = new ExamCategory();
+        $categories->setConnection($ob->db);
+        $exams  = new Exam();
+        $exams->setConnection($ob->db);
+        $examlist  = new VidhvaaExamList();
+        $examlist->setConnection($ob->db);
+        $examinstr   = new ExamInstruction();
+        $examinstr->setConnection($ob->db);
 
         $examCategory = $categories->where('ct_code', $ctCode)->first();
 
