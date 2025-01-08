@@ -79,6 +79,7 @@
     font-weight: bold;
   }
 
+  
   /* Responsiveness for smaller devices */
   @media (max-width: 768px) {
     .card {
