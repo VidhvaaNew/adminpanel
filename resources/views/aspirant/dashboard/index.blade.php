@@ -668,7 +668,7 @@
         });
     }
 
-     $(document).on('click', '.btn-warning', function(event){ 
+     $(document).on('click', '.btn-primary', function(event){ 
         event.stopPropagation();
         event.stopImmediatePropagation();
         var gid=this.id;
