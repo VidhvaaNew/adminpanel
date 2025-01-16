@@ -77,7 +77,7 @@ class PlanOpenController extends Controller
             $mPin     = "1020";
 
             $packCode     = "W".$this->getPackCode($userCode, $planCode);
-            $registerNo   = $this->generateRegisterNoNew($planCode, $db, $userCode);
+            $registerNo   = $this->generateRegisterNo($planCode, $db, $userCode);
             $planExamName = $this->getTitle($registerNo);
             $updateStatus = false;
 
@@ -334,7 +334,7 @@ class PlanOpenController extends Controller
         return $packCode;
     }
 
-    public function generateRegisterNoNew($planCode, $userCode)
+    public function generateRegisterNo($planCode, $db, $userCode)
     {
         // if($planCode == "PLA202411D104"){
         //     $payDetail = DB::table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
@@ -364,16 +364,15 @@ class PlanOpenController extends Controller
         $planCodes = DB::table('plan_details')->where('plan_status', 2)->where('combo_plan_status', 1)->pluck('plan_code'); // Retrieve only the plan_code values as an array
 
         $checkUserPlan = DB::table('user_plan_details')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->get();
-
         
         $planDetails = DB::table('plan_details')->where('plan_status', 2)->where('plan_code', $planCode)->select('combo_plan_status','plan_details')->first();
 
         
         $comboStatus = $planDetails->combo_plan_status;
         
-       
+        
         if($comboStatus == 1){
-   
+           
         if(count($checkUserPlan) == 0){
             $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->where('plan_code', $planCode)->orderby('id', 'desc')->first();
             
@@ -386,6 +385,7 @@ class PlanOpenController extends Controller
                 $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderByRaw('CAST(SUBSTR(register_no, 3) AS UNSIGNED) DESC')->limit(1)->first();
 
                 
+            $prefix = $planDetails->plan_details;
                
             if(empty($checkPayment)){
             return $prefix."01";
@@ -396,7 +396,7 @@ class PlanOpenController extends Controller
             $numVal   = floatval($regNos[1]);
             $numVal   = floatval($numVal) + 1;
             $finalNo = "" . $numVal;
-            $prefix = $planDetails->plan_details;
+            
             if($numVal < 10){
               $finalNo = "0" . $numVal;
             }
@@ -411,7 +411,6 @@ class PlanOpenController extends Controller
             if($numVal < 10){
               $finalNo = "0" . $numVal;
             }
-            
             return $prefix.$finalNo;
         }else{
             
@@ -425,7 +424,6 @@ class PlanOpenController extends Controller
            
              }
 
-            
           if($payDetail == null){
               $payDetail = DB::table('user_payment_details')->select('register_no')->orderby('id', 'desc')->first();
               $oldRegNo = $payDetail->register_no;
@@ -465,10 +463,9 @@ class PlanOpenController extends Controller
 
     }
 
-    
-        $planDetails     = PlanDetail::where('plan_code', $planCode)->where('plan_status', 2)->first();
-        $planExamDetails = PlanExamDetail::select('ct_code', 'ex_code')->where('plan_code', $planCode)->first();
-        $examDetails     = ExamSubcategory::select('ex_short_name', 'ex_code')->get();
+        $planDetails     = DB::connection($db)->table('plan_details')->where('plan_code', $planCode)->where('plan_status', 2)->first();
+        $planExamDetails = DB::connection($db)->table('plan_exam_details')->select('ct_code', 'ex_code')->where('plan_code', $planCode)->first();
+        $examDetails     = DB::connection($db)->table('exam_subcategories')->select('ex_short_name', 'ex_code')->get();
         $prefixCode      = "D";
         $prefixExamCode  = "G4";
         $prefixLetter    = "A";
@@ -500,7 +497,7 @@ class PlanOpenController extends Controller
             }
         }
         $prefix = $prefixCode.$prefixExamCode;
-        $onCodes = UserPaymentDetail::select('register_no')->where('register_no', 'LIKE', '%'.$prefix.'%')->orderBy('id', 'DESC')->first();
+        $onCodes = DB::connection($db)->table('user_payment_details')->select('register_no')->where('register_no', 'LIKE', '%'.$prefix.'%')->orderBy('id', 'DESC')->first();
         if($onCodes)
         {
             $temp = explode($prefix, $onCodes->register_no);
@@ -527,229 +524,6 @@ class PlanOpenController extends Controller
         return $prefix.$prefixLetter.$prefixNumber;
     }
 
-    public function generateRegisterNo($planCode, $db, $userCode)
-    {
-
-       /* if($planCode == "PLA202411D98"){
-            $payDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
-
-            if(empty($payDetail)){
-                return "CL7501";
-            }
-
-            $oldRegNo = $payDetail->register_no;
-            $regNos   = explode("CL75", $oldRegNo);
-            $numVal   = floatval($regNos[1]);
-            $numVal   = floatval($numVal) + 1;
-            $finalNo = "" . $numVal;
-            if($numVal < 10){
-              $finalNo = "0" . $numVal;
-            }
-
-            return "CL75".$finalNo;
-
-
-            return "DAY50".$finalNo;
-
-            return "IND78".$finalNo;
-        }*/
-
-       /* if($planCode == "PLA202410D95"){
-            $payDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
-
-            if(empty($payDetail)){
-                return "DIWALI01";
-            }
-
-            $oldRegNo = $payDetail->register_no;
-            $regNos   = explode("DIWALI", $oldRegNo);
-            $numVal   = floatval($regNos[1]);
-            $numVal   = floatval($numVal) + 1;
-            $finalNo = "" . $numVal;
-            if($numVal < 10){
-              $finalNo = "0" . $numVal;
-            }
-            return "DIWALI".$finalNo;
-
-        }*/
-
-
-       $planCodes = DB::table('plan_details')->where('plan_status', 2)->where('combo_plan_status', 1)->pluck('plan_code'); // Retrieve only the plan_code values as an array
-
-
-               $checkUserPlan = DB::table('user_plan_details')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->get();
-
-
-              
-               $planDetails = DB::table('plan_details')->where('plan_status', 2)->where('plan_code', $planCode)->select('combo_plan_status')->first();
-              
-               $comboStatus = $planDetails->combo_plan_status;
-              
-              
-               if($comboStatus == 1){
-               if(count($checkUserPlan) == 0){
-                   $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->where('plan_code', $planCode)->orderby('id', 'desc')->first();
-                  
-                   if(empty($payDetail)){
-
-
-                       $checkPlan = DB::table('plan_details')->where('plan_status', 2)->where('combo_plan_status', 1)->pluck('plan_code'); // Retrieve only the plan_code values as an array
-                      
-                    //    $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderby('id', 'desc')->first();
-
-                       $checkPayment = DB::table('user_payment_details')->whereIn('plan_code', $planCodes)->select('register_no')->orderByRaw('CAST(SUBSTR(register_no, 3) AS UNSIGNED) DESC')->limit(1)->first();
-
-                      
-                   if(empty($checkPayment)){
-                   return "TN0501";
-                   }
-
-
-                   $oldRegNo = $checkPayment->register_no;
-                   $regNos   = explode("TN05", $oldRegNo);
-                   $numVal   = floatval($regNos[1]);
-                   $numVal   = floatval($numVal) + 1;
-                   $finalNo = "" . $numVal;
-                   if($numVal < 10){
-                     $finalNo = "0" . $numVal;
-                   }
-                   return "TN05".$finalNo;
-                   }
-
-
-                   $oldRegNo = $payDetail->register_no;
-                   $regNos   = explode("TN05", $oldRegNo);
-                   $numVal   = floatval($regNos[1]);
-                   $numVal   = floatval($numVal) + 1;
-                   $finalNo = "" . $numVal;
-                   if($numVal < 10){
-                     $finalNo = "0" . $numVal;
-                   }
-                  
-                   return "TN05".$finalNo;
-               }else{
-
-
-                if($comboStatus == 1){
-
-                    $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->orderby('id', 'desc')->first();
-                   
-                     }else{
-        
-                    $payDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->orderby('id', 'desc')->first();
-                   
-                     }
-
-
-                 if($payDetail == null){
-                     $payDetail = DB::table('user_payment_details')->select('register_no')->orderby('id', 'desc')->first();
-                     $oldRegNo = $payDetail->register_no;
-                     $regNos   = explode("TN05", $oldRegNo);
-                     $numVal   = floatval($regNos[1]);
-                     $numVal   = floatval($numVal) + 1;
-                     $finalNo = "" . $numVal;
-                     if($numVal < 10){
-                       $finalNo = "0" . $numVal;
-                     }
-                     return "TN05".$finalNo;
-                    
-                 }
-                   return $payDetail->register_no;
-               }
-           }elseif($comboStatus == 0){
-
-            if($planCode == "PLA202411D113"){
-                $payDetail = DB::table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
-                if(empty($payDetail)){
-                    return "EV0501";
-                }
-    
-                $oldRegNo = $payDetail->register_no;
-                $regNos   = explode("EV05", $oldRegNo);
-                $numVal   = floatval($regNos[1]);
-                $numVal   = floatval($numVal) + 1;
-                
-
-                if($numVal < 10){
-                  $finalNo = "EV050" . $numVal;
-                }else{
-                  $finalNo = "EV05" . $numVal;
-                }
-
-                return $finalNo;
-            }
-    
-        }
-
-
-
-
-        
-        $planDetails     = DB::connection($db)->table('plan_details')->where('plan_code', $planCode)->where('plan_status', 2)->first();
-        $planExamDetails = DB::connection($db)->table('plan_exam_details')->select('ct_code', 'ex_code')->where('plan_code', $planCode)->first();
-        $examDetails     = DB::connection($db)->table('exam_subcategories')->select('ex_short_name', 'ex_code')->get();
-        $prefixCode      = "D";
-        $prefixExamCode  = "G4";
-        $prefixLetter    = "A";
-        $prefixNumber    = "001";
-        if($planDetails)
-        {
-            //Get Prefix Exam Code
-            $dailyStatus    = $planDetails->daily_exam_status;
-            $onlineStatus   = $planDetails->online_exam_status;
-            $scheduleStatus = $planDetails->schedule_exam_status;
-
-            if($dailyStatus == "1") {
-                $prefixCode = "D";
-            }
-            else if($onlineStatus == "1") {
-                $prefixCode = "L";
-            }
-            else if($scheduleStatus == "1") {
-                $prefixCode = "S";
-            }
-            //Get Competative Exam Code
-            if($planExamDetails)
-            {
-                $examCode = $planExamDetails->ex_code;
-
-                foreach($examDetails as $exam)
-                {
-                    if(trim($exam->ex_code) == trim($examCode))
-                    {
-                        $prefixExamCode = $exam->ex_short_name;
-                    }
-                }
-            }
-        }
-        $prefix = $prefixCode.$prefixExamCode;
-        $onCodes = DB::connection($db)->table('user_payment_details')->select('register_no')
-                                                        ->where('register_no', 'LIKE', '%'.$prefix.'%')->orderBy('id', 'DESC')->first();
-        if($onCodes)
-        {
-            $temp = explode($prefix, $onCodes->register_no);
-
-            if(sizeof($temp) >= 2)
-            {
-                $regLetter = substr($temp[1], 0, 1);    // Letter may be A, B...
-                $regNumber = substr($temp[1], 1);       // Number may 1,2...
-
-                $regNumber = floatval($regNumber) + 1;
-                $prefixLetter = $this->getLetter($regNumber);
-
-                if(floatval($regNumber) < 10) {
-                     $prefixNumber = '00'.$regNumber;
-                }
-                else if(floatval($regNumber) < 100) {
-                     $prefixNumber = '0'.$regNumber;
-                }
-                else {
-                    $prefixNumber = $regNumber;
-                }
-            }
-        }
-        return $prefix.$prefixLetter.$prefixNumber;
-    }
 
     public function getTitle($registerNo)
     {

@@ -198,8 +198,9 @@ Route::get('plan/reg-user/two', 'Aspirant\PlanRegisterUserController@viewUser');
 Route::get('plan/reg-user/chart', 'Aspirant\PlanRegisterUserController@getChartUserData');
 
 //PLAN NOT REGISTERED USERS
-Route::get('plan/not-reg-user/one', 'Aspirant\PlanRegisterUserController@notRegisterOne');
-Route::get('plan/not-reg-user/two', 'Aspirant\PlanRegisterUserController@notRegisterTwo');
+Route::get('plan/not-reg-user/viewOne', 'Aspirant\PlanRegisterUserController@notRegisterOne');
+Route::get('plan/not-reg-user/viewTwo', 'Aspirant\PlanRegisterUserController@notRegisterTwo');
+Route::get('plan/not-reg-user/download/{planCode}/{examCode}/{examType}', 'Aspirant\PlanRegisterUserController@downloadNotExcel');
 
 //PLAN NOTIFICATION
 Route::get('plan/notify/one', 'Aspirant\PlanNotificationController@index');
@@ -591,3 +592,8 @@ Route::get('/export-users/{type}', [App\Http\Controllers\Aspirant\CouponControll
 // USER ATTENDENCE
 Route::get('digital/user', 'Aspirant\UserAttendenceController@viewOne');
 Route::post('digital/user/attendence', 'Aspirant\UserAttendenceController@userAttedence');
+
+//Node - Push Notification - 15/01/25 - Balamurugan
+Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendOne']);
+Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
+Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);

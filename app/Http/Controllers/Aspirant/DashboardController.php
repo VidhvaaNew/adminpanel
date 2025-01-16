@@ -25,7 +25,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'TNPSC MISSION 2025 (FULL Package)']);
+    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'Pongal Quiz']);
     }
 
     public function getTodaySubscription(Request $request)
@@ -44,7 +44,7 @@ class DashboardController extends Controller
     	$userPlans  = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
     									->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
 
-    	$curPlan = 'PLA202411D107';
+    	$curPlan = 'PLA202501D114';
 
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
     	$cOnetitle = "Subscription";
@@ -193,8 +193,31 @@ class DashboardController extends Controller
 		if(count($todayExams) > 0)
 		{
 			foreach($todayExams as $exam){
-				array_push($examDetail, ['pl' => $exam->plan_code ."-". $exam->plan_name ."-". $exam->sub_title, 
+				array_push($examDetail, ['pl' => "schedule-".$exam->plan_code ."-". $exam->plan_name ."-". $exam->sub_title, 
 										 'dt' => $exam->exam_date ." ". $exam->exam_time, 'ec' => $exam->schedule_exam_code]);
+			}
+		}
+
+
+		$query = "SELECT 
+					    a.plan_code,
+					    b.plan_name,
+					    b.sub_title,
+					    a.online_exam_code,
+					    a.exam_date,
+					    a.exam_time
+					FROM
+					    admin_development.plan_online_exams as a 
+					    left join admin_development.plan_details as b on b.plan_code = a.plan_code
+					WHERE
+					    exam_date = '".date('Y-m-d')."' ";
+
+		$todayExams1 = DB::connection($ob->db)->select($query);
+		if(count($todayExams1) > 0)
+		{
+			foreach($todayExams1 as $exam){
+				array_push($examDetail, ['pl' => "online-".$exam->plan_code ."-". $exam->plan_name ."-". $exam->sub_title, 
+										 'dt' => $exam->exam_date ." ". $exam->exam_time, 'ec' => $exam->online_exam_code]);
 			}
 		}
 

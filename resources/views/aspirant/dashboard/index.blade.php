@@ -13,7 +13,7 @@
 @stop
 @section('content')
 <div class="container-fluid py-1">
-
+@if($role->role == "ADMIN" || $role->role == "DMARKETING")
 <div class="row">
     <!-- first column -->
     <div class="col-lg-9 mb-md-0 mb-4">
@@ -224,6 +224,7 @@
         </div>
     </div>
 </div>
+@endif
 
     
       
