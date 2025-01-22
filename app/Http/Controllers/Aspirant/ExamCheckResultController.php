@@ -424,6 +424,8 @@ class ExamCheckResultController extends Controller
 
      public function getAllSummary(Request $request)
     {
+
+        dd("123");
         $ob = GetCommon::getUserDetails($request);
 
         $planCode1 = $request->plan_code;
@@ -440,8 +442,8 @@ class ExamCheckResultController extends Controller
         $path     = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
         $token    = $this->getAccessToken($path);
         $dataNotfication = array (
-                                    'title'               => "50-days challenge", 
-                                    'message'             => "Today Material available!",
+                                    'title'               => "TNPSC MISSION 2025 ", 
+                                    'message'             => "All The Best For Upcoming Exams",
                                     'background_color'    => "#f8c471",
                                     'title_color'         => "#000000",
                                     'message_color'       => '#000000',

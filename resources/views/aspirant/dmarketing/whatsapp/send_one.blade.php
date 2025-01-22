@@ -34,7 +34,7 @@
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
                 @foreach($templateDetail as $cat)
-                    @if($cat['template_name'] == "tnpsc_mission_exam_coupon")
+                    @if($cat['template_name'] == "pongal_quiz")
                         <option value = "{{$cat['template_name']}}" selected>{{$cat['template_name']}}</option>
                     @else
                         <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>
@@ -73,7 +73,7 @@
             <label>Header Parameter Value</label>
             <div class="mb-3">
 
-              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/50_day_event_videos/event_video.mp4" />
+              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/youtube_new_pongal.mp4" />
 
             </div>
         </div>

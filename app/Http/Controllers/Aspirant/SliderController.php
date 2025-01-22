@@ -132,12 +132,13 @@ class SliderController extends Controller
             $publishTime = "00:00:00";
             $ctCode      = "-";
             $exCode      = "-";
+            $examCode    = "-";
 
             //Get Plan Detail
             if($imgCategory == "leaderboard")
             {
                 if($examType == "Schedule"){
-                    $examDetail = DB::connection($ob->db)->table('plan_schedule_exams')->select('exam_date','exam_time', 
+                    $examDetail = DB::connection($ob->db)->table('plan_schedule_exams')->select('exam_date','exam_time', 'schedule_exam_code',
                                     'publish_date', 'publish_time', 'ct_code', 'ex_code')->where('plan_code', $planCode)->where('id', $examId)->first();
 
                     if(!empty($examDetail))
@@ -148,11 +149,12 @@ class SliderController extends Controller
                         $publishTime = $examDetail->publish_time;
                         $ctCode      = $examDetail->ct_code;
                         $exCode      = $examDetail->ex_code;
+                        $examCode    = $examDetail->schedule_exam_code;
                     }
                 }
 
                 if($examType == "Online"){
-                    $examDetail = DB::connection($ob->db)->table('plan_online_exams')->select('exam_date','exam_time', 
+                    $examDetail = DB::connection($ob->db)->table('plan_online_exams')->select('exam_date','exam_time', 'online_exam_code',
                         'publish_date', 'publish_time', 'ct_code', 'ex_code')->where('plan_code', $planCode)->where('id', $examId)->first();
 
                     if(!empty($examDetail))
@@ -163,11 +165,12 @@ class SliderController extends Controller
                         $publishTime = $examDetail->publish_time;
                         $ctCode      = $examDetail->ct_code;
                         $exCode      = $examDetail->ex_code;
+                        $examCode    = $examDetail->online_exam_code;
                     }
                 }
 
                 if($examType == "DailyTask"){
-                    $examDetail = DB::connection($ob->db)->table('plan_daily_tasks')->select('exam_date','exam_time', 
+                    $examDetail = DB::connection($ob->db)->table('plan_daily_tasks')->select('exam_date','exam_time', 'daily_task_code',
                                     'publish_date', 'publish_time', 'ct_code', 'ex_code')->where('plan_code', $planCode)->where('id', $examId)->first();
 
                     if(!empty($examDetail))
@@ -178,6 +181,7 @@ class SliderController extends Controller
                         $publishTime = $examDetail->publish_time;
                         $ctCode      = $examDetail->ct_code;
                         $exCode      = $examDetail->ex_code;
+                        $examCode    = $examDetail->daily_task_code;
                     }
                 }
 
@@ -191,6 +195,7 @@ class SliderController extends Controller
                                             'img_type'     => $imgType,
                                             'img_order'    => $imgOrder,
                                             'plan_code'    => $planCode,
+                                            'exam_code'    => $examCode,
                                             'exam_date'    => $examDate,
                                             'exam_time'    => $examTime,
                                             'publish_date' => $publishDate,
@@ -249,6 +254,7 @@ class SliderController extends Controller
         $ctCode      = "-";
         $exCode      = "-";
         $imgCode     = "IMG1001";
+        $examCode    = "-";
 
         $getId       = DB::connection($ob->db)->table('dashboard_slider_details')->orderBy('id', 'DESC')->limit(1)->get();
 
@@ -268,7 +274,7 @@ class SliderController extends Controller
         {
             $file      = $request->file('new_image');
             //$sliderUrl = ImageUpload::addImage($imgCode, $file, 'slider/aspirant');
-            $sliderUrl = ImageUpload::addGcsUpload($imgCode, $file, '/dashboard_slider/careermate/');
+            $sliderUrl = ImageUpload::addS3Upload($imgCode, $file, '/dashboard_slider/careermate/');
         }
         
  
@@ -276,7 +282,7 @@ class SliderController extends Controller
         if($imgCategory == "leaderboard")
         {
             if($examType == "Schedule"){
-                $examDetail = DB::connection($ob->db)->table('plan_schedule_exams')->select('exam_date','exam_time', 'publish_date', 
+                $examDetail = DB::connection($ob->db)->table('plan_schedule_exams')->select('exam_date','exam_time', 'publish_date', 'schedule_exam_code',
                                 'publish_time', 'ct_code', 'ex_code')->where('plan_code', $planCode)->where('id', $examIdOne)->first();
 
                 if(!empty($examDetail))
@@ -287,11 +293,12 @@ class SliderController extends Controller
                     $publishTime = $examDetail->publish_time;
                     $ctCode      = $examDetail->ct_code;
                     $exCode      = $examDetail->ex_code;
+                    $examCode    = $examDetail->schedule_exam_code;
                 }
             }
 
             if($examType == "Online"){
-                $examDetail = DB::connection($ob->db)->table('plan_online_exams')->select('exam_date','exam_time', 'publish_date', 
+                $examDetail = DB::connection($ob->db)->table('plan_online_exams')->select('exam_date','exam_time', 'publish_date', 'online_exam_code',
                             'publish_time', 'ct_code', 'ex_code')->where('plan_code', $planCode)->where('id', $examIdOne)->first();
 
                 if(!empty($examDetail))
@@ -302,11 +309,12 @@ class SliderController extends Controller
                     $publishTime = $examDetail->publish_time;
                     $ctCode      = $examDetail->ct_code;
                     $exCode      = $examDetail->ex_code;
+                    $examCode    = $examDetail->online_exam_code;
                 }
             }
 
             if($examType == "DailyTask"){
-                $examDetail = DB::connection($ob->db)->table('plan_daily_tasks')->select('exam_date','exam_time', 'publish_date', 
+                $examDetail = DB::connection($ob->db)->table('plan_daily_tasks')->select('exam_date','exam_time', 'publish_date', 'daily_task_code',
                             'publish_time', 'ct_code', 'ex_code')->where('plan_code', $planCode)->where('id', $examIdOne)->first();
 
                 if(!empty($examDetail))
@@ -317,6 +325,7 @@ class SliderController extends Controller
                     $publishTime = $examDetail->publish_time;
                     $ctCode      = $examDetail->ct_code;
                     $exCode      = $examDetail->ex_code;
+                    $examCode    = $examDetail->daily_task_code;
                 }
             }
 
@@ -337,6 +346,7 @@ class SliderController extends Controller
                                             'exam_time'    => $examTime,
                                             'publish_date' => $publishDate,
                                             'publish_time' => $publishTime,
+                                            'exam_code'    => $examCode,
                                             'ct_code'      => $ctCode,
                                             'ct_name'      => "-",
                                             'ex_code'      => $exCode,

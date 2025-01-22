@@ -45,7 +45,7 @@
        <div class="row">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-danger" href ="{{url('aspirant/staff/state/one')}}">Admin Panel On/Off</a>
+            <a class="btn btn-danger" href ="{{url('aspirant/digital/node-notification/send/one')}}">Node Push Notification</a>
           </div>
         </div>
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
