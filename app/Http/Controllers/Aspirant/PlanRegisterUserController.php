@@ -328,6 +328,66 @@ class PlanRegisterUserController extends Controller
                                                             'examDate' => $examDate, 'paidUsers' => $paidUserList]);
     }
 
+    public function downloadNotExcel(Request $request, $planCode, $examCode, $examType)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        $planCode = base64_decode($planCode);
+        $examCode = base64_decode($examCode);
+        $examType = base64_decode($examType);
+        
+        $query = "SELECT 
+                        b.user_code,
+                        b.user_name,
+                        b.user_mobile,
+                        b.user_email,
+                        b.user_district, 
+                        b.user_state, 
+                        b.user_mpin,
+                        a.register_no
+                    FROM
+                        admin_development.user_payment_details as a
+                        left join user_details as b on b.user_code = a.user_code
+                    WHERE
+                        a.plan_code = '".$planCode."'
+                            AND a.user_code NOT IN (SELECT 
+                                c.user_code
+                            FROM
+                                user_registration_details as c
+                            WHERE
+                                c.plan_code = '".$planCode."' AND c.exam_code = '".$examCode."')";
+
+        $paidUserList = DB::connection($ob->db)->select($query);
+
+        $filename = $planCode."_".$examCode."_Not_Registered_Users.xls";
+        header('Content-type: application/ms-excel; charset=UTF-8');
+        header('Content-Disposition: attachment; filename='.$filename);
+        
+        //echo $contents;
+
+        $contents = "No \t Code \t Name \t Mobile \t Email \t District \t State \t  M-Pin \t Register No \t \n";
+        $j = 1;
+        foreach ($paidUserList as $user) 
+        {
+
+            $contents .= "".$j." \t ";
+            $contents .= "".$user->user_code." \t ";
+            $contents .= "".$user->user_name." \t ";
+            $contents .= "".$user->user_mobile." \t ";
+            $contents .= "".$user->user_email." \t ";
+            $contents .= "".$user->user_district." \t ";
+            $contents .= "".$user->user_state." \t ";
+            $contents .= "".$user->user_mpin." \t ";
+            $contents .= "".$user->register_no." \t ";
+            $contents .= " \n";
+
+            $j++;
+        }
+
+        echo $contents;
+
+    }
+
 
     public function notRegisterIndOne(Request $request)
     {

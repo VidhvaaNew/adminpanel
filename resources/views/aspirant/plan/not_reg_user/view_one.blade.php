@@ -26,7 +26,7 @@
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-              <form role="form" method = "GET" action = "{{url('aspirant/plan/not-reg-user/two')}}">
+              <form role="form" method = "GET" action = "{{url('aspirant/plan/not-reg-user/viewTwo')}}">
                 <input type = "hidden" id = "exam_type" name = "exam_type" value = "" />
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
