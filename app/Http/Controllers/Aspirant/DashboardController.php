@@ -72,6 +72,7 @@ class DashboardController extends Controller
 
     	$subPlans1   = array();
     	$subPlans2   = array();
+		$subPlans3   = array();
 
     	if(count($userPlans) > 0)
     	{
@@ -84,6 +85,10 @@ class DashboardController extends Controller
 				if (str_contains($uplan->plan_registered_date, Date('Y-m-d'))) { 
 				   array_push($subPlans2, ['ucode' => $uplan->user_code, 'pcode' => $uplan->plan_code]);
 				}
+
+				if (str_contains($uplan->plan_registered_date)) { 
+					array_push($subPlans3, ['ucode' => $uplan->user_code, 'pcode' => $uplan->plan_code]);
+				 }
     			
     		}
     	}
@@ -106,9 +111,13 @@ class DashboardController extends Controller
     			$plCount2 =  array_count_values(array_column($subPlans2, 'pcode'))[$plCode];
     		}
 
+			if(array_search($plCode, array_column($subPlans3, 'pcode')) !== FALSE){
+    			$plCount3 =  array_count_values(array_column($subPlans3, 'pcode'))[$plCode];
+    		}
+
     		$diff = floatval($plCount2) - floatval($plCount1);
 
-    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1]);
+    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1, 'totcount' => $plCount3]);
 
     	}
 
