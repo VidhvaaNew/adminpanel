@@ -25,7 +25,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'Pongal Quiz']);
+    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'TNPSC Mission Full Package']);
     }
 
     public function getTodaySubscription(Request $request)
@@ -44,7 +44,7 @@ class DashboardController extends Controller
     	$userPlans  = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
     									->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
 
-    	$curPlan = 'PLA202501D114';
+    	$curPlan = 'PLA202411D107';
 
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
     	$cOnetitle = "Subscription";

@@ -36,6 +36,9 @@
             <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/digital/app/not/download/one')}}">App Not Download Users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/digital/node-notification/send/one')}}">Node Push Notification Send</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
             <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/plan/instr/view/one')}}">Exam Instructions</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
