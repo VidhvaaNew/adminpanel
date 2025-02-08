@@ -36,14 +36,12 @@
             <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/digital/app/not/download/one')}}">App Not Download Users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
-            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/plan/instr/view/one')}}">Exam Instructions</a></div>
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/digital/razor/failed/one')}}">RazorPay-Failed Users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
-            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/challenge/exam/view-two')}}">30-days challenge Results</a></div>
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/digital/app/failed/one')}}">Application-Failed Users</a></div>
         </div>
-        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
-            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/plan/exam/result/one')}}">Exam Results</a></div>
-        </div>
+        
     </div>
     <br>
     <div class="row">
@@ -61,28 +59,7 @@
         </div>
     </div>
     <br>
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="card z-index-2">
-            <div class="table-responsive">
-                <table class="table table-striped align-items-center mb-0">
-                   <thead>
-                      <tr>
-                        <?php 
-                          for($x = 1; $x <= 10; $x++){
-                            echo "<th class='text-uppercase text-secondary text-xxs font-weight-bolder'>DAY-$x</th>";
-                          }
-                        ?>
-                      </tr>
-                    </thead>
-                     <tbody id = "tbd_1">
-                    </tbody>
-                </table>
-            </div>
-        </div>
-      </div>
-    </div>
-
+    
 
     <br>
        <div class="row">
@@ -179,6 +156,15 @@
           <div class="card">
             <a class="btn btn-danger" style="background-color:blue;" href ="{{url('bible/digital/app/not/download/one')}}">Subscribed-But-App-Not-download_user</a>
           </div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/plan/instr/view/one')}}">Exam Instructions</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/challenge/exam/view-two')}}">30-days challenge Results</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-2 col-lg-3">
+            <div class="card"><a class="btn btn-secondary big-font" href ="{{url('bible/plan/exam/result/one')}}">Exam Results</a></div>
         </div>
       </div>
 
