@@ -15,7 +15,7 @@
     <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="javascript:;">Vidhvaa</a></li>
     <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Aspirant</li>
   </ol>
-  <h6 class="font-weight-bolder mb-0">Digital Marketting</h6>
+  <h6 class="font-weight-bolder mb-0">Exams</h6>
 </nav>
 @stop
 @section('content')
@@ -58,6 +58,12 @@
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-high4" href ="{{url('aspirant/exam/currentaffair')}}">Daily Current Affair Details</a>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('aspirant/leader/board/view')}}">Move Leader Board Record</a>
           </div>
         </div>
 
