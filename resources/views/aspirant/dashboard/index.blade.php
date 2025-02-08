@@ -162,7 +162,6 @@
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Plans</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Today</th>
                       <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Yesterday</th>
-                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Total</th>
                       <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Deviation</th>
                     </tr>
                   </thead>
@@ -355,7 +354,6 @@
                         str += data.code + '-' + data.name + '- ' + data.stitle +'</h6></div></div></td>';
                         str += '<td style="padding:2px !important">' + data.tcount +  '</td>';
                         str += '<td style="padding:2px !important" class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
-                        str += '<td style="padding:2px !important" class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.totcount +' </span></td>';
                         str += '<td style="padding:2px !important" class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
                         str += '<div class="progress-percentage"><span class="text-xs font-weight-bold">' + per2 + '%</span></div></div>'
                         str += '<div class="progress">';
