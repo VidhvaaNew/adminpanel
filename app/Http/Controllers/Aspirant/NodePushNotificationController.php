@@ -9,7 +9,7 @@ use DB;
 class NodePushNotificationController extends Controller
 {
 	public $version = '9';
-    public $pageName = "Whatsapp Send";
+    public $pageName = "Push Notification - Node Send";
     private $mdb = "careermatedb";
     public function __construct()
     {
@@ -17,130 +17,79 @@ class NodePushNotificationController extends Controller
         $this->middleware('validRole:ADMIN,DMARKETING');
     }
 
-	public function nodePushNotificationData(Request $request)
+    public function sendOne(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        return view('aspirant.dmarketing.pushnotification.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName]);
+    }
+
+    public function sendTwo(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
 
-        return view('aspirant.dmarketing.pushnotification.pushnotification',  
-            ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName]);
+        $nyTitle  = trim($request->ny_title);
+        $nyType   = trim($request->ny_type);
+        $nyKey    = trim($request->ny_key);
+        $exType   = trim($request->ex_type);
+        $nodeData = trim($request->message);
+       
+        return view('aspirant.dmarketing.pushnotification.send_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName,
+                                                                            'nyTitle'=> $nyTitle,  'nyType'=> $nyType, 'nyKey'=> $nyKey,   'exType'=> $exType, 'nodeData'=> $nodeData]);
     }
 
-
-
-	/*public function nodePushNotificationSend(Request $request)
+    public function sendThree(Request $request)
     {
-    	$passWord   = $request->input('pass_word');
+        $ob = GetCommon::getUserDetails($request);
 
-       	if($passWord != "2421"){
-            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        $noteType         = trim($request->type);
+        $examType         = trim($request->exType);
+        $noteKey          = trim($request->key);
+        $mobileNos        = $request->mobileNos;
+        $password         = trim($request->keyValue);
+        $noteTitle        = trim($request->title);
+        $noteHtmlContent  = trim($request->cHtml);
+
+        $noteType         = base64_decode($noteType);
+        $examType         = base64_decode($examType);
+        $noteKey          = base64_decode($noteKey);
+        $noteTitle        = base64_decode($noteTitle);
+        $noteHtmlContent  = base64_decode($noteHtmlContent);
+
+        $mobileNum = explode("\n", $mobileNos);
+
+        if($password != "2421"){
+          return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
         }
 
-        $nytitle   = $request->input('ny_title');
-        $nytype    = $request->input('ny_type');
-        $nykey     = $request->input('ny_key');
-        $extype    = $request->input('ex_type');
-        $message   = $request->input('message');
-        $mobileNum = explode("\n", $request->input('mobile_nos'));
+        $url  = 'https://online.vidhvaa.in/api/admin';
+        $data = [ 'nytitle'=> $noteTitle, 'nytype'=> $noteType, 'nykey'=> $noteKey,  'extype'=> $examType, 'message'=> $noteHtmlContent, 'mobileNum'=> $mobileNum ];
 
+        $ch = curl_init($url);
+        $jsonData = json_encode($data);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); 
+        curl_setopt($ch, CURLOPT_POST, true); 
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $jsonData); 
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [ 'Content-Type: application/json', 'Content-Length: ' . strlen($jsonData)]);
+        $response = curl_exec($ch);
 
-        $client = new \GuzzleHttp\Client(); 
-        try 
-           {
-        $res = $client->request('POST', 'https://online.vidhvaa.in/api/admin', [
-        'json' => [
-                     'nytitle'  => $nytitle,
-                     'nytype'   => $nytype,
-                     'nykey'    => $nykey,
-                     'extype'   => $extype,
-                     'message'  => $message,
-                     'mobileNum'=> $mobileNum,
+        if (curl_errno($ch)) {
+            return response()->json(['Status' => false, 'Message' => 'An error occurred while processing your request.'], 200);
+        }
 
-                  ],
-                  
-        ]);
+        $responseData = json_decode($response, true);
+
+       /* if($responseData['successMessage'] == 1){
+            return response()->json(['Status' => true, 'Message' => "Notification has sent.."], 200);
+        }
+        else if($responseData['failureMessage'] == 1){
+            return response()->json(['Status' => false, 'Message' => "Notification has not sent.."], 200);
+        }*/
+
+        return response()->json(['Status' => false, 'Message' => $response], 200);
        
-         $responseData = json_decode($res->getBody()->getContents(),true);
-   		dd($responseData);
-     	     return redirect('/digital/push_notification')->with('Result', [
-                                    'status' => $responseData['status'], 
-                                    'successMessage' => $responseData['successMessage'], 
-                                    'failureMessage' => $responseData['failureMessage']
-                                    ]);
+        
+    }
 
-            }catch (\Exception $e) {
-                \Log::error('Error in nodePushNotificationSend: '.$e->getMessage());
-                return redirect()->back()->with('Result', [
-              'status' => false, 
-              'message' => 'An error occurred while processing your request.'
-                ]);
-            }
-           
-    }*/
-
-      public function nodePushNotificationSend(Request $request)
-    {
-            $passWord = $request->input('pass_word');
-
-            if ($passWord != "2421") {
-                return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
-            }
-
-            $nytitle = $request->input('ny_title');
-            $nytype = $request->input('ny_type');
-            $nykey = $request->input('ny_key');
-            $extype = $request->input('ex_type');
-            $message = $request->input('message');
-            $mobileNum = explode("\n", $request->input('mobile_nos'));
-
-            $url = 'https://online.vidhvaa.in/api/admin';
-            $data = [
-                'nytitle'  => $nytitle,
-                'nytype'   => $nytype,
-                'nykey'    => $nykey,
-                'extype'   => $extype,
-                'message'  => $message,
-                'mobileNum'=> $mobileNum,
-            ];
-
-            // Initialize cURL session
-            $ch = curl_init($url);
-
-            // Prepare the JSON data
-            $jsonData = json_encode($data);
-
-            // Set cURL options
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
-            curl_setopt($ch, CURLOPT_POST, true); // Set method to POST
-            curl_setopt($ch, CURLOPT_POSTFIELDS, $jsonData); // Attach the JSON data
-            curl_setopt($ch, CURLOPT_HTTPHEADER, [
-             'Content-Type: application/json', // Set content type
-             'Content-Length: ' . strlen($jsonData), // Set content length
-            ]);
-
-            // Execute cURL request
-            $response = curl_exec($ch);
-
-            // Check for cURL errors
-            if (curl_errno($ch)) {
-                \Log::error('Error in nodePushNotificationSend: ' . curl_error($ch));
-                return redirect()->back()->with('Result', [
-                    'status' => false,
-                    'message' => 'An error occurred while processing your request.'
-                ]);
-            }
-
-            // Decode JSON response
-            $responseData = json_decode($response, true);
-
-            // Close cURL session
-            curl_close($ch);
-
-            return redirect('/digital/push_notification')->with('Result', [
-             'status' => $responseData['status'],
-             'successMessage' => $responseData['successMessage'],
-             'failureMessage' => $responseData['failureMessage']
-            ]);
-}
 
     public function notification50DaysQualifiedUser(Request $request)
     {

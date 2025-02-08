@@ -198,8 +198,9 @@ Route::get('plan/reg-user/two', 'Aspirant\PlanRegisterUserController@viewUser');
 Route::get('plan/reg-user/chart', 'Aspirant\PlanRegisterUserController@getChartUserData');
 
 //PLAN NOT REGISTERED USERS
-Route::get('plan/not-reg-user/one', 'Aspirant\PlanRegisterUserController@notRegisterOne');
-Route::get('plan/not-reg-user/two', 'Aspirant\PlanRegisterUserController@notRegisterTwo');
+Route::get('plan/not-reg-user/viewOne', 'Aspirant\PlanRegisterUserController@notRegisterOne');
+Route::get('plan/not-reg-user/viewTwo', 'Aspirant\PlanRegisterUserController@notRegisterTwo');
+Route::get('plan/not-reg-user/download/{planCode}/{examCode}/{examType}', 'Aspirant\PlanRegisterUserController@downloadNotExcel');
 
 //PLAN NOTIFICATION
 Route::get('plan/notify/one', 'Aspirant\PlanNotificationController@index');
@@ -382,6 +383,7 @@ Route::post('digital/user/get-plan-detail', 'Aspirant\DmUserController@getPlanDe
 
 Route::get('digital/Whatsapp/send/one', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'index'] );
 Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'sendData'] );
+Route::get('digital/Whatsapp/enquiry-detail', [App\Http\Controllers\Aspirant\WhatsappEnquiryController::class,'index'] );
 
 Route::get('exam/question/check/one', [App\Http\Controllers\Aspirant\ExamQuestionCheckController::class,'index'] );
 Route::get('exam/question/check/two', [App\Http\Controllers\Aspirant\ExamQuestionCheckController::class,'viewData'] );
@@ -552,12 +554,12 @@ Route::get('plan/not-reg-user/eight', [App\Http\Controllers\Aspirant\PlanRegiste
 Route::get('plan/not-reg-user/nine', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndNine']);
 Route::get('plan/not-reg-user/ten', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTen']);
 
-//Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
-Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
-Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);
-Route::get('get-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getSummary']);
-Route::get('get-all-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getAllSummary']);
-Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::class,'changeMarks']);
+Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
+//Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
+//Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);
+//Route::get('get-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getSummary']);
+//Route::get('get-all-summary', [App\Http\Controllers\Aspirant\SendNotifyController::class,'getAllSummary']);
+//Route::get('change-marks', [App\Http\Controllers\Aspirant\SendNotifyController::class,'changeMarks']);
 
 
 
@@ -583,3 +585,15 @@ Route::get('digital/coupon-details','Aspirant\CouponController@viewCoupon');
 
 Route::get('digital/coupon-credits', [App\Http\Controllers\Aspirant\CouponController::class,'couponCredits']);
 Route::post('change/amount/status', [App\Http\Controllers\Aspirant\CouponController::class,'changeAmountStatus']);
+Route::get('/user/details/{user_id}', [App\Http\Controllers\Aspirant\CouponController::class,'showUserDetails'])->name('user.details');
+
+Route::get('/export-users/{type}', [App\Http\Controllers\Aspirant\CouponController::class,'excelExport'])->name('export.users');
+
+// USER ATTENDENCE
+Route::get('digital/user', 'Aspirant\UserAttendenceController@viewOne');
+Route::post('digital/user/attendence', 'Aspirant\UserAttendenceController@userAttedence');
+
+//Node - Push Notification - 15/01/25 - Balamurugan
+Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendOne']);
+Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
+Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);

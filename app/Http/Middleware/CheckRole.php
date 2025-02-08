@@ -13,7 +13,7 @@ class CheckRole
      * @param  \Closure  $next
      * @return mixed
      */
-    public function handle($request, Closure $next, $role1 = null, $role2 = null, $role3 = null)
+    public function handle($request, Closure $next, $role1 = null, $role2 = null, $role3 = null, $role4 = null)
     {
         if($request->session()->has('valid'))
         {
@@ -25,7 +25,7 @@ class CheckRole
                 {
                     $userRole = $request->session()->get('role');
 
-                    if($userRole == $role1 || $userRole == $role2 || $userRole == $role3)
+                    if($userRole == $role1 || $userRole == $role2 || $userRole == $role3 || $userRole == $role4)
                     {
                         return $next($request);
                     }

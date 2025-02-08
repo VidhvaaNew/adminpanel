@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\SendSms;
 use App\Libraries\ImageUpload;
+use App\Exports\CouponUsersExport;
+use Maatwebsite\Excel\Facades\Excel;
 use DB;
 use Session;
 
@@ -143,23 +145,29 @@ class CouponController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
         
-        $amountSentUsers = DB::connection($ob->db)->table('user_referal_transactions')->leftJoin('user_details','user_details.user_code','user_referal_transactions.user_code')->where('status','1')->where('amount_earned','!=',0)->select('user_referal_transactions.id','user_name','user_details.user_code','referal_coupon','coupon_used_count','amount_earned','payment_image_url','description')->orderBy('amount_earned','desc')->paginate(25);
+        $amountSentUsers = DB::connection($ob->db)->table('user_referal_transactions')->leftJoin('user_details','user_details.user_code','user_referal_transactions.user_code')->where('status','1')->where('amount_earned','!=',0)->select('user_referal_transactions.id','user_name','user_mobile','user_details.user_code','referal_coupon','coupon_used_count','amount_earned')->orderBy('user_referal_transactions.updated_at','desc')->paginate(25);
 
-        $amountNotSentUsers = DB::connection($ob->db)->table('user_referal_transactions')->leftJoin('user_details','user_details.user_code','user_referal_transactions.user_code')->where('status','0')->where('amount_earned','!=',0)->select('user_referal_transactions.id','user_name','user_details.user_code','referal_coupon','coupon_used_count','amount_earned','payment_image_url','description')->orderBy('amount_earned','desc')->paginate(25);
-
-
-        $subCategories = DB::connection($ob->db)->table('user_referal_details')->leftJoin('user_details','user_details.user_code','user_referal_details.referal_user_code')->select('user_referal_details.id','referal_user_code','user_name','user_referal_details.user_code','referal_coupon','self','amount_earned','plan_code')->orderBy('user_referal_details.created_at','desc')->get();
+        $amountNotSentUsers = DB::connection($ob->db)->table('user_referal_transactions')->leftJoin('user_details','user_details.user_code','user_referal_transactions.user_code')->where('status','0')->where('amount_earned','!=',0)->select('user_referal_transactions.id','user_name','user_mobile','user_details.user_code','referal_coupon','coupon_used_count','amount_earned')->orderBy('user_referal_transactions.updated_at','desc')->paginate(25);
 
         
-        foreach($subCategories as $value){
-            $userDetails = DB::connection($ob->db)->table('user_details')->where('user_code',$value->user_code)->select('user_name')->first();
+        foreach($amountSentUsers as $value){
 
-            $planDetails = DB::connection($ob->db)->table('plan_details')->where('plan_code',$value->plan_code)->select('plan_name')->first();
+        $pendingAmount = DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code',$value->user_code)->where('amount_status','0')->where('self',0)->sum('amount_earned');
 
-            $value->couponUsedUser = $userDetails->user_name;
-            $value->planName = $planDetails->plan_name;
+            $value->pendingAmount = $pendingAmount;
+          
         }
-        return view('aspirant.coupon.coupon_details.couponcredits',  ['role' => $ob, 'v' => '14', 'pageName' => 'Coupon Details','amountSentUsers' => $amountSentUsers , 'amountNotSentUsers' => $amountNotSentUsers, 'subCategories' => $subCategories]);
+
+        foreach($amountNotSentUsers as $val){
+
+            $pendingAmount = DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code',$val->user_code)->where('amount_status','0')->where('self',0)->sum('amount_earned');
+
+            $val->pendingAmount = $pendingAmount;
+
+        }
+
+
+        return view('aspirant.coupon.coupon_details.couponcredits',  ['role' => $ob, 'v' => '14', 'pageName' => 'Coupon Details','amountSentUsers' => $amountSentUsers , 'amountNotSentUsers' => $amountNotSentUsers, 'subCategories' => []]);
     }
     
 
@@ -168,8 +176,17 @@ class CouponController extends Controller
         $ob = GetCommon::getUserDetails($request);
         $dateTime   = date("Y-m-d H:i:s");
 
-        $userCode = $request->userId;
-        $paymentType = $request->paymentType;
+        $id = $request->refid;
+        $referalUserCode = $request->referalUserCode;
+
+        $details = DB::connection($ob->db)->table('user_referal_details')->select('amount_status')->where('id',$id)->where('self',0)->first();
+
+        $paymentType = '0';
+
+        if($details->amount_status == 0){
+
+            $paymentType = '1';
+        }
        
         $imageUrl = '';
         $imgCode  = "101".rand(10000, 99999);
@@ -180,18 +197,11 @@ class CouponController extends Controller
             $imageUrl = ImageUpload::addS3ImgUpload($imgCode, $file, '/carrermate/userPayment/');
         }
 
-            DB::connection($ob->db)->table('user_referal_details')->where('referal_user_code', $userCode)->update([
-
-            'amount_status' => '1',
-            'updated_at' => $dateTime
-
-            ]);
-
             if($imageUrl == ''){
 
-                DB::connection($ob->db)->table('user_referal_transactions')->where('user_code',$userCode)->update([
+                DB::connection($ob->db)->table('user_referal_details')->where('id',$id)->update([
 
-                    'status'            => $paymentType,
+                    'amount_status'     => $paymentType,
                     'description'       => $request->description,
                     'updated_at'        => $dateTime
         
@@ -199,9 +209,9 @@ class CouponController extends Controller
 
             }else{
 
-                DB::connection($ob->db)->table('user_referal_transactions')->where('user_code',$userCode)->update([
+                DB::connection($ob->db)->table('user_referal_details')->where('id',$id)->update([
 
-                    'status'            => $paymentType,
+                    'amount_status'     => $paymentType,
                     'payment_image_url' => $imageUrl,
                     'description'       => $request->description,
                     'updated_at'        => $dateTime
@@ -209,6 +219,25 @@ class CouponController extends Controller
                     ]);
 
             }
+
+            // Returns true if any record matches the condition
+            $status = DB::connection($ob->db)
+            ->table('user_referal_details')
+            ->where('referal_user_code', $referalUserCode)
+            ->where('amount_status', 0)
+            ->exists(); 
+            
+        // $status will be true if any row has amount_status = 1
+        if (!$status) { 
+            DB::connection($ob->db)
+                ->table('user_referal_transactions')
+                ->where('user_code', $referalUserCode)
+                ->update([
+                    'status' => $paymentType,
+                    'updated_at' => $dateTime,
+                ]);
+        }
+        
            
             if($paymentType == 0){
                 return response()->json(['Status' => true, 'Message' => 'Amount Revert successfully']);
@@ -217,5 +246,119 @@ class CouponController extends Controller
             }
 
     }
+
+
+    public function showUserDetails(Request $request, $user_code)
+{
+
+    $ob = GetCommon::getUserDetails($request);
+    $subCategories = DB::connection($ob->db)->table('user_referal_details')->leftJoin('user_details','user_details.user_code','user_referal_details.referal_user_code')->select('user_referal_details.id','user_mobile','user_referal_details.id','referal_user_code','user_name','user_referal_details.user_code','referal_coupon','self','amount_earned','plan_code','user_referal_details.created_at','amount_status','payment_image_url','description')->orderBy('user_referal_details.created_at','desc')->where('referal_user_code', $user_code)->where('self', 0)->get();
+
+    $couponUsedCount = count($subCategories);
+
+    $totalSentAmount = 0;
+    $totalPendingAmount = 0;
+    $totalEarnedAmount = 0;
+    
+    foreach($subCategories as $value){
+        $userDetails = DB::connection($ob->db)->table('user_details')->where('user_code',$value->user_code)->select('user_name','user_mobile')->first();
+
+        $couponDetails = DB::connection($ob->db)->table('coupon_details')->where('user_code',$value->user_code)->select('coupon_code','created_at')->first();
+
+        $planDetails = DB::connection($ob->db)->table('plan_details')->where('plan_code',$value->plan_code)->select('plan_name')->first();
+
+        $value->couponUsedUser = $userDetails->user_name;
+        $value->couponUsedUserNumber = $userDetails->user_mobile;
+        $value->userCouponCode = $couponDetails->coupon_code;
+        $value->userCouponCreatedAt = $couponDetails->created_at;
+        $value->planName = $planDetails->plan_name;
+        $value->image_url = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/istockphoto-1352945762-612x612.jpg";
+        if($value->payment_image_url != null){
+
+            $value->image_url = $value->payment_image_url;
+
+        }
+        
+        $value->description = $value->description;
+
+        if($value->amount_status == 1){
+
+            $totalSentAmount += $value->amount_earned;
+
+        }else{
+
+            $totalPendingAmount += $value->amount_earned;
+
+        }
+
+        $totalEarnedAmount += $value->amount_earned;
+    }
+
+    return view('aspirant.coupon.coupon_details.coupon_used_details',  ['role' => $ob, 'v' => '14', 'pageName' => 'Coupon Details','couponUsedCount' => $couponUsedCount, 'totalEarnedAmount' => $totalEarnedAmount, 'subCategories' => $subCategories, 'totalPendingAmount' => $totalPendingAmount, 'totalSentAmount' => $totalSentAmount]);
+
+}
+
+
+
+public function excelExport(Request $request, $type)
+{
+    $ob = GetCommon::getUserDetails($request);
+
+    $amountSentUsers = DB::connection($ob->db)
+        ->table('user_referal_transactions')
+        ->leftJoin('user_details', 'user_details.user_code', 'user_referal_transactions.user_code')
+        ->where('status', '1')
+        ->where('amount_earned', '!=', 0)
+        ->select('user_name', 'user_mobile', 'user_details.user_code', 'referal_coupon', 'coupon_used_count', 'amount_earned')
+        ->orderBy('amount_earned', 'desc')
+        ->get();
+
+    $amountNotSentUsers = DB::connection($ob->db)
+        ->table('user_referal_transactions')
+        ->leftJoin('user_details', 'user_details.user_code', 'user_referal_transactions.user_code')
+        ->where('status', '0')
+        ->where('amount_earned', '!=', 0)
+        ->select('user_name', 'user_mobile', 'user_details.user_code', 'referal_coupon', 'coupon_used_count', 'amount_earned')
+        ->orderBy('amount_earned', 'desc')
+        ->get();
+
+    foreach ($amountSentUsers as $value) {
+        $pendingAmount = DB::connection($ob->db)
+            ->table('user_referal_details')
+            ->where('referal_user_code', $value->user_code)
+            ->where('amount_status', '0')
+            ->where('self', 0)
+            ->sum('amount_earned');
+
+        $value->pendingAmount = $pendingAmount;
+    }
+
+    foreach ($amountNotSentUsers as $val) {
+        $pendingAmount = DB::connection($ob->db)
+            ->table('user_referal_details')
+            ->where('referal_user_code', $val->user_code)
+            ->where('amount_status', '0')
+            ->where('self', 0)
+            ->sum('amount_earned');
+
+        $val->pendingAmount = $pendingAmount;
+    }
+
+    // Fetch users based on the type ('not-sent' or 'sent')
+    if ($type === 'not-sent') {
+        $couponData = $amountNotSentUsers;
+    } else {
+        $couponData = $amountSentUsers;
+    }
+
+    // Convert to array
+    $couponDataArray = $couponData->toArray();
+
+    $todayDate   = date("Y-m-d");
+
+    // Generate Excel download
+    return Excel::download(new CouponUsersExport($couponDataArray), "coupon-{$type}({$todayDate}).xlsx");
+}
+
 
 }

@@ -10,7 +10,7 @@ class OnlineDashboardController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,DMARKETING,MATERIAL');
+        $this->middleware('validRole:ADMIN,DMARKETING,TYPING,MATERIAL');
     }
 
 	public function index(Request $request)

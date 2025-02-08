@@ -2,6 +2,23 @@
 
 @section('styles')
 <style>
+  /* Table Styles */
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+  padding: 1rem; /* Increased padding for more height */
+  line-height: 1.5; /* Adjust line-height for better spacing */
+}
+
+.table tbody tr {
+  height: 3rem; /* Set a minimum height for rows */
+}
+
+.table tbody tr:hover {
+  background-color: #f1f1f1;
+  cursor: pointer;
+}
+
   /* Primary Colors */
   :root {
     --primary-color: #EB4787; /* Dark Pink */
@@ -149,6 +166,31 @@
     margin: auto;
     display: block;
   }
+
+/* Style the toggle switch */
+.form-check-input {
+  width: 3rem;
+  height: 1.5rem;
+  background-color: #e0e0e0; /* Default background */
+  border: 1px solid #ccc;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.form-check-input:checked {
+  background-color: #ff5e78; /* Rose color for active state */
+  border-color: #ff5e78;
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem rgba(255, 94, 120, 0.25);
+}
+  .btn-action {
+    padding: 10px 20px; /* Adjust padding */
+    font-size: 16px;   /* Adjust font size */
+  }
+
+
+
 </style>
 @stop
 
@@ -161,18 +203,27 @@
       </div>
       <div class="card-body">
         <!-- Tabs -->
-        <ul class="nav nav-tabs justify-content-start" id="userTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="amount-not-sent-tab" data-bs-toggle="tab" data-bs-target="#amount-not-sent" type="button" role="tab" aria-controls="amount-not-sent" aria-selected="true">
-              Pending Users
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link" id="amount-sent-tab" data-bs-toggle="tab" data-bs-target="#amount-sent" type="button" role="tab" aria-controls="amount-sent" aria-selected="false">
-              Sent Users
-            </button>
-          </li>
-        </ul>
+         <ul class="nav nav-tabs justify-content-start" id="userTabs" role="tablist">
+           <li class="nav-item" role="presentation">
+             <button class="nav-link active" id="amount-not-sent-tab" data-bs-toggle="tab" data-bs-target="#amount-not-sent" type="button" role="tab" aria-controls="amount-not-sent" aria-selected="true">
+               PENDING USERS
+             </button>
+           </li>
+           <li class="nav-item" role="presentation">
+             <button class="nav-link" id="amount-sent-tab" data-bs-toggle="tab" data-bs-target="#amount-sent" type="button" role="tab" aria-controls="amount-sent" aria-selected="false">
+               SENT USERS
+             </button>
+           </li>
+         </ul>
+         
+         <div class="d-flex justify-content-end mb-3 not-sent">
+           <a href="{{ route('export.users', 'not-sent') }}" class="btn btn-action" id="not-sent-report-btn">DOWNLOAD EXCEL</a>
+         </div>
+         
+         <div class="d-flex justify-content-end mb-3 sent d-none">
+           <a href="{{ route('export.users', 'sent') }}" class="btn btn-action" id="sent-report-btn">DOWNLOAD EXCEL</a>
+         </div>
+
 
         <div class="tab-content mt-3" id="userTabsContent">
           <!-- Pending Users Tab -->
@@ -184,43 +235,30 @@
                   <tr>
                     <th>#</th>
                     <th>User Name</th>
+                    <th>Mobile Number</th>
                     <th>Referral Code</th>
-                    <th>Coupon Used Count</th>
+                    <th>Pending Amount</th>
                     <th>Amount Earned</th>
-                    <th>Preview</th>
-                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  @foreach($amountNotSentUsers as $index => $user)
+                  @foreach($amountNotSentUsers ?? [] as $index => $user)
+                 
                   <tr>
                     <td>{{ $index + 1 + (($amountNotSentUsers->currentPage() - 1) * $amountNotSentUsers->perPage()) }}</td>
-                    <td>{{ $user->user_name }}</td>
+                    <td>
+                    <a href="{{ route('user.details', ['user_id' => $user->user_code]) }}" class="text-decoration-none text-primary">
+                         {{ $user->user_name }}
+                    </a></td>
+                    <td>{{ $user->user_mobile }}</td>
                     <td>{{ $user->referal_coupon }}</td>
-                    <td>{{ $user->coupon_used_count }}</td>
+                    <td>₹{{ number_format($user->pendingAmount, 2) }}</td>
                     <td>₹{{ number_format($user->amount_earned, 2) }}</td>
-                    <td>
-                      <img src="{{ $user->payment_image_url }}" alt="User Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
-                    </td>
-                    <td>
-                      <button type="button" 
-                        data-id="1" 
-                        class="btn btn-action btn-sm" 
-                        data-bs-toggle="modal" 
-                        data-bs-target="#sendAmountModal" 
-                        data-user-id="{{ $user->user_code }}" 
-                        data-image-url="{{ $user->payment_image_url }}" 
-                        data-description="{{ $user->description }}">
-                        <i class="fa-solid fa-paper-plane"> </i> Send Payment
-                      </button>
-                    </td>
                   </tr>
                   @endforeach
                 </tbody>
               </table>
-              <div class="d-flex justify-content-end mt-3">
-                {{ $amountNotSentUsers->links('pagination::bootstrap-4') }}
-              </div>
+             
             </div>
           </div>
 
@@ -232,45 +270,28 @@
                   <tr>
                     <th>#</th>
                     <th>User Name</th>
+                    <th>Mobile Number</th>
                     <th>Referral Code</th>
-                    <th>Coupon Used Count</th>
+                    <th>Pending Amount</th>
                     <th>Amount Earned</th>
-                    <th>Preview</th>
-                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
-                  @foreach($amountSentUsers as $index => $user)
+                  @foreach($amountSentUsers ?? [] as $index => $user)
                   <tr>
                     <td>{{ $index + 1 + (($amountSentUsers->currentPage() - 1) * $amountSentUsers->perPage()) }}</td>
-                    <td>{{ $user->user_name }}</td>
+                    <td> <a href="{{ route('user.details', ['user_id' => $user->user_code]) }}" class="text-decoration-none text-primary">
+                         {{ $user->user_name }}
+                    </a></td>
+                    <td>{{ $user->user_mobile }}</td>
                     <td>{{ $user->referal_coupon }}</td>
-                    <td>{{ $user->coupon_used_count }}</td>
+                    <td>₹{{ number_format($user->pendingAmount, 2) }}</td>
                     <td>₹{{ number_format($user->amount_earned, 2) }}</td>
-                    <td>
-                      <img src="{{$user->payment_image_url}}" alt="Payment Image" class="img-fluid" style="max-width: 50px; height: auto;" data-bs-toggle="modal" data-bs-target="#imagePreviewModal" id="preview-img" data-image="{{ $user->payment_image_url }}">
-                    </td>
-                    <td>
-                      <div class="btn-group">
-                        <button type="button" 
-                          data-id="0" 
-                          class="btn btn-action btn-sm" 
-                          data-bs-toggle="modal" 
-                          data-bs-target="#sendAmountModal" 
-                          data-user-id="{{ $user->user_code }}" 
-                          data-image-url="{{ $user->payment_image_url }}" 
-                          data-description="{{ $user->description }}">
-                          <i class="fas fa-undo-alt me-2"></i>Revert Payment
-                        </button>
-                      </div>
-                    </td>
                   </tr>
                   @endforeach
                 </tbody>
               </table>
-              <div class="d-flex justify-content-end mt-3">
-                {{ $amountSentUsers->links('pagination::bootstrap-4') }}
-              </div>
+             
             </div>
           </div>
         </div>
@@ -306,13 +327,22 @@
       </div>
       <div class="modal-body">
         <form id="sendAmountForm">
+          <!-- Upload Image -->
           <div class="mb-3">
             <label for="paymentImage" class="form-label">Upload Image</label>
             <input type="file" class="form-control" id="paymentImage" name="paymentImage" accept="image/*">
           </div>
+
+          <!-- Description -->
           <div class="mb-3">
             <label for="description" class="form-label">Description</label>
             <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+          </div>
+
+          <!-- Multiple Payment Toggle -->
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="multiplePayment" name="multiplePayment">
+            <label class="form-check-label" for="multiplePayment">Multiple Payment</label>
           </div>
         </form>
       </div>
@@ -323,6 +353,8 @@
     </div>
   </div>
 </div>
+
+
 @stop
 
 <!-- Include jQuery -->
@@ -337,6 +369,19 @@
 @section('scripts')
 <script>
 $(document).ready(function() {
+  
+    // On tab click, toggle the visibility of buttons
+    $('#amount-not-sent-tab').on('click', function () {
+      $('.not-sent').removeClass('d-none'); // Show "NOT-SENT" button
+      $('.sent').addClass('d-none'); // Hide "SENT" button
+    });
+
+    $('#amount-sent-tab').on('click', function () {
+      $('.sent').removeClass('d-none'); // Show "SENT" button
+      $('.not-sent').addClass('d-none'); // Hide "NOT-SENT" button
+    });
+
+
   // Toastr configuration
   toastr.options = {
     closeButton: true,

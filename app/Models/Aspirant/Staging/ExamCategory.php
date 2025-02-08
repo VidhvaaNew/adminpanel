@@ -10,9 +10,9 @@ class ExamCategory extends Model
     protected $connection = '';
     public $timestamps = true;
 
-    public function __construct($connectionName)
-    {
-        $this->connection = $connectionName;
-    }
+    // public function __construct($connectionName)
+    // {
+    //     $this->connection = $connectionName;
+    // }
 
 }

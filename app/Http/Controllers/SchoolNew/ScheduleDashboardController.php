@@ -33,15 +33,15 @@ class ScheduleDashboardController extends Controller
     	$fromDate = Date('Y-m-d')." 00:00:00";
     	$toDate   = Date('Y-m-d')." 23:59:59";
 
-    	$users  = DB::connection($ob->db)->select("SELECT a.user_code, a.user_name, a.user_mobile, a.user_email, a.user_district, a.user_state, b.registered_date
-													 FROM classmate_development.free_user_exam_details as b
-													 left join classmate_development.user_details as a ON a.user_code = b.user_code
-													 order by b.registered_date DESC limit 5;");
+    	// $users  = DB::connection($ob->db)->select("SELECT a.user_code, a.user_name, a.user_mobile, a.user_email, a.user_district, a.user_state, b.registered_date
+		// 											 FROM classmate_development.free_user_exam_details as b
+		// 											 left join classmate_development.user_details as a ON a.user_code = b.user_code
+		// 											 order by b.registered_date DESC limit 5;");
 
 
     	
 
-    	return view('newschool.schedule.dashboard',  ['role' => $ob, 'v' => '3', 'pageName' => 'Scheduled Exam', 'lastUsers' => $users]);
+    	return view('newschool.schedule.dashboard',  ['role' => $ob, 'v' => '3', 'pageName' => 'Scheduled Exam', 'lastUsers' => []]);
     }
 
 

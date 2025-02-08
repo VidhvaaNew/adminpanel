@@ -1,6 +1,6 @@
 @extends('layouts.aspirant')
 @section('styles')  
-     <meta http-equiv="refresh" content="15" />
+     <meta http-equiv="refresh" content="35" />
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -12,116 +12,25 @@
 </nav>
 @stop
 @section('content')
-
- <div class="container-fluid py-4">
-      <div class="row">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-body p-3">
-              <div class="row">
-                <div class="col-8">
-                  <div class="numbers">
-                    <p class="text-sm mb-0 text-capitalize font-weight-bold">Daily Task Questions</p>
-                    <h5 class="font-weight-bolder mb-0">
-                      53,000
-                      <span class="text-success text-sm font-weight-bolder">+55%</span>
-                    </h5>
-                  </div>
-                </div>
-                <div class="col-4 text-end">
-                  <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                    <i class="ni ni-money-coins text-lg opacity-10" aria-hidden="true"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-body p-3">
-              <div class="row">
-                <div class="col-8">
-                  <div class="numbers">
-                    <p class="text-sm mb-0 text-capitalize font-weight-bold">Model Exam Questions</p>
-                    <h5 class="font-weight-bolder mb-0">
-                      2,300
-                      <span class="text-success text-sm font-weight-bolder">+3%</span>
-                    </h5>
-                  </div>
-                </div>
-                <div class="col-4 text-end">
-                  <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                    <i class="ni ni-world text-lg opacity-10" aria-hidden="true"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <div class="card-body p-3">
-              <div class="row">
-                <div class="col-8">
-                  <div class="numbers">
-                    <p class="text-sm mb-0 text-capitalize font-weight-bold">Online Live Exam Questions</p>
-                    <h5 class="font-weight-bolder mb-0">
-                      +3,462
-                      <span class="text-danger text-sm font-weight-bolder">-2%</span>
-                    </h5>
-                  </div>
-                </div>
-                <div class="col-4 text-end">
-                  <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                    <i class="ni ni-paper-diploma text-lg opacity-10" aria-hidden="true"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6">
-          <div class="card">
-            <div class="card-body p-3">
-              <div class="row">
-                <div class="col-8">
-                  <div class="numbers">
-                    <p class="text-sm mb-0 text-capitalize font-weight-bold">Demo Questions</p>
-                    <h5 class="font-weight-bolder mb-0">
-                      $103,430
-                      <span class="text-success text-sm font-weight-bolder">+5%</span>
-                    </h5>
-                  </div>
-                </div>
-                <div class="col-4 text-end">
-                  <div class="icon icon-shape bg-gradient-primary shadow text-center border-radius-md">
-                    <i class="ni ni-cart text-lg opacity-10" aria-hidden="true"></i>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row mt-4">
-       
-       
-      </div>
-      <div class="row mt-4">
-        <div class="col-lg-5 mb-lg-0 mb-4">
+<div class="container-fluid py-1">
+@if($role->role == "ADMIN" || $role->role == "DMARKETING")
+<div class="row">
+    <!-- first column -->
+    <div class="col-lg-9 mb-md-0 mb-4">
+      <div class="row mt-1">
+        <div class="col-lg-5 mb-lg-0 mb-2">
           <div class="card z-index-2">
             <div class="card-body p-3">
-              <div class="bg-gradient-dark border-radius-lg py-3 pe-1 mb-3">
+              <div class="bg-gradient-dark border-radius-lg py-3 pe-1 mb-1">
                 <div class="chart">
                   <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
                 </div>
               </div>
-              <h6 class="ms-2 mt-4 mb-0"> TNPSC MISSION 2025 </h6>
-              <p class="text-sm ms-2"> (<span class="font-weight-bolder">+23%</span>) than last week </p>
+              <h6 class="ms-2 mt-2 mb-0"> {{$planName}} </h6>
+              <p class="text-sm ms-2" style="margin-bottom:4px !important"> (<span class="font-weight-bolder">+23%</span>) than last week </p>
               <div class="container border-radius-lg">
                 <div class="row">
-                  <div class="col-3 py-3 ps-0">
+                  <div class="col-4 py-2 ps-0">
                     <div class="d-flex mb-2">
                       <div class="icon icon-shape icon-xxs shadow border-radius-sm bg-gradient-primary text-center me-2 d-flex align-items-center justify-content-center">
                         <svg width="10px" height="10px" viewBox="0 0 40 44" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -145,7 +54,7 @@
                       <div class="progress-bar bg-dark w-60" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                   </div>
-                  <div class="col-3 py-3 ps-0">
+                  <div class="col-4 py-2 ps-0">
                     <div class="d-flex mb-2">
                       <div class="icon icon-shape icon-xxs shadow border-radius-sm bg-gradient-info text-center me-2 d-flex align-items-center justify-content-center">
                         <svg width="10px" height="10px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -171,7 +80,7 @@
                       <div class="progress-bar bg-dark w-90" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                   </div>
-                  <div class="col-3 py-3 ps-0">
+                  <div class="col-4 py-2 ps-0">
                     <div class="d-flex mb-2">
                       <div class="icon icon-shape icon-xxs shadow border-radius-sm bg-gradient-warning text-center me-2 d-flex align-items-center justify-content-center">
                         <svg width="10px" height="10px" viewBox="0 0 43 36" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -195,31 +104,7 @@
                       <div class="progress-bar bg-dark w-30" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                   </div>
-                  <div class="col-3 py-3 ps-0">
-                    <div class="d-flex mb-2">
-                      <div class="icon icon-shape icon-xxs shadow border-radius-sm bg-gradient-danger text-center me-2 d-flex align-items-center justify-content-center">
-                        <svg width="10px" height="10px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                          <title>settings</title>
-                          <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                            <g transform="translate(-2020.000000, -442.000000)" fill="#FFFFFF" fill-rule="nonzero">
-                              <g transform="translate(1716.000000, 291.000000)">
-                                <g transform="translate(304.000000, 151.000000)">
-                                  <polygon class="color-background" opacity="0.596981957" points="18.0883333 15.7316667 11.1783333 8.82166667 13.3333333 6.66666667 6.66666667 0 0 6.66666667 6.66666667 13.3333333 8.82166667 11.1783333 15.315 17.6716667"></polygon>
-                                  <path class="color-background" d="M31.5666667,23.2333333 C31.0516667,23.2933333 30.53,23.3333333 30,23.3333333 C29.4916667,23.3333333 28.9866667,23.3033333 28.48,23.245 L22.4116667,30.7433333 L29.9416667,38.2733333 C32.2433333,40.575 35.9733333,40.575 38.275,38.2733333 L38.275,38.2733333 C40.5766667,35.9716667 40.5766667,32.2416667 38.275,29.94 L31.5666667,23.2333333 Z" opacity="0.596981957"></path>
-                                  <path class="color-background" d="M33.785,11.285 L28.715,6.215 L34.0616667,0.868333333 C32.82,0.315 31.4483333,0 30,0 C24.4766667,0 20,4.47666667 20,10 C20,10.99 20.1483333,11.9433333 20.4166667,12.8466667 L2.435,27.3966667 C0.95,28.7083333 0.0633333333,30.595 0.00333333333,32.5733333 C-0.0583333333,34.5533333 0.71,36.4916667 2.11,37.89 C3.47,39.2516667 5.27833333,40 7.20166667,40 C9.26666667,40 11.2366667,39.1133333 12.6033333,37.565 L27.1533333,19.5833333 C28.0566667,19.8516667 29.01,20 30,20 C35.5233333,20 40,15.5233333 40,10 C40,8.55166667 39.685,7.18 39.1316667,5.93666667 L33.785,11.285 Z"></path>
-                                </g>
-                              </g>
-                            </g>
-                          </g>
-                        </svg>
-                      </div>
-                      <p class="text-xs mt-1 mb-0 font-weight-bold" id = "plFor"></p>
-                    </div>
-                    <h4 class="font-weight-bolder" id = "plForValue"></h4>
-                    <div class="progress w-75">
-                      <div class="progress-bar bg-dark w-50" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                  </div>
+                 
                 </div>
               </div>
             </div>
@@ -229,30 +114,31 @@
           <div class="card z-index-2">
             <div class="card-header pb-0">
               <h6>App Downloaded Users Overview</h6>
-              <p class="text-sm">
+              <p class="text-sm" style="margin-bottom: 4px !important;">
                 <i class="fa fa-arrow-up text-success"></i>
                 <span class="font-weight-bold">4% more</span> in 2024
               </p>
             </div>
-            <div class="card-body p-3">
+            <div class="card-body p-1">
               <div class="chart">
                 <canvas id="chart-line" class="chart-canvas" height="300"></canvas>
               </div>
             </div>
           </div>
         </div>
+
+       
       </div>
+
+      <!----  2-->
       <div class="row my-4">
-        <div class="col-lg-8 col-md-6 mb-md-0 mb-4">
+        <div class="col-lg-12 col-md-6 mb-md-0 mb-4">
           <div class="card">
-            <div class="card-header pb-0">
+            <div class="card-header " style="padding-top:2px !important; padding-left: 15px !important; padding-right: 15px !important;padding-bottom: 4px !important;">
               <div class="row">
                 <div class="col-lg-6 col-7">
                   <h6>Subscriptions</h6>
-                  <p class="text-sm mb-0">
-                    <i class="fa fa-check text-info" aria-hidden="true"></i>
-                    <span class="font-weight-bold ms-1">100 done</span> this month
-                  </p>
+                  <p class="text-sm" id = "id_over" style="margin-bottom:4px !important;"></p>
                 </div>
                 <div class="col-lg-6 col-5 my-auto text-end">
                   <div class="dropdown float-lg-end pe-4">
@@ -268,7 +154,7 @@
                 </div>
               </div>
             </div>
-            <div class="card-body px-0 pb-2">
+            <div class="card-body px-0" style="padding-top:4px !important; padding-bottom:4px !important;">
               <div class="table-responsive">
                 <table class="table align-items-center mb-0">
                   <thead>
@@ -287,14 +173,46 @@
             </div>
           </div>
         </div>
-        <div class="col-lg-4 col-md-6">
+       
+      </div>
+
+      <!-- 3 -->
+      <div class="row">
+           <div class="col-lg-12">
+          <div class="card z-index-2">
+            <div class="card-header " style="padding-left: 15px !important; padding-right:15px !important; padding-bottom: 4px !important; padding-top:4px !important">
+              <h6>Today Exams</h6>
+              
+            </div>
+            <div class="card-body p-1">
+              <div class="table-responsive">
+                <table class="table align-items-center mb-0">
+                  <thead>
+                    <tr>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Exam</th>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Time</th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Question Set</th>
+                    </tr>
+                  </thead>
+                  <tbody id = "tex_body">
+                   
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- second column -->
+    <div class="col-lg-3 mb-md-0 mb-4">
+        <div class="row">
+         <div class="col-lg-12 col-md-6">
           <div class="card h-100">
             <div class="card-header pb-0">
               <h6>Whatsapp Replies</h6>
-              <p class="text-sm">
-                <i class="fa fa-arrow-up text-success" aria-hidden="true"></i>
-                <span class="font-weight-bold">24%</span> this month
-              </p>
+              
             </div>
             <div class="card-body p-3">
               <div class="timeline timeline-one-side" id = "what_data">
@@ -303,7 +221,14 @@
             </div>
           </div>
         </div>
-      </div>
+        </div>
+    </div>
+</div>
+@endif
+
+    
+      
+      
       <footer class="footer pt-3  ">
         <div class="container-fluid">
           <div class="row align-items-center justify-content-lg-between">
@@ -390,6 +315,9 @@
                     $('#plFor').text(response.cForTitle);
                     $('#plForValue').html(response.cForValue);
 
+                    $('#id_over').html("Coupon Applied :"+response.overCoupon + "&nbsp;&nbsp;( + " + response.todayCoupon + " Today )");
+            
+
                     var str = "";
                     var i =0;
                     result.forEach(data => 
@@ -415,7 +343,7 @@
                         
 
 
-                        str += '<tr><td><div class="d-flex px-2 py-1"><div>';
+                        str += '<tr><td style="padding:2px !important"><div class="d-flex "><div>';
                         if( (i % 2) == 0){
                           str +='<img src="../assets/img/small-logos/logo-xd.svg" class="avatar avatar-sm me-3" alt="xd"></div>';
                         }
@@ -424,9 +352,9 @@
                         }
                         str += '<div class="d-flex flex-column justify-content-center"><h6 class="mb-0 text-sm">';
                         str += data.code + '-' + data.name + '- ' + data.stitle +'</h6></div></div></td>';
-                        str += '<td>' + data.tcount +  '</td>';
-                        str += '<td class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
-                        str += '<td class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
+                        str += '<td style="padding:2px !important">' + data.tcount +  '</td>';
+                        str += '<td style="padding:2px !important" class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
+                        str += '<td style="padding:2px !important" class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
                         str += '<div class="progress-percentage"><span class="text-xs font-weight-bold">' + per2 + '%</span></div></div>'
                         str += '<div class="progress">';
                         if(neg){
@@ -440,6 +368,16 @@
                         i++;
                     });
                     $('#tsub_body').html(str);
+
+                    var result1 = response.examDetail;
+                    var stx = "";
+                    result1.forEach(data => 
+                    {
+                        stx += '<tr><th style="padding:3px !important">' + data.pl + "</th>";
+                        stx += '<th style="padding:2px !important">' + data.dt + "</th>";
+                        stx += '<th style="padding:2px !important">' + data.ec + "</th></tr>";
+                    });
+                    $('#tex_body').html(stx);
 
                     callPaymentChart(response.n9, response.n8, response.n7, response.n6, response.n5, response.n4, response.n3, response.n2, response.n1)
 
@@ -710,30 +648,14 @@
               result.forEach(data => 
               {
                 str += '<div class="timeline-block mb-3"><span class="timeline-step">';
-                if( (i % 2) == 0){
-                  str +='<i class="ni ni-bell-55 text-success text-gradient"></i>';
-                }
-                else if( (i % 3) == 0){
-                   str +='<i class="ni ni-html5 text-danger text-gradient"></i>';
-                }
-                else if( (i % 4) == 0){
-                   str +='<i class="ni ni-cart text-info text-gradient"></i>';
-                }
-                else if( (i % 5) == 0){
-                   str +='<i class="ni ni-credit-card text-warning text-gradient"></i>';
-                }
-                else if( (i % 6) == 0){
-                   str +='<i class="ni ni-key-25 text-primary text-gradient"></i>';
-                }
-                else if( (i % 7) == 0){
-                   str +='<i class="ni ni-money-coins text-dark text-gradient"></i>';
-                }
+                str +='<i class="ni ni-bell-55 text-success text-gradient"></i>';
                 str += '</span><div class="timeline-content">';
                 if(data.msg_type == 'text'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
                 }
                 else if(data.msg_type == 'image'){
-                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">IMAGE<button class="btn btn-small btn-warning" id="view_'+ data.msg_img_id +'">View Image</button></td></h6>';
+                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">IMAGE<button class="btn btn-sm btn-primary" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important">';
+                  str += 'View Image</button></td></h6>';
                 }                    
                 str += '<p class="text-secondary font-weight-bold text-xs mt-1 mb-0">'+ data.from_user_name + '-' + data.from_user_mobile + '-' + data.created_at +'</p>';
                 str += '</div></div>';
@@ -747,7 +669,7 @@
         });
     }
 
-     $(document).on('click', '.btn-warning', function(event){ 
+     $(document).on('click', '.btn-primary', function(event){ 
         event.stopPropagation();
         event.stopImmediatePropagation();
         var gid=this.id;

@@ -54,7 +54,7 @@
         </div>
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-style" href ="{{url('aspirant/plan/not-reg-user/one')}}">Not Registered User</a>
+            <a class="btn btn-style" href ="{{url('aspirant/plan/not-reg-user/viewOne')}}">Not Registered User</a>
           </div>
         </div>
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
