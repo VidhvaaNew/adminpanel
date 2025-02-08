@@ -151,7 +151,7 @@ class UserController extends Controller
 
     	$fromDate = Date('Y-m-d', strtotime("-3 days"))." 00:00:00";
     	$toDate   = Date('Y-m-d')." 23:59:59";
-    	$users    = new UserDetail($ob->db);
+    	// $users    = new UserDetail($ob->db);
 
     	$userDetails  = DB::connection($this->db)->table('user_details')->whereBetween('created_at', [$fromDate, $toDate])
     											->orderBy('created_at', 'ASC')->get();
@@ -205,7 +205,7 @@ class UserController extends Controller
 
     	$fromDate = Session::get('fromDate');
     	$toDate   = Session::get('toDate');
-    	$users    = new UserDetail($ob->db);
+    	// $users    = new UserDetail($ob->db);
 
     	$userDetails  = DB::connection($this->db)->table('user_details')->whereBetween('created_at', [$fromDate, $toDate])
     											->orderBy('created_at', 'ASC')->get();
