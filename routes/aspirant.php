@@ -585,6 +585,7 @@ Route::get('digital/coupon-details','Aspirant\CouponController@viewCoupon');
 
 Route::get('digital/coupon-credits', [App\Http\Controllers\Aspirant\CouponController::class,'couponCredits']);
 Route::post('change/amount/status', [App\Http\Controllers\Aspirant\CouponController::class,'changeAmountStatus']);
+
 Route::get('/user/details/{user_id}', [App\Http\Controllers\Aspirant\CouponController::class,'showUserDetails'])->name('user.details');
 
 Route::get('/export-users/{type}', [App\Http\Controllers\Aspirant\CouponController::class,'excelExport'])->name('export.users');
@@ -597,3 +598,9 @@ Route::post('digital/user/attendence', 'Aspirant\UserAttendenceController@userAt
 Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendOne']);
 Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
 Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);
+
+
+// Node Text Message 
+Route::post('digital/text-message/send', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageSend']);
+Route::get('digital/text-message/data', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageData'] );
+
