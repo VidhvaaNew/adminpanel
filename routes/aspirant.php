@@ -576,6 +576,12 @@ Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index'
 Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsController@getDetails');
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
 
+//Leader Board Details
+Route::get('leader/board/view', 'Aspirant\LeaderBoardController@index');
+Route::get('get-exam-code', 'Aspirant\LeaderBoardController@getOnDyShExamCode');
+Route::post('leader/board/movedata', 'Aspirant\LeaderBoardController@moveData');
+Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
+
 //COUPON
 Route::get('digital/coupon/dashboard', 'Aspirant\CouponController@index');
 Route::get('digital/coupon/generate-coupon', 'Aspirant\CouponController@viewOne');
