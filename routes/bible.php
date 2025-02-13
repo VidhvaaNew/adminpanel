@@ -78,12 +78,6 @@ Route::get('user/date/exist/download', [App\Http\Controllers\Bible\UserControlle
 //DIGITAL MARKETING
 Route::get('digital/dashboard', [App\Http\Controllers\Bible\DmDashboardController::class, 'index']);
 Route::get('accounts/get-chart', [App\Http\Controllers\Bible\DmDashboardController::class, 'getAccountUsersData'] );
-Route::get('digital/enquiry/one', [App\Http\Controllers\Bible\DmEnquiryController::class, 'index']);
-Route::post('digital/enquiry/two', [App\Http\Controllers\Bible\DmEnquiryController::class, 'view']);
-Route::get('digital/paid/one', [App\Http\Controllers\Bible\DmEnquiryController::class, 'viewOnePaid']);
-Route::post('digital/paid/two', [App\Http\Controllers\Bible\DmEnquiryController::class, 'viewTwoPaid']);
-Route::get('digital/paid/check', [App\Http\Controllers\Bible\DmEnquiryController::class, 'viewPending']);
-
 Route::get('digital/mongo/enquiry/one', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'index']);
 Route::post('digital/mongo/enquiry/two', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'view']);
 Route::get('digital/mongo/enquiry/register/one', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'registerindex']);
@@ -93,12 +87,13 @@ Route::post('digital/mongo/enquiry/notregister/two', [App\Http\Controllers\Bible
 Route::get('digital/app/not/download/one', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'appindex']);
 Route::post('digital/app/not/download/two', [App\Http\Controllers\Bible\MongoEnquiryController::class, 'appview']);
 
-Route::get('digital/razor/one', [App\Http\Controllers\Bible\DmPaidWebController::class,'index']);
-Route::get('digital/razor/two', [App\Http\Controllers\Bible\DmPaidWebController::class,'callDataNew']);
-Route::get('digital/razor/direct/pay/one', [App\Http\Controllers\Bible\DmPaidWebController::class,'viewOne'] );
-Route::post('digital/razor/direct/pay/two', [App\Http\Controllers\Bible\DmPaidWebController::class,'viewTwo'] );
-Route::get('digital/razor/check/one', [App\Http\Controllers\Bible\DmPaidWebController::class,'checkPaidOne'] );
-Route::post('digital/razor/check/two', [App\Http\Controllers\Bible\DmPaidWebController::class,'checkPaidTwo'] );
+Route::get('digital/razor/failed/one', [App\Http\Controllers\Bible\DmPaidWebController::class, 'razorPayFailedOne']);
+Route::post('digital/razor/failed/two', [App\Http\Controllers\Bible\DmPaidWebController::class, 'razorPayFailedTwo']);
+
+Route::get('digital/app/failed/one', [App\Http\Controllers\Bible\DmPaidWebController::class, 'appFailedOne']);
+Route::post('digital/app/failed/two', [App\Http\Controllers\Bible\DmPaidWebController::class, 'appFailedTwo']);
+
+
 Route::get('digital/Whatsapp/send/one', [App\Http\Controllers\Bible\WhatsappSendController::class,'index'] );
 Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Bible\WhatsappSendController::class,'sendData'] );
 

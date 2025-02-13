@@ -2,16 +2,9 @@
 
 namespace App\Http\Controllers\Aspirant;
 use App\Http\Controllers\Controller;
-
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
-
-use App\Models\Aspirant\Staging\UserDetail;
-use App\Models\Aspirant\Staging\PlanDetail;
-use App\Models\Aspirant\Staging\UserPlanDetail;
-use App\Models\Aspirant\Staging\UserCompaignDetail;
 use App\Models\Mongodb\EnquiryDetail;
-
 use DB;
 
 class DashboardController extends Controller
@@ -41,9 +34,6 @@ class DashboardController extends Controller
         $planDetail = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name', 'sub_title')
                                                 ->where('plan_status', '2')->where('plan_subscribe_date', '>=', date('Y-m-d H:i:s'))->get();
 
-    	$userPlans  = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
-    									->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
-
     	$curPlan = 'PLA202411D107';
 
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
@@ -55,38 +45,11 @@ class DashboardController extends Controller
     	$fromDate1 = Date('Y-m-d')." 00:00:00";
     	$toDate1   = Date('Y-m-d')." 23:59:59";
 
-    	$cTeeValue = DB::connection($ob->db)->table('user_details')->whereBetween('created_at', [$fromDate1, $toDate1])
-    																->orderBy('created_at', 'ASC')->count();
+    	$cTeeValue = DB::connection($ob->db)->table('user_details')->whereBetween('created_at', [$fromDate1, $toDate1])->orderBy('created_at', 'ASC')->count();
     	$cTeetitle = "Today-Downloads";
 
-    	$cForValue = DB::connection($ob->db)->table('user_compaign_details')->where('page_type' ,$curPlan)->where('pay_status', 'PENDING')->count();
+    	$cForValue = 0;
     	$cFortitle = "PENDING";
-
-
-    	$lastDate  = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 8 days')) . " 00:00:00";
-    	$userPlans1  = DB::connection($ob->db)->table('user_plan_details')->select('plan_registered_date')->where('plan_code', $curPlan)
-    									->whereBetween('plan_registered_date', [$lastDate, $toDate])->where('plan_status', '1')->get();
-
-
-
-
-    	$subPlans1   = array();
-    	$subPlans2   = array();
-
-    	if(count($userPlans) > 0)
-    	{
-    		foreach($userPlans as $uplan) 
-    		{
-    			if (str_contains($uplan->plan_registered_date, $prevDate)) { 
-				   array_push($subPlans1, ['ucode' => $uplan->user_code, 'pcode' => $uplan->plan_code]);
-				}
-
-				if (str_contains($uplan->plan_registered_date, Date('Y-m-d'))) { 
-				   array_push($subPlans2, ['ucode' => $uplan->user_code, 'pcode' => $uplan->plan_code]);
-				}
-    			
-    		}
-    	}
 
     	$resultArray = array();
     	foreach($planDetail as $plan)
@@ -95,34 +58,44 @@ class DashboardController extends Controller
     		$plName = $plan->plan_name;
     		$sTitle = $plan->sub_title;
 
-    		$plCount1 = 0;
+    		$userPlans2  = DB::connection($ob->db)->select("SELECT 
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = '".date('Y-m-d')."') AS today_count,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = '".$prevDate."') AS yesterday_count,
+															    count(DATE_FORMAT(created_at, '%Y-%m-%d')) AS total_count
+															FROM
+															    admin_development.user_plan_details
+															WHERE
+															    plan_code = '".$plCode."'");
+			$plCount1 = 0;
     		$plCount2 = 0;
-
-    		if(array_search($plCode, array_column($subPlans1, 'pcode')) !== FALSE){
-    			$plCount1 =  array_count_values(array_column($subPlans1, 'pcode'))[$plCode];
-    		}
-
-    		if(array_search($plCode, array_column($subPlans2, 'pcode')) !== FALSE){
-    			$plCount2 =  array_count_values(array_column($subPlans2, 'pcode'))[$plCode];
-    		}
+    		$plCount3 = 0;
+			if(count($userPlans2) > 0){
+				$plCount2 = ($userPlans2[0]->today_count != "") ? $userPlans2[0]->today_count : "0";
+    			$plCount1 = ($userPlans2[0]->yesterday_count != "") ? $userPlans2[0]->yesterday_count : "0";
+    			$plCount3 = ($userPlans2[0]->total_count != "") ? $userPlans2[0]->total_count : "0";;
+			}
 
     		$diff = floatval($plCount2) - floatval($plCount1);
 
-    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1]);
+    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1, 'txcount' => $plCount3]);
 
     	}
 
-    	//chart Data
-    	$n9Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 8 days'));
-    	$n8Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 7 days'));
-    	$n7Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 6 days'));
-    	$n6Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 5 days'));
-    	$n5Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 4 days'));
-    	$n4Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 3 days'));
-    	$n3Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 2 days'));
-    	$n2Date = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 1 days'));
-    	$n1Date = date('Y-m-d');
-
+    	//chartNewData
+    	$userSubDetail = DB::connection($ob->db)->select("SELECT 
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = CURDATE()) AS day_1,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 1 DAY, '%Y-%m-%d')) AS day_2,
+																SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 2 DAY, '%Y-%m-%d')) AS day_3,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 3 DAY, '%Y-%m-%d')) AS day_4,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 4 DAY, '%Y-%m-%d')) AS day_5,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 5 DAY, '%Y-%m-%d')) AS day_6,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 6 DAY, '%Y-%m-%d')) AS day_7,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 7 DAY, '%Y-%m-%d')) AS day_8,
+															    SUM(DATE_FORMAT(created_at, '%Y-%m-%d') = DATE_FORMAT(CURDATE() - INTERVAL 8 DAY, '%Y-%m-%d')) AS day_9
+															FROM
+															    admin_development.user_plan_details
+															WHERE
+															    plan_code = '".$curPlan."'");
     	$n9count = 0;
     	$n8count = 0;
     	$n7count = 0;
@@ -132,48 +105,21 @@ class DashboardController extends Controller
     	$n3count = 0;
     	$n2count = 0;
     	$n1count = 0;
-
-
-    	if(count($userPlans1) > 0)
-    	{
-    		foreach($userPlans1 as $uplan) 
-    		{
-    			if (str_contains($uplan->plan_registered_date, $n9Date)) { 
-				   $n9count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n8Date)) { 
-				   $n8count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n7Date)) { 
-				   $n7count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n6Date)) { 
-				   $n6count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n5Date)) { 
-				   $n5count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n4Date)) { 
-				   $n4count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n3Date)) { 
-				   $n3count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n2Date)) { 
-				   $n2count++;
-				}
-				else if (str_contains($uplan->plan_registered_date, $n1Date)) { 
-				   $n1count++;
-				}
-    			
-    		}
-    	}
-
+    	if(count($userSubDetail) > 0){
+			$n1count = ($userSubDetail[0]->day_1 != "") ? $userSubDetail[0]->day_1 : "0";
+			$n2count = ($userSubDetail[0]->day_2 != "") ? $userSubDetail[0]->day_2 : "0";
+			$n3count = ($userSubDetail[0]->day_3 != "") ? $userSubDetail[0]->day_3 : "0";
+			$n4count = ($userSubDetail[0]->day_4 != "") ? $userSubDetail[0]->day_4 : "0";
+			$n5count = ($userSubDetail[0]->day_5 != "") ? $userSubDetail[0]->day_5 : "0";
+			$n6count = ($userSubDetail[0]->day_6 != "") ? $userSubDetail[0]->day_6 : "0";
+			$n7count = ($userSubDetail[0]->day_7 != "") ? $userSubDetail[0]->day_7 : "0";
+			$n7count = ($userSubDetail[0]->day_8 != "") ? $userSubDetail[0]->day_8 : "0";
+			$n9count = ($userSubDetail[0]->day_9 != "") ? $userSubDetail[0]->day_9 : "0";
+		}
 
     	$overCoupon  = DB::connection($ob->db)->table('user_referal_transactions')->where('amount_earned' ,"!=","0")->count();
     	$todayCoupon = DB::connection($ob->db)->table('user_referal_transactions')->where('amount_earned' ,"!=","0")
     												->whereBetween('updated_at', [date('Y-m-d') ." 00:00:00", date('Y-m-d') ." 23:59:59"])->count();
-
 
     	$query = "SELECT 
 					    a.plan_code,
@@ -198,7 +144,6 @@ class DashboardController extends Controller
 			}
 		}
 
-
 		$query = "SELECT 
 					    a.plan_code,
 					    b.plan_name,
@@ -220,7 +165,6 @@ class DashboardController extends Controller
 										 'dt' => $exam->exam_date ." ". $exam->exam_time, 'ec' => $exam->online_exam_code]);
 			}
 		}
-
 
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $resultArray, 
     												'cOneValue' => $cOneValue, 'cOneTitle' => $cOnetitle,
