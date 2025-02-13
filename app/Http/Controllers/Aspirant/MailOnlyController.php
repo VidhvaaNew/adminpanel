@@ -170,8 +170,8 @@ class MailOnlyController extends Controller
             {
                 $message->to($mailData['userEmail'], 'Vidhvaa');
                 $message->subject($mailData['subject']);
-                $message->returnPath('donotreply@vidhvaa.co.in');
-                $message->from('donotreply@vidhvaa.co.in','Vidhvaa');
+                $message->returnPath('donotreply@vidhvaa.com');
+                $message->from('donotreply@vidhvaa.com','Vidhvaa');
             });
 
             return $result;
@@ -183,8 +183,8 @@ class MailOnlyController extends Controller
             {
                 $message->to($mailData['userEmail'], 'Vidhvaa');
                 $message->subject($mailData['subject']);
-                $message->returnPath('Donotreply@vidhvaa.com');
-                $message->from('Donotreply@vidhvaa.com','Vidhvaa');
+                $message->returnPath('donotreply@vidhvaa.com');
+                $message->from('donotreply@vidhvaa.com','Vidhvaa');
             });
             
             return $result;
@@ -235,8 +235,8 @@ class MailOnlyController extends Controller
             {
                 $message->to($mailData['userEmail'], 'Vidhvaa');
                 $message->subject($mailData['subject']);
-                $message->returnPath('donotreply@vidhvaa.co.in');
-                $message->from('donotreply@vidhvaa.co.in','Vidhvaa');
+                $message->returnPath('info@vidhvaa.co.in');
+                $message->from('info@vidhvaa.co.in','Vidhvaa');
             });
 
             return $result;

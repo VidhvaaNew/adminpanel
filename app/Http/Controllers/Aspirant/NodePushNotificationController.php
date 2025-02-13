@@ -61,7 +61,7 @@ class NodePushNotificationController extends Controller
           return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
         }
 
-        $url  = 'https://online.vidhvaa.in/api/admin';
+        $url  = 'https://online.vidhvaa.co.in/api/admin';
         $data = [ 'nytitle'=> $noteTitle, 'nytype'=> $noteType, 'nykey'=> $noteKey,  'extype'=> $examType, 'message'=> $noteHtmlContent, 'mobileNum'=> $mobileNum ];
 
         $ch = curl_init($url);

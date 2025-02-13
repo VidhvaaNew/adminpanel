@@ -176,7 +176,7 @@ class DashboardController extends Controller
         $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
                                                                     ->where('to_user_mobile', '9940724636')
                                                                     ->where('app_type', '2')
-                                                                    ->orderBy('id', 'DESC')->limit(10)
+                                                                    ->orderBy('id', 'DESC')->limit(15)
                                                                     ->get();
 
 
