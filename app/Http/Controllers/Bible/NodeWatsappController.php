@@ -138,7 +138,7 @@ class NodeWatsappController extends Controller
 
        // Decode the JSON response
        $responseData = json_decode($response, true);
-       dd($responseData);
+      
        // Close the cURL session
        curl_close($ch);
 

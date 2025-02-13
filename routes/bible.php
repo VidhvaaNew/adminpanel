@@ -89,19 +89,22 @@ Route::post('digital/app/not/download/two', [App\Http\Controllers\Bible\MongoEnq
 
 Route::get('digital/razor/failed/one', [App\Http\Controllers\Bible\DmPaidWebController::class, 'razorPayFailedOne']);
 Route::post('digital/razor/failed/two', [App\Http\Controllers\Bible\DmPaidWebController::class, 'razorPayFailedTwo']);
-
 Route::get('digital/app/failed/one', [App\Http\Controllers\Bible\DmPaidWebController::class, 'appFailedOne']);
 Route::post('digital/app/failed/two', [App\Http\Controllers\Bible\DmPaidWebController::class, 'appFailedTwo']);
 
 
 Route::get('digital/Whatsapp/send/one', [App\Http\Controllers\Bible\WhatsappSendController::class,'index'] );
 Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Bible\WhatsappSendController::class,'sendData'] );
-
 Route::get('digital/autoopen/view/one', [App\Http\Controllers\Bible\DmAutoOpenResultController::class,'index'] );
 Route::get('digital/autoopen/view/two', [App\Http\Controllers\Bible\DmAutoOpenResultController::class,'viewTwo'] );
 
-Route::get('digital/app-not-download/one', [App\Http\Controllers\Bible\DmAppNotDownloadController::class,'viewOne'] );
-Route::get('digital/app-not-download/two', [App\Http\Controllers\Bible\DmAppNotDownloadController::class,'viewTwo'] );
+Route::get('digital/node-notification/send/one', [App\Http\Controllers\Bible\NodePushNotificationController::class,'sendOne']);
+Route::post('digital/node-notification/send/two', [App\Http\Controllers\Bible\NodePushNotificationController::class,'sendTwo']);
+Route::post('digital/node-notification/send/three', [App\Http\Controllers\Bible\NodePushNotificationController::class,'sendThree']);
+
+Route::get('digital/node-whatsapp/send/one', [App\Http\Controllers\Bible\NodeWhatsappSendController::class,'sendOne']);
+Route::post('digital/node-whatsapp/send/two', [App\Http\Controllers\Bible\NodeWhatsappSendController::class,'sendTwo']);
+Route::post('digital/node-whatsapp/send/three', [App\Http\Controllers\Bible\NodeWhatsappSendController::class,'sendThree']);
 
 
 //PLAN 
@@ -216,7 +219,6 @@ Route::post('digital/user/get-plan-detail',  [App\Http\Controllers\Bible\DmUserC
 Route::post('digital/user/get-plan-result',  [App\Http\Controllers\Bible\DmUserController::class,'getPlanResults']);
 
 Route::get('whatsapp/may-26-exam', [App\Http\Controllers\Bible\DmNewWhatsappController::class,'sendMessage']);
-Route::get('digital/payment/failure', [App\Http\Controllers\Bible\PaymentFailureController::class,'index']);
 Route::get('digital/paid/check', [App\Http\Controllers\Bible\DmEnquiryController::class,'viewPending'] );
 Route::get('notify/one', [App\Http\Controllers\Bible\NotifyController::class,'index'] );
 
