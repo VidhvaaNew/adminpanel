@@ -28,7 +28,7 @@ class DmDashboardController extends Controller
     	$users  = DB::connection($this->db)->select("SELECT a.user_code, a.user_name, a.user_mobile, a.user_email, a.user_district, a.user_state, b.created_at, b.payment_status, b.plan_code
 													 FROM prayer_development.payment_transactions as b
 													 left join prayer_development.user_details as a ON a.user_code = b.user_code
-													 order by b.created_at DESC limit 5;");
+													 order by b.created_at DESC limit 14;");
 
     	$countOne = DB::connection($this->mdb)->table('bible_enquiry')->count();
     	$countTwo = DB::connection($this->mdb)->table('bible_enquiry_details')->count();

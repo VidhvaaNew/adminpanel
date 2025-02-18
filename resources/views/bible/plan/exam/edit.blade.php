@@ -68,10 +68,10 @@
                                     }
                                     else if($exams['type'] == "SCHEDULE"){
                                         if($exams['code'] == $exCode->sh_code){
-                                            $stringValue .= "<option value ='".$exCode->sh_code."' selected>".$exCode->sh_code ."-". $exCode->exam_name."-".$exCode->set_name."</option>";
+                                            $stringValue .= "<option value ='".$exCode->sh_code."' selected>".$exCode->sh_code ."-". $exCode->exam_name."</option>";
                                         }
                                         else {
-                                            $stringValue .= "<option value ='".$exCode->sh_code."'>".$exCode->sh_code ."-". $exCode->exam_name."-".$exCode->set_name."</option>";
+                                            $stringValue .= "<option value ='".$exCode->sh_code."'>".$exCode->sh_code ."-". $exCode->exam_name."</option>";
                                         }
                                     }
                                 }

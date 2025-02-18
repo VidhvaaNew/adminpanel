@@ -37,7 +37,7 @@ class DashboardController extends Controller
         $userPlans  = DB::connection($this->db)->table('user_plan_details')->select('user_code', 'plan_code', 'plan_registered_date')
                                         ->whereBetween('plan_registered_date', [$fromDate, $toDate])->where('plan_status', '1')->get();
 
-        $curPlan = 'PLA2024BIBLE25';
+        $curPlan = 'PLA2025BIBLE26';
 
         $cOneValue = DB::connection($this->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
         $cOnetitle = "Subscription";
@@ -176,7 +176,7 @@ class DashboardController extends Controller
         $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
                                                                     ->where('to_user_mobile', '9940724636')
                                                                     ->where('app_type', '2')
-                                                                    ->orderBy('id', 'DESC')->limit(10)
+                                                                    ->orderBy('id', 'DESC')->limit(15)
                                                                     ->get();
 
 

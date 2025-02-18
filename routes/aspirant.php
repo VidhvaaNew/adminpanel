@@ -576,6 +576,12 @@ Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index'
 Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsController@getDetails');
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
 
+//Leader Board Details
+Route::get('leader/board/view', 'Aspirant\LeaderBoardController@index');
+Route::get('get-exam-code', 'Aspirant\LeaderBoardController@getOnDyShExamCode');
+Route::post('leader/board/movedata', 'Aspirant\LeaderBoardController@moveData');
+Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
+
 //COUPON
 Route::get('digital/coupon/dashboard', 'Aspirant\CouponController@index');
 Route::get('digital/coupon/generate-coupon', 'Aspirant\CouponController@viewOne');
@@ -585,7 +591,6 @@ Route::get('digital/coupon-details','Aspirant\CouponController@viewCoupon');
 
 Route::get('digital/coupon-credits', [App\Http\Controllers\Aspirant\CouponController::class,'couponCredits']);
 Route::post('change/amount/status', [App\Http\Controllers\Aspirant\CouponController::class,'changeAmountStatus']);
-
 Route::get('/user/details/{user_id}', [App\Http\Controllers\Aspirant\CouponController::class,'showUserDetails'])->name('user.details');
 
 Route::get('/export-users/{type}', [App\Http\Controllers\Aspirant\CouponController::class,'excelExport'])->name('export.users');
@@ -600,7 +605,4 @@ Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant
 Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);
 
 
-// Node Text Message 
-Route::post('digital/text-message/send', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageSend']);
-Route::get('digital/text-message/data', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageData'] );
-
+Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
