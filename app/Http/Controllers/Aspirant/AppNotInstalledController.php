@@ -5,17 +5,14 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\PaytmChecksum;
-
 use App\Models\Aspirant\Staging\UserDetail;
 use App\Models\Aspirant\Staging\UserCompaignDetail;
 use App\Models\Aspirant\Staging\UserPlanDetail;
 use App\Models\Aspirant\Staging\FreeUserExamDetail;
-
 use App\Models\Aspirant\Staging\PlanDetail;
 use App\Models\Aspirant\Staging\PaymentTransaction;
-
+use Carbon\Carbon;
 use DB;
-
 use Session;
 use Razorpay\Api\Api;
 
@@ -26,8 +23,8 @@ class AppNotInstalledController extends Controller
 	public $pageName = "DM Enquiry";
 	public function __construct()
     {
-        //$this->middleware('validAspirant');
-       // $this->middleware('validRole:ADMIN,DMARKETING,TYPING');
+        $this->middleware('validAspirant');
+       $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
     }
 
 	public function index(Request $request)
@@ -50,6 +47,7 @@ class AppNotInstalledController extends Controller
         $planCode = $request->plan_code;
         $paymentStatus = $request->payment_status;
         $appStatus = $request->app_status;
+        $date = $request->date;
 
         $passWord = $request->pass_word;
 
@@ -68,6 +66,8 @@ class AppNotInstalledController extends Controller
         ->whereRaw('razorpay_all_payments.plan_code COLLATE utf8mb4_unicode_ci = ?', [$planCode])
         ->whereRaw('razorpay_all_payments.pay_status COLLATE utf8mb4_unicode_ci = ?', [$paymentStatus])
         ->whereRaw('razorpay_all_payments.app_status COLLATE utf8mb4_unicode_ci = ?', [$appStatus])
+        ->orWhere('razorpay_all_payments.created_at', $date)
+        ->orderBy('created_at','desc')
         ->get();
     
 
@@ -98,6 +98,8 @@ class AppNotInstalledController extends Controller
         ->whereRaw('razorpay_all_payments.plan_code COLLATE utf8mb4_unicode_ci = ?', [$planCode])
         ->whereRaw('razorpay_all_payments.pay_status COLLATE utf8mb4_unicode_ci = ?', [$paymentStatus])
         ->whereRaw('razorpay_all_payments.app_status COLLATE utf8mb4_unicode_ci = ?', [$appStatus])
+        ->orWhere('razorpay_all_payments.created_at', $date)
+        ->orderBy('created_at','desc')
         ->get();
 
 
@@ -127,7 +129,7 @@ class AppNotInstalledController extends Controller
             $contents .= "".$appNotInstalled->pay_status." \t ";
             $contents .= "".$appNotInstalled->coupon_code." \t ";
             $contents .= "".$appStatus." \t ";
-            $contents .= "".$appNotInstalled->created_at." \t ";
+            $contents .= "".Carbon::parse($appNotInstalled->created_at)->format('d-m-Y h:i A')." \t ";
 
             $contents .= " \n";
 
