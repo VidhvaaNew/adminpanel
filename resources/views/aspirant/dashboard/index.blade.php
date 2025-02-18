@@ -187,6 +187,7 @@
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Plans</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Today</th>
                       <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Yesterday</th>
+                      <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Total</th>
                       <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Deviation</th>
                     </tr>
                   </thead>
@@ -379,6 +380,7 @@
                         str += data.code + '-' + data.name + '- ' + data.stitle +'</h6></div></div></td>';
                         str += '<td style="padding:2px !important">' + data.tcount +  '</td>';
                         str += '<td style="padding:2px !important" class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.ycount +' </span></td>';
+                        str += '<td style="padding:2px !important" class="align-middle text-center text-sm"> <span class="text-xs font-weight-bold"> ' + data.txcount +' </span></td>';
                         str += '<td style="padding:2px !important" class="align-middle"><div class="progress-wrapper w-75 mx-auto"><div class="progress-info">';
                         str += '<div class="progress-percentage"><span class="text-xs font-weight-bold">' + per2 + '%</span></div></div>'
                         str += '<div class="progress">';
@@ -678,10 +680,18 @@
                 if(data.msg_type == 'text'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
                 }
+                else if(data.msg_type == 'reaction'){
+                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
+                } 
                 else if(data.msg_type == 'image'){
-                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">IMAGE<button class="btn btn-sm btn-primary" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important">';
-                  str += 'View Image</button></td></h6>';
-                }                    
+                  str += '<button class="btn btn-sm btn-primary" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
+                }    
+                else if(data.msg_type == 'video'){
+                  str += '<button class="btn btn-sm btn-danger" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Video</button>';
+                } 
+                else if(data.msg_type == 'audio'){
+                  str += '<button class="btn btn-sm btn-warning" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px;color:#000000">Audio</button>';
+                }                 
                 str += '<p class="text-secondary font-weight-bold text-xs mt-1 mb-0">'+ data.from_user_name + '-' + data.from_user_mobile + '-' + data.created_at +'</p>';
                 str += '</div></div>';
                 i++;
