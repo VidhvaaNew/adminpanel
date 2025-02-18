@@ -30,7 +30,7 @@ class ScheduleUserController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-    	return view('newschool.schedule.user.view_one',  ['role' => $ob, 'v' => '3', 'pageName' => 'Scheduled User']);
+    	return view('newschool.schedule.user.view_one',  ['role' => $ob, 'v' => '5', 'pageName' => 'Scheduled User']);
     }
 
     public function changeDateView(Request $request)
@@ -45,11 +45,11 @@ class ScheduleUserController extends Controller
         $str        = "";
 
 
-        $users     = new UserDetail($ob->db);
-        $freeUsers = new FreeUserExamDetail($ob->db);
-        $plans     = new PlanDetail($ob->db);
-        $planexams = new PlanScheduleExam($ob->db);
-        $results   = new ScheduleExamResult($ob->db);
+        $users       = DB::connection($ob->db)->table('user_details');
+        $freeUsers   = DB::connection($ob->db)->table('free_user_exam_details');
+        $plans       = DB::connection($ob->db)->table('plan_details');
+        $planexams   = DB::connection($ob->db)->table('plan_schedule_exams');
+        $results     = DB::connection($ob->db)->table('schedule_exam_results');
 
 
         $userDetail = $users->where('user_mobile', $userMobile)->first();
@@ -113,6 +113,7 @@ class ScheduleUserController extends Controller
         echo $newDateTime;
 
         $freeExams   = new FreeUserExamDetail($ob->db);
+        $results     = DB::connection($ob->db)->table('schedule_exam_results');
 
         $userDetail = $freeExams->where('user_code', $userCode)->first();
 
@@ -139,7 +140,7 @@ class ScheduleUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        return view('newschool.schedule.user.date_one',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam User']);
+        return view('newschool.schedule.user.date_one',  ['role' => $ob, 'v' => '5', 'pageName' => 'Schedule Exam User']);
     }
 
     public function viewDateTwo(Request $request)

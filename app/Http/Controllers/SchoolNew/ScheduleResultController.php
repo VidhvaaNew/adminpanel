@@ -49,8 +49,6 @@ class ScheduleResultController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        
-
         $catCode  = "";
         if($request->has('cat_code')){
             $catCode  = trim($request->cat_code);

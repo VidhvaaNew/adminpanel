@@ -39,11 +39,9 @@ class QuestionMoveController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-        $categories = new ExamCategory($this->oldAspirantDB);
-        $exams      = new Exam($this->oldAspirantDB);
+        $examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory   = DB::connection($ob->db)->table('exams')->get();
 
-        $examCategory  = $categories->get();
-        $subCategory   = $exams->get();
     	
     	return view('newschool.exam.question_move.index',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question',  
     														'category' => $examCategory, 'subCategory' =>$subCategory ]);
@@ -52,14 +50,17 @@ class QuestionMoveController extends Controller
 
     public function getExamCode(Request $request)
     {
+
+        $ob = GetCommon::getUserDetails($request);
         $examType = trim($request->ex_type);
         $catCode  = trim($request->cat_code);
         $exCode   = trim($request->ex_code);
 
-        $dailytasks   = new DailyTask($this->oldAspirantDB);
-        $modelexams   = new ModelExam($this->oldAspirantDB);
-        $onlineexams  = new OnlineExam($this->oldAspirantDB);
-        $schedulexams = new ScheduleExam($this->oldAspirantDB);
+        $dailytasks  = DB::connection($ob->db)->table('daily_tasks');
+        $modelexams   = DB::connection($ob->db)->table('model_exams');
+        $onlineexams   = DB::connection($ob->db)->table('online_exams');
+        $schedulexams   = DB::connection($ob->db)->table('schedule_exams');
+
         $result       = "";
 
         if($examType == "DAILY")
@@ -118,18 +119,13 @@ class QuestionMoveController extends Controller
 
         $questionDetails  = [];
 
-        $categories = new ExamCategory($this->oldAspirantDB);
-        $exams      = new Exam($this->oldAspirantDB);
-        $dailytaskquestions  = new DailyTaskQuestion($this->oldAspirantDB);
-        $modelexamquestions  = new ModelExamQuestion($this->oldAspirantDB);
-        $onlineexamquestions = new OnlineExamQuestion($this->oldAspirantDB);
-        $scheduleexamquestions = new ScheduleExamQuestion($this->oldAspirantDB);
+        $examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory   = DB::connection($ob->db)->table('exams')->get();
+        $dailytaskquestions   = DB::connection($ob->db)->table('daily_task_questions');
+        $modelexamquestions   = DB::connection($ob->db)->table('model_exam_questions');
+        $onlineexamquestions   = DB::connection($ob->db)->table('online_exam_questions');
+        $scheduleexamquestions   = DB::connection($ob->db)->table('schedule_exam_questions');
        
-
-        $examCategory  = $categories->get();
-        $subCategory   = $exams->get();
-
-
         if($examType == "DAILY")
         {
             $questionDetails = $dailytaskquestions->where('dy_code', $examCode)->where('ln_code', $lnCode)
@@ -204,10 +200,10 @@ class QuestionMoveController extends Controller
     {
         $alreadyAvailable = false;
 
-        $dailytasks    = new DailyTask($db);
-        $modelexams    = new ModelExam($db);
-        $onlineexams   = new OnlineExam($db);
-        $scheduleexams = new ScheduleExam($db);
+        $dailytasks   = DB::connection($db)->table('daily_tasks');
+        $modelexams   = DB::connection($db)->table('model_exam');
+        $onlineexams   = DB::connection($db)->table('online_exam');
+        $scheduleexams   = DB::connection($db)->table('schedule_exam');
 
         if($moveTo == "DAILY")
         {
@@ -249,14 +245,15 @@ class QuestionMoveController extends Controller
     public function preInsertTask($examCode, $catCode, $subCode, $examType, $moveTo, $newDB)
     {
 
-    	$dailytasks  = new DailyTask($this->oldAspirantDB);
-        $modelexams  = new ModelExam($this->oldAspirantDB);
-        $onlineexams = new OnlineExam($this->oldAspirantDB);
 
-        $newdailytasks    = new DailyTask($newDB);
-        $newmodelexams    = new ModelExam($newDB);
-        $newonlineexams   = new OnlineExam($newDB);
-        $newscheduleexams = new ScheduleExam($newDB);
+        $dailytasks   = DB::connection($this->oldAspirantDB)->table('daily_tasks');
+        $modelexams   = DB::connection($this->oldAspirantDB)->table('model_exams');
+        $onlineexams   = DB::connection($this->oldAspirantDB)->table('online_exams');
+
+        $newdailytasks   = DB::connection($newDB)->table('daily_tasks');
+        $newmodelexams   = DB::connection($newDB)->table('model_exams');
+        $newonlineexams   = DB::connection($newDB)->table('online_exams');
+        $newscheduleexams   = DB::connection($newDB)->table('schedule_exams');
 
         $dateTime  = date("Y-m-d H:i:s");
         $dyName    = "-";

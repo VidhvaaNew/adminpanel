@@ -81,6 +81,29 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-third txt-white big-font" href ="{{url('aspirant/plan/renew/entry')}}">Plan Renewal</a></div>
         </div>
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('aspirant/digital/watsapp-msg')}}">Node Whatsapp Send</a>
+          </div>
+      </div>
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('aspirant/digital/Whatsapp/enquiry-detail')}}">Whatsapp Enquiry Details</a>
+          </div>
+      </div>
+
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high2" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
+          </div>
+      </div>
+
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high2" href ="{{url('aspirant/appnotinstalled/users')}}">Payment Success But App Not Installed</a>
+          </div>
+      </div>
+        
     </div>
     <br>
     <div class="row">

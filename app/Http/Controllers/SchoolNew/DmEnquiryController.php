@@ -42,6 +42,7 @@ class DmEnquiryController extends Controller
     public function view(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
+       
 
     	$pageType = trim($request->page_type);
     	$passWord = trim($request->pass_word);

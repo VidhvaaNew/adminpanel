@@ -1,6 +1,6 @@
 @extends('layouts.bible')
 @section('styles')  
-    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -31,7 +31,7 @@
                     <div class="col-4">
                         <label>From Date</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="YYYY-MM-DD" id = "from_date" name = "from_date">
+                          <input type="text" class="form-control datepicker" placeholder="YYYY-MM-DD" id = "from_date" name = "from_date">
                         </div>
                     </div>
                 </div>
@@ -39,7 +39,7 @@
                     <div class="col-4">
                         <label>To Date</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="YYYY-MM-DD" id = "to_date" name = "to_date">
+                          <input type="text" class="form-control datepicker" placeholder="YYYY-MM-DD" id = "to_date" name = "to_date">
                         </div>
                     </div>
                 </div>
@@ -58,9 +58,20 @@
 
 @stop
 @section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
-    
-
-    
-  </script>
+  document.addEventListener("DOMContentLoaded", function() {
+    flatpickr(".datepicker", {
+      dateFormat: "Y-m-d",
+      altInput: true,
+      altFormat: "F j, Y",
+      allowInput: true,
+      defaultDate: null,
+      position: "auto center",
+      locale: {
+        firstDayOfWeek: 1 // Monday as first day
+      }
+    });
+  });
+</script>
 @stop

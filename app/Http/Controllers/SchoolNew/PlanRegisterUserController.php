@@ -37,13 +37,10 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
+        $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-        $examCategory = $categories->get();
-        $subCategory  = $exams->get();
-
-        return view('newschool.plan.reg_user.view_one',  ['role' => $ob, 'v' => '7', 'pageName' => 'Exam Registered Users', 'category' => $examCategory, 'subCategory' =>$subCategory]);
+        return view('newschool.plan.reg_user.view_one',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Registered Users', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
     public function viewUser(Request $request)
@@ -54,10 +51,10 @@ class PlanRegisterUserController extends Controller
         $examId   = trim($request->exam_date);
         $examType = trim($request->exam_type);
 
-        $scheduleexams = new PlanScheduleExam($ob->db);
-        $onlineexams   = new PlanOnlineExam($ob->db);
-        $dailytasks    = new PlanDailyTask($ob->db);
-        $modelexams    = new PlanModelExam($ob->db);
+        $scheduleexams = DB::connection($ob->db)->table('plan_schedule_exams');
+        $onlineexams  = DB::connection($ob->db)->table('plan_online_exams');
+        $dailytasks  = DB::connection($ob->db)->table('plan_daily_tasks');
+        $modelexams  = DB::connection($ob->db)->table('plan_model_exams');
 
         $examCode     = "";
         $examName     = "";
@@ -147,7 +144,7 @@ class PlanRegisterUserController extends Controller
         $paidCount  = count($paidUserList);
         $totalCount = floatval($guestCount) + floatval($paidCount);
 
-        return view('newschool.plan.reg_user.view_two',  ['role' => $ob, 'v' => '7', 'pageName' => 'Exam Registered Users List', 
+        return view('newschool.plan.reg_user.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Registered Users List', 
                                                             'planCode' => $planCode, 'examName' => $examName, 'examCode' => $examCode,
                                                             'usersCount' => $totalCount, 'examType' => $examType,
                                                             'examDate' => $examDate, 'examUsers' => $examResults, 'paidUsers' => $paidUserList]);
@@ -271,13 +268,10 @@ class PlanRegisterUserController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
+        $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-        $examCategory = $categories->get();
-        $subCategory  = $exams->get();
-
-        return view('newschool.plan.not_reg_user.view_one',  ['role' => $ob, 'v' => '7', 'pageName' => 'Exam Not Registered Users', 
+        return view('newschool.plan.not_reg_user.view_one',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Not Registered Users', 
             'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
@@ -289,10 +283,12 @@ class PlanRegisterUserController extends Controller
         $examId   = trim($request->exam_date);
         $examType = trim($request->exam_type);
 
-        $scheduleexams = new PlanScheduleExam($ob->db);
-        $onlineexams   = new PlanOnlineExam($ob->db);
-        $dailytasks    = new PlanDailyTask($ob->db);
-        $modelexams    = new PlanModelExam($ob->db);
+        $scheduleexams = DB::connection($ob->db)->table('plan_schedule_exams');
+        $onlineexams   = DB::connection($ob->db)->table('plan_online_exams');
+        $dailytasks    = DB::connection($ob->db)->table('plan_daily_tasks');
+        $modelexams    = DB::connection($ob->db)->table('plan_model_exams');
+
+        $subCategory  = 
 
         $examCode     = "";
         $examName     = "";
@@ -384,7 +380,7 @@ class PlanRegisterUserController extends Controller
         $paidCount    = count($paidUserList);
         $totalCount   = floatval($paidCount);
 
-        return view('newschool.plan.not_reg_user.view_two',  ['role' => $ob, 'v' => '7', 'pageName' => 'Exam Registered Users List', 
+        return view('newschool.plan.not_reg_user.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Registered Users List', 
                                                             'planCode' => $planCode, 'examName' => $examName, 'examCode' => $examCode,
                                                             'usersCount' => $totalCount, 'examType' => $examType,
                                                             'examDate' => $examDate, 'paidUsers' => $paidUserList]);

@@ -43,26 +43,7 @@
       </div>
       <br>
        <div class="row">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-info" href ="#">UNDER CONSTRUCTION</a>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-warning" href ="#">UNDER CONSTRUCTION</a>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-info" href ="#">UNDER CONSTRUCTION</a>
-          </div>
-        </div>
-        <div class="col-xl-3 col-sm-6">
-          <div class="card">
-            <a class="btn btn-warning" href ="#">Under Construction</a>
-          </div>
-        </div>
+
       </div>
       <div class="row mt-4">
         
@@ -141,7 +122,7 @@ $(document).ready(function()
               headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
           });
           jQuery.ajax({
-              url:"{{url('/aspirant/accounts/get-chart')}}",
+              url:"{{url('/school-v2/accounts/get-chart')}}",
               type: 'GET',
               dataType: "json",
               success: function( data ){

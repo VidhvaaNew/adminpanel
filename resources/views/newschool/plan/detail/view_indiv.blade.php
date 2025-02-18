@@ -60,7 +60,7 @@
                                 </td></tr>
                                 <tr style="background:#AED6F1;"><th><b>Exam</b> </th><td></td></tr>
                                 <tr><th>Daily Task Exam </th><td>{{($planDetail->daily_exam_status == "1") ? "ACTIVE" : ""}}</td></tr>
-                                <tr><th>Model Exam </th><td>{{($planDetail->mode_exam_status == "1") ? "ACTIVE" : ""}}</td></tr>
+                                <tr><th>Model Exam </th><td>{{($planDetail->model_exam_status == "1") ? "ACTIVE" : ""}}</td></tr>
                                 <tr><th>Online Exam </th><td>{{($planDetail->online_exam_status == "1") ? "ACTIVE" : ""}}</td></tr>
                                 <tr><th>Schedule Exam </th><td>{{($planDetail->schedule_exam_status == "1") ? "ACTIVE" : ""}}</td></tr>
 

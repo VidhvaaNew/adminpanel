@@ -23,14 +23,10 @@ class AccountsTransactionController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-    	$categories  = new ExamCategory($ob->db);
-    	$exams       = new Exam($ob->db);
-
-        $examCategory = $categories->get();
-        $subCategory  = $exams->get();
-
-    	return view('newschool.accounts.transaction.view_one',  ['role' => $ob, 'v' => '4', 'pageName' => 'Transaction Details', 
-                                                    'category' => $examCategory, 'subCategory' =>$subCategory]);
+    	$examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
+    	$subCategory   = DB::connection($ob->db)->table('exams')->get();
+        
+    	return view('newschool.accounts.transaction.view_one',  ['role' => $ob, 'v' => '4', 'pageName' => 'Transaction Details', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
     public function view(Request $request)

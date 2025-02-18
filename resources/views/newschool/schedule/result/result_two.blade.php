@@ -22,7 +22,7 @@
                 </div>
                 @php($plnCode = base64_encode($planCode))
                 @php($exmCode = base64_encode($examCode))
-                <?php $dwnUrl  = url('/')."/aspirant/schedule/result/download/".$plnCode."/".$exmCode; ?>
+                <?php $dwnUrl  = url('/')."/school-v2/schedule/result/download/".$plnCode."/".$exmCode; ?>
             
                 <div class="col-6 text-end">
                   <a class="btn btn-outline-success btn-sm mb-0" href ="{{$dwnUrl}}">Download Excel</a>
@@ -125,7 +125,7 @@ $(document).ready(function()
         if(nid.length>1)
         {
             var code = nid[1];
-            window.location.href = "<?php echo url('/'); ?>/aspirant/schedule/result/individual/" + plan + "/" + exam + "/" + code;
+            window.location.href = "<?php echo url('/'); ?>/school-v2/schedule/result/individual/" + plan + "/" + exam + "/" + code;
         }
 
        

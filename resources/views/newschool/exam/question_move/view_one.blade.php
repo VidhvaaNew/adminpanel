@@ -258,7 +258,7 @@ $(document).ready(function()
       if(exCode != '-' && ctCode != '-' && exType != '-')
       {
         jQuery.ajax({
-            url:"{{ url('aspirant/question/move/get-old-code') }}",
+            url:"{{ url('school-v2/question/move/get-old-code') }}",
               type: 'GET',
               data:{'cat_code':ctCode, 'ex_code':exCode, 'ex_type':exType},
              

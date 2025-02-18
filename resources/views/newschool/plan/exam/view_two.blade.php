@@ -24,7 +24,7 @@
                 <div class="col-6 text-end">
                   <?php $dwnUrl  = url('/')."/school-v2/plan/exam/add/".$planCode; ?>
                   <a class="btn btn-outline-primary btn-sm mb-0" href ="{{$dwnUrl}}">Add New Exam</a>
-                  <a class="btn btn-outline-danger btn-sm mb-0" href ="{{url('school-v2/plan/detail/view')}}">View Plan</a>
+                  <!-- <a class="btn btn-outline-danger btn-sm mb-0" href ="{{url('school-v2/plan/detail/view')}}">View Plan</a> -->
                   <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-v2/plan/exam/view/one')}}">Back</a>
                 </div>
               </div>

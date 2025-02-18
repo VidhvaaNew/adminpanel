@@ -21,7 +21,7 @@
                   <h6 class="mb-0">Paid Users</h6>
                 </div>
                 @php($plnCode = base64_encode($planCode))
-                <?php $dwnUrl  = url('/')."/aspirant/accounts/plan/user/download/".$plnCode; ?>
+                <?php $dwnUrl  = url('/')."/school-v2/accounts/plan/user/download/".$plnCode; ?>
             
                 <div class="col-6 text-end">
                   <a class="btn btn-outline-success btn-sm mb-0" href ="{{$dwnUrl}}">Download Excel</a>
