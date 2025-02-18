@@ -192,12 +192,14 @@
 $(document).ready(function() 
 {
   $(document).on('change', '#plan_code', function(e){
+   
       var plCode  = $("#plan_code option:selected").text();
       var plCode1 = $("#plan_code option:selected").val();
       var ctCode = $('#cat_code').val();
-
+     
       if(plCode1 != 'PLA202110D48')
       {
+       
         var amounts = plCode.split("-");
         $('#plan_amount').val(amounts[1]);
 

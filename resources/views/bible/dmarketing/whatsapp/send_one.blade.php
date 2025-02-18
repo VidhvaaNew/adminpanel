@@ -34,7 +34,7 @@
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
                 @foreach($templateDetail as $cat)
-                    @if($cat['template_name'] == "30_days_challenge")
+                    @if($cat['template_name'] == "lent_day_2025")
                         <option value = "{{$cat['template_name']}}" selected>{{$cat['template_name']}}</option>
                     @else
                         <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>
@@ -71,7 +71,7 @@
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Header Parameter Value</label>
             <div class="mb-3">
-              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value"  value = 'https://d3t1ql1vwawnhc.cloudfront.net/videos/vidhvaa/prayer_2.mp4'/>
+              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value"  value = 'https://d3t1ql1vwawnhc.cloudfront.net/jesusthemessenger/Videos/jesus-new.mp4'/>
             </div>
         </div>
     </div>

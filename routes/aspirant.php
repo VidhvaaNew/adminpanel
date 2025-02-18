@@ -360,8 +360,7 @@ Route::get('digital/enquiry/one', 'Aspirant\DmEnquiryController@index');
 Route::post('digital/enquiry/two', 'Aspirant\DmEnquiryController@view');
 
 //DIGITAL ENQUIRED PAID USERS
-
-
+Route::get('digital/paid/one', 'Aspirant\DmEnquiryController@viewOnePaid');
 Route::post('digital/paid/two', 'Aspirant\DmEnquiryController@viewTwoPaid');
 Route::get('digital/paid/check', 'Aspirant\DmEnquiryController@viewPending');
 
@@ -598,8 +597,6 @@ Route::get('/export-users/{type}', [App\Http\Controllers\Aspirant\CouponControll
 
 // USER ATTENDENCE
 Route::get('digital/user', 'Aspirant\UserAttendenceController@viewOne');
-
-
 Route::post('digital/user/attendence', 'Aspirant\UserAttendenceController@userAttedence');
 
 //Node - Push Notification - 15/01/25 - Balamurugan
@@ -607,7 +604,5 @@ Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\
 Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
 Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);
 
-//App Not Installed Users
-Route::get('appnotinstalled/users', 'Aspirant\AppNotInstalledController@index');
-Route::post('appnotinstalled/users/list', 'Aspirant\AppNotInstalledController@store');
-Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');
+
+Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
