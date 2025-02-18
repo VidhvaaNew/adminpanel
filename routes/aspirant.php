@@ -536,6 +536,8 @@ Route::post('digital/other-plan/two', [App\Http\Controllers\Aspirant\DmOtherPlan
 
 Route::get('digital/email/send/one', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index'] );
 Route::post('digital/email/send/two', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData'] );
+Route::get('digital/email/send/three/mail', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index1'] );//for tnpsc mail
+Route::post('digital/email/send/three', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData1']); //for tnpsc mail
 
 //Route::get('send-yadhava-users', 'Aspirant\DmWhatsappGopiController@sendGopiData');
 
