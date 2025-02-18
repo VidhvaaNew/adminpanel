@@ -611,3 +611,8 @@ Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspira
 Route::get('appnotinstalled/users', 'Aspirant\AppNotInstalledController@index');
 Route::post('appnotinstalled/users/list', 'Aspirant\AppNotInstalledController@store');
 Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');
+
+//App Not Installed Users
+Route::get('facebook/enquiry', 'Aspirant\FacebookEnquiryController@index');
+Route::post('facebook/enquiry/list', 'Aspirant\FacebookEnquiryController@store');
+Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');

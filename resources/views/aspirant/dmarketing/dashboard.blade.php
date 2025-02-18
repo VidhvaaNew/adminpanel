@@ -210,6 +210,12 @@
             <a class="btn btn-high2" href ="{{url('aspirant/appnotinstalled/users')}}">Payment Success But App Not Installed</a>
           </div>
       </div>
+
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high2" href ="{{url('aspirant/facebook/enquiry')}}">Facebook Enquiry</a>
+          </div>
+      </div>
         
     </div>
 
