@@ -26,13 +26,10 @@ class ExamInstructionController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
+        $examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory   = DB::connection($ob->db)->table('exams')->get();
+        $examLists     = DB::connection($ob->db)->table('vidhvaa_exam_lists')->get();
 
-        $examCategory = $categories->get();
-        $subCategory  = $exams->get();
-        $examLists    = $examlist->get();
 
         return view('newschool.plan.instruction.view_one',  ['role' => $ob, 'v' => '5', 'pageName'    => 'Plan Exam Instruction', 
                                                             'category'    => $examCategory, 'subCategory' => $subCategory, 
@@ -47,10 +44,10 @@ class ExamInstructionController extends Controller
         $exCode = trim($request->ex_code);
         $exType = trim($request->ex_type);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $examinstr   = new ExamInstruction($ob->db);
+        $categories  = DB::connection($ob->db)->table('exam_categories');
+        $exams       = DB::connection($ob->db)->table('exams');
+        $examlist    = DB::connection($ob->db)->table('vidhvaa_exam_lists');
+        $examinstr   = DB::connection($ob->db)->table('exam_instructions');
 
         $examCategory = $categories->where('ct_code', $ctCode)->first();
 
@@ -91,10 +88,11 @@ class ExamInstructionController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $languages   = new Language($ob->db);
+        $categories = DB::connection($ob->db)->table('exam_categories');
+        $exams      = DB::connection($ob->db)->table('exams');
+        $examlist   = DB::connection($ob->db)->table('vidhvaa_exam_lists');
+        $languages  = DB::connection($ob->db)->table('languages');
+
 
         $examCategory = $categories->get();
         $subCategory  = $exams->get();
@@ -110,10 +108,10 @@ class ExamInstructionController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $examinstr   = new ExamInstruction($ob->db);
+        $categories  = DB::connection($ob->db)->table('exam_categories');
+        $exams       = DB::connection($ob->db)->table('exams');
+        $examlist    = DB::connection($ob->db)->table('vidhvaa_exam_lists');
+        $examinstr   = DB::connection($ob->db)->table('exam_instructions');
 
         $examCategory = $categories->where('ct_code', $ctCode)->first();
 
@@ -166,7 +164,7 @@ class ExamInstructionController extends Controller
 
         echo $insId."---".$inDetail;
 
-        $examinstr   = new ExamInstruction($ob->db);
+        $examinstr  = DB::connection($ob->db)->table('exam_instructions');
 
         $instructions = $examinstr->where('id', $insId)->first();
 
@@ -193,10 +191,11 @@ class ExamInstructionController extends Controller
         $lnCode  = trim($request->ln_code);
         $inDetail = trim($request->ins_detail);
 
-        $categories  = new ExamCategory($ob->db);
-        $exams       = new Exam($ob->db);
-        $examlist    = new VidhvaaExamList($ob->db);
-        $examinstr   = new ExamInstruction($ob->db);
+        $categories   = DB::connection($ob->db)->table('exam_categories');
+        $exams        = DB::connection($ob->db)->table('exams');
+        $examlist     = DB::connection($ob->db)->table('vidhvaa_exam_lists');
+        $examinstr    = DB::connection($ob->db)->table('exam_instructions');
+
 
         $examCategory = $categories->where('ct_code', $ctCode)->first();
 

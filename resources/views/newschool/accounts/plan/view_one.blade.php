@@ -92,7 +92,7 @@ $(document).ready(function()
       if(exCode != '-' && ctCode != '-')
       {
         jQuery.ajax({
-              url:"{{ url('/aspirant/schedule/result/getPlan') }}",
+              url:"{{ url('/school-v2/schedule/result/getPlan') }}",
               type: 'GET',
               data:{'cat_code':ctCode, 'ex_code':exCode, 'ex_type':'all'},
              

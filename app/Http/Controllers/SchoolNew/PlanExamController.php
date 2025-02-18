@@ -327,10 +327,11 @@ class PlanExamController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $plans          = new PlanDetail($ob->db);
-        $planexamss     = new PlanExamDetail($ob->db);
-        $planDetail     = $plans->where('plan_code', $planCode)->first();
-        $planExamDetail = $planexamss->where('plan_code', $planCode)->first();
+        $planDetail  = DB::connection($ob->db)->table('plan_details')->where('plan_code', $planCode)->first();
+    	$planExamDetail   = DB::connection($ob->db)->table('plan_exam_details')->where('plan_code', $planCode)->first();
+
+        // $planDetail     = $plans->where('plan_code', $planCode)->first();
+        // $planExamDetail = $planexamss->where('plan_code', $planCode)->first();
 
         if(empty($planDetail)){
             return "Plan Details are not found this plan....";

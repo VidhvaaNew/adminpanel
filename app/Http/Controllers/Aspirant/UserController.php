@@ -82,7 +82,6 @@ class UserController extends Controller
 		$j = 1;
 		foreach ($userDetails as $user) 
 		{
-
 			$contents .= "".$j." \t ";
 			$contents .= "".$user->user_code." \t ";
 			$contents .= "".$user->user_name." \t ";

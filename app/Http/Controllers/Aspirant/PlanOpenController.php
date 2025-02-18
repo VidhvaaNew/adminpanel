@@ -442,7 +442,7 @@ class PlanOpenController extends Controller
             }
             elseif($comboStatus == 0){
 
-        if($planCode == "PLA202501D114"){
+       
             $payDetail = DB::table('user_payment_details')->select('register_no')->where('plan_code', $planCode)->orderby('id', 'desc')->first();
             $prefix = $planDetails->plan_details;
             if(empty($payDetail)){
@@ -461,7 +461,6 @@ class PlanOpenController extends Controller
             return $finalNo;
         }
 
-    }
 
         $planDetails     = DB::connection($db)->table('plan_details')->where('plan_code', $planCode)->where('plan_status', 2)->first();
         $planExamDetails = DB::connection($db)->table('plan_exam_details')->select('ct_code', 'ex_code')->where('plan_code', $planCode)->first();

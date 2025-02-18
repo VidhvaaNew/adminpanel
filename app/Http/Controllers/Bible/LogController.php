@@ -18,13 +18,13 @@ class LogController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        return view('bible.logdetails.adminwise',  ['role' => $ob, 'output' => '', 'v' => '17', 'pageName' => 'Log Details | Adminwise' ]);
+        return view('bible.logdetails.adminwise',  ['role' => $ob, 'output' => '', 'v' => '7', 'pageName' => 'Log Details | Adminwise' ]);
     }
     public function userwiseindex(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
 
-        return view('bible.logdetails.userwise',  ['role' => $ob, 'output' => '', 'v' => '18', 'pageName' => 'Log Details | Userwise' ]);
+        return view('bible.logdetails.userwise',  ['role' => $ob, 'output' => '', 'v' => '7', 'pageName' => 'Log Details | Userwise' ]);
     }
     public function viewadmin(Request $request)
     {

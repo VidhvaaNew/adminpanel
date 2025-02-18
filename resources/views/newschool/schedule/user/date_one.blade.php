@@ -1,6 +1,6 @@
 @extends('layouts.school_new')
 @section('styles')  
-    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -31,29 +31,28 @@
                     <div class="col-4">
                         <label>From Date</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="YYYY-MM-DD" id = "from_date" name = "from_date">
+                          <input type="text" class="form-control datepicker" placeholder="YYYY-MM-DD" id = "from_date" name = "from_date">
                         </div>
                     </div>
                     <div class="col-4">
                         <label>From Time</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="YYYY-MM-DD" id = "from_time" name = "from_time">
+                          <input type="text" class="form-control" placeholder="Hour:Minutes:Seconds" id = "from_time" name = "from_time">
                         </div>
                     </div>
                 </div>
-                
 
                 <div class="row">
                     <div class="col-4">
                         <label>To Date</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="YYYY-MM-DD" id = "to_date" name = "to_date">
+                          <input type="text" class="form-control datepicker" placeholder="YYYY-MM-DD" id = "to_date" name = "to_date">
                         </div>
                     </div>
                     <div class="col-4">
                         <label>To Time</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="YYYY-MM-DD" id = "to_time" name = "to_time">
+                          <input type="text" class="form-control" placeholder="Hour:Minutes:Seconds" id = "to_time" name = "to_time">
                         </div>
                     </div>
                 </div>
@@ -75,6 +74,7 @@
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
     $( document ).ready(function() 
 {
@@ -92,6 +92,28 @@
     
 });   
 
-    
+document.addEventListener("DOMContentLoaded", function() {
+    flatpickr(".datepicker", {
+      dateFormat: "Y-m-d",
+      altInput: true,
+      altFormat: "F j, Y",
+      allowInput: true,
+      defaultDate: null,
+      position: "auto center",
+      locale: {
+        firstDayOfWeek: 1 // Monday as first day
+      }
+    });
+
+     // Time picker
+     flatpickr("#from_time, #to_time", {
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: true,
+        defaultHour: 12,
+        defaultMinute: 0
+    });
+  });
   </script>
 @stop

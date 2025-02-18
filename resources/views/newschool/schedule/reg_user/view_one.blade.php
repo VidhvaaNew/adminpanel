@@ -100,7 +100,7 @@ $(document).ready(function()
       if(exCode != '-' && ctCode != '-')
       {
         jQuery.ajax({
-            url:'https://vidhvaa.co.in/panel/aspirant/schedule/result/getPlan',
+            url:'https://vidhvaa.co.in/panel/school-v2/schedule/result/getPlan',
               type: 'GET',
               data:{'cat_code':ctCode, 'ex_code':exCode},
              
@@ -127,7 +127,7 @@ $(document).ready(function()
       if(planCode != '-')
       {
         jQuery.ajax({
-            url:'https://vidhvaa.co.in/panel/aspirant/schedule/result/getExamDates',
+            url:'https://vidhvaa.co.in/panel/school-v2/schedule/result/getExamDates',
               type: 'GET',
               data:{'plan_code':planCode},
              

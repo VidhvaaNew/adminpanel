@@ -29,11 +29,9 @@ class PaidUserController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-    	$categories  = new ExamCategory($ob->db);
-    	$exams       = new Exam($ob->db);
+    	$examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
+    	$subCategory   = DB::connection($ob->db)->table('exams')->get();
 
-        $examCategory = $categories->get();
-        $subCategory  = $exams->get();
 
     	return view('newschool.accounts.plan.view_one',  ['role' => $ob, 'v' => '4', 'pageName' => 'Paid Users', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
@@ -58,13 +56,14 @@ class PaidUserController extends Controller
                                                             LEFT JOIN user_details as UR ON UR.user_code = payment.user_code
                                                             WHERE payment.plan_code = '".$planCode."' order by payment.created_at ASC");
 
+
         return view('newschool.accounts.plan.view_two',  ['role' => $ob, 'v' => '4', 'pageName' => 'Paid Users', 'userDetails' => $userDetails, 'planCode' => $planCode]);
     }
 
     public function downloadPaidUser(Request $request, $planCode)
     {
         $ob = GetCommon::getUserDetails($request);
-
+        
         $planCode = base64_decode($planCode);
 
         $userDetails  = DB::connection($ob->db)->select("SELECT UR.user_code, 

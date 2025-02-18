@@ -230,11 +230,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4" id = "dis_val">
-                        <label>Discount Value</label>
-                        <div class="mb-3"> <input type="text" class="form-control " id="discount_value" name="discount_value" 
-                            value = "{{$planDetail->discount_value}}" /></div>
-                    </div>
+                
                     <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4">
                         
                     </div>
@@ -262,11 +258,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4" id = "off_val">
-                        <label>Offer Value</label>
-                        <div class="mb-3"> <input type="text" class="form-control " id="offer_value" name="offer_value" 
-                                value = "{{$planDetail->offer_value}}" /></div>
-                    </div>
+                    
                     <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4">
                         
                     </div>
@@ -453,11 +445,7 @@
                         <div class="mb-3"> <input type="text" class="form-control " id="view_action_name" name="view_action_name"
                             value = "{{$planDetail->view_action_name}}" /></div>
                     </div>
-                    <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4">
-                        <label>View Action Text Size</label>
-                        <div class="mb-3"> <input type="text" class="form-control " id="view_action_text_size" name="view_action_text_size"
-                            value = "{{$planDetail->view_action_text_size}}" /></div>
-                    </div>
+                   
                     <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4">
                          <label>View Action Color</label>
                         <div class="mb-3"> <input type="text" class="form-control " id="view_action_color" name="view_action_color"

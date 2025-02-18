@@ -26,12 +26,10 @@ class AccountsRazorController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-    	$categories  = new ExamCategory($ob->db);
-    	$exams       = new Exam($ob->db);
+    	$examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
+    	$subCategory   = DB::connection($ob->db)->table('exams')->get();
 
-        $examCategory = $categories->get();
-        $subCategory  = $exams->get();
-
+        
     	return view('newschool.accounts.razor.view_one',  ['role' => $ob, 'v' => '4', 'pageName' => 'Razor Pay Details', 
     														'category' => $examCategory, 'subCategory' =>$subCategory]);
     }

@@ -18,8 +18,8 @@
             </div>
           
             <div class="col-6 text-end">
-              <a class="btn btn-outline-danger btn-sm mb-0" href ="{{url('bible/plan/detail/view')}}">View</a>
-              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('bible/plan/dashboard')}}">Back</a>
+              <!-- <a class="btn btn-outline-danger btn-sm mb-0" href ="{{url('bible/plan/detail/view')}}">View</a> -->
+              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('bible/plan/detail/view')}}">Back</a>
             </div>
           </div>
 

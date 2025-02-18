@@ -217,7 +217,7 @@ $(document).ready(function()
       if(imgCat == "leaderboard")
       {
           jQuery.ajax({
-            url:"{{ url('/aspirant/schedule/result/getPlan') }}",
+            url:"{{ url('/school-v2/schedule/result/getPlan') }}",
             type: 'GET',
             data:{'cat_code':'', 'ex_code':'', 'ex_type':'all'},
             success: function( data ){

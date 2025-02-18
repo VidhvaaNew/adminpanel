@@ -219,6 +219,7 @@ class PlanExamResultController extends Controller
 
             $allAnswer   = $examResults->all_answer;
             $resultArray = unserialize(base64_decode($allAnswer));
+            
         }
         else if($examType == "online")
         {
@@ -227,6 +228,7 @@ class PlanExamResultController extends Controller
             $examQuestions = DB::connection($ob->db)->table('online_exam_questions')->where('on_code', $examCode)->get();
 
             $allAnswer   = $examResults->all_answer;
+dd($allAnswer);
             $resultArray = unserialize(base64_decode($allAnswer));
         }
         else if($examType == "daily")

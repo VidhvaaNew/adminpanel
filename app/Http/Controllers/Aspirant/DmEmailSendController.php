@@ -46,7 +46,9 @@ class DmEmailSendController extends Controller
         $userResult = array();
         foreach($mobileNos2 as $mobile)
         {
-            $emailDetail = explode("\t" , $mobile);
+
+            $emailDetail = explode(" " , $mobile);
+      
             $userName    = $emailDetail[0];
             $userEmail   = $emailDetail[1];
             $contentData = ['userName'=> $userName, 'registerNo'=> "",  'examName'=> "",  'examPackage'=> "",  'mpin' => "", 'examDate'=> ""];
