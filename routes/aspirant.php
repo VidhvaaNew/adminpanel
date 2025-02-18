@@ -610,3 +610,4 @@ Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspira
 Route::post('digital/text-message/send', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageSend']);
 Route::get('digital/text-message/data', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageData'] );
 
+Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);

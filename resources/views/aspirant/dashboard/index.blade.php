@@ -655,10 +655,18 @@
                 if(data.msg_type == 'text'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
                 }
+                else if(data.msg_type == 'reaction'){
+                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
+                } 
                 else if(data.msg_type == 'image'){
-                  str += '<h6 class="text-dark text-sm font-weight-bold mb-0">IMAGE<button class="btn btn-sm btn-primary" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important">';
-                  str += 'View Image</button></td></h6>';
-                }                    
+                  str += '<button class="btn btn-sm btn-primary" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
+                }    
+                else if(data.msg_type == 'video'){
+                  str += '<button class="btn btn-sm btn-danger" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Video</button>';
+                } 
+                else if(data.msg_type == 'audio'){
+                  str += '<button class="btn btn-sm btn-warning" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px;color:#000000">Audio</button>';
+                }                 
                 str += '<p class="text-secondary font-weight-bold text-xs mt-1 mb-0">'+ data.from_user_name + '-' + data.from_user_mobile + '-' + data.created_at +'</p>';
                 str += '</div></div>';
                 i++;

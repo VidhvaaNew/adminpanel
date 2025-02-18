@@ -92,9 +92,25 @@ class MongoEnquiryController extends Controller
             }
         }
 
+
+        $whatsAppNames = array();
+        foreach($enquiryDetail as $enq){
+            if($enq['user_name'] == "Vidhvaauser"){
+                $userDetail = DB::connection($ob->db)
+                    ->table('user_details')
+                    ->select('user_name', 'user_mobile')
+                    ->where('user_mobile', $enq['user_mobile'])
+                    ->first();
+        
+                // Check if $userDetail is not null before accessing properties
+                $whatsAppNames[$enq['user_mobile']] = $userDetail ? $userDetail->user_name : null;
+            }
+        }
+        
+
         return view('aspirant.dmarketing.enquiry.mongo_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $pageType,
                                                             'payments' => $enquiryDetail, 'totalCount' => $totalCount, 'paidUsers' => $paidUsers,
-                                                            'planCode' => $planCode, 'paid' => $subscribed, 'unPaid' => $unSubscribed]);
+                                                            'planCode' => $planCode, 'paid' => $subscribed, 'unPaid' => $unSubscribed, 'whatsAppNames' => $whatsAppNames]);
     }
     public function registerview(Request $request)
     {
