@@ -94,7 +94,15 @@
                           <tr>
                               <td>{{ $j }}</td>
                               <td> {{ $user['_id'] }}</td>
-                              <td> {{ $user['user_name'] }}</td>
+                              <?php 
+                                if($user['user_name'] == "Vidhvaauser"){
+                                  $whatName = (array_key_exists($user['user_mobile'], $whatsAppNames)) ? $whatsAppNames[$user['user_mobile']] : "Vidhvaauser"; 
+                                  echo "<td><span style='color:#7d3c98'>WhatsApp</span>-".$whatName."</td>";
+                                }
+                                else{
+                                  echo "<td>".$user['user_name']."</td>";
+                                }
+                              ?>
                               <td>{{ $user['user_mobile'] }}</td>
                               <td>{{ $user['user_email'] }}</td>
                               <td>

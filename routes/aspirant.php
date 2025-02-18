@@ -603,3 +603,6 @@ Route::post('digital/user/attendence', 'Aspirant\UserAttendenceController@userAt
 Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendOne']);
 Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
 Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);
+
+
+Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
