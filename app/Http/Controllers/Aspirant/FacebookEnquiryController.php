@@ -113,7 +113,7 @@ class FacebookEnquiryController extends Controller
             $contents .= "".$j." \t ";
             $contents .= "".$value->from_user_name." \t ";
             $contents .= "".$value->from_user_mobile." \t ";
-            $contents .= "".Carbon::parse($appNotInstalled->created_at)->format('d-m-Y h:i A')." \t ";
+            $contents .= "".Carbon::parse($value->created_at)->format('d-m-Y h:i A')." \t ";
 
             $contents .= " \n";
 
