@@ -468,6 +468,8 @@ Route::get('whatsapp/view/two', 'Aspirant\DmWhatsappController@getDetail');
 Route::get('whatsapp/view/three', 'Aspirant\DmWhatsappController@viewReply');
 Route::get('whatsapp/view/image', 'Aspirant\DmWhatsappController@viewImage');
 Route::get('whatsapp/check/status', 'Aspirant\DmWhatsappController@checkMsgStatus');
+Route::get('whatsapp/view/audio', 'Aspirant\DmWhatsappController@viewAudio');
+Route::get('whatsapp/view/video', 'Aspirant\DmWhatsappController@viewVideo');
 
 Route::post('whatsapp/send-reply', 'Aspirant\DmWhatsappController@sendReply');
 

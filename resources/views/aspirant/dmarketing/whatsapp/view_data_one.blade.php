@@ -13,7 +13,7 @@
 @stop
 @section('content')
 <div class="container-fluid py-1">
-@if($role->role == "ADMIN" || $role->role == "DMARKETING")
+@if($role->role == "ADMIN" || $role->role == "DMARKETING" || $role->role == "SUPPORT")
 <div class="row">
   <div class="col-6 d-flex align-items-center"> <h6 class="mb-0">Whatsapp View - Facebook Enquiry</h6> </div>
   <div class="col-6 text-end">
@@ -96,10 +96,10 @@
                   str += '<div class="p-2 w-100 bd-highlight"><button class="btn btn-sm btn-info" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
                 }
                 else if(data.msg_type == 'video'){
-                  str += '<div class="p-2 w-100 bd-highlight"><button class="btn btn-sm btn-danger" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
+                  str += '<div class="p-2 w-100 bd-highlight"><button class="btn btn-sm btn-danger" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Video</button>';
                 }
                 else if(data.msg_type == 'audio'){
-                  str += '<div class="p-2 w-100 bd-highlight"><button class="btn btn-sm btn-warning" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
+                  str += '<div class="p-2 w-100 bd-highlight"><button class="btn btn-sm btn-warning" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Audio</button>';
                 }
                 str +=  data.from_user_name + '&nbsp;&nbsp;&nbsp;&nbsp;' + data.from_user_mobile + '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + data.created_at + "</div>";
                 str += "</div></div></div>";
@@ -291,6 +291,27 @@
         $('#to_mobile').html("");
         $('#ind_data').html("");
       });
+
+      $(document).on('click', '.btn-warning', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/audio?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
+
+      $(document).on('click', '.btn-danger', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/video?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
+
 
      
 

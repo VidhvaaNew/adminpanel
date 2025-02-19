@@ -94,7 +94,7 @@ class FacebookEnquiryController extends Controller
         ->whereDate('created_at', $date) // Filter by Date
         ->whereTime('created_at', '>=', $fromTime) // From Time
         ->whereTime('created_at', '<=', $toTime) // To Time
-        ->where('msg_data', $msgData)
+        ->where('msg_data', 'LIKE', "%{$msgData}")
         ->groupBy('from_user_name', 'from_user_mobile', 'created_at')
         ->get();
 

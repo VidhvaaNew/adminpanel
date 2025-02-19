@@ -75,6 +75,11 @@ class WhatsappController extends Controller
                 $imageData  = $mesData['audio'];
                 $imgId     = $imageData['id'];
             }
+            else if($msgType == "video") 
+            {
+                $imageData  = $mesData['video'];
+                $imgId     = $imageData['id'];
+            }
             else if($msgType == "interactive") 
             {
                 $interData  = $mesData['interactive'];
@@ -116,7 +121,9 @@ class WhatsappController extends Controller
                     $frUserName = $cusName;
                 }
 
-                $irStatus = DB::connection($this->chdb)->table('message_details')
+                $userMsDetail = DB::connection($this->chdb)->table('message_details')->where('from_user_mobile', $cusMobData)->where('msg_data', $message)->first();
+                if(empty($userMsDetail)){
+                    $irStatus = DB::connection($this->chdb)->table('message_details')
                                             ->insert(['from_user_code' => $frUserCode, 'from_user_name' => $frUserName, 'from_user_mobile' => $cusMobData, 
                                                         'from_profile_photo' => $frProfile, 'to_user_code' => $toUserCode, 'to_user_name' => $toUserName, 
                                                         'to_user_mobile' => "9384093936", 'to_profile_photo' => $toProfile, 
@@ -124,10 +131,15 @@ class WhatsappController extends Controller
                                                         'msg_data' => $message, 'app_type'=> '1', 'msg_status' => 1,
                                                         "created_at"  => date('Y-m-d H:i:s'), "updated_at"  => date('Y-m-d H:i:s')]);
 
-                //SEND DIWALI AUTOMATED MESSAGE
-                if (str_contains($message, 'Hello! Can I get more info on this?')) { 
-                    $response = $this->sendWomensDay2025($cusMobData);
+                    //SEND DIWALI AUTOMATED MESSAGE
+                    if (str_contains($message, 'Hello! Can I get more info on this?')) { 
+                        $response = $this->sendWomensDay2025($cusMobData);
+                    }
                 }
+
+                
+
+                
             }
             else if($toMobile == "919940724636")
             {
@@ -298,9 +310,9 @@ class WhatsappController extends Controller
         $whMobileNo = "919384093936";
         $templateName = "womens_day_2025";
         $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
-        $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_2025_new.mp4";
+        $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_video_3-1.mp4";
 
-        $userMsgDetail = DB::connection($this->chtdb)->table('message_details')->where('to_user_mobile', $orgMobile)->where('msg_img_id', $templateName)->first();
+        $userMsgDetail = DB::connection($this->chtdb)->table('message_details')->where('to_user_mobile', $orgMobile)->where('msg_img_id', $templateName."-REPLY")->first();
         if(!empty($userMsgDetail)){
             return "already Send..";
         }
