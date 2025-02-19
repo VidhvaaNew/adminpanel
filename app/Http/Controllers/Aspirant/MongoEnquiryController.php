@@ -4,26 +4,9 @@ namespace App\Http\Controllers\Aspirant;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
-use App\Libraries\PaytmChecksum;
-
-use App\Models\Aspirant\Staging\UserDetail;
-use App\Models\Aspirant\Staging\UserCompaignDetail;
-use App\Models\Aspirant\Staging\UserPlanDetail;
-use App\Models\Aspirant\Staging\FreeUserExamDetail;
-
-use App\Models\Aspirant\Staging\PlanDetail;
-use App\Models\Aspirant\Staging\PaymentTransaction;
-
-use App\Models\Mongodb\CompaignTnpscGroup4;
-use App\Models\Mongodb\EnquiryDetail;
-
-use App\Models\Aspirant\Staging\UserPaymentDetail;
-use App\Models\Aspirant\Staging\LogDetail;
-
+use Carbon\Carbon;
 use DB;
 
-use Session;
-use Razorpay\Api\Api;
 
 class MongoEnquiryController extends Controller
 {
@@ -202,5 +185,78 @@ class MongoEnquiryController extends Controller
         return view('aspirant.dmarketing.enquiry.notregister.two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
                                                             'pageType' => $pageType, 'payments' => $finalUsers, 'totalCount' => $totalCount, 
                                                              'planCode' => $planCode, 'paid' => $subscribed]);
+    }
+
+    public function downloadExcel(Request $request, $type, $planCode)
+    {
+
+        $ob = GetCommon::getUserDetails($request);
+
+
+        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+                                                        where user_code in (select user_code from admin_development.user_plan_details 
+                                                        where plan_code = '".$planCode."')");
+        $paidUsers = array();
+        if(count($paidUserDetails) > 0){
+            foreach($paidUserDetails as $up){
+                $paidUsers[] = $up->user_mobile;
+            }
+        }
+
+        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
+        $totalCount    = count($enquiryDetail);
+        $subscribed    = 0;
+        $unSubscribed  = 0;
+
+        
+        $newArray = [];
+
+        foreach($enquiryDetail as $key => $enq){
+            $status = (in_array($enq['user_mobile'], $paidUsers)) ? true : false;
+            if($status){
+                $subscribed++;
+                if($type == 1){
+                $newArray[$key]['user_name'] = $enq['user_name'];
+                $newArray[$key]['user_mobile'] = $enq['user_mobile'];
+                $newArray[$key]['date'] = $enq['created_at']->toDateTime()->format("Y-m-d H:i:s");
+                $newArray[$key]['status'] = 'Paid';
+                }
+            }
+            else{
+                $unSubscribed++;
+                if($type == 2){
+                    $newArray[$key]['user_name'] = $enq['user_name'];
+                    $newArray[$key]['user_mobile'] = $enq['user_mobile'];
+                    $newArray[$key]['date'] = $enq['created_at']->toDateTime()->format("Y-m-d H:i:s");
+                    $newArray[$key]['status'] = 'UnPaid';
+                    }
+
+            }
+        }
+       
+
+        $filename = $planCode."enquiry_users".date('Y-m-d').".xls";
+        header('Content-type: application/ms-excel; charset=UTF-8');
+        header('Content-Disposition: attachment; filename='.$filename);
+        
+        $contents = "No \t User Name \t Mobile No \t Date \t Status \n";
+        $j = 1;
+        foreach ($newArray as $value) 
+        {
+
+            $contents .= "".$j." \t ";
+            $contents .= "".$value['user_name']." \t ";
+            $contents .= "".$value['user_mobile']." \t ";
+            $contents .= "".Carbon::parse($value['date'])->format('d-m-Y h:i A')." \t ";
+            $contents .= "".$value['status']." \t ";
+           
+
+            $contents .= " \n";
+
+            $j++;
+        }
+
+        echo $contents;
+
     }
 }
