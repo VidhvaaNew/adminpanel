@@ -51,10 +51,10 @@
           <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/plan/subscribe/view/one')}}">Plan Subscribed Users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/mongo/enquiry/download/one')}}">MongoDB Download Enquired Users</a></div>
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}">Paid- App Not Installed User</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/mongo/enquiry/upload/one')}}">MongoDB upload Enquired Users</a></div>
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/facebook/enquiry')}}">Facebook-Whatsapp Enquiries</a></div>
         </div>
   
     </div>
@@ -152,7 +152,22 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a></div>
         </div>
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+          <div class="card">
+            <a class="btn bg-four txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}">Payment Success But App Not Installed</a>
+          </div>
+      </div>
     </div>
+    <br>
+
+
+    <div class="row">
+    <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+          <div class="card">
+            <a class="btn bg-four txt-white big-font" href ="{{url('aspirant/facebook/enquiry')}}">Facebook Enquiry</a>
+          </div>
+      </div>
+</div>
     <br>
     <div class="row">
         <div class="col-lg-12">
