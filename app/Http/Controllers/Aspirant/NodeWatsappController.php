@@ -79,6 +79,15 @@ class NodeWatsappController extends Controller
            
     }*/
 
+    
+	public function nodeWatsAppData(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
+        return view('bible.dmarketing.whatsapp_new.send_one',  
+            ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName,'templateDetail' => $templateDetail]);
+    }
+
       public function nodePushNotificationSend(Request $request)
     {
        $passWord = $request->input('pass_word');

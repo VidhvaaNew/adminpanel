@@ -56,6 +56,11 @@ class DashboardController extends Controller
     											->get();
 
     	$messageCount = count($whatsUsers);
+
+    	$todayWhatsUsers = DB::connection($this->chtdb)->table('vidhvaa_chat.message_details')
+    											->where('msg_data', 'Hello! Can I get more info on this?')
+    											->whereBetween('created_at', [$fromDate1, $toDate1])
+    											->count();
     	
 
     	$cForValue = 0;
@@ -179,7 +184,7 @@ class DashboardController extends Controller
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $resultArray, 
     												'cOneValue' => $cOneValue, 'cOneTitle' => $cOnetitle,
     												'cTwoValue' => $cTwoValue, 'cTwoTitle' => $cTwotitle,
-    												'cTeeValue' => $cTeeValue, 'messageCount' => $messageCount, 'cTeeTitle' => $cTeetitle,
+    												'cTeeValue' => $cTeeValue, 'messageCount' => $messageCount, 'cTeeTitle' => $cTeetitle, 'todayWhatsUsers' => $todayWhatsUsers,
     												'cForValue' => $cForValue, 'cForTitle' => $cFortitle,
     												'n9' => $n9count, 'n8' => $n8count,  'n7' => $n7count, 'n6' => $n6count,
     												'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,

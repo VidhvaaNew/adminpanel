@@ -11,7 +11,8 @@ class WhatsappTestController extends Controller
 	public $version = '9';
     public function __construct()
     {
-        
+        $this->middleware('validAspirant');
+        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
     }
 
     public function index(Request $request)
