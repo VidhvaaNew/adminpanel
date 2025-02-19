@@ -364,7 +364,7 @@
                     $('#plTeeValue').html(response.cTeeValue);
 
                     $('#plFour').text('Whatsapp Enq');
-                    $('#plFourValue').html(response.messageCount);
+                    $('#plFourValue').html(response.todayWhatsUsers + "/" + response.messageCount);
 
                     $('#id_over').html("Coupon Applied :"+response.overCoupon + "&nbsp;&nbsp;( + " + response.todayCoupon + " Today )");
             
