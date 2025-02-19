@@ -94,6 +94,13 @@ class GetCommon
                 $ob->db = "school-result-db";
             }
         }
+        else if($ob->mode == "VID-APP-DB")
+        {
+            if($ob->cate == "ASPIRANT")
+            {
+                $ob->db = "chat-app-db";
+            }
+        }
         else if($ob->mode == "QUETIONBANK")
         {
             $ob->db = "qbank-db";

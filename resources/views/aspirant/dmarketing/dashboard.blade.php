@@ -72,35 +72,25 @@
     </div>
     <br>
     <div class="row">
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+      <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/watsapp-msg')}}">Node Whatsapp Send</a>
+            <a class="btn bg-third txt-white big-font" href ="{{url('aspirant/digital/watsapp-msg')}}">Node Whatsapp Send</a>
           </div>
       </div>
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+      <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/Whatsapp/enquiry-detail')}}">Whatsapp Enquiry Details</a>
-          </div>
-      </div>
-
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high2" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
+            <a class="btn bg-third txt-white big-font" href ="{{url('aspirant/digital/Whatsapp/enquiry-detail')}}">Whatsapp Enquiry Details</a>
           </div>
       </div>
 
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+      <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
-            <a class="btn btn-high2" href ="{{url('aspirant/appnotinstalled/users')}}">Payment Success But App Not Installed</a>
+            <a class="btn bg-third txt-white big-font" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
           </div>
       </div>
-
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high2" href ="{{url('aspirant/facebook/enquiry')}}">Facebook Enquiry</a>
-          </div>
       </div>
-        
+      <br>
+      <div class="row">
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-third txt-white big-font" href ="{{url('aspirant/plan/instr/view/one')}}">Exam Instructions</a></div>
         </div>
@@ -110,7 +100,8 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-third txt-white big-font" href ="{{url('aspirant/plan/renew/entry')}}">Plan Renewal</a></div>
         </div>
-    </div>
+      </div>
+    
     <br>
     <div class="row">
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
@@ -181,8 +172,23 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a></div>
         </div>
+
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+          <div class="card">
+            <a class="btn bg-four txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}">Payment Success But App Not Installed</a>
+          </div>
+      </div>
     </div>
     <br>
+
+    <div class="row">
+    <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+          <div class="card">
+            <a class="btn bg-four txt-white big-font" href ="{{url('aspirant/facebook/enquiry')}}">Facebook Enquiry</a>
+          </div>
+      </div>
+</div>
+
     <div class="row">
         <div class="col-lg-12">
           <div class="card z-index-2">

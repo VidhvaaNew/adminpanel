@@ -609,9 +609,9 @@ Route::get('appnotinstalled/users', 'Aspirant\AppNotInstalledController@index');
 Route::post('appnotinstalled/users/list', 'Aspirant\AppNotInstalledController@store');
 Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');
 
-//App Not Installed Users
+//FaceBook Enquiry Users
 Route::get('facebook/enquiry', 'Aspirant\FacebookEnquiryController@index');
 Route::post('facebook/enquiry/list', 'Aspirant\FacebookEnquiryController@store');
-Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');
+Route::get('facebook/enquiry/download/{planCode}/{date}/{fromTime}/{toTime}/{msgData}', 'Aspirant\FacebookEnquiryController@downloadExcel');
 
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
