@@ -360,8 +360,7 @@ Route::get('digital/enquiry/one', 'Aspirant\DmEnquiryController@index');
 Route::post('digital/enquiry/two', 'Aspirant\DmEnquiryController@view');
 
 //DIGITAL ENQUIRED PAID USERS
-
-
+Route::get('digital/paid/one', 'Aspirant\DmEnquiryController@viewOnePaid');
 Route::post('digital/paid/two', 'Aspirant\DmEnquiryController@viewTwoPaid');
 Route::get('digital/paid/check', 'Aspirant\DmEnquiryController@viewPending');
 
@@ -537,8 +536,6 @@ Route::post('digital/other-plan/two', [App\Http\Controllers\Aspirant\DmOtherPlan
 
 Route::get('digital/email/send/one', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index'] );
 Route::post('digital/email/send/two', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData'] );
-Route::get('digital/email/send/three/mail', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index1'] );//for tnpsc mail
-Route::post('digital/email/send/three', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData1']); //for tnpsc mail
 
 //Route::get('send-yadhava-users', 'Aspirant\DmWhatsappGopiController@sendGopiData');
 
@@ -600,8 +597,6 @@ Route::get('/export-users/{type}', [App\Http\Controllers\Aspirant\CouponControll
 
 // USER ATTENDENCE
 Route::get('digital/user', 'Aspirant\UserAttendenceController@viewOne');
-
-
 Route::post('digital/user/attendence', 'Aspirant\UserAttendenceController@userAttedence');
 
 //Node - Push Notification - 15/01/25 - Balamurugan
@@ -625,13 +620,4 @@ Route::get('facebook/enquiry', 'Aspirant\FacebookEnquiryController@index');
 Route::post('facebook/enquiry/list', 'Aspirant\FacebookEnquiryController@store');
 Route::get('facebook/enquiry/download/{planCode}/{date}/{fromTime}/{toTime}/{msgData}', 'Aspirant\FacebookEnquiryController@downloadExcel');
 
-
-// Node Text Message 
-Route::post('digital/text-message/send', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageSend']);
-Route::get('digital/text-message/data', [App\Http\Controllers\Aspirant\NodeMessageController::class,'nodeTextMessageData'] );
-
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
-//App Not Installed Users
-Route::get('appnotinstalled/users', 'Aspirant\AppNotInstalledController@index');
-Route::post('appnotinstalled/users/list', 'Aspirant\AppNotInstalledController@store');
-Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');
