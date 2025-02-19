@@ -21,8 +21,8 @@
                   <h6 class="mb-0">Daily Quote's</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-success btn-sm mb-0" href ="{{url('bible/material/dailyquote')}}">View</a>
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('bible/material/dashboard')}}">Back</a>
+                  <!-- <a class="btn btn-outline-success btn-sm mb-0" href ="{{url('bible/material/dailyquote')}}">View</a> -->
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('bible/material/dailyquote')}}">Back</a>
                 </div>
               </div>
             </div>

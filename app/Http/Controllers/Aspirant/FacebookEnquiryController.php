@@ -61,14 +61,14 @@ class FacebookEnquiryController extends Controller
 
         $planDetails = DB::connection($ob->db)->table('plan_details')->select('plan_name','sub_title')->where('plan_code', $planCode)->first();
        
+
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
-        ->select('id', 'from_user_name', 'from_user_mobile', 'created_at')
-        ->whereDate('created_at', $date) // Filter by Date
-        ->whereTime('created_at', '>=', $fromTime) // From Time
-        ->whereTime('created_at', '<=', $toTime) // To Time
-        ->where('msg_data', $msgData) // Corrected LIKE syntax
-        ->groupBy('from_user_name', 'from_user_mobile', 'created_at')
+        ->select('from_user_name', 'from_user_mobile', 'created_at')
+        ->when($msgData, fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
+        ->when($date, fn($query) => $query->whereDate('created_at', $date))
+        ->when($fromTime, fn($query) => $query->whereTime('created_at', '>=', $fromTime))
+        ->when($toTime, fn($query) => $query->whereTime('created_at', '<=', $toTime))
         ->get();
 
         return view('aspirant.facebook_enquiry.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'messageDetails' => $messageDetails, 'planCode' => $planCode, 'planDetails' => $planDetails, 'date' => $date, 'fromTime' => $fromTime, 'toTime' => $toTime, 'msgData' => $msgData]);
@@ -76,31 +76,28 @@ class FacebookEnquiryController extends Controller
     }
 
   
-    public function downloadExcel(Request $request, $planCode, $date, $fromTime, $toTime, $msgData)
+    public function downloadExcel(Request $request, $planCode = null, $date = null, $fromTime = null, $toTime = null, $msgData = null)
     {
         $ob = GetCommon::getUserDetails($request);
 
         $planCode = base64_decode($planCode);
         $planDetail = DB::connection($ob->db)->table('plan_details')->where('plan_code', $planCode)->first();
-
         if(empty($planDetail)) {
             return "No Plan Found..";
         }
-
-
+        
         $messageDetails = DB::connection($this->chat_app)
-        ->table('message_details')
-        ->select('from_user_name', 'from_user_mobile', 'created_at')
-        ->whereDate('created_at', $date) // Filter by Date
-        ->whereTime('created_at', '>=', $fromTime) // From Time
-        ->whereTime('created_at', '<=', $toTime) // To Time
-        ->where('msg_data', 'LIKE', "%{$msgData}")
-        ->groupBy('from_user_name', 'from_user_mobile', 'created_at')
-        ->get();
+         ->table('message_details')
+         ->select('from_user_name', 'from_user_mobile', 'created_at')
+         ->when($msgData, fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
+         ->when($date, fn($query) => $query->whereDate('created_at', $date))
+         ->when($fromTime, fn($query) => $query->whereTime('created_at', '>=', $fromTime))
+         ->when($toTime, fn($query) => $query->whereTime('created_at', '<=', $toTime))
+         ->get();
 
         $totalCount = count($messageDetails);
 
-        $filename = $planCode."_FaceBookEnquiry".date('Y-m-d').".xls";
+        $filename = $planCode."_Enquiry_users".date('Y-m-d').".xls";
         //$contents = "<tr><td>testdata1</td><td>testdata2 </td> <td>testdata2 </td> </tr> \n";
         header('Content-type: application/ms-excel; charset=UTF-8');
         header('Content-Disposition: attachment; filename='.$filename);
@@ -108,18 +105,15 @@ class FacebookEnquiryController extends Controller
         //echo $contents;
       
 
-        $contents = "No \t Plan Name \t Plan Amount \t Mobile No \t Payment Status \t Coupon Code \t App Status \t Payment Date \n";
+        $contents = "No \t User Name \t User Number \t Enquiry Date \n";
         $j = 1;
         foreach ($messageDetails as $value) 
         {
 
-            $paymentNo =  $appNotInstalled->payment_no != '' ? $appNotInstalled->payment_no : $appNotInstalled->enter_no;
-            $appStatus = $appNotInstalled->app_status == 0 ? 'App Not Installed' : 'App Installed';
-
             $contents .= "".$j." \t ";
             $contents .= "".$value->from_user_name." \t ";
             $contents .= "".$value->from_user_mobile." \t ";
-            $contents .= "".Carbon::parse($appNotInstalled->created_at)->format('d-m-Y h:i A')." \t ";
+            $contents .= "".Carbon::parse($value->created_at)->format('d-m-Y h:i A')." \t ";
 
             $contents .= " \n";
 

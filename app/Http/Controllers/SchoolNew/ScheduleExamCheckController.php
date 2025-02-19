@@ -45,11 +45,8 @@ class ScheduleExamCheckController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-    	$categories  = new ExamCategory($ob->db);
-    	$exams       = new Exam($ob->db);
-
-        $examCategory = $categories->get();
-        $subCategory  = $exams->get();
+        $examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory   = DB::connection($ob->db)->table('exams')->get();
 
     	return view('newschool.schedule.exam_check.index',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exams', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
@@ -319,22 +316,23 @@ class ScheduleExamCheckController extends Controller
         $planCode = trim($request->plan_code);
         $examId   = trim($request->exam_date);
 
-        $exams        = new PlanScheduleExam($ob->db);
-        $onlineexams  = new PlanOnlineExam($ob->db);
-        $dailytasks   = new PlanDailyTask($ob->db);
-        $modelexams   = new PlanModelExam($ob->db);
+        $exams               = DB::connection($ob->db)->table('plan_schedule_exams');
+        $onlineexams         = DB::connection($ob->db)->table('plan_online_exams');
+        $dailytasks          = DB::connection($ob->db)->table('plan_daily_tasks');
+        $modelexams          = DB::connection($ob->db)->table('plan_model_exams');
 
-        $scheduleexams     = new ScheduleExam($ob->db);
-        $schedulequestions = new ScheduleExamQuestion($ob->db);
+        $scheduleexams       = DB::connection($ob->db)->table('schedule_exams');
+        $schedulequestions   = DB::connection($ob->db)->table('schedule_exam_questions');
 
-        $exammodel      = new ModelExam($ob->db);
-        $modelquestions = new ModelExamQuestion($ob->db);
+        $exammodel           = DB::connection($ob->db)->table('model_exams');
+        $modelquestions      = DB::connection($ob->db)->table('model_exam_questions');
+   
+        $examonline          = DB::connection($ob->db)->table('online_exams');
+        $onlinequestions     = DB::connection($ob->db)->table('online_exam_questions');
+   
+        $examdaily           = DB::connection($ob->db)->table('daily_tasks');
+        $dailyquestions      = DB::connection($ob->db)->table('daily_task_questions');
 
-        $examonline     = new OnlineExam($ob->db);
-        $onlinequestions = new OnlineExamQuestion($ob->db);
-
-        $examdaily      = new DailyTask($ob->db);
-        $dailyquestions = new DailyTaskQuestion($ob->db);
 
         $examCodes = $exams->where('plan_code', $planCode)->where('id', $examId)->first();
         $examType  = "-";
@@ -976,15 +974,6 @@ class ScheduleExamCheckController extends Controller
             }
         }
 
-        
-
-        
-
-       
-        
-
-
-
         return view('newschool.schedule.exam_check.view',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exams Check', 
                                                             'planCode' => $planCode, 'examName' => $examName, 'examCode' => $examCode,
                                                             'examDate' => $examDate, 'examCodes' => $examCodes,
@@ -1003,9 +992,9 @@ class ScheduleExamCheckController extends Controller
         $planCode = base64_decode($planCode);
         $examCode = base64_decode($examCode);
 
-        $exams     = new PlanScheduleExam($ob->db);
-        $results   = new ScheduleExamResult($ob->db);
-        $questions = new ScheduleExamQuestion($ob->db);
+        $exams      = DB::connection($ob->db)->table('plan_schedule_exams');
+        $results    = DB::connection($ob->db)->table('schedule_exam_results');
+        $questions  = DB::connection($ob->db)->table('schedule_exam_questions');
     
         $examResults   = $results->where('plan_code', $planCode)->where('sh_code', $examCode)->where('user_code', $userCode)->first();
         $examQuestions = $questions->where('sh_code', $examCode)->get();
@@ -1031,8 +1020,9 @@ class ScheduleExamCheckController extends Controller
         $planCode = base64_decode($planCode);
         $examCode = base64_decode($examCode);
 
-        $exams     = new PlanScheduleExam($ob->db);
-        $results   = new ScheduleExamResult($ob->db);
+        $exams = DB::connection($ob->db)->table('plan_schedule_exams');
+        $results = DB::connection($ob->db)->table('schedule_exam_results');
+
         $examCodes = $exams->where('plan_code', $planCode)->where('schedule_exam_code', $examCode)->first();
 
         if(empty($examCodes)){

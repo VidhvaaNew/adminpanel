@@ -20,7 +20,7 @@ class UserController extends Controller
 	public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-
+		
     	$fromDate = Date('Y-m-d')." 00:00:00";
     	$toDate   = Date('Y-m-d')." 23:59:59";
 
@@ -45,6 +45,7 @@ class UserController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
+		
     	$fromDate = Date('Y-m-d')." 00:00:00";
     	$toDate   = Date('Y-m-d')." 23:59:59";
     	$users    = new UserDetail($ob->db);

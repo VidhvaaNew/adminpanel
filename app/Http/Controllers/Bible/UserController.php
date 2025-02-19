@@ -74,7 +74,7 @@ class UserController extends Controller
 
     	$fromDate = Date('Y-m-d')." 00:00:00";
     	$toDate   = Date('Y-m-d')." 23:59:59";
-    	$users    = new UserDetail($ob->db);
+    	// $users    = new UserDetail($ob->db);
 
     	$userDetails  = DB::connection($this->db)->table('user_details')->whereBetween('created_at', [$fromDate, $toDate])
     												->orderBy('created_at', 'ASC')->get();
@@ -140,9 +140,6 @@ class UserController extends Controller
         }
 
         echo $contents;
-		
-
-    	
     }
 
     public function downloadToday(Request $request)
@@ -237,7 +234,6 @@ class UserController extends Controller
         }
 
         echo $contents;
-		
 
     	
     }
@@ -262,7 +258,7 @@ class UserController extends Controller
 
     	$fromDate = $newFrom." 00:00:00";
     	$toDate   = $newTo." 23:59:59";
-    	$users    = new UserDetail($ob->db);
+    	// $users    = new UserDetail($ob->db);
 
     	Session::put('fromDate', $fromDate);
     	Session::put('toDate', $toDate);
@@ -277,9 +273,10 @@ class UserController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
+		
     	$fromDate = Session::get('fromDate');
     	$toDate   = Session::get('toDate');
-    	$users    = new UserDetail($ob->db);
+    	// $users    = new UserDetail($ob->db);
 
     	$userDetails  = DB::connection($this->db)->table('user_details')->whereBetween('otp_verified_at', [$fromDate, $toDate])
     													->orderBy('created_at', 'ASC')->get();

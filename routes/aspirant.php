@@ -622,5 +622,4 @@ Route::get('facebook/enquiry', 'Aspirant\FacebookEnquiryController@index');
 Route::post('facebook/enquiry/list', 'Aspirant\FacebookEnquiryController@store');
 Route::get('facebook/enquiry/download/{planCode}/{date}/{fromTime}/{toTime}/{msgData}', 'Aspirant\FacebookEnquiryController@downloadExcel');
 
-
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);

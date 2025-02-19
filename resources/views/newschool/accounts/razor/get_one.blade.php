@@ -1,6 +1,6 @@
 @extends('layouts.school_new')
 @section('styles')  
-    
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -21,7 +21,7 @@
                   <h6 class="mb-0">Date-wise Razor Pay List</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-v2/schedule/dashboard')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-v2/accounts/dashboard')}}">Back</a>
                 </div>
               </div>
             </div>
@@ -31,7 +31,7 @@
                     <div class="col-4">
                         <label>Enter Date</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="YYYY-MM-DD" id = "from_date" name = "from_date">
+                          <input type="text" class="form-control datepicker" placeholder="YYYY-MM-DD" id = "from_date" name = "from_date">
                         </div>
                     </div>
                 </div>
@@ -53,6 +53,7 @@
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
     $( document ).ready(function() 
     {
@@ -62,5 +63,19 @@
         });
         
     });   
+
+    document.addEventListener("DOMContentLoaded", function() {
+    flatpickr(".datepicker", {
+      dateFormat: "Y-m-d",
+      altInput: true,
+      altFormat: "F j, Y",
+      allowInput: true,
+      defaultDate: null,
+      position: "auto center",
+      locale: {
+        firstDayOfWeek: 1 // Monday as first day
+      }
+    });
+  });
   </script>
 @stop

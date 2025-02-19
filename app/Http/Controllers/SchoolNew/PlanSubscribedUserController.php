@@ -21,7 +21,7 @@ class PlanSubscribedUserController extends Controller
         $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-    	return view('newschool.plan.subscription.view_one',  ['role' => $ob, 'v' => '4', 'pageName' => 'Plan Subscription', 'category' => $examCategory, 'subCategory' =>$subCategory]);
+    	return view('newschool.plan.subscription.view_one',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Subscription', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
     public function view(Request $request)

@@ -395,6 +395,24 @@ return [
             # ],
         ],
 
+         # Vidhvaa Chat App 
+         'chat-app-db' => [
+            'driver' => 'mysql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_PROD'),
+            'port' => env('DB_PORT'),
+            'database' => env('DB_PROD_DOT_NET_SCH'),
+            'username' => env('DB_USERNAME_PROD'),
+            'password' => env('DB_PASSWORD_PROD'),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => false,
+            'engine' => null,
+        ],
+
 
         'pgsql' => [
             'driver' => 'pgsql',

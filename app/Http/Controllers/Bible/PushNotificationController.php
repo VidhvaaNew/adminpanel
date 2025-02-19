@@ -34,7 +34,7 @@ class PushNotificationController extends Controller
 
         $planDetail = DB::connection($this->db)->table('plan_details')->get();
 
-       	return view('bible.notification.one',  ['role' => $ob, 'v' => '3', 'pageName'    => 'Exam Notification', 'planDetail' => $planDetail]);    
+       	return view('bible.notification.one',  ['role' => $ob, 'v' => '6', 'pageName' => 'Exam Notification', 'planDetail' => $planDetail]);    
     }
 
     public function viewTwo(Request $request)

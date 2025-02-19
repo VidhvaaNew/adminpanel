@@ -52,11 +52,11 @@
             <a class="btn btn-style" href ="{{url('bible/plan/reg-user/one')}}">Exam Registered User</a>
           </div>
         </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-style" href ="{{url('bible/schedule/exam/check/one')}}">Exam Question Check</a>
           </div>
-        </div>
+        </div> -->
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-style" href ="{{url('bible/enquiry/all/view')}}">All Plan Open for Web Payment</a>

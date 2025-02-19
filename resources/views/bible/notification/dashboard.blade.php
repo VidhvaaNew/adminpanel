@@ -25,44 +25,44 @@
             <a class="btn btn-danger" href ="{{url('bible/notification/send/one')}}">Send Notification</a>
           </div>
         </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
              <a class="btn btn-danger" href ="{{url('bible/notification/open/one')}}">Open Notification</a>
           </div>
-        </div>
+        </div> -->
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-danger" href ="{{url('bible/slider/view')}}">Slider</a>
           </div>
         </div>
-        <div class="col-xl-3 col-sm-6">
+        <!-- <div class="col-xl-3 col-sm-6">
           <div class="card">
             <a class="btn btn-danger" href ="{{url('bible/question/move/code/one')}}">Daily Task Question Move</a>
           </div>
-        </div>
+        </div> -->
       </div>
       <br>
        <div class="row">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-danger" href ="{{url('bible/staff/state/one')}}">Admin Panel On/Off</a>
           </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        </div> -->
+        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-warning" href ="#">UNDER CONSTRUCTION</a>
           </div>
-        </div>
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        </div> -->
+        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-info" href ="#">UNDER CONSTRUCTION</a>
           </div>
-        </div>
-        <div class="col-xl-3 col-sm-6">
+        </div> -->
+        <!-- <div class="col-xl-3 col-sm-6">
           <div class="card">
             <a class="btn btn-warning" href ="#">Under Construction</a>
           </div>
-        </div>
+        </div> -->
       </div>
       <div class="row mt-4">
         

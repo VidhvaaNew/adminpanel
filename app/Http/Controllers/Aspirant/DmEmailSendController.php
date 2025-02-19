@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use DB;
 use Mail;
+use App\Mail\TNPSCMission2025;
+// use Illuminate\Support\Facades\Mail;
 
 class DmEmailSendController extends Controller
 {
@@ -46,7 +48,9 @@ class DmEmailSendController extends Controller
         $userResult = array();
         foreach($mobileNos2 as $mobile)
         {
-            $emailDetail = explode("\t" , $mobile);
+
+            $emailDetail = explode(" " , $mobile);
+      
             $userName    = $emailDetail[0];
             $userEmail   = $emailDetail[1];
             $contentData = ['userName'=> $userName, 'registerNo'=> "",  'examName'=> "",  'examPackage'=> "",  'mpin' => "", 'examDate'=> ""];
@@ -160,5 +164,32 @@ class DmEmailSendController extends Controller
         
     }
 
-    
+
+    public function index1(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        return view('aspirant.dmarketing.email.send_three',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName ]);    
+    }
+
+     public function sendData1(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        $to_mail       = trim($request->to_mail);
+        $principalName = trim($request->senders_name);
+        $passWord      = trim($request->pass_word);
+
+        if($passWord != "2421"){
+            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        }
+
+        if(empty($to_mail)){
+            return "No Mail Address Available";
+        }
+       
+        Mail::to($to_mail)->send(new TNPSCMission2025($principalName));
+
+        return redirect('/digital/email/send/three')->with('status', 'Mail sent');
+         /*return view('aspirant.dmarketing.whatsapp.send_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'tempName' => $mailTitle, 'userResult' => $userResult]);*/
+    }
 }

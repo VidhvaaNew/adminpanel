@@ -21,7 +21,7 @@
                   <h6 class="mb-0">Users List</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-v2/user/dashboard')}}">Back</a>
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('school-v2/plan/dashboard')}}">Back</a>
                 </div>
               </div>
             </div>
