@@ -604,14 +604,21 @@ Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\
 Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
 Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);
 
+//whatsapp view -for womens day
+Route::get('digital/whatsapp/view/one', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'index']);
+Route::get('digital/whatsapp/view/get-last-whatsapp', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getLastMsgDetail']);
+Route::get('digital/whatsapp/view/get-ind-whatsapp', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getIndMsgDetail']);
+Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'sendReply']);
+
 //App Not Installed Users
 Route::get('appnotinstalled/users', 'Aspirant\AppNotInstalledController@index');
 Route::post('appnotinstalled/users/list', 'Aspirant\AppNotInstalledController@store');
-Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');
+Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}/{date}', 'Aspirant\AppNotInstalledController@downloadExcel');
 
-//App Not Installed Users
+//FaceBook Enquiry Users
 Route::get('facebook/enquiry', 'Aspirant\FacebookEnquiryController@index');
 Route::post('facebook/enquiry/list', 'Aspirant\FacebookEnquiryController@store');
-Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}', 'Aspirant\AppNotInstalledController@downloadExcel');
+Route::get('facebook/enquiry/download/{planCode}/{date}/{fromTime}/{toTime}/{msgData}', 'Aspirant\FacebookEnquiryController@downloadExcel');
+
 
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
