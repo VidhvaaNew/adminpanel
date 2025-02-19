@@ -26,6 +26,7 @@ class DashboardController extends Controller
     	$ob = GetCommon::getUserDetails($request);
 
     	$prevDate  = date('Y-m-d', strtotime(Date('Y-m-d'). ' - 1 days'));
+    	//$prevDate  = date('Y-m-d');
 
     	$fromDate  = $prevDate." 00:00:00";
     	$toDate    = Date('Y-m-d')." 23:59:59";
@@ -46,7 +47,16 @@ class DashboardController extends Controller
     	$toDate1   = Date('Y-m-d')." 23:59:59";
 
     	$cTeeValue = DB::connection($ob->db)->table('user_details')->whereBetween('created_at', [$fromDate1, $toDate1])->orderBy('created_at', 'ASC')->count();
-    	$cTeetitle = "Today-Downloads";
+    	$cTeetitle = "Today-Dwld";
+
+    	$whatsUsers = DB::connection($this->chtdb)->table('vidhvaa_chat.message_details')
+    											->select('from_user_mobile')
+    											->where('msg_data', 'Hello! Can I get more info on this?')
+    											->groupBy('from_user_mobile')
+    											->get();
+
+    	$messageCount = count($whatsUsers);
+    	
 
     	$cForValue = 0;
     	$cFortitle = "PENDING";
@@ -113,7 +123,7 @@ class DashboardController extends Controller
 			$n5count = ($userSubDetail[0]->day_5 != "") ? $userSubDetail[0]->day_5 : "0";
 			$n6count = ($userSubDetail[0]->day_6 != "") ? $userSubDetail[0]->day_6 : "0";
 			$n7count = ($userSubDetail[0]->day_7 != "") ? $userSubDetail[0]->day_7 : "0";
-			$n7count = ($userSubDetail[0]->day_8 != "") ? $userSubDetail[0]->day_8 : "0";
+			$n8count = ($userSubDetail[0]->day_8 != "") ? $userSubDetail[0]->day_8 : "0";
 			$n9count = ($userSubDetail[0]->day_9 != "") ? $userSubDetail[0]->day_9 : "0";
 		}
 
@@ -169,7 +179,7 @@ class DashboardController extends Controller
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $resultArray, 
     												'cOneValue' => $cOneValue, 'cOneTitle' => $cOnetitle,
     												'cTwoValue' => $cTwoValue, 'cTwoTitle' => $cTwotitle,
-    												'cTeeValue' => $cTeeValue, 'cTeeTitle' => $cTeetitle,
+    												'cTeeValue' => $cTeeValue, 'messageCount' => $messageCount, 'cTeeTitle' => $cTeetitle,
     												'cForValue' => $cForValue, 'cForTitle' => $cFortitle,
     												'n9' => $n9count, 'n8' => $n8count,  'n7' => $n7count, 'n6' => $n6count,
     												'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,

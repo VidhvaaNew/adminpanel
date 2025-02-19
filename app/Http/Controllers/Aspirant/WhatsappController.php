@@ -10,6 +10,7 @@ class WhatsappController extends Controller
     private $mdb1 = "careermatedb";
     private $mdb2 = "jesusdb";
     private $chdb = "chat-db";
+    private $chtdb = "chat-db";
 	public function getData(Request $request)
     {
         file_put_contents("whatsapp.txt", print_r($request->all(), true).PHP_EOL, FILE_APPEND);
@@ -299,6 +300,11 @@ class WhatsappController extends Controller
         $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
         $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_2025_new.mp4";
 
+        $userMsgDetail = DB::connection($this->chtdb)->table('message_details')->where('to_user_mobile', $orgMobile)->where('msg_img_id', $templateName)->first();
+        if(!empty($userMsgDetail)){
+            return "already Send..";
+        }
+
 
         $params   = [];
         array_push($params, ["type" => "text", "text" => $orgMobile]);
@@ -351,10 +357,10 @@ class WhatsappController extends Controller
                                                     'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
 
 
-            return array($msgId, $response);
+            return $msgId;
         }
 
-        return array("Not Send..", $response);
+        return "Not Send..";
     }
 
 }

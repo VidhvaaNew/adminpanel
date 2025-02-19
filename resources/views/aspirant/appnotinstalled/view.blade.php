@@ -1,5 +1,6 @@
 @extends('layouts.aspirant')
 @section('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -67,6 +68,16 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                        <label>Date</label>
+                        <div class="mb-3">
+                        <input type="text" class="form-control datepicker" id="date" name="date" placeholder="Select Date">
+                        </div>
+                    </div>
+                  </div>
+
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
                         <label>Password</label>
@@ -90,6 +101,7 @@
 @stop
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
 $(document).ready(function() 
 {
@@ -148,5 +160,20 @@ $(document).ready(function()
 
   
 }); 
+
+document.addEventListener("DOMContentLoaded", function() {
+    flatpickr(".datepicker", {
+      dateFormat: "Y-m-d",
+      altInput: true,
+      altFormat: "F j, Y",
+      allowInput: true,
+      defaultDate: null,
+      position: "auto center",
+      locale: {
+        firstDayOfWeek: 1 // Monday as first day
+      }
+    });
+  });
+
 </script>
 @stop

@@ -1,7 +1,7 @@
 @extends('layouts.aspirant')
 
 @section('styles')  
-  <link href="{{ asset('assets/css/dataTables.min.css') }}" rel="stylesheet" />
+
 @stop
 
 @section('content-nav')
@@ -23,17 +23,19 @@
       <div class="card-header pb-0">
         <div class="row">
           <div class="col-6 d-flex align-items-center">
-            <h6 class="mb-0">Subscribed Users</h6>
+            <h6 class="mb-0">RazorPay Payment Success but App Not Installed</h6>
           </div>
           
           @php
             $encodedPlanCode = base64_encode($planCode);
-            $downloadUrl = url('/aspirant/appnotinstalled/download/' . $encodedPlanCode . '/' . $paymentStatus . '/' . $appStatus);
+            $date = $date ?? 'null'; // If $date is not set or is null, use 'null' as the value
+
+            $downloadUrl = url('/aspirant/appnotinstalled/download/' . $encodedPlanCode . '/' . $paymentStatus . '/' . $appStatus . '/' . $date);
           @endphp
 
           <div class="col-6 text-end">
             <a class="btn btn-outline-success btn-sm mb-0" href="{{ $downloadUrl }}">Download Excel</a>
-            <a class="btn btn-outline-primary btn-sm mb-0" href="{{ url('aspirant/plan/subscribe/view/one') }}">Back</a>
+            <a class="btn btn-outline-primary btn-sm mb-0" href="{{ url('aspirant/digital/dashboard') }}">Back</a>
           </div>
         </div>
         <br>
@@ -59,12 +61,8 @@
           <thead>
             <tr>
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">No</th>
-              <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Plan Name</th>
-              <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Plan Amount</th>
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Payment Number</th>
-              <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Payment Status</th>
-              <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Coupon Code</th>
-              <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">App Status</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Plan Amount</th>
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Payment Date</th>
             </tr>
           </thead>
@@ -72,13 +70,9 @@
             @foreach($razorpayPayment as $index => $payment)
               <tr>
                 <td class="text-center">{{ $index + 1 }}</td>
-                <td class="text-center">{{ $payment->plan_name . ' ' . $payment->sub_title }}</td>
-                <td class="text-center">{{ $payment->plan_amt }}</td>
                 <td class="text-center">{{ $payment->payment_no ?: $payment->enter_no }}</td>
-                <td class="text-center">{{ $payment->pay_status }}</td>
-                <td class="text-center">{{ $payment->coupon_code }}</td>
-                <td class="text-center">{{ $payment->app_status == 0 ? 'App Not Installed' : 'App Installed' }}</td>
-                <td class="text-center">{{ $payment->created_at }}</td>
+                <td class="text-center">{{ $payment->plan_amt }}</td>
+                <td class="text-center">{{ \Carbon\Carbon::parse($payment->created_at)->format('d-m-Y h:i A') }}</td>
               </tr>
             @endforeach
           </tbody>
@@ -92,11 +86,10 @@
 @stop
 
 @section('scripts')
-<script src="{{ asset('assets/js/dataTables.min.js') }}"></script>
 
 <script>
 $(document).ready(function() {
-  new DataTable('#data_table');
+
 
   $('#tbl_body').on('click', 'button', function(e) {
     e.preventDefault();
