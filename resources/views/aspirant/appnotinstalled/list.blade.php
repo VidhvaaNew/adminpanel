@@ -1,7 +1,7 @@
 @extends('layouts.aspirant')
 
 @section('styles')  
-  <link href="{{ asset('assets/css/dataTables.min.css') }}" rel="stylesheet" />
+
 @stop
 
 @section('content-nav')
@@ -28,7 +28,9 @@
           
           @php
             $encodedPlanCode = base64_encode($planCode);
-            $downloadUrl = url('/aspirant/appnotinstalled/download/' . $encodedPlanCode . '/' . $paymentStatus . '/' . $appStatus);
+            $date = $date ?? 'null'; // If $date is not set or is null, use 'null' as the value
+
+            $downloadUrl = url('/aspirant/appnotinstalled/download/' . $encodedPlanCode . '/' . $paymentStatus . '/' . $appStatus . '/' . $date);
           @endphp
 
           <div class="col-6 text-end">
@@ -43,7 +45,9 @@
         <div class="row">
           <div class="col-md-6">
             <label class="fw-bold" style="font-size: 18px;">Plan Code: {{ $planCode }}</label> <br>
-            <label class="fw-bold" style="font-size: 18px;">Plan Name: {{ $planDetails->plan_name . ' ' . $planDetails->sub_title }}</label> <br>
+            <label class="fw-bold" style="font-size: 18px;">
+              Plan Name: {{ $planDetails->plan_name . ' ' . $planDetails->sub_title }}
+            </label> <br>
             <input type="hidden" id="plan_code" name="plan_code" value="{{ $encodedPlanCode }}" />
             <input type="hidden" id="paymentStatus" name="paymentStatus" value="{{ $paymentStatus }}" />
             <input type="hidden" id="appStatus" name="appStatus" value="{{ $appStatus }}" />
@@ -83,9 +87,9 @@
 
 @section('scripts')
 
-
 <script>
 $(document).ready(function() {
+
 
   $('#tbl_body').on('click', 'button', function(e) {
     e.preventDefault();
