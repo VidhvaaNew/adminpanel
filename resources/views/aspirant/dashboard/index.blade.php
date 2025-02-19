@@ -251,40 +251,66 @@
 </div>
 @endif
 
-    
-      
-      
-      <footer class="footer pt-3  ">
-        <div class="container-fluid">
-          <div class="row align-items-center justify-content-lg-between">
-            <div class="col-lg-6 mb-lg-0 mb-4">
-              <div class="copyright text-center text-sm text-muted text-lg-start">
-                © <script>
-                  document.write(new Date().getFullYear())
-                </script>,
-                Vidhva
-              </div>
+@if($role->role == "SUPPORT")
+<div class="row">
+    <!-- first column -->
+    <div class="col-lg-6 mb-md-0 mb-4">
+       <div class="row">
+         <div class="col-lg-12 col-md-6">
+          <div class="card h-100">
+            <div class="card-header pb-0">
+              <h6>Whatsapp Replies</h6>
+              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/one')}}">Send Message</a>
             </div>
-            <div class="col-lg-6">
-              <ul class="nav nav-footer justify-content-center justify-content-lg-end">
-                <li class="nav-item">
-                  <a href="https://vidhvaa.com" class="nav-link text-muted" target="_blank">Home</a>
-                </li>
-                <li class="nav-item">
-                  <a href="https://vidhvaa.com" class="nav-link text-muted" target="_blank">About Us</a>
-                </li>
-                <li class="nav-item">
-                  <a href="https://vidhvaa.com" class="nav-link text-muted" target="_blank">privacy policy</a>
-                </li>
-                <li class="nav-item">
-                  <a href="https://vidhvaa.com" class="nav-link pe-0 text-muted" target="_blank">Terms and Conditions</a>
-                </li>
-              </ul>
+            <div class="card-body p-3">
+              <div class="timeline timeline-one-side" id = "what_data">
+        
+              </div>
             </div>
           </div>
         </div>
-      </footer>
+        </div>
     </div>
+
+    <!-- second column -->
+    <div class="col-lg-6 mb-md-0 mb-4">
+    </div>
+</div> <!-- End Support -->
+@endif
+    
+      
+      
+  <footer class="footer pt-3  ">
+    <div class="container-fluid">
+      <div class="row align-items-center justify-content-lg-between">
+        <div class="col-lg-6 mb-lg-0 mb-4">
+          <div class="copyright text-center text-sm text-muted text-lg-start">
+            © <script>
+              document.write(new Date().getFullYear())
+            </script>,
+            Vidhva
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <ul class="nav nav-footer justify-content-center justify-content-lg-end">
+            <li class="nav-item">
+              <a href="https://vidhvaa.com" class="nav-link text-muted" target="_blank">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="https://vidhvaa.com" class="nav-link text-muted" target="_blank">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a href="https://vidhvaa.com" class="nav-link text-muted" target="_blank">privacy policy</a>
+            </li>
+            <li class="nav-item">
+              <a href="https://vidhvaa.com" class="nav-link pe-0 text-muted" target="_blank">Terms and Conditions</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
 
 <div class="modal fade" id="modal-default" tabindex="-1" role="dialog" aria-labelledby="modal-default" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered " role="document"  style="width:1250px !important;">
@@ -525,7 +551,7 @@
       }
 
 
-       function loadUserData()
+      function loadUserData()
       {
           $.ajaxSetup({
               headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
@@ -653,8 +679,8 @@
 
       }
 
-      function loadWhatsappData()
-    {
+     function loadWhatsappData()
+     {
       $.ajaxSetup({
             headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
         });
@@ -701,7 +727,7 @@
                 console.log("xhr=" + xhr + " b=" + b + " c=" + c);
             }
         });
-    }
+     }
 
      $(document).on('click', '.btn-primary', function(event){ 
         event.stopPropagation();
@@ -709,6 +735,26 @@
         var gid=this.id;
         var nid=gid.split("view_");
         var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/image?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
+
+     $(document).on('click', '.btn-warning', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/audio?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
+
+     $(document).on('click', '.btn-danger', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/video?id=" + nid[1];
         var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
         window.open(url, 'Whatsapp Images', strWindowFeatures);
     });
