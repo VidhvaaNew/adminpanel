@@ -21,10 +21,34 @@
                   <h6 class="mb-0">{{$planCode}}</h6><br>
                   
                 </div>
-                <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Back</a>&nbsp;&nbsp;
-                  <label style="font-size: 10px;"><span style="font-size: 60px">{{$totalCount}} </span></label> 
-                </div>
+
+                @php
+                $planCode = $planCode;
+                $downloadUrlSubscribed = url('/aspirant/enquiry/download/excel/1/' . $planCode);
+                $downloadUrlNotSubscribed = url('/aspirant/enquiry/download/excel/2/' . $planCode);
+
+                 @endphp
+
+                 <div class="col-6 d-flex justify-content-end align-items-center">
+  <div class="btn-group me-2">
+    <button class="btn btn-outline-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      Download Excel
+    </button>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="{{ $downloadUrlSubscribed }}">Subscribed Users</a></li>
+      <li><a class="dropdown-item" href="{{ $downloadUrlNotSubscribed }}">Not Subscribed Users</a></li>
+    </ul>
+  </div>
+
+  <a class="btn btn-outline-primary btn-sm me-2" href="{{ url('aspirant/digital/mongo/enquiry/one') }}">Back</a>
+  
+  <label class="mb-0" style="font-size: 10px;">
+    <span style="font-size: 60px;">{{ $totalCount }}</span>
+  </label>
+</div>
+
+
+
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">

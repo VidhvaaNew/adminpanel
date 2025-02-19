@@ -4,17 +4,9 @@ namespace App\Http\Controllers\Aspirant;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
-use App\Libraries\PaytmChecksum;
-use App\Models\Aspirant\Staging\UserDetail;
-use App\Models\Aspirant\Staging\UserCompaignDetail;
-use App\Models\Aspirant\Staging\UserPlanDetail;
-use App\Models\Aspirant\Staging\FreeUserExamDetail;
-use App\Models\Aspirant\Staging\PlanDetail;
-use App\Models\Aspirant\Staging\PaymentTransaction;
 use Carbon\Carbon;
 use DB;
-use Session;
-use Razorpay\Api\Api;
+
 
 
 class AppNotInstalledController extends Controller
