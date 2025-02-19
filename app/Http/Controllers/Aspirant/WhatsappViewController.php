@@ -17,7 +17,7 @@ class WhatsappViewController extends Controller
     public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,DMARKETING');
+        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
     }
 
     public function index(Request $request)
@@ -34,7 +34,7 @@ class WhatsappViewController extends Controller
         $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
                                                                     ->where('to_user_mobile', '9384093936')
                                                                     ->where('app_type', '1')
-                                                                    ->orderBy('id', 'DESC')->limit(30)
+                                                                    ->orderBy('id', 'DESC')->limit(100)
                                                                     ->get();
 
 

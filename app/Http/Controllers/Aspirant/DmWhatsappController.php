@@ -304,9 +304,7 @@ class DmWhatsappController extends Controller
         $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
         if(count($templateDetail) <=0) {
             return response()->json(['Status' => false, 'Message' => 'No Data Found...'], 200);
-        }
-
-        echo $ImgId;
+        };
 
         $templateOne = $templateDetail[0];
         $autToken    = $templateOne["api_token"];
@@ -329,6 +327,7 @@ class DmWhatsappController extends Controller
         $resData  = json_decode($response);
         $resUrl   = $resData->url;
         $mime     = $resData->mime_type;
+        $fileSize = $resData->file_size;
         $temp     = explode("/", $mime);
         $imgName  = date('Y-m-d H:i:s') ."-" . rand(10000, 99999) . ".".$temp[1];
 
@@ -336,8 +335,54 @@ class DmWhatsappController extends Controller
         $headers  = [ 'Authorization' => 'Bearer '.$autToken, 'Content-Type'  => $mime ];
         $response = $client->request('GET', '' , [ 'headers' => $headers ]);
         $body     = $response->getBody()->getContents();
-        $img      = ('data:audio/ogg,' . base64_encode($body));
-        return "<audio autoplay='true' style='display:none;'> <source src='".$img."' type='audio/wav'> </audio><img src=$img alt='ok' class='img-fluid'>";
+        $img      = ('data:audio/ogg;base64,' . base64_encode($body));
+        return "<html><head></head><body><audio autoplay='true' controls='' preload='auto' style = 'width:400px;height:70px;'> <source src='".$img."' type='audio/ogg' /> </audio></body></html>";
+    }
+
+    public function viewVideo(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $ImgId = trim($request->id);
+        if($ImgId == "") {
+            return response()->json(['Status' => false, 'Message' => 'Invalid Image Id...'], 200);
+        }
+
+        $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
+        if(count($templateDetail) <=0) {
+            return response()->json(['Status' => false, 'Message' => 'No Data Found...'], 200);
+        };
+
+        $templateOne = $templateDetail[0];
+        $autToken    = $templateOne["api_token"];
+        $apiUrl      = 'https://graph.facebook.com/v18.0/'.$ImgId.'/';
+
+        $curl = curl_init();
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => $apiUrl,
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_ENCODING => '',
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 0,
+          CURLOPT_FOLLOWLOCATION => true,
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => 'GET',
+          CURLOPT_HTTPHEADER => array('Authorization: Bearer '.$autToken ),
+        ));
+
+        $response = curl_exec($curl);
+        $resData  = json_decode($response);
+        $resUrl   = $resData->url;
+        $mime     = $resData->mime_type;
+        $fileSize = $resData->file_size;
+        $temp     = explode("/", $mime);
+        $imgName  = date('Y-m-d H:i:s') ."-" . rand(10000, 99999) . ".".$temp[1];
+
+        $client   = new Client(['base_uri' => $resUrl]);
+        $headers  = [ 'Authorization' => 'Bearer '.$autToken, 'Content-Type'  => $mime ];
+        $response = $client->request('GET', '' , [ 'headers' => $headers ]);
+        $body     = $response->getBody()->getContents();
+        $img      = ('data:video/mp4;base64,' . base64_encode($body));
+        return "<html><head></head><body><video width='375' height='440' controls> <source src='".$img."' type='video/mp4' /> </video></body></html>";
     }
 
     public function getImageUrl($msgId) {
