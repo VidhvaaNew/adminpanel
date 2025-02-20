@@ -536,8 +536,8 @@ Route::post('digital/other-plan/two', [App\Http\Controllers\Aspirant\DmOtherPlan
 
 Route::get('digital/email/send/one', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index'] );
 Route::post('digital/email/send/two', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData'] );
-Route::get('digital/email/send/three/mail', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index1'] );//for tnpsc mail
-Route::post('digital/email/send/three', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData1']); //for tnpsc mail
+Route::get('digital/email/send/three', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index1'] );//for tnpsc mail
+Route::post('digital/email/send/three/mail', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData1']); //for tnpsc mail
 
 //Route::get('send-yadhava-users', 'Aspirant\DmWhatsappGopiController@sendGopiData');
 
@@ -606,5 +606,9 @@ Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\
 Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
 Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);
 
+
+//Node - text message node - 18/02/25 - vasantharaman
+Route::get('digital/text-msg', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'index']);
+Route::post('digital/text-msg/send', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'msgSend']);
 
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
