@@ -72,7 +72,11 @@
                 <td class="text-center">{{ $message->from_user_name }}</td>
                 <td class="text-center">{{ $message->from_user_mobile }}</td>
                 <td class="text-center">{{ \Carbon\Carbon::parse($message->created_at)->format('d-m-Y h:i A') }}</td>
-                <td class="text-center">{{ $message->payment_status }}</td>
+                <td class="text-center">
+                 <span class="badge {{ $message->payment_status == 'Subscribed' ? 'bg-success' : 'bg-danger' }}">
+                     {{ $message->payment_status }}
+                 </span>
+                </td>
               </tr>
             @endforeach
           </tbody>
