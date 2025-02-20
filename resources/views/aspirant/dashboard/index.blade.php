@@ -700,7 +700,7 @@
               result.forEach(data => 
               {
                 str += '<div class="timeline-block mb-3"><span class="timeline-step">';
-                str +='<i class="ni ni-bell-55 text-success text-gradient"></i>';
+                str +='<i class="ni ni-chat-round text-success text-gradient"></i>';
                 str += '</span><div class="timeline-content">';
                 if(data.msg_type == 'text'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';

@@ -88,7 +88,7 @@
               result.forEach(data => 
               {
                 str += "<div class='card card-frame' style='margin:12px 4px !important;' id = 'msg_id_" + data.from_user_mobile + "'><div class='card-body p-1'><div class='d-flex bd-highlight' >";
-                str += "<div class='p-2 flex-shrink-1 bd-highlight'><i class='ni ni-bell-55 text-success text-gradient'></i></div>";
+                str += "<div class='p-2 flex-shrink-1 bd-highlight'><i class='ni ni-chat-round text-success text-gradient'></i></div>";
                 if(data.msg_type == 'text' || data.msg_type == 'reaction' ){
                   str += "<div class='p-2 w-100 bd-highlight'><h6>"+ data.msg_data +"</h6>";
                 }

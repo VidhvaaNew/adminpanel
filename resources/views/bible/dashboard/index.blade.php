@@ -248,7 +248,7 @@ $(document).ready(function()
     loadUserData();
     loadWhatsappData();
 
-    $(document).on('click', '.btn-primary', function(event){ 
+    $(document).on('click', '.btn-info', function(event){ 
         event.stopPropagation();
         event.stopImmediatePropagation();
         var gid=this.id;
@@ -602,17 +602,23 @@ $(document).ready(function()
               result.forEach(data => 
               {
                 str += '<div class="timeline-block mb-3"><span class="timeline-step">';
-                str +='<i class="ni ni-bell-55 text-success text-gradient"></i>';
+                str +='<i class="ni ni-chat-round text-success text-gradient"></i>';
                 str += '</span><div class="timeline-content">';
                 if(data.msg_type == 'text'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
                 }
                 else if(data.msg_type == 'reaction'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
-                }
+                } 
                 else if(data.msg_type == 'image'){
-                  str += '<button class="btn btn-small btn-primary" id="view_'+ data.msg_img_id +'" style="padding:5px 5px; margin-bottom:4px !important">View Image</button><br>';
-                }                    
+                  str += '<button class="btn btn-sm btn-primary" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
+                }    
+                else if(data.msg_type == 'video'){
+                  str += '<button class="btn btn-sm btn-danger" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Video</button>';
+                } 
+                else if(data.msg_type == 'audio'){
+                  str += '<button class="btn btn-sm btn-warning" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px;color:#000000">Audio</button>';
+                }                 
                 str += '<p class="text-secondary font-weight-bold text-xs mt-1 mb-0">'+ data.from_user_name + '-' + data.from_user_mobile + '-' + data.created_at +'</p>';
                 str += '</div></div>';
                 i++;
@@ -624,6 +630,28 @@ $(document).ready(function()
             }
         });
     }
+
+
+    $(document).on('click', '.btn-warning', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/audio?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
+
+     $(document).on('click', '.btn-danger', function(event){ 
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        var gid=this.id;
+        var nid=gid.split("view_");
+        var url = "<?php echo url('/'); ?>/aspirant/whatsapp/view/video?id=" + nid[1];
+        var strWindowFeatures = "location=yes,height=600,width=600,scrollbars=yes,status=yes";
+        window.open(url, 'Whatsapp Images', strWindowFeatures);
+    });
+
 });
 </script>
 @stop
