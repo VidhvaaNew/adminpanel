@@ -65,12 +65,12 @@ class FacebookEnquiryController extends Controller
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
-        ->when($msgData, fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
-        ->when($date, fn($query) => $query->whereDate('created_at', $date))
-        ->when($fromTime, fn($query) => $query->whereTime('created_at', '>=', $fromTime))
-        ->when($toTime, fn($query) => $query->whereTime('created_at', '<=', $toTime))
+        ->when(!empty($msgData), fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
+        ->when(!empty($date), fn($query) => $query->whereDate('created_at', $date))
+        ->when(!empty($fromTime), fn($query) => $query->whereTime('created_at', '>=', $fromTime))
+        ->when(!empty($toTime), fn($query) => $query->whereTime('created_at', '<=', $toTime))
         ->get();
-
+    
 
         $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
          where user_code in (select user_code from admin_development.user_plan_details 
@@ -106,15 +106,24 @@ class FacebookEnquiryController extends Controller
             return "No Plan Found..";
         }
 
+       
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
-        ->when($msgData, fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
-        ->when($date, fn($query) => $query->whereDate('created_at', $date))
-        ->when($fromTime, fn($query) => $query->whereTime('created_at', '>=', $fromTime))
-        ->when($toTime, fn($query) => $query->whereTime('created_at', '<=', $toTime))
-        ->get();
+        ->when(!empty($msgData), fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
+        ->when(!empty($date), fn($query) => $query->whereDate('created_at', $date));
+        if($fromTime != 'null'){
+            $messageDetails = $messageDetails->when(!empty($fromTime), fn($query) => $query->whereTime('created_at', '>=', $fromTime));
+        }
+        if($toTime != 'null'){
+            $messageDetails = $messageDetails->when(!empty($toTime), fn($query) => $query->whereTime('created_at', '<=', $toTime));
+        }
+        
+        $messageDetails = $messageDetails->get();
+    
+    
 
+        #dd($messageDetails);
         $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
         where user_code in (select user_code from admin_development.user_plan_details 
         where plan_code = '".$planCode."')");
