@@ -28,6 +28,10 @@
           
           @php
             $encodedPlanCode = base64_encode($planCode);
+            $date = $date ?? 'null';
+            $fromTime = $fromTime ?? 'null';
+            $toTime = $toTime ?? 'null';
+            $msgData = $msgData ?? 'null';
             $downloadUrl = url('/aspirant/facebook/enquiry/download/' . $encodedPlanCode . '/' . $date . '/' . $fromTime . '/' . $toTime . '/'. $msgData);
           @endphp
 
@@ -58,6 +62,7 @@
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">User Name</th>
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">User Number</th>
               <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Enquiry Date</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder text-center">Status</th>
             </tr>
           </thead>
           <tbody id="tbl_body">
@@ -67,6 +72,7 @@
                 <td class="text-center">{{ $message->from_user_name }}</td>
                 <td class="text-center">{{ $message->from_user_mobile }}</td>
                 <td class="text-center">{{ \Carbon\Carbon::parse($message->created_at)->format('d-m-Y h:i A') }}</td>
+                <td class="text-center">{{ $message->payment_status }}</td>
               </tr>
             @endforeach
           </tbody>

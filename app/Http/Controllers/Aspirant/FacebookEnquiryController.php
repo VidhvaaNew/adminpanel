@@ -71,12 +71,32 @@ class FacebookEnquiryController extends Controller
         ->when($toTime, fn($query) => $query->whereTime('created_at', '<=', $toTime))
         ->get();
 
+
+        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+         where user_code in (select user_code from admin_development.user_plan_details 
+         where plan_code = '".$planCode."')");
+          $paidUsers = array();
+          if(count($paidUserDetails) > 0){
+          foreach($paidUserDetails as $up){
+          $paidUsers[] = $up->user_mobile;
+          }
+          }
+          
+          $totalCount = count($messageDetails);
+
+          foreach ($messageDetails as $key => $enq) {
+              $status = in_array($enq->from_user_mobile, $paidUsers);
+              
+              // Assign the value to the object property correctly
+              $enq->payment_status = $status ? 'Subscribed' : 'UnSubscribed';
+          }
+
         return view('aspirant.facebook_enquiry.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'messageDetails' => $messageDetails, 'planCode' => $planCode, 'planDetails' => $planDetails, 'date' => $date, 'fromTime' => $fromTime, 'toTime' => $toTime, 'msgData' => $msgData]);
        
     }
 
   
-    public function downloadExcel(Request $request, $planCode = null, $date = null, $fromTime = null, $toTime = null, $msgData = null)
+    public function downloadExcel(Request $request, $planCode, $date, $fromTime, $toTime, $msgData)
     {
         $ob = GetCommon::getUserDetails($request);
 
@@ -85,15 +105,32 @@ class FacebookEnquiryController extends Controller
         if(empty($planDetail)) {
             return "No Plan Found..";
         }
-        
+
         $messageDetails = DB::connection($this->chat_app)
-         ->table('message_details')
-         ->select('from_user_name', 'from_user_mobile', 'created_at')
-         ->when($msgData, fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
-         ->when($date, fn($query) => $query->whereDate('created_at', $date))
-         ->when($fromTime, fn($query) => $query->whereTime('created_at', '>=', $fromTime))
-         ->when($toTime, fn($query) => $query->whereTime('created_at', '<=', $toTime))
-         ->get();
+        ->table('message_details')
+        ->select('from_user_name', 'from_user_mobile', 'created_at')
+        ->when($msgData, fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
+        ->when($date, fn($query) => $query->whereDate('created_at', $date))
+        ->when($fromTime, fn($query) => $query->whereTime('created_at', '>=', $fromTime))
+        ->when($toTime, fn($query) => $query->whereTime('created_at', '<=', $toTime))
+        ->get();
+
+        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+        where user_code in (select user_code from admin_development.user_plan_details 
+        where plan_code = '".$planCode."')");
+         $paidUsers = array();
+         if(count($paidUserDetails) > 0){
+         foreach($paidUserDetails as $up){
+         $paidUsers[] = $up->user_mobile;
+         }
+         }
+         
+         foreach ($messageDetails as $key => $enq) {
+             $status = in_array($enq->from_user_mobile, $paidUsers);
+             
+             // Assign the value to the object property correctly
+             $enq->payment_status = $status ? 'Subscribed' : 'UnSubscribed';
+         }
 
         $totalCount = count($messageDetails);
 
@@ -105,15 +142,16 @@ class FacebookEnquiryController extends Controller
         //echo $contents;
       
 
-        $contents = "No \t User Name \t User Number \t Enquiry Date \n";
+        $contents = "No \t User Name \t User Number \t Enquiry Date \t Status \n";
         $j = 1;
         foreach ($messageDetails as $value) 
         {
 
             $contents .= "".$j." \t ";
-            $contents .= "".$value->from_user_name." \t ";
+            $contents .= "".$value->from_user_name == '' ? '' : $value->from_user_name." \t ";
             $contents .= "".$value->from_user_mobile." \t ";
             $contents .= "".Carbon::parse($value->created_at)->format('d-m-Y h:i A')." \t ";
+            $contents .= "".$value->payment_status." \t ";
 
             $contents .= " \n";
 
