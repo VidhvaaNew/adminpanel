@@ -14,7 +14,7 @@ class UserTicketController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,SUPPORT');
+        $this->middleware('validRole:ADMIN,SUPPORT,TELECALLING');
     }
 
 	public function viewOne(Request $request)

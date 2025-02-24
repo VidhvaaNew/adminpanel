@@ -40,9 +40,12 @@ class MongoEnquiryController extends Controller
     }
     public function view(Request $request)
     {
+
         $ob = GetCommon::getUserDetails($request);
         $planCode = trim($request->page_type);
         $passWord = trim($request->pass_word);
+        $from_date_time = $request->from_date_time;
+        $to_date_time = $request->to_date_time;
         $pageType = "";
 
         if($passWord != "2421"){
@@ -50,9 +53,19 @@ class MongoEnquiryController extends Controller
         }
 
 
-        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
-                                                        where user_code in (select user_code from admin_development.user_plan_details 
-                                                        where plan_code = '".$planCode."')");
+        $paidUserDetails = DB::connection($ob->db)->select("
+        SELECT user_mobile 
+        FROM admin_development.user_details 
+        WHERE user_code IN (
+            SELECT user_code 
+            FROM admin_development.user_plan_details 
+            WHERE plan_code = ? 
+            AND created_at BETWEEN ? AND ?
+        )
+    ", [$planCode, $from_date_time, $to_date_time]);
+
+    
+   
         $paidUsers = array();
         if(count($paidUserDetails) > 0){
             foreach($paidUserDetails as $up){
@@ -89,7 +102,6 @@ class MongoEnquiryController extends Controller
                 $whatsAppNames[$enq['user_mobile']] = $userDetail ? $userDetail->user_name : null;
             }
         }
-        
 
         return view('aspirant.dmarketing.enquiry.mongo_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $pageType,
                                                             'payments' => $enquiryDetail, 'totalCount' => $totalCount, 'paidUsers' => $paidUsers,
@@ -100,15 +112,32 @@ class MongoEnquiryController extends Controller
         $ob = GetCommon::getUserDetails($request);
         $planCode = trim($request->page_type);
         $passWord = trim($request->pass_word);
+        $from_date_time = $request->from_date_time;
+        $to_date_time = $request->to_date_time;
         $pageType = "";
 
         if($passWord != "2421"){
             return "<h3>Invalid Password...</h3>";
         }
 
-        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
-                                                        where user_code in (select user_code from admin_development.user_plan_details 
-                                                        where plan_code = '".$planCode."')");
+        // $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+        //                                                 where user_code in (select user_code from admin_development.user_plan_details 
+        //                                                 where plan_code = '".$planCode."')");
+
+
+
+        $paidUserDetails = DB::connection($ob->db)->select("
+        SELECT user_mobile 
+        FROM admin_development.user_details 
+        WHERE user_code IN (
+            SELECT user_code 
+            FROM admin_development.user_plan_details 
+            WHERE plan_code = ? 
+            AND created_at BETWEEN ? AND ?
+        )
+    ", [$planCode, $from_date_time, $to_date_time]);
+
+
         $paidUsers = array();
         if(count($paidUserDetails) > 0){
             foreach($paidUserDetails as $up){
@@ -146,15 +175,30 @@ class MongoEnquiryController extends Controller
         $ob = GetCommon::getUserDetails($request);
         $planCode = trim($request->page_type);
         $passWord = trim($request->pass_word);
+        $from_date_time = $request->from_date_time;
+        $to_date_time = $request->to_date_time;
         $pageType = "";
 
         if($passWord != "2421"){
             return "<h3>Invalid Password...</h3>";
         }
 
-        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
-                                                        where user_code in (select user_code from admin_development.user_plan_details 
-                                                        where plan_code = '".$planCode."')");
+        // $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+        //                                                 where user_code in (select user_code from admin_development.user_plan_details 
+        //                                                 where plan_code = '".$planCode."')");
+
+        $paidUserDetails = DB::connection($ob->db)->select("
+        SELECT user_mobile 
+        FROM admin_development.user_details 
+        WHERE user_code IN (
+            SELECT user_code 
+            FROM admin_development.user_plan_details 
+            WHERE plan_code = ? 
+            AND created_at BETWEEN ? AND ?
+        )
+    ", [$planCode, $from_date_time, $to_date_time]);
+
+    
         $paidUsers = array();
         if(count($paidUserDetails) > 0){
             foreach($paidUserDetails as $up){

@@ -17,7 +17,7 @@ class CouponController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,SUPPORT,DMARKETING');
+        $this->middleware('validRole:ADMIN,SUPPORT,DMARKETING,TELECALLING');
     }
 
 	public function index(Request $request)

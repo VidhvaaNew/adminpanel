@@ -251,7 +251,7 @@
 </div>
 @endif
 
-@if($role->role == "SUPPORT")
+@if($role->role == "SUPPORT" || $role->role == "TELECALLING")
 <div class="row">
     <!-- first column -->
     <div class="col-lg-6 mb-md-0 mb-4">

@@ -45,16 +45,18 @@
             <a class="btn btn-high3" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Website Enquiry</a>
           </div>
         </div>
-      </div>
 
-        <br>
-
-      <div class="row">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/paid/one')}}">Razorpay Paid users</a>
           </div>
         </div>
+      </div>
+
+        <br>
+
+      <div class="row">
+        
 
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
@@ -67,22 +69,74 @@
             <a class="btn btn-high1" href ="{{url('aspirant/support/user-ticket')}}">User Tickets</a>
           </div>
         </div>
-      </div>
- 
-      <br>
 
-    <div class="row">
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
             <a class="btn btn-high2" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
           </div>
       </div>
-        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/firebase')}}">FireBase Result</a>
+            <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a>
           </div>
-        </div> -->
+        </div>
+
+        
+
+
+      </div>
+ 
+      <br>
+
+      
+
+    <div class="row">
+      
+    <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high4" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Enquired Users</a>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high2" href ="{{url('aspirant/digital/mongo/enquiry/register/one')}}">Enquired Subscribed Users</a>
+          </div>
+      </div>
+
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high1" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}">Enquired Not Subscribed Users</a>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high3" href ="{{url('aspirant/plan/subscribe/view/one')}}">Plan Subscribed Users</a>
+          </div>
+        </div>
+
     </div>
+
+    <br>
+
+    <div class="row">
+      
+      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high1" href ="{{url('aspirant/appnotinstalled/users')}}">Paid- App Not Installed User</a>
+          </div>
+        </div>
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high3" href ="{{url('aspirant/facebook/enquiry')}}">Facebook-Whatsapp Enquiries</a>
+          </div>
+        </div>
+
+    </div>
+    
     </div>
 
 

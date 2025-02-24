@@ -17,7 +17,7 @@ class DmUnpaidWebController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
+        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT,TELECALLING');
     }
 
     public function viewOne(Request $request)
