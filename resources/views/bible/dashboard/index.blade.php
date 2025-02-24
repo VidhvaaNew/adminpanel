@@ -177,6 +177,7 @@
     <div class="card h-100">
       <div class="card-header pb-0">
         <h6>Whatsapp Replies</h6>
+        <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('bible/digital/whatsapp/view/one')}}">Send Message</a>
       </div>
       <div class="card-body p-3">
         <div class="timeline timeline-one-side" id = "what_data">
@@ -611,7 +612,7 @@ $(document).ready(function()
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
                 } 
                 else if(data.msg_type == 'image'){
-                  str += '<button class="btn btn-sm btn-primary" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
+                  str += '<button class="btn btn-sm btn-info" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Image</button>';
                 }    
                 else if(data.msg_type == 'video'){
                   str += '<button class="btn btn-sm btn-danger" id="view_'+ data.msg_img_id +'" style="margin-bottom:4px !important;padding:4px 8px">Video</button>';

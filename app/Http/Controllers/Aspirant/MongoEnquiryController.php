@@ -60,7 +60,7 @@ class MongoEnquiryController extends Controller
             }
         }
 
-        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
+        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->where('user_email','!=', 'testuser@vidhvaa.com')->get();
         $totalCount    = count($enquiryDetail);
         $subscribed    = 0;
         $unSubscribed  = 0;
@@ -203,7 +203,7 @@ class MongoEnquiryController extends Controller
             }
         }
 
-        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
+        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('user_email','!=', 'testuser@vidhvaa.com')->where('plan_code', $planCode)->get();
         $totalCount    = count($enquiryDetail);
         $subscribed    = 0;
         $unSubscribed  = 0;

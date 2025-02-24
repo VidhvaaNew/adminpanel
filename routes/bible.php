@@ -295,6 +295,13 @@ Route::post('dashboard/material/update/{id}', [App\Http\Controllers\Bible\Dashbo
 Route::get('dashboard/materials/{type}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'getMaterials']);
 
 //Node - Push Notification - 08/2/25 - Vasanth
-Route::get('digital/node-notification/send/one', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendOne']);
-Route::post('digital/node-notification/send/two', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendTwo']);
-Route::post('digital/node-notification/send/three', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'sendThree']);
+Route::get('digital/node-notification/send/one', [App\Http\Controllers\Bible\NodePushNotificationController::class,'sendOne']);
+Route::post('digital/node-notification/send/two', [App\Http\Controllers\Bible\NodePushNotificationController::class,'sendTwo']);
+Route::post('digital/node-notification/send/three', [App\Http\Controllers\Bible\NodePushNotificationController::class,'sendThree']);
+
+
+//whatsapp view -for womens day
+Route::get('digital/whatsapp/view/one', [App\Http\Controllers\Bible\WhatsappViewController::class,'index']);
+Route::get('digital/whatsapp/view/get-last-whatsapp', [App\Http\Controllers\Bible\WhatsappViewController::class,'getLastMsgDetail']);
+Route::get('digital/whatsapp/view/get-ind-whatsapp', [App\Http\Controllers\Bible\WhatsappViewController::class,'getIndMsgDetail']);
+Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Bible\WhatsappViewController::class,'sendReply']);

@@ -34,7 +34,7 @@
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
                 @foreach($templateDetail as $cat)
-                    @if($cat['template_name'] == "womens_day_2025")
+                    @if($cat['template_name'] == "womens_day_2025_landing_page")
                         <option value = "{{$cat['template_name']}}" selected>{{$cat['template_name']}}</option>
                     @else
                         <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>
@@ -73,7 +73,7 @@
             <label>Header Parameter Value</label>
             <div class="mb-3">
 
-              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_video_3-1.mp4" />
+              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_2025_prasanth.mp4" />
 
             </div>
         </div>
@@ -82,7 +82,7 @@
         <div class="col-12 col-sm-12 col-md-12 col-lg-12">
             <label>Mobile Numbers (separated By Comma)</label>
             <div class="mb-3">
-              <textarea class="form-control" id= "mobile_nos" name = "mobile_nos" rows="10"></textarea>
+              <textarea class="form-control" id= "mobile_nos" name = "mobile_nos" rows="10" style="font-size:24px;"></textarea>
             </div>
         </div>
     </div>

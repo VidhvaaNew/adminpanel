@@ -40,6 +40,7 @@
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">User Type</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Disctrict</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">State</th>
+                      <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Organization</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Date</th>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Subscription</th>
                       <th class="text-secondary opacity-7"></th>
@@ -66,6 +67,7 @@
                             <td>{{ $user->user_type }}</td>
                             <td>{{ $user->user_district }}</td>
                             <td>{{ $user->user_state }}</td>
+                            <td>{{ $user->user_organization }}</td>
                             <td>{{ $user->created_at }}</td>
                             <td>
                               <?php 
