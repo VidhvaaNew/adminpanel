@@ -18,7 +18,7 @@
             <div class="card-header pb-0">
               <div class="row">
                 <div class="col-6 d-flex align-items-center">
-                  <h6 class="mb-0">FaceBook Enquiry</h6>
+                  <h6 class="mb-0">Whatsapp & FaceBook Enquiry</h6>
                 </div>
                 <div class="col-6 text-end">
                   <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/dashboard')}}">Back</a>
@@ -42,30 +42,21 @@
                 </div>
 
                 <div class="row">
-                    <div class="col-12 col-sm-12 col-md-4 col-lg-4">
-                        <label>Date</label>
-                        <div class="mb-3">
-                        <input type="text" class="form-control datepicker" id="date" name="date" placeholder="Select Date">
-                        </div>
-                    </div>
-                  </div>
-
-                    <div class="row">
-                    <div class="col-4">
-                        <label>From Time</label>
-                        <div class="mb-3">
-                          <input type="text" class="form-control timepicker" placeholder="Hour:Minutes:Seconds" id = "from_time" name = "from_time">
-                        </div>
-                    </div>
+                   <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                     <label>From Date & Time</label>
+                       <div class="mb-3">
+                    <input type="text" class="form-control datetimepicker" id="from_date_time" name="from_date_time" placeholder="Select Date & Time">
+                   </div>
+                   </div>
                 </div>
 
                 <div class="row">
-                    <div class="col-4">
-                        <label>To Time</label>
-                        <div class="mb-3">
-                          <input type="text" class="form-control timepicker" placeholder="Hour:Minutes:Seconds" id = "to_time" name = "to_time">
-                        </div>
-                    </div>
+                   <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+                     <label>To Date & Time</label>
+                       <div class="mb-3">
+                    <input type="text" class="form-control datetimepicker" id="to_date_time" name="to_date_time" placeholder="Select Date & Time">
+                   </div>
+                   </div>
                 </div>
 
                 <div class="row">
@@ -163,29 +154,37 @@ $(document).ready(function()
       });
 }); 
 
+       document.addEventListener("DOMContentLoaded", function() {
+           flatpickr("#from_date_time", {
+               enableTime: true,
+               dateFormat: "Y-m-d H:i:S",
+               time_24hr: true, 
+               altInput: true,
+               altFormat: "F j, Y - h:i K", // Example: January 22, 2025 - 10:30 AM
+               allowInput: true,
+               defaultDate: null,
+               minuteIncrement: 1,
+               locale: {
+                   firstDayOfWeek: 1 // Monday as first day
+               }
+           });
+       });
 
-document.addEventListener("DOMContentLoaded", function() {
-    flatpickr(".datepicker", {
-      dateFormat: "Y-m-d",
-      altInput: true,
-      altFormat: "F j, Y",
-      allowInput: true,
-      defaultDate: null,
-      position: "auto center",
-      locale: {
-        firstDayOfWeek: 1 // Monday as first day
-      }
-    });
+        document.addEventListener("DOMContentLoaded", function() {
+            flatpickr("#to_date_time", {
+                enableTime: true,
+                dateFormat: "Y-m-d H:i:S",
+                time_24hr: true, 
+                altInput: true,
+                altFormat: "F j, Y - h:i K", // Example: January 22, 2025 - 10:30 AM
+                allowInput: true,
+                defaultDate: new Date(), // Sets the current date & time as default
+                minuteIncrement: 1,
+                locale: {
+                    firstDayOfWeek: 1 // Monday as the first day
+                }
+            });
+        });
 
-     // Time picker
-     flatpickr(".timepicker", {
-        enableTime: true,
-        noCalendar: true,
-        dateFormat: "H:i",
-        time_24hr: true,
-        defaultHour: 12,
-        defaultMinute: 0
-    });
-  });
 </script>
 @stop

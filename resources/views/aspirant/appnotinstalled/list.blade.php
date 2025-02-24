@@ -28,9 +28,9 @@
           
           @php
             $encodedPlanCode = base64_encode($planCode);
-            $date = $date ?? 'null'; // If $date is not set or is null, use 'null' as the value
-
-            $downloadUrl = url('/aspirant/appnotinstalled/download/' . $encodedPlanCode . '/' . $paymentStatus . '/' . $appStatus . '/' . $date);
+            $from_date_time = $from_date_time ?? 'null'; // If $date is not set or is null, use 'null' as the value
+            $to_date_time   = $to_date_time ?? 'null';
+            $downloadUrl = url('/aspirant/appnotinstalled/download/' . $encodedPlanCode . '/' . $paymentStatus . '/' . $appStatus . '/' . $from_date_time . '/' . $to_date_time);
           @endphp
 
           <div class="col-6 text-end">

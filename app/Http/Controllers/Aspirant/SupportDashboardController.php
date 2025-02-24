@@ -13,7 +13,7 @@ class SupportDashboardController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-        $this->middleware('validRole:ADMIN,SUPPORT');
+        $this->middleware('validRole:ADMIN,SUPPORT,TELECALLING');
     }
 
 	public function index(Request $request)

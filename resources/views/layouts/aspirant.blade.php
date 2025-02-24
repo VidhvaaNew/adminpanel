@@ -247,7 +247,7 @@
 
         @endif
 
-        @if($role->role == "ADMIN" || $role->role == "SUPPORT")
+        @if($role->role == "ADMIN" || $role->role == "SUPPORT" || $role->role == "TELECALLING")
 
         <li class="nav-item">
           <a class="nav-link  {{  $v === '12' ? 'active' : '' }}" href="{{url('aspirant/support/dashboard')}}">
@@ -260,7 +260,7 @@
 
         @endif
 
-         @if($role->role == "ADMIN" || $role->role == "SUPPORT" || $role->role == "DMARKETING" )
+         @if($role->role == "ADMIN" || $role->role == "SUPPORT" || $role->role == "TELECALLING")
          <li class="nav-item">
           <a class="nav-link  {{  $v === '14' ? 'active' : '' }}" href="{{url('aspirant/digital/coupon/dashboard')}}">
             <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '14' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">

@@ -13,7 +13,7 @@
 @stop
 @section('content')
 <div class="container-fluid py-1">
-@if($role->role == "ADMIN" || $role->role == "DMARKETING" || $role->role == "SUPPORT")
+@if($role->role == "ADMIN" || $role->role == "DMARKETING" || $role->role == "SUPPORT" || $role->role == "TELECALLING")
 <div class="row">
   <div class="col-6 d-flex align-items-center"> <h6 class="mb-0">Whatsapp View - Facebook Enquiry</h6> </div>
   <div class="col-6 text-end">

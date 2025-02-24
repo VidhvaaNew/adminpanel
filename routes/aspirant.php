@@ -615,13 +615,14 @@ Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Aspirant\W
 //App Not Installed Users
 Route::get('appnotinstalled/users', 'Aspirant\AppNotInstalledController@index');
 Route::post('appnotinstalled/users/list', 'Aspirant\AppNotInstalledController@store');
-Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}/{date}', 'Aspirant\AppNotInstalledController@downloadExcel');
+Route::get('appnotinstalled/download/{planCode}/{paymentStatus}/{appStatus}/{from_date_time}/{to_date_time}', 'Aspirant\AppNotInstalledController@downloadExcel');
 
 //FaceBook Enquiry Users
 Route::get('facebook/enquiry', 'Aspirant\FacebookEnquiryController@index');
 Route::post('facebook/enquiry/list', 'Aspirant\FacebookEnquiryController@store');
-Route::get('facebook/enquiry/download/{planCode}/{date}/{fromTime}/{toTime}/{msgData}', 'Aspirant\FacebookEnquiryController@downloadExcel');
+Route::get('facebook/enquiry/download/{planCode}/{from_date_time}/{to_date_time}/{msgData}', 'Aspirant\FacebookEnquiryController@downloadExcel');
+Route::post('facebook/enquiry/update-status', 'Aspirant\FacebookEnquiryController@statusUpdate');
 
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
 
-Route::get('enquiry/download/excel/{type}/{planCode}', 'Aspirant\MongoEnquiryController@downloadExcel');
+Route::get('enquiry/download/excel/{type}/{planCode}/{from_date_time}/{to_date_time}', 'Aspirant\MongoEnquiryController@downloadExcel');

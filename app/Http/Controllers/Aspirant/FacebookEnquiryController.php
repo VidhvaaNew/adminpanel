@@ -25,7 +25,7 @@ class FacebookEnquiryController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-       $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
+       $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT,TELECALLING');
     }
 
 	public function index(Request $request)
@@ -43,25 +43,23 @@ class FacebookEnquiryController extends Controller
     public function store(Request $request)
     {
 
-        //Store 
-
+        // Validate password
+        if ($request->pass_word !== "2421") {
+            return "<h3>Invalid Password...</h3>";
+        }
+    
+        // Get user details
         $ob = GetCommon::getUserDetails($request);
-
         $planCode = $request->plan_code;
-        $date = $request->date;
-        $fromTime = $request->from_time;
-        $toTime = $request->to_time;
-        $msgData = $request->msg_data;
-
-        $passWord = $request->pass_word;
-        
-        if($passWord != "2421"){
-    		return "<h3>Invalid Password...</h3>";
-    	}
-
-        $planDetails = DB::connection($ob->db)->table('plan_details')->select('plan_name','sub_title')->where('plan_code', $planCode)->first();
-       
-
+    
+        // Fetch plan details
+        $planDetails = DB::connection($ob->db)
+            ->table('plan_details')
+            ->select('plan_name', 'sub_title')
+            ->where('plan_code', $planCode)
+            ->first();
+    
+        // Fetch message details with dynamic filtering
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
@@ -94,9 +92,10 @@ class FacebookEnquiryController extends Controller
         return view('aspirant.facebook_enquiry.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'messageDetails' => $messageDetails, 'planCode' => $planCode, 'planDetails' => $planDetails, 'date' => $date, 'fromTime' => $fromTime, 'toTime' => $toTime, 'msgData' => $msgData]);
        
     }
+    
 
   
-    public function downloadExcel(Request $request, $planCode, $date, $fromTime, $toTime, $msgData)
+    public function downloadExcel(Request $request, $planCode, $from_date_time, $to_date_time, $msgData)
     {
         $ob = GetCommon::getUserDetails($request);
 
@@ -134,12 +133,11 @@ class FacebookEnquiryController extends Controller
          }
          }
          
-         foreach ($messageDetails as $key => $enq) {
-             $status = in_array($enq->from_user_mobile, $paidUsers);
-             
-             // Assign the value to the object property correctly
-             $enq->payment_status = $status ? 'Subscribed' : 'UnSubscribed';
-         }
+         foreach ($messageDetails as $enq) {
+            $enq->payment_status = in_array($enq->from_user_mobile, $paidUsers) ? 'Subscribed' : 'UnSubscribed';
+            $enq->status = $callStatuses[$enq->from_user_mobile] ?? "No Record Found";
+            $enq->description = $descriptions[$enq->from_user_mobile] ?? "No Record Found";
+        }
 
         $totalCount = count($messageDetails);
 
@@ -151,7 +149,7 @@ class FacebookEnquiryController extends Controller
         //echo $contents;
       
 
-        $contents = "No \t User Name \t User Number \t Enquiry Date \t Status \n";
+        $contents = "No \t User Name \t User Number \t Status \t Description \t Enquiry Date \t Payment Status \n";
         $j = 1;
         foreach ($messageDetails as $value) 
         {
@@ -159,6 +157,8 @@ class FacebookEnquiryController extends Controller
             $contents .= "".$j." \t ";
             $contents .= "".$value->from_user_name == '' ? '' : $value->from_user_name." \t ";
             $contents .= "".$value->from_user_mobile." \t ";
+            $contents .= "".$value->status." \t ";
+            $contents .= "".$value->description." \t ";
             $contents .= "".Carbon::parse($value->created_at)->format('d-m-Y h:i A')." \t ";
             $contents .= "".$value->payment_status." \t ";
 
@@ -168,6 +168,24 @@ class FacebookEnquiryController extends Controller
         }
 
         echo $contents;
+
+    }
+
+    public function statusUpdate(Request $request){
+
+        $ob = GetCommon::getUserDetails($request);
+
+        DB::connection($ob->db)->table('facebookenquiry_call_status')->updateOrInsert(
+            ['mobile_number' => $request->messageId], // Condition to check if the record exists
+            [
+                "status"      => $request->status,
+                "description" => $request->description,
+                "updated_at"  => now(), 
+                "created_at"  => now()  
+            ]
+        );
+
+     return response()->json(['success' => true, 'message' => 'Status updated successfully!']);
 
     }
 
