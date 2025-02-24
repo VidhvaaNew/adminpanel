@@ -115,6 +115,7 @@ class WhatsappSendController extends Controller
 
     public function sendHeaderMessage($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
     {
+        $orgMobile  = $mobileNo;
         $mobileNo   = "91" . $mobileNo;
         $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
         $whMobileNo = "919384093936";
@@ -184,13 +185,33 @@ class WhatsappSendController extends Controller
             $msgId     = $replyData->id;
             $dateTime = date('Y-m-d H:i:s');
 
-            $insertStatus =DB::connection($this->mdb)->table('whatsapp_messages')
-                                        ->insert([ 'mobile_id' => $whMobileId, 'mobile_no'   => $whMobileNo,
-                                                "user_mobile" => $mobileNo,    "msg_id"      => $msgId,
-                                                 "msg_type"   => "text",       "msg_img_id"  => "",
-                                                 "msg_date"   => $dateTime,    "msg_mode"    => "SEND",
-                                                 "msg_data"   => $templateName,
-                                                 "created_at" => $dateTime,    "updated_at"  => $dateTime ]);
+            $frUserDetail = DB::connection($this->chtdb)->table('user_details')->where('user_mobile', "9384093936")->first();
+            $frUserCode = "-";
+            $frUserName = "-";
+            $frProfile  = "-";
+            if(!empty($frUserDetail)){
+                $frUserCode = $frUserDetail->user_code;
+                $frUserName = $frUserDetail->user_name;
+                $frProfile  = $frUserDetail->user_photo_url;
+            }
+
+            $toUserDetail = DB::connection($this->chtdb)->table('user_details')->where('user_mobile', $orgMobile)->first();
+            $toUserCode = "-";
+            $toUserName = "-";
+            $toProfile  = "-";
+            if(!empty($toUserDetail)){
+                $toUserCode = $toUserDetail->user_code;
+                $toUserName = $toUserDetail->user_name;
+                $toProfile  = $toUserDetail->user_photo_url;
+            }
+
+            $irStatus = DB::connection($this->chtdb)->table('message_details')
+                                            ->insert(['from_user_code' => $frUserCode, 'from_user_name' => $frUserName, 'from_user_mobile' => "9384093936", 
+                                                        'from_profile_photo' => $frProfile, 'to_user_code' => $toUserCode, 'to_user_name' => $toUserName, 
+                                                        'to_user_mobile' => $orgMobile, 'to_profile_photo' => $toProfile, 
+                                                        'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName, 
+                                                        'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1,
+                                                        "created_at"  => $dateTime, "updated_at"  => $dateTime]);
 
             return array($msgId, $response);
         }
