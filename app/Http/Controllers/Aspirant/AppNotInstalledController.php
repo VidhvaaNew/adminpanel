@@ -16,7 +16,7 @@ class AppNotInstalledController extends Controller
 	public function __construct()
     {
         $this->middleware('validAspirant');
-       $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT');
+       $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT,TELECALLING');
     }
 
 	public function index(Request $request)
@@ -39,8 +39,6 @@ class AppNotInstalledController extends Controller
         $planCode = $request->plan_code;
         $paymentStatus = $request->payment_status;
         $appStatus = $request->app_status;
-        $date = $request->date;
-
 
         $passWord = $request->pass_word;
 
@@ -58,22 +56,22 @@ class AppNotInstalledController extends Controller
         ->select('razorpay_all_payments.*', 'plan_details.plan_name', 'plan_details.sub_title')
         ->whereRaw('razorpay_all_payments.plan_code COLLATE utf8mb4_unicode_ci = ?', [$planCode])
         ->whereRaw('razorpay_all_payments.pay_status COLLATE utf8mb4_unicode_ci = ?', [$paymentStatus])
-        ->whereRaw('razorpay_all_payments.app_status COLLATE utf8mb4_unicode_ci = ?', [$appStatus]);
-        if($date == null){
-        $razorpayPayment = $razorpayPayment->orderBy('created_at','desc')->get();
-        }else{
+        ->whereRaw('razorpay_all_payments.app_status COLLATE utf8mb4_unicode_ci = ?', [$appStatus])
+        ->when($request->from_date_time, function ($query) use ($request) {
+            return $query->where('razorpay_all_payments.created_at', '>=', $request->from_date_time);
+        })
+        ->when($request->to_date_time, function ($query) use ($request) {
+            return $query->where('razorpay_all_payments.created_at', '<=', $request->to_date_time);
+        })
+        ->orderBy('razorpay_all_payments.created_at','desc')->get();
 
-        $razorpayPayment = $razorpayPayment->whereDate('razorpay_all_payments.created_at', $date)->orderBy('created_at','desc')->get();
-        }
-        
-    
 
-        return view('aspirant.appnotinstalled.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'razorpayPayment' => $razorpayPayment, 'planCode' => $planCode, 'planDetails' => $planDetails, 'paymentStatus' => $paymentStatus, 'appStatus' => $appStatus, 'date' => $date]);
+        return view('aspirant.appnotinstalled.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'razorpayPayment' => $razorpayPayment, 'planCode' => $planCode, 'planDetails' => $planDetails, 'paymentStatus' => $paymentStatus, 'appStatus' => $appStatus, 'from_date_time' => $request->from_date_time, 'to_date_time' => $request->to_date_time]);
        
     }
 
   
-    public function downloadExcel(Request $request, $planCode, $paymentStatus, $appStatus, $date)
+    public function downloadExcel(Request $request, $planCode, $paymentStatus, $appStatus, $from_date_time, $to_date_time)
     {
         $ob = GetCommon::getUserDetails($request);
 
@@ -87,19 +85,24 @@ class AppNotInstalledController extends Controller
         $paymentStatus = $paymentStatus;
         $appStatus = $appStatus;
 
-        $razorpayPayment = DB::connection($ob->db)->table('razorpay_all_payments')
-        ->leftJoin('plan_details', function($join) {
+        $razorpayPayment = DB::connection($ob->db)
+        ->table('razorpay_all_payments')
+        ->leftJoin('plan_details', function ($join) {
             $join->on(DB::raw("BINARY plan_details.plan_code"), '=', DB::raw("BINARY razorpay_all_payments.plan_code"));
         })
-        ->select('razorpay_all_payments.*', 'plan_details.plan_name', 'plan_details.sub_title')
-        ->whereRaw('razorpay_all_payments.plan_code COLLATE utf8mb4_unicode_ci = ?', [$planCode])
-        ->whereRaw('razorpay_all_payments.pay_status COLLATE utf8mb4_unicode_ci = ?', [$paymentStatus])
-        ->whereRaw('razorpay_all_payments.app_status COLLATE utf8mb4_unicode_ci = ?', [$appStatus]);
-        if($date == 'null'){
-        $razorpayPayment = $razorpayPayment->orderBy('created_at','desc')->get();
-        }else{
-        $razorpayPayment = $razorpayPayment->whereDate('razorpay_all_payments.created_at', $date)->orderBy('created_at','desc')->get();
-        }
+        ->select('razorpay_all_payments.*','plan_details.plan_name','plan_details.sub_title')
+        ->where('razorpay_all_payments.plan_code', $planCode)
+        ->where('razorpay_all_payments.pay_status', $paymentStatus)
+        ->where('razorpay_all_payments.app_status', $appStatus)
+        ->when(isset($from_date_time), function ($query) use ($from_date_time) {
+            return $query->where('razorpay_all_payments.created_at', '>=', $from_date_time);
+        })
+        ->when(isset($to_date_time), function ($query) use ($to_date_time) {
+            return $query->where('razorpay_all_payments.created_at', '<=', $to_date_time);
+        })
+        ->orderBy('razorpay_all_payments.created_at', 'desc')
+        ->get();
+    
        
 
         $totalCount = count($razorpayPayment);
