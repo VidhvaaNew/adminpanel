@@ -24,10 +24,13 @@
 
                 @php
                 $planCode = $planCode;
-                $downloadUrlSubscribed = url('/aspirant/enquiry/download/excel/1/' . $planCode);
-                $downloadUrlNotSubscribed = url('/aspirant/enquiry/download/excel/2/' . $planCode);
+                $from_date_time = $from_date_time;
+                $to_date_time = $to_date_time;
+                $downloadUrlSubscribed = url('/aspirant/enquiry/download/excel/1/' . $planCode . '/' . $from_date_time . '/' . $to_date_time);
+                $downloadUrlNotSubscribed = url('/aspirant/enquiry/download/excel/2/' . $planCode . '/' . $from_date_time . '/' . $to_date_time);
 
-                 @endphp
+                
+                @endphp
 
                  <div class="col-6 d-flex justify-content-end align-items-center">
                   <div class="btn-group me-2">
