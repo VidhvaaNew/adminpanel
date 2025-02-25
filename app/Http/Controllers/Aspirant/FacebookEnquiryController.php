@@ -19,16 +19,16 @@ use Razorpay\Api\Api;
 
 class FacebookEnquiryController extends Controller
 {
-	public $version = '9';
-	public $pageName = "DM Enquiry";
+    public $version = '9';
+    public $pageName = "DM Enquiry";
     public $chat_app = "chat-db";
-	public function __construct()
+    public function __construct()
     {
         $this->middleware('validAspirant');
        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT,TELECALLING');
     }
 
-	public function index(Request $request)
+    public function index(Request $request)
     {
 
         $ob = GetCommon::getUserDetails($request);
@@ -63,34 +63,49 @@ class FacebookEnquiryController extends Controller
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
-        ->when(!empty($msgData), fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
-        ->when(!empty($date), fn($query) => $query->whereDate('created_at', $date))
-        ->when(!empty($fromTime), fn($query) => $query->whereTime('created_at', '>=', $fromTime))
-        ->when(!empty($toTime), fn($query) => $query->whereTime('created_at', '<=', $toTime))
+        ->when($request->msg_data, function ($query) use ($request) {
+            return $query->where('msg_data', 'LIKE', "%{$request->msg_data}%");
+        })
+        ->when($request->from_date_time, function ($query) use ($request) {
+            return $query->where('created_at', '>=', $request->from_date_time);
+        })
+        ->when($request->to_date_time, function ($query) use ($request) {
+            return $query->where('created_at', '<=', $request->to_date_time);
+        })
         ->get();
     
-
-        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
-         where user_code in (select user_code from admin_development.user_plan_details 
-         where plan_code = '".$planCode."')");
-          $paidUsers = array();
-          if(count($paidUserDetails) > 0){
-          foreach($paidUserDetails as $up){
-          $paidUsers[] = $up->user_mobile;
-          }
-          }
-          
-          $totalCount = count($messageDetails);
-
-          foreach ($messageDetails as $key => $enq) {
-              $status = in_array($enq->from_user_mobile, $paidUsers);
-              
-              // Assign the value to the object property correctly
-              $enq->payment_status = $status ? 'Subscribed' : 'UnSubscribed';
-          }
-
-        return view('aspirant.facebook_enquiry.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'messageDetails' => $messageDetails, 'planCode' => $planCode, 'planDetails' => $planDetails, 'date' => $date, 'fromTime' => $fromTime, 'toTime' => $toTime, 'msgData' => $msgData]);
-       
+        // Get all paid user mobile numbers in a single query
+        $paidUsers = DB::connection($ob->db)
+            ->table('admin_development.user_details')
+            ->whereIn('user_code', function ($query) use ($planCode) {
+                $query->select('user_code')
+                    ->from('admin_development.user_plan_details')
+                    ->where('plan_code', $planCode);
+            })
+            ->pluck('user_mobile')
+            ->toArray();
+    
+        // Fetch call statuses in a single query
+        $callStatuses = DB::connection($ob->db)
+            ->table('facebookenquiry_call_status')
+            ->whereIn('mobile_number', $messageDetails->pluck('from_user_mobile'))
+            ->pluck('status', 'mobile_number')
+            ->toArray();
+    
+        $descriptions = DB::connection($ob->db)
+            ->table('facebookenquiry_call_status')
+            ->whereIn('mobile_number', $messageDetails->pluck('from_user_mobile'))
+            ->pluck('description', 'mobile_number')
+            ->toArray();
+    
+        // Process message details
+        foreach ($messageDetails as $enq) {
+            $enq->payment_status = in_array($enq->from_user_mobile, $paidUsers) ? 'Subscribed' : 'UnSubscribed';
+            $enq->status = $callStatuses[$enq->from_user_mobile] ?? "No Record Found";
+            $enq->description = $descriptions[$enq->from_user_mobile] ?? "No Record Found";
+        }
+    
+        return view('aspirant.facebook_enquiry.list', ['role' => $ob,'v' => $this->version,'pageName' => $this->pageName,'messageDetails' => $messageDetails,'planCode' => $planCode,'planDetails' => $planDetails,'from_date_time' => $request->from_date_time,'to_date_time' => $request->to_date_time,'msgData' => $request->msg_data]);
     }
     
 
@@ -105,24 +120,20 @@ class FacebookEnquiryController extends Controller
             return "No Plan Found..";
         }
 
-       
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
-        ->when(!empty($msgData), fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
-        ->when(!empty($date), fn($query) => $query->whereDate('created_at', $date));
-        if($fromTime != 'null'){
-            $messageDetails = $messageDetails->when(!empty($fromTime), fn($query) => $query->whereTime('created_at', '>=', $fromTime));
-        }
-        if($toTime != 'null'){
-            $messageDetails = $messageDetails->when(!empty($toTime), fn($query) => $query->whereTime('created_at', '<=', $toTime));
-        }
-        
-        $messageDetails = $messageDetails->get();
+        ->when($request->msg_data, function ($query) use ($msgData) {
+            return $query->where('msg_data', 'LIKE', "%{$msgData}%");
+        })
+        ->when(isset($from_date_time), function ($query) use ($from_date_time) {
+            return $query->where('created_at', '>=', $from_date_time);
+        })
+        ->when(isset($to_date_time), function ($query) use ($to_date_time) {
+            return $query->where('created_at', '<=', $to_date_time);
+        })
+        ->get();
     
-    
-
-        #dd($messageDetails);
         $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
         where user_code in (select user_code from admin_development.user_plan_details 
         where plan_code = '".$planCode."')");
