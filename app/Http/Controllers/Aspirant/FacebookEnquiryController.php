@@ -19,16 +19,16 @@ use Razorpay\Api\Api;
 
 class FacebookEnquiryController extends Controller
 {
-	public $version = '9';
-	public $pageName = "DM Enquiry";
+    public $version = '9';
+    public $pageName = "DM Enquiry";
     public $chat_app = "chat-db";
-	public function __construct()
+    public function __construct()
     {
         $this->middleware('validAspirant');
        $this->middleware('validRole:ADMIN,DMARKETING,SUPPORT,TELECALLING');
     }
 
-	public function index(Request $request)
+    public function index(Request $request)
     {
 
         $ob = GetCommon::getUserDetails($request);
