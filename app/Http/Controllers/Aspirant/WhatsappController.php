@@ -308,9 +308,9 @@ class WhatsappController extends Controller
         $mobileNo   = "91" . $mobileNo;
         $apiUrl     = "https://graph.facebook.com/v15.0/233602513163523/messages";
         $whMobileNo = "919384093936";
-        $templateName = "womens_day_2025";
+        $templateName = "womens_day_2025_landing_page";
         $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
-        $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_video_3-1.mp4";
+        $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_2025_prasanth.mp4";
 
         $userMsgDetail = DB::connection($this->chtdb)->table('message_details')->where('to_user_mobile', $orgMobile)->where('msg_img_id', $templateName."-REPLY")->first();
         if(!empty($userMsgDetail)){
@@ -324,7 +324,7 @@ class WhatsappController extends Controller
         array_push($headerParams, ["type" => "video", "video" => [ "link" => $imageUrl]  ]);
         $components = [];
         array_push($components, ["type" => "header", "parameters" => $headerParams]);
-        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
+        //array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
         $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
         $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
         $curl = curl_init();

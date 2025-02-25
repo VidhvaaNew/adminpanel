@@ -106,6 +106,10 @@ Route::post('bible/digital/watsapp-msg/send', [App\Http\Controllers\Bible\NodeWa
 Route::post('/getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class,'getCoupon']);
 
 
+Route::get('/whatsapp-direct-send', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'index']);
+Route::post('/whatsapp-direct-send-msg', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'sendMessage']);
+
+
 
 
 

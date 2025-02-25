@@ -625,4 +625,4 @@ Route::post('facebook/enquiry/update-status', 'Aspirant\FacebookEnquiryControlle
 
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
 
-Route::get('enquiry/download/excel/{type}/{planCode}', 'Aspirant\MongoEnquiryController@downloadExcel');
+Route::get('enquiry/download/excel/{type}/{planCode}/{from_date_time}/{to_date_time}', 'Aspirant\MongoEnquiryController@downloadExcel');

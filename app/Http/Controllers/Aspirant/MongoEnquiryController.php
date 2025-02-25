@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use Carbon\Carbon;
+use MongoDB\BSON\UTCDateTime;
 use DB;
 
 
@@ -53,18 +54,12 @@ class MongoEnquiryController extends Controller
         }
 
 
-        $paidUserDetails = DB::connection($ob->db)->select("
-        SELECT user_mobile 
-        FROM admin_development.user_details 
-        WHERE user_code IN (
-            SELECT user_code 
-            FROM admin_development.user_plan_details 
-            WHERE plan_code = ? 
-            AND created_at BETWEEN ? AND ?
-        )
-    ", [$planCode, $from_date_time, $to_date_time]);
+         $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+                                                        where user_code in (select user_code from admin_development.user_plan_details 
+                                                        where plan_code = '".$planCode."')");
 
     
+
    
         $paidUsers = array();
         if(count($paidUserDetails) > 0){
@@ -73,7 +68,27 @@ class MongoEnquiryController extends Controller
             }
         }
 
-        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
+
+        $fromDateTime = $from_date_time 
+        ? Carbon::createFromFormat('Y-m-d H:i:s', $from_date_time)->toDateTime() 
+        : now()->toDateTime();
+    
+         $toDateTime = $to_date_time 
+             ? Carbon::createFromFormat('Y-m-d H:i:s', $to_date_time)->toDateTime() 
+             : now()->toDateTime();
+         
+         $enquiryDetail = DB::connection($this->mdb)
+             ->table('enquiry_details')
+             ->where('plan_code', $planCode)
+             ->whereBetween('created_at', [
+                 new UTCDateTime($fromDateTime),
+                 new UTCDateTime($toDateTime)
+             ])
+             ->get();
+
+
+
+        // $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
         $totalCount    = count($enquiryDetail);
         $subscribed    = 0;
         $unSubscribed  = 0;
@@ -105,7 +120,7 @@ class MongoEnquiryController extends Controller
 
         return view('aspirant.dmarketing.enquiry.mongo_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $pageType,
                                                             'payments' => $enquiryDetail, 'totalCount' => $totalCount, 'paidUsers' => $paidUsers,
-                                                            'planCode' => $planCode, 'paid' => $subscribed, 'unPaid' => $unSubscribed, 'whatsAppNames' => $whatsAppNames]);
+                                                            'planCode' => $planCode, 'paid' => $subscribed, 'unPaid' => $unSubscribed, 'whatsAppNames' => $whatsAppNames, 'from_date_time' => $from_date_time, 'to_date_time' => $to_date_time]);
     }
     public function registerview(Request $request)
     {
@@ -120,22 +135,11 @@ class MongoEnquiryController extends Controller
             return "<h3>Invalid Password...</h3>";
         }
 
-        // $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
-        //                                                 where user_code in (select user_code from admin_development.user_plan_details 
-        //                                                 where plan_code = '".$planCode."')");
+        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+                                                        where user_code in (select user_code from admin_development.user_plan_details 
+                                                        where plan_code = '".$planCode."')");
 
 
-
-        $paidUserDetails = DB::connection($ob->db)->select("
-        SELECT user_mobile 
-        FROM admin_development.user_details 
-        WHERE user_code IN (
-            SELECT user_code 
-            FROM admin_development.user_plan_details 
-            WHERE plan_code = ? 
-            AND created_at BETWEEN ? AND ?
-        )
-    ", [$planCode, $from_date_time, $to_date_time]);
 
 
         $paidUsers = array();
@@ -145,7 +149,25 @@ class MongoEnquiryController extends Controller
             }
         }
 
-        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
+        $fromDateTime = $from_date_time 
+        ? Carbon::createFromFormat('Y-m-d H:i:s', $from_date_time)->toDateTime() 
+        : now()->toDateTime();
+    
+         $toDateTime = $to_date_time 
+             ? Carbon::createFromFormat('Y-m-d H:i:s', $to_date_time)->toDateTime() 
+             : now()->toDateTime();
+         
+         $enquiryDetail = DB::connection($this->mdb)
+             ->table('enquiry_details')
+             ->where('plan_code', $planCode)
+             ->whereBetween('created_at', [
+                 new UTCDateTime($fromDateTime),
+                 new UTCDateTime($toDateTime)
+             ])
+             ->get();
+
+
+        // $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
 
         $totalCount  = count($enquiryDetail);
         $subscribed  = 0;
@@ -183,20 +205,10 @@ class MongoEnquiryController extends Controller
             return "<h3>Invalid Password...</h3>";
         }
 
-        // $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
-        //                                                 where user_code in (select user_code from admin_development.user_plan_details 
-        //                                                 where plan_code = '".$planCode."')");
+        $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
+                                                        where user_code in (select user_code from admin_development.user_plan_details 
+                                                        where plan_code = '".$planCode."')");
 
-        $paidUserDetails = DB::connection($ob->db)->select("
-        SELECT user_mobile 
-        FROM admin_development.user_details 
-        WHERE user_code IN (
-            SELECT user_code 
-            FROM admin_development.user_plan_details 
-            WHERE plan_code = ? 
-            AND created_at BETWEEN ? AND ?
-        )
-    ", [$planCode, $from_date_time, $to_date_time]);
 
     
         $paidUsers = array();
@@ -206,7 +218,26 @@ class MongoEnquiryController extends Controller
             }
         }
 
-        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
+
+        $fromDateTime = $from_date_time 
+        ? Carbon::createFromFormat('Y-m-d H:i:s', $from_date_time)->toDateTime() 
+        : now()->toDateTime();
+    
+         $toDateTime = $to_date_time 
+             ? Carbon::createFromFormat('Y-m-d H:i:s', $to_date_time)->toDateTime() 
+             : now()->toDateTime();
+         
+         $enquiryDetail = DB::connection($this->mdb)
+             ->table('enquiry_details')
+             ->where('plan_code', $planCode)
+             ->whereBetween('created_at', [
+                 new UTCDateTime($fromDateTime),
+                 new UTCDateTime($toDateTime)
+             ])
+             ->get();
+
+
+        // $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
 
         $totalCount  = count($enquiryDetail);
         $subscribed  = 0;
@@ -231,10 +262,12 @@ class MongoEnquiryController extends Controller
                                                              'planCode' => $planCode, 'paid' => $subscribed]);
     }
 
-    public function downloadExcel(Request $request, $type, $planCode)
+    public function downloadExcel(Request $request, $type, $planCode, $from_date_time, $to_date_time)
     {
 
         $ob = GetCommon::getUserDetails($request);
+        $from_date_time = $from_date_time;
+        $to_date_time = $to_date_time;
 
 
         $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
@@ -247,7 +280,25 @@ class MongoEnquiryController extends Controller
             }
         }
 
-        $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
+        $fromDateTime = $from_date_time 
+        ? Carbon::createFromFormat('Y-m-d H:i:s', $from_date_time)->toDateTime() 
+        : now()->toDateTime();
+    
+         $toDateTime = $to_date_time 
+             ? Carbon::createFromFormat('Y-m-d H:i:s', $to_date_time)->toDateTime() 
+             : now()->toDateTime();
+         
+         $enquiryDetail = DB::connection($this->mdb)
+             ->table('enquiry_details')
+             ->where('plan_code', $planCode)
+             ->whereBetween('created_at', [
+                 new UTCDateTime($fromDateTime),
+                 new UTCDateTime($toDateTime)
+             ])
+             ->get();
+
+
+        // $enquiryDetail = DB::connection($this->mdb)->table('enquiry_details')->where('plan_code', $planCode)->get();
         $totalCount    = count($enquiryDetail);
         $subscribed    = 0;
         $unSubscribed  = 0;

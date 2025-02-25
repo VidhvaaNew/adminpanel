@@ -40,13 +40,20 @@ class DashboardController extends Controller
     	$cOneValue = DB::connection($ob->db)->table('user_plan_details')->where('plan_code' ,$curPlan)->where('plan_status', '1')->count();
     	$cOnetitle = "Subscription";
 
-    	$cTwoValue = EnquiryDetail::where('plan_code', $curPlan)->count();
+    	$cTwoValue = EnquiryDetail::where('plan_code', $curPlan)->where('user_email', '!=', 'testuser@vidhvaa.com')->count();
     	$cTwotitle = "Enquiry";
 
     	$fromDate1 = Date('Y-m-d')." 00:00:00";
     	$toDate1   = Date('Y-m-d')." 23:59:59";
 
-    	$cTeeValue = DB::connection($ob->db)->table('user_details')->whereBetween('created_at', [$fromDate1, $toDate1])->orderBy('created_at', 'ASC')->count();
+    	$todayPaid = DB::connection($ob->db)->select("select 
+														count(case when user_type='PAID' then 1 end)  as 'PAID',
+														count(case when user_type='GUEST' then 0  end)  as 'GUEST'
+														from admin_development.user_details where created_at >= '".Date('Y-m-d')." 00:00:00';");
+
+    	$cTeeValue = $todayPaid[0]->PAID ."/". (floatval($todayPaid[0]->PAID) + floatval($todayPaid[0]->GUEST));
+
+    	//$cTeeValue = DB::connection($ob->db)->table('user_details')->whereBetween('created_at', [$fromDate1, $toDate1])->orderBy('created_at', 'ASC')->count();
     	$cTeetitle = "Today-Dwld";
 
     	$whatsUsers = DB::connection($this->chtdb)->table('vidhvaa_chat.message_details')
@@ -61,6 +68,10 @@ class DashboardController extends Controller
     											->where('msg_data', 'Hello! Can I get more info on this?')
     											->whereBetween('created_at', [$fromDate1, $toDate1])
     											->count();
+
+    	$whatTodayPaid = DB::connection($ob->db)->select("SELECT count(*) as app_total from admin_development.user_details where user_type ='PAID' and user_mobile in 
+														( SELECT from_user_mobile FROM vidhvaa_chat.message_details where app_type = '1' and created_at >= '".Date('Y-m-d')." 00:00:00'
+															and msg_data = 'Hello! Can I get more info on this?' );");
     	
 
     	$cForValue = 0;
@@ -87,12 +98,17 @@ class DashboardController extends Controller
 			if(count($userPlans2) > 0){
 				$plCount2 = ($userPlans2[0]->today_count != "") ? $userPlans2[0]->today_count : "0";
     			$plCount1 = ($userPlans2[0]->yesterday_count != "") ? $userPlans2[0]->yesterday_count : "0";
-    			$plCount3 = ($userPlans2[0]->total_count != "") ? $userPlans2[0]->total_count : "0";;
+    			$plCount3 = ($userPlans2[0]->total_count != "") ? $userPlans2[0]->total_count : "0";
+
+    			if(floatval($plCount2) > 0){
+    				$diff = floatval($plCount2) - floatval($plCount1);
+    				array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1, 'txcount' => $plCount3]);
+    			}
+
+    			
 			}
 
-    		$diff = floatval($plCount2) - floatval($plCount1);
-
-    		array_push($resultArray, ['code' => $plCode, 'name' => $plName, 'stitle' => $sTitle, 'tcount' => $plCount2, 'ycount' => $plCount1, 'txcount' => $plCount3]);
+    		
 
     	}
 
@@ -181,15 +197,46 @@ class DashboardController extends Controller
 			}
 		}
 
+		//Whatsapp
+		$todayExams = DB::connection($ob->db)->select("SELECT count(*) as app_total from admin_development.user_details where user_mobile in 
+														( SELECT from_user_mobile FROM vidhvaa_chat.message_details where app_type = '1' and msg_data = 'Hello! Can I get more info on this?' );");
+
+		$appTotal = $todayExams[0]->app_total;
+
+		$appSubs = DB::connection($ob->db)->select("SELECT 
+											    count(b.user_mobile) as sub_total
+											FROM
+											    admin_development.user_plan_details as a
+											    left join admin_development.user_details as b on b.user_code = a.user_code
+											WHERE
+											    a.plan_code = 'PLA202502D115' and
+											    b.user_mobile in (SELECT from_user_mobile FROM vidhvaa_chat.message_details where app_type = '1' and msg_data = 'Hello! Can I get more info on this?')");
+
+		$whatEnq = "<tr><th>Total</th><td>" . $messageCount."</td></tr>";
+		$whatEnq .= "<tr><th>App Download</th><td>" . $appTotal."</td></tr>";
+		$whatEnq .= "<tr><th>Subscribed</th><td>" . $appSubs[0]->sub_total."</td></tr>";
+
+		$appPaid = DB::connection($ob->db)->select("select 
+														count(case when user_type='PAID' then 1 end)  as 'PAID',
+														count(case when user_type='GUEST' then 0  end)  as 'GUEST'
+														from admin_development.user_details where created_at >= '2025-02-12 19:00:00';");
+
+		$appTotal = floatval($appPaid[0]->PAID) + floatval($appPaid[0]->GUEST);
+
+		$appEnq = "<tr><th>Total</th><td>" . $appTotal."</td></tr>";
+		$appEnq .= "<tr><th>Subscribed</th><td>" . $appPaid[0]->PAID."</td></tr>";
+		$appEnq .= "<tr><th>Not Subscribed</th><td>" . $appPaid[0]->GUEST."</td></tr>";
+
+
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $resultArray, 
     												'cOneValue' => $cOneValue, 'cOneTitle' => $cOnetitle,
     												'cTwoValue' => $cTwoValue, 'cTwoTitle' => $cTwotitle,
-    												'cTeeValue' => $cTeeValue, 'messageCount' => $messageCount, 'cTeeTitle' => $cTeetitle, 'todayWhatsUsers' => $todayWhatsUsers,
+    												'cTeeValue' => $cTeeValue, 'messageCount' => $todayWhatsUsers, 'cTeeTitle' => $cTeetitle, 'todayWhatsUsers' => $whatTodayPaid[0]->app_total,
     												'cForValue' => $cForValue, 'cForTitle' => $cFortitle,
     												'n9' => $n9count, 'n8' => $n8count,  'n7' => $n7count, 'n6' => $n6count,
     												'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,
     												'n1' => $n1count, 'planName' => 'TNPSC MISSION 2025 (FULL Package)', 'overCoupon' => $overCoupon, 
-    												'todayCoupon' => $todayCoupon, 'examDetail' => $examDetail
+    												'todayCoupon' => $todayCoupon, 'examDetail' => $examDetail, 'whatEnq' => $whatEnq, 'appEnq' => $appEnq
     												 ], 200);
     }
 

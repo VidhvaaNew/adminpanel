@@ -52,13 +52,14 @@ class DmUserController extends Controller
     	}
 
     	$userDetail  = DB::connection($db)->table('user_details')->where('user_mobile', $userMobile)->first();
-
+		
 		if(empty($userDetail)){
     		return response()->json(['Status' => false, 'Message' => 'No Data Found..'], 200);
     	}
-		
+
 		$couponDetail  = DB::connection($db)->table('coupon_details')->where('user_code', $userDetail->user_code)->select('coupon_code')->first();
 
+    
 
     	$logDetail = DB::connection($db)->table('log_details')->where('user_code', $userDetail->user_code)->where('log_type', 'VERSION')->first();
     	$logData   = "-";

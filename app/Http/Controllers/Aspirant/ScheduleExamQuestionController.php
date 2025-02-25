@@ -114,7 +114,7 @@ class ScheduleExamQuestionController extends Controller
             $ctName       = $examCategory->ct_name;
         }
 
-        return view('aspirant.schedule.question.create_question_new',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question', 
+        return view('aspirant.schedule.question.create_question',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question', 
                                                                                 'examCode' => $examCode, 'examName' => $examName, 'ln_code' => $langCode,
                                                                                 'exCode' => $exCode, 'exName' => $exName,
                                                                                 'ctCode' => $ctCode, 'ctName' => $ctName]);
@@ -291,7 +291,7 @@ class ScheduleExamQuestionController extends Controller
             $ctName = $examCategory->ct_name;
         }
 
-        return view('aspirant.schedule.question.edit_question_new_1',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question', 
+        return view('aspirant.schedule.question.edit_question',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question', 
                                                                     'Questions'     => $scheduleQuestions, 
                                                                     'scheduleCode'  => base64_encode($questionCode),
                                                                     'examCode' => $examCode, 'ln_code' => $langCode, 
