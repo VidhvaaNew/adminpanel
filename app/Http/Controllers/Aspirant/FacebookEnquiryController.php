@@ -139,8 +139,8 @@ class FacebookEnquiryController extends Controller
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
-        ->when($request->msg_data, function ($query) use ($msgData) {
-            return $query->where('msg_data', 'LIKE', "%Hello! Can I get more info on this?%");
+        ->when($msgData, function ($query) use ($msgData) {
+            return $query->where('msg_data', 'LIKE', "%{$msgData}%");
         })
         ->when(!empty($from_date_time), function ($query) use ($from_date_time) {
             return $query->where('created_at', '>=', date('Y-m-d H:i:s', strtotime($from_date_time)));
