@@ -198,7 +198,42 @@
 </div>
 
 
-
+<!-- Second Column -->
+<div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+  <!-- chart data -->
+  <div class="row ">
+    <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12">
+          <div class="card h-100">
+            <div class="card-header pb-0">
+              <h6>Last Few Payment tried Users</h6>
+            </div>
+            <div class="card-body p-3">
+              <div class="timeline timeline-one-side">
+                  @php($j = 1)
+                  @foreach($lastUsers as $usr)
+                      <div class="timeline-block mb-3">
+                        <span class="timeline-step">
+                          @if($usr->payment_status == "true")
+                            <i class="fa-solid fa-circle-check text-success text-gradient" style="font-size: 26px"></i>
+                          @elseif ($usr->payment_status == "false")
+                            <i class="fa-solid fa-circle-xmark text-danger text-gradient" style="font-size: 26px"></i>
+                          @elseif ($usr->payment_status == "PENDING")
+                            <i class="fa-solid fa-bicycle text-info text-gradient" style="font-size: 26px"></i>
+                          @endif
+                        </span>
+                        <div class="timeline-content">
+                          <h6 class="text-dark text-sm font-weight-bold mb-0">{{$usr->user_code}} -{{$usr->user_name}} </h6>
+                          <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">{{$usr->plan_code}} - {{$usr->user_mobile}} -{{$usr->created_at}}</p>
+                        </div>
+                      </div>
+                    @php($j++)
+                  @endforeach
+              </div>
+            </div>
+          </div>
+      </div>
+  </div>
+</div>  
     
 </div> <!-- End row -->
 </div>

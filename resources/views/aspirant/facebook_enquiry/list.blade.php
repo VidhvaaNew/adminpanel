@@ -5,11 +5,13 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <style>
     .description-cell {
-      max-width: 150px; /* Adjust width as needed */
+      max-width: 150px;
       overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
       cursor: pointer;
+      color: blue;
+      text-decoration: underline;
     }
   </style>
 @stop
@@ -19,9 +21,8 @@
   <div class="col-12">
     <div class="card mb-4">
       <div class="card-header pb-0 d-flex justify-content-between align-items-center">
-        <h6 class="mb-0">Facebook Enquiry Users</h6>
+        <h6 class="mb-0">Facebook Enquiry Users <b>(Total: {{ count($messageDetails) }})</b></h6>
         <div class="d-flex">
-          <!-- Back Button -->
           <a href="{{ url()->previous() }}" class="btn btn-outline-secondary btn-sm me-2">
             <i class="fas fa-arrow-left"></i> Back
           </a>
@@ -30,11 +31,10 @@
             $encodedPlanCode = base64_encode($planCode);
             $from_date_time = $from_date_time ?? 'null';
             $to_date_time = $to_date_time ?? 'null';
-            $msgData = $msgData ?? 'null';
+            $msgData = $msgData;
             $downloadUrl = url('/aspirant/facebook/enquiry/download/' . $encodedPlanCode . '/' . $from_date_time . '/' . $to_date_time . '/'. $msgData);
           @endphp
 
-          <!-- Download Excel Button -->
           <a href="{{ $downloadUrl }}" class="btn btn-success btn-sm">
             <i class="fas fa-file-excel"></i> Download Excel
           </a>
@@ -63,18 +63,18 @@
                   <td class="text-center">{{ $message->from_user_name }}</td>
                   <td class="text-center">{{ $message->from_user_mobile }}</td>
                   <td class="text-center">
-                  @php
-                    $statusColors = [
-                      'Attended' => 'bg-primary',
-                      'Not Attended' => 'bg-warning text-dark',
-                      'Not Interested' => 'bg-danger',
-                      'Conversion' => 'bg-success'
-                    ];
-                  @endphp
-                  <span class="badge {{ $statusColors[$message->status] ?? 'bg-secondary' }}">
-                    {{ $message->status }}
-                  </span>
-                </td>
+                    @php
+                      $statusColors = [
+                        'Attended' => 'bg-primary',
+                        'Not Attended' => 'bg-warning text-dark',
+                        'Not Interested' => 'bg-danger',
+                        'Conversion' => 'bg-success'
+                      ];
+                    @endphp
+                    <span class="badge {{ $statusColors[$message->status] ?? 'bg-secondary' }}">
+                      {{ $message->status }}
+                    </span>
+                  </td>
                   <td class="text-center description-cell" data-description="{{ $message->description }}">
                     {{ Str::limit($message->description, 30, '...') }}
                   </td>
@@ -135,11 +135,36 @@
   </div>
 </div>
 
+<!-- Description Modal -->
+<div class="modal fade" id="descriptionModal" tabindex="-1" aria-labelledby="descriptionModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="descriptionModalLabel">Full Description</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="fullDescription"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 @stop
 
 @section('scripts')
 <script>
 $(document).ready(function() {
+  // Show Full Description in Modal
+  $('.description-cell').click(function() {
+    let fullDescription = $(this).data('description');
+    $('#fullDescription').text(fullDescription);
+    $('#descriptionModal').modal('show');
+  });
+
   // Show Status Update Modal
   $('#statusModal').on('show.bs.modal', function(event) {
     let button = $(event.relatedTarget);

@@ -59,6 +59,7 @@ class FacebookEnquiryController extends Controller
             ->where('plan_code', $planCode)
             ->first();
     
+           
         // Fetch message details with dynamic filtering
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
@@ -73,6 +74,21 @@ class FacebookEnquiryController extends Controller
             return $query->where('created_at', '<=', $request->to_date_time);
         })
         ->get();
+
+        // $messageDetails = DB::connection($this->chat_app)
+        // ->table('message_details')
+        // ->select('from_user_name', 'from_user_mobile', 'created_at')
+        // ->when($request->msg_data, function ($query) use ($request) {
+        //     return $query->where('msg_data', 'LIKE', "%{$request->msg_data}%");
+        // })
+        // ->when(!empty($request->from_date_time), function ($query) use ($request) {
+        //     return $query->where('created_at', '>=', date('Y-m-d H:i:s', strtotime($request->from_date_time)));
+        // })
+        // ->when(!empty($request->to_date_time), function ($query) use ($request) {
+        //     return $query->where('created_at', '<=', date('Y-m-d H:i:s', strtotime($request->to_date_time)));
+        // })
+        // ->where('from_user_name', '!=', 'careemateadmin')
+        // ->get();
     
         // Get all paid user mobile numbers in a single query
         $paidUsers = DB::connection($ob->db)
@@ -123,17 +139,34 @@ class FacebookEnquiryController extends Controller
         $messageDetails = DB::connection($this->chat_app)
         ->table('message_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
-        ->when($request->msg_data, function ($query) use ($msgData) {
+        ->when($msgData, function ($query) use ($msgData) {
             return $query->where('msg_data', 'LIKE', "%{$msgData}%");
         })
-        ->when(isset($from_date_time), function ($query) use ($from_date_time) {
-            return $query->where('created_at', '>=', $from_date_time);
+        ->when(!empty($from_date_time), function ($query) use ($from_date_time) {
+            return $query->where('created_at', '>=', date('Y-m-d H:i:s', strtotime($from_date_time)));
         })
-        ->when(isset($to_date_time), function ($query) use ($to_date_time) {
-            return $query->where('created_at', '<=', $to_date_time);
+        ->when(!empty($to_date_time), function ($query) use ($to_date_time) {
+            return $query->where('created_at', '<=', date('Y-m-d H:i:s', strtotime($to_date_time)));
         })
+        ->where('from_user_name', '!=', 'careemateadmin')
         ->get();
     
+
+        // $messageDetails = DB::connection($this->chat_app)
+        // ->table('message_details')
+        // ->select('from_user_name', 'from_user_mobile', 'created_at')
+        // ->when(!empty($msgData), fn($query) => $query->where('msg_data', 'LIKE', "%{$msgData}%"))
+        // ->when(!empty($date), fn($query) => $query->where('created_at', $date));
+        // if($from_date_time != 'null'){
+        //     $messageDetails = $messageDetails->when(!empty($from_date_time), fn($query) => $query->where('created_at', '>=', $from_date_time));
+        // }
+        // if($to_date_time != 'null'){
+        //     $messageDetails = $messageDetails->when(!empty($to_date_time), fn($query) => $query->whereTime('created_at', '<=', $to_date_time));
+        // }
+        
+        // $messageDetails = $messageDetails->get();
+
+       
         $paidUserDetails = DB::connection($ob->db)->select("SELECT user_mobile FROM admin_development.user_details 
         where user_code in (select user_code from admin_development.user_plan_details 
         where plan_code = '".$planCode."')");
