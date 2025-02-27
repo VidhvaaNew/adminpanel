@@ -130,7 +130,7 @@ class NodePushNotificationController extends Controller
             }*/
             try 
            {
-               $url = 'https://online.vidhvaa.in/api/passExam50days';
+               $url = 'https://online.vidhvaa.co.in/api/passExam50days';
                
                // Initialize cURL session
                $ch = curl_init($url);
@@ -200,7 +200,7 @@ class NodePushNotificationController extends Controller
        
         try 
            {
-               $url = 'https://online.vidhvaa.in/api/failExam50days';
+               $url = 'https://online.vidhvaa.co.in/api/failExam50days';
                
                // Initialize cURL session
                $ch = curl_init($url);
@@ -266,7 +266,7 @@ class NodePushNotificationController extends Controller
 
             try 
                {
-               $url = 'https://online.vidhvaa.in/api/skip3Exam50days';
+               $url = 'https://online.vidhvaa.co.in/api/skip3Exam50days';
                
                // Initialize cURL session
                $ch = curl_init($url);
@@ -306,6 +306,73 @@ class NodePushNotificationController extends Controller
                                      'message' => 'An error occurred while processing your request.'
                                     ]);
     }
+           
+    }
+
+     public function index(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        $planDetails = DB::connection($ob->db)->table('plan_details')->where('plan_status',2)->select('plan_code', 'plan_name','sub_title')->get();
+        return view('aspirant.dmarketing.textmsg.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName,'planDetails'=>$planDetails]);
+    }
+
+
+    public function msgSend(Request $request)
+    {
+        $passWord   = $request->input('pass_word');
+
+        if($passWord != "2421"){
+            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        }
+        $planCode = $request->plan_code;
+        $mobileNum = explode("\n", $request->input('mobile_nos'));
+
+
+
+            try 
+               {
+                // $url = 'http://192.168.0.7:5000/api/exam_message';
+                $url = 'https://online.vidhvaa.co.in/api/exam_message';
+               
+               // Initialize cURL session
+               $ch = curl_init($url);
+               
+               // Prepare the JSON data
+               $data = json_encode(['mobileNum' => $mobileNum, 'plan_code'=>$planCode]);
+               
+               // Set cURL options
+               curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // Return response as a string
+               curl_setopt($ch, CURLOPT_POST, true); // Set method to POST
+               curl_setopt($ch, CURLOPT_POSTFIELDS, $data); // Attach the JSON data
+               curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                   'Content-Type: application/json', // Set content type
+                   'Content-Length: ' . strlen($data), // Set content length
+               ]);
+               
+               // Execute cURL request
+               $response = curl_exec($ch);
+               
+               // Check for cURL errors
+               if (curl_errno($ch)) {
+                   echo 'Error:' . curl_error($ch);
+                } else {
+                   // Decode JSON response
+                   $responseData = json_decode($response, true);
+                   dd($responseData); // Use print_r to display the response
+                }
+                 return redirect('aspirant/digital/text-msg')->with('Result', [
+                                        'status' => $responseData['status'], 
+                                        'successMessage' => $responseData['successMessage'], 
+                                        'failureMessage' => $responseData['failureMessage']
+                                        ]);
+
+                }catch (\Exception $e) {
+               return redirect()->back()->with('Result', [
+                                     'status' => false, 
+                                     'message' => 'An error occurred while processing your request.'
+                                    ]);
+                }
            
     }
 }
