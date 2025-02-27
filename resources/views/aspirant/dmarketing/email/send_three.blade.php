@@ -46,28 +46,69 @@
     </div> -->
     <div class="row">
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+            <label>Select Mail Provider</label>
+            <div class="mb-3">
+              <select class="form-control" id= "smtp" name = "smtp">
+                  <option value = '-'>-----Select Category-----</option>
+                    <option value = 'zepto'>Zepto</option>
+                    <option value = 'smtp'>AWS</option>
+              </select>
+            </div>
+        </div>
+    </div>
+    <!-- <div class="row">
+        <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>TO Mail</label>
             <div class="mb-3">
               <input type = "text" class="form-control" id= "to_mail" name = "to_mail" title="Enter sender mail address" />
             </div>
         </div>
-    </div>
+    </div> -->
     <div class="row">
+      <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+          <label>Select Sender </label>
+          <div class="mb-3">
+            <select class="form-control" id= "from_mail" name = "from_mail">
+                <option value = ''>-----Select sender mail address-----</option>
+                <option value = "info@vidhvaa.com">Info</option>
+                <option value = "support@vidhvaa.com">Support</option>
+                <!-- <option value = "7">vasanth</option>
+                <option value = "7">balamurugan</option>
+                <option value = "7">Thasneem</option> -->
+            </select>
+          </div>
+      </div>
+    </div>
+
+    <!-- <div class="row">
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
             <label>Sender name</label>
             <div class="mb-3">
               <input type = "text" class="form-control" id= "senders_name" name = "senders_name"/>
             </div>
         </div>
-    </div>
+    </div> -->
     <div class="row">
+      <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+          <label>Template Name </label>
+          <div class="mb-3">
+            <select class="form-control" id= "template_name" name = "template_name">
+                <option value = ''>-----Select Template-----</option>
+                <option selected value = "tnpsc_mission_2025">Tnpsc Mission 2025</option>
+                <option selected value = "women's_day_quiz_template">women's Day 2025</option>
+                <!-- <option value = "7"></option> -->
+            </select>
+          </div>
+      </div>
+    </div>
+     <div class="row">
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
-            <label>Password</label>
+            <label>Subject</label>
             <div class="mb-3">
-              <input type = "password" class="form-control" id= "pass_word" name = "pass_word" />
+              <input type = "text" class="form-control" id= "subject" name = "subject" />
             </div>
         </div>
-    </div>
+    </div> 
     <hr>
     <div class="row">
         <div class="col-12 col-sm-12 col-md-6 col-lg-6">
@@ -94,14 +135,14 @@ $(document).ready(function()
   
   $("#paid_form").validate({
     rules: {         
-        to_mail  : "required",             
-        senders_name  : "required",
-        pass_word  : "required"
+        from_mail  : "required",             
+        template_name  : "required",
+        smtp  : "required"
     },                    
     messages: {
-        to_mail  : "Mail is Empty",    
-        senders_name  : "Sender name is Empty",
-        pass_word  : "Password is Empty"
+        from_mail  : "Mail is Empty",    
+        template_name  : "Template name is Empty",
+        smtp  : "Provider is Empty"
     },
     highlight: function(element) {
         $(element).closest('.form-group').addClass('has-error');

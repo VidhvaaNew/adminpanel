@@ -13,15 +13,17 @@ class TNPSCMission2025 extends Mailable
 
       public $principalName;
 
-    public function __construct($principalName)
+    public function __construct($principalName,$templateName,$subject)
     {
         $this->principalName = $principalName;
+        $this->templateName = $templateName;
+        $this->subject = $subject;
     }
 
     public function build()
     {
-        return $this->subject('📢 Request for Appointment – TNPSC Mission 2025 Orientation')
-                    ->view('email.tnpsc_mission_2025')
+        return $this->subject($this->subject)
+                    ->view('email.'. $this->templateName)
                     ->with([
                         'principalName' => $this->principalName
                     ]);
