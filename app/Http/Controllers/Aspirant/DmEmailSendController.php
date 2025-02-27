@@ -175,21 +175,69 @@ class DmEmailSendController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
 
-        $to_mail       = trim($request->to_mail);
-        $principalName = trim($request->senders_name);
-        $passWord      = trim($request->pass_word);
+            // dd($request->all());
 
-        if($passWord != "2421"){
-            return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
+        $from_mail     = trim($request->from_mail);
+        $templateName  = trim($request->template_name);
+        $smtpServer    = trim($request->smtp);
+        $subject       = trim($request->subject);
+
+         return view('aspirant.dmarketing.email.send_four',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName,
+                                                                            'from_mail'=> $from_mail,  'templateName'=> $templateName, 'smtpServer'=> $smtpServer,'subject'=>$subject]);
+     }
+
+
+    public function sendData2(Request $request)
+    {
+         $ob = GetCommon::getUserDetails($request);
+
+       // Decode the Base64-encoded values
+         $smtpServer   = trim($request->smtpServer);
+         $from_mail    = trim($request->from_mail);
+         $templateName = trim($request->templateName);
+         $subject      = trim($request->subject);
+// dd($smtpServer);
+// dd($request->mail_ids);
+         $password     = trim($request->keyValue);
+        
+        // $mail_Id = explode("\n", $mail_ids);
+
+        if($password != "2421"){
+          return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
         }
 
-        if(empty($to_mail)){
-            return "No Mail Address Available";
+        $mail_ids = explode("\n", trim($request->mail_ids)); // Convert comma-separated emails into an array
+        $mail_ids = array_filter($mail_ids);
+         //$mail_ids = array_filter(array_map('trim', explode("\n", $request->mail_ids)));
+            // dd($mail_ids);
+        if(empty($mail_ids)){
+        return response()->json(['Status' => false, 'Message' => 'No Mail Address Available'], 200);
         }
        
-        Mail::to($to_mail)->send(new TNPSCMission2025($principalName));
+        $principalName = "Respected Sir/Mam,";
 
-        return redirect('/digital/email/send/three')->with('status', 'Mail sent');
-         /*return view('aspirant.dmarketing.whatsapp.send_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'tempName' => $mailTitle, 'userResult' => $userResult]);*/
+        try {
+        // Sending bulk email with BCC to prevent exposing email addresses
+            
+        // Mail::mailer($smtpServer)->to($from_mail)->bcc($mail_ids)->send(new TNPSCMission2025($principalName));
+        // Mail::mailer($smtpServer)->to($mail_ids)->send(new TNPSCMission2025($principalName,$templateName,$subject));
+
+        foreach ($mail_ids as $email) {
+         Mail::mailer($smtpServer)->to($email)->send(new TNPSCMission2025($principalName, $templateName, $subject));
+        }
+
+        return response()->json(['Status' => true, 'Message' => 'Mail Sent Successfully'], 200);
+        } catch (\Exception $e) {
+        return response()->json(['Status' => false, 'Message' => 'Mail Sending Failed: ' . $e->getMessage()], 500);
+        }
+
+
+            // Mail::to($to_mail)->send(new TNPSCMission2025($principalName));
+            // Mail::mailer($smtpServer)->to($mail_Id)->send(new TNPSCMission2025($principalName));
+
+       
+
+        return response()->json(['Status' => true, 'Message' => 'Mail Sent Successfully'], 200);
+       
     }
 }

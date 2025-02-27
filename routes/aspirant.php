@@ -541,7 +541,11 @@ Route::post('digital/other-plan/two', [App\Http\Controllers\Aspirant\DmOtherPlan
 
 Route::get('digital/email/send/one', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index'] );
 Route::post('digital/email/send/two', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData'] );
-
+//VR Code
+Route::get('digital/email/send/three', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'index1'] );//for tnpsc mail
+Route::post('digital/email/send/three/mail', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData1']); //for tnpsc mail
+Route::post('digital/email/send/mail', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'sendData2']);
+// VR code ends
 //Route::get('send-yadhava-users', 'Aspirant\DmWhatsappGopiController@sendGopiData');
 
 Route::get('send-independence-regno', [App\Http\Controllers\Aspirant\DmWhatsappIndController::class,'sendGopiData'] );
@@ -625,6 +629,10 @@ Route::get('facebook/enquiry', 'Aspirant\FacebookEnquiryController@index');
 Route::post('facebook/enquiry/list', 'Aspirant\FacebookEnquiryController@store');
 Route::get('facebook/enquiry/download/{planCode}/{from_date_time}/{to_date_time}/{msgData}', 'Aspirant\FacebookEnquiryController@downloadExcel');
 Route::post('facebook/enquiry/update-status', 'Aspirant\FacebookEnquiryController@statusUpdate');
+
+//Node - text message node - 18/02/25 - vasantharaman
+Route::get('digital/text-msg', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'index']);
+Route::post('digital/text-msg/send', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'msgSend']);
 
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
 

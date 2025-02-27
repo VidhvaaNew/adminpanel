@@ -97,8 +97,8 @@
             animation: fadeInOut 3s infinite;
         }
 
-        .prize:nth-child(1) { animation-delay: 0s; color: #1325ed; } /*gold*/
-        .prize:nth-child(2) { animation-delay: 1s; color: #23f20b; } /*silver*/
+        .prize:nth-child(1) { animation-delay: 0s; color: #f1b513; } /*gold*/
+        .prize:nth-child(2) { animation-delay: 1s; color: #9b9891; } /*silver*/
         .prize:nth-child(3) { animation-delay: 2s; color: #cd7f32; } /* Bronze */
         .prize:nth-child(4) { animation-delay: 3s; color: #28a745; }
         .prize:nth-child(5) { animation-delay: 4s; color: #dc3545; }

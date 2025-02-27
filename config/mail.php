@@ -45,6 +45,18 @@ return [
             'auth_mode'  => null,
         ],
 
+          // Add a new mailer configuration for ZeptoMail
+        'zepto' => [
+             'transport'  => 'smtp',
+             'host'       => env('ZEPTO_MAIL_HOST', 'smtp.zeptomail.in'), // Replace with ZeptoMail's SMTP host
+             'port'       => env('ZEPTO_MAIL_PORT', 587), // Or use 465 for SSL
+             'encryption' => env('ZEPTO_MAIL_ENCRYPTION', 'tls'), // or 'ssl' if required by ZeptoMail
+             'username'   => env('ZEPTO_MAIL_USERNAME'),
+             'password'   => env('ZEPTO_MAIL_PASSWORD'),
+             'timeout'    => null,
+             'auth_mode'  => null,
+        ],
+
         'ses' => [
             'transport' => 'ses',
         ],

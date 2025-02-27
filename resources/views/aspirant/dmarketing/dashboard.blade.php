@@ -51,7 +51,7 @@
           <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/plan/subscribe/view/one')}}?type=DM">Plan Subscribed Users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}?type=DM">Paid- App Not Installed User</a></div>
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}">Paid- App Not Installed User</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/facebook/enquiry')}}?type=DM">Facebook-Whatsapp Enquiries</a></div>
@@ -167,15 +167,26 @@
     <br>
     <div class="row">
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/razor/paid/one')}}">Razorpay Paid users</a></div>
+            <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/digital/razor/paid/one')}}">Razorpay Paid users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a></div>
+            <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/digital/text-msg')}}">Node SMS Send</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
         </div>
     </div>
+<br>
+    <div class="row">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/email/send/three')}}">Email send via template</a></div>
+        </div>
+  
+    </div>
+
     <br>
 
     <br>
