@@ -22,7 +22,11 @@
                   
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}">Back</a>&nbsp;&nbsp;
+                 @if($type == 'support')
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/digital/mongo/enquiry/notregister/one') }}?type={{$type}}">Back</a>&nbsp;&nbsp;
+                  @else
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/digital/mongo/enquiry/notregister/one') }}?type={{$type}}">Back</a>&nbsp;&nbsp;
+                  @endif
                   <label style="font-size: 10px;"><span style="font-size: 60px"></span></label> 
                 </div>
               </div>

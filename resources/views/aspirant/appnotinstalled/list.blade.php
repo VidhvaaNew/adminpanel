@@ -35,7 +35,11 @@
 
           <div class="col-6 text-end">
             <a class="btn btn-outline-success btn-sm mb-0" href="{{ $downloadUrl }}">Download Excel</a>
-            <a class="btn btn-outline-primary btn-sm mb-0" href="{{ url('aspirant/digital/dashboard') }}">Back</a>
+            @if($type == 'support')
+            <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/appnotinstalled/users') }}?type={{$type}}">Back</a>
+            @else
+            <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/appnotinstalled/users') }}?type={{$type}}">Back</a>
+            @endif
           </div>
         </div>
         <br>

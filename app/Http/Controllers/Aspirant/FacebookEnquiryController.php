@@ -32,11 +32,22 @@ class FacebookEnquiryController extends Controller
     {
 
         $ob = GetCommon::getUserDetails($request);
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planDetail  = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name', 'sub_title')->where('plan_status', '2')->get();
 
         $messageDetails  = DB::connection($this->chat_app)->table('message_details')->select('id','msg_data')->where('msg_type','text')->where('msg_mode','WHATSAPP')->where('msg_data','Hello! Can I get more info on this?')->groupBy('msg_data')->get();
 
-        return view('aspirant.facebook_enquiry.view',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail, 'messageDetails' => $messageDetails]);
+        return view('aspirant.facebook_enquiry.view',  ['role' => $ob, 'v' => $version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail, 'messageDetails' => $messageDetails, 'type' => $type]);
 
     }
 
@@ -50,6 +61,18 @@ class FacebookEnquiryController extends Controller
     
         // Get user details
         $ob = GetCommon::getUserDetails($request);
+
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planCode = $request->plan_code;
     
         // Fetch plan details
@@ -121,7 +144,7 @@ class FacebookEnquiryController extends Controller
             $enq->description = $descriptions[$enq->from_user_mobile] ?? "No Record Found";
         }
     
-        return view('aspirant.facebook_enquiry.list', ['role' => $ob,'v' => $this->version,'pageName' => $this->pageName,'messageDetails' => $messageDetails,'planCode' => $planCode,'planDetails' => $planDetails,'from_date_time' => $request->from_date_time,'to_date_time' => $request->to_date_time,'msgData' => $request->msg_data]);
+        return view('aspirant.facebook_enquiry.list', ['role' => $ob,'v' => $version,'pageName' => $this->pageName,'messageDetails' => $messageDetails,'planCode' => $planCode,'planDetails' => $planDetails,'from_date_time' => $request->from_date_time,'to_date_time' => $request->to_date_time,'msgData' => $request->msg_data, 'type' => $type]);
     }
     
 

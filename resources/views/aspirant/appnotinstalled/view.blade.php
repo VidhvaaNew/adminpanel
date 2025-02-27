@@ -21,12 +21,16 @@
                   <h6 class="mb-0">App Not Installed Users</h6>
                 </div>
                 <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url()->previous() }}">Back</a>
+                @if($type == 'support')
+                <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/support/dashboard') }}?type={{$type}}">Back</a>
+                @else
+                <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/digital/dashboard') }}?type={{$type}}">Back</a>
+                @endif
                 </div>
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-              <form role="form" id="paid_form" method = "POST" action = "{{url('aspirant/appnotinstalled/users/list')}}">
+              <form role="form" id="paid_form" method = "POST" action = "{{url('aspirant/appnotinstalled/users/list')}}?type={{$type}}">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-4 col-lg-4">
@@ -48,8 +52,8 @@
                           <select class="form-control" id= "payment_status" name = "payment_status">
                               <option value = ''>-----Select Payment Status-----</option>
                               <option value = 'captured'>Captured</option>
-                              <option value = 'failed'>Faild</option>
-                              <option value = 'created'>Created</option>
+                              <option value = 'failed'>Failed</option>
+                              <!-- <option value = 'created'>Created</option> -->
                           </select>
                         </div>
                     </div>
@@ -178,7 +182,7 @@ $(document).ready(function()
                       altInput: true,
                       altFormat: "F j, Y - h:i K", // Example: January 22, 2025 - 10:30 AM
                       allowInput: true,
-                      defaultDate: null,
+                      defaultDate: new Date().setHours(0, 0, 0, 0),
                       minuteIncrement: 1,
                       locale: {
                           firstDayOfWeek: 1 // Monday as first day

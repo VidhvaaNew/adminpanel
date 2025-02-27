@@ -92,46 +92,49 @@
       
 
     <div class="row">
-      
+
     <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Enquired Users</a>
+            <a class="btn btn-high4" href ="{{url('aspirant/digital/mongo/enquiry/one')}}?type=support">Enquired Users</a>
           </div>
         </div>
-
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high2" href ="{{url('aspirant/digital/mongo/enquiry/register/one')}}">Enquired Subscribed Users</a>
-          </div>
-      </div>
 
       <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high1" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}">Enquired Not Subscribed Users</a>
+            <a class="btn btn-high1" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}?type=support">Enquired Not Subscribed Users</a>
           </div>
         </div>
 
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/plan/subscribe/view/one')}}">Plan Subscribed Users</a>
+            <a class="btn btn-high3" href ="{{url('aspirant/plan/subscribe/view/one')}}?type=support">Plan Subscribed Users</a>
           </div>
         </div>
+
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-high1" href ="{{url('aspirant/appnotinstalled/users')}}?type=support">Paid- App Not Installed User</a>
+          </div>
+        </div>
+      
+        
 
     </div>
 
     <br>
 
     <div class="row">
-      
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+
+   
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high1" href ="{{url('aspirant/appnotinstalled/users')}}">Paid- App Not Installed User</a>
+            <a class="btn btn-high3" href ="{{url('aspirant/facebook/enquiry')}}?type=support">Facebook-Whatsapp Enquiries</a>
           </div>
         </div>
 
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/facebook/enquiry')}}">Facebook-Whatsapp Enquiries</a>
+            <a class="btn btn-high3" href ="{{url('aspirant/app/installed/users')}}?type=support">App Installed Users</a>
           </div>
         </div>
 
