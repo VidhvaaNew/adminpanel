@@ -130,7 +130,7 @@ class NodePushNotificationController extends Controller
             }*/
             try 
            {
-               $url = 'https://online.vidhvaa.in/api/passExam50days';
+               $url = 'https://online.vidhvaa.co.in/api/passExam50days';
                
                // Initialize cURL session
                $ch = curl_init($url);
@@ -200,7 +200,7 @@ class NodePushNotificationController extends Controller
        
         try 
            {
-               $url = 'https://online.vidhvaa.in/api/failExam50days';
+               $url = 'https://online.vidhvaa.co.in/api/failExam50days';
                
                // Initialize cURL session
                $ch = curl_init($url);
@@ -266,7 +266,7 @@ class NodePushNotificationController extends Controller
 
             try 
                {
-               $url = 'https://online.vidhvaa.in/api/skip3Exam50days';
+               $url = 'https://online.vidhvaa.co.in/api/skip3Exam50days';
                
                // Initialize cURL session
                $ch = curl_init($url);
@@ -332,8 +332,8 @@ class NodePushNotificationController extends Controller
 
             try 
                {
-               // $url = 'https://online.vidhvaa.in/api/skip3Exam50days';
-                $url = 'http://192.168.0.7:5000/api/exam_message';
+                // $url = 'http://192.168.0.7:5000/api/exam_message';
+                $url = 'https://online.vidhvaa.co.in/api/exam_message';
                
                // Initialize cURL session
                $ch = curl_init($url);

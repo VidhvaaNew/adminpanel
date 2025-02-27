@@ -22,6 +22,11 @@
         <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/dashboard')}}">Back</a>
       </div>
     </div>
+    @if(session('message'))
+    <div style="width: 33%;" class="alert alert-success alert-dismissible fade show" role="alert" id="success-message">
+        {{ session('message') }}
+    </div>
+  @endif
   </div>
 
   <div class="card-body px-4 pt-2 pb-2">
@@ -81,6 +86,7 @@
                                   crossorigin="anonymous" referrerpolicy="no-referrer"> </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() 
 {
@@ -93,8 +99,8 @@ $(document).ready(function()
         pass_word  : "required"
     },                    
     messages: {
-        to_mail  : "Template Name is Empty",    
-        senders_name  : "Mobile Numbers are Empty",
+        to_mail  : "Mail is Empty",    
+        senders_name  : "Sender name is Empty",
         pass_word  : "Password is Empty"
     },
     highlight: function(element) {
@@ -128,12 +134,17 @@ $(document).ready(function()
               }],
           ],
           onClosing: function(instance, toast, closedBy){ console.info('Closing | closedBy: ' + closedBy); },
-          onClosed: function(instance, toast, closedBy){ console.info('Closed | closedBy: ' + closedBy); }
+          onClosed: function(instance, toast, closedBy){ console.info('Closed | closedBy: ' + closedBy); },
+          iziToast.error({ title: 'Error!', position: 'center', message: response.Message});
         });
       }
   });
 
+setTimeout(function() {
+            $("#success-message").fadeOut(1000);
+        }, 3000); // 3 seconds
   
 }); 
+
 </script>
 @stop

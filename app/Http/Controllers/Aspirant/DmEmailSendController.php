@@ -187,7 +187,9 @@ class DmEmailSendController extends Controller
        
         Mail::to($to_mail)->send(new TNPSCMission2025($principalName));
 
-        return redirect('aspirant/digital/email/send/three')->with('status', 'Mail sent');
+        // return redirect('aspirant/digital/email/send/three')->with('message', 'Mail sent');
+
+        return response()->json(['Status' => true, 'Message' => 'Mail Sent Successfully'], 200);
          /*return view('aspirant.dmarketing.whatsapp.send_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'tempName' => $mailTitle, 'userResult' => $userResult]);*/
     }
 }

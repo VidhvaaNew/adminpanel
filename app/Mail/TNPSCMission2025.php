@@ -21,7 +21,7 @@ class TNPSCMission2025 extends Mailable
     public function build()
     {
         return $this->subject('📢 Request for Appointment – TNPSC Mission 2025 Orientation')
-                    ->view('email.tnpsc_mission')
+                    ->view('email.tnpsc_mission_2025')
                     ->with([
                         'principalName' => $this->principalName
                     ]);
