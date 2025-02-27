@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Women's Day Quiz Invitation</title>
-    <link rel="icon" href="https://admin.vidhvaa.co.in/assets/img/logos/logo.png">
+    <link rel="icon" href="https://admin.vidhvaa.co.in/assets/img/logos/logo_mini.png">
 </head>
 
 <body style="font-family: 'Poppins', sans-serif; background: purple; margin: 0; padding: 0;">
@@ -23,11 +23,11 @@
                 <p>Greetings from <strong>Vidhvaa!</strong>,</p>
                 <p style="margin-bottom: 0;line-height: 1.4;">On the occasion of <strong> International Women’s
                         Day</strong>, Vidhvaa is
-                    pleased to organize a Level Quiz Competition in the <strong>Vidhvaa Careermate app</strong> on
+                    pleased to organize a State Level Quiz Competition in the <strong>Vidhvaa Careermate app</strong> on
                     <strong>March 8, 2025, at 7:00 PM.</strong>
                 </p>
-                <p style="line-height: 1.4;">This quiz is based on <strong>Vidhvaa’s bilingual syllabus,</strong>
-                    <i>“Women in History,”</i>
+                <p style="line-height: 1.4;">This quiz is based on Vidhvaa’s bilingual syllabus,
+                    <strong><i>“Women in History,”</i></strong>
                     available in PDF format and designed to enrich participants with knowledge about influential women
                     in history.
                 </p>
@@ -52,19 +52,13 @@
 
                 <table
                     style="position: relative; width: 100%; padding: 20px 0; overflow: hidden; background: #193050; margin-top: 10px; border-radius: 25px;"">
-                    <tr>
-                        <th colspan=" 2" style="    color: white; font-size: 20px; padding-bottom: 20px;">Prize Details
-                    </th>
-        </tr>
+    
         <tr>
-            <td colspan="3">
-                <div style=" display: flex;  justify-content: center;flex-wrap: wrap; gap: 20px;">
-                    <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/1.png" alt="">
-                    <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/2.png" alt="">
-                    <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/3.png" alt="">
-                    <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/4.png" alt="">
-                    <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/5.png" alt="">
-                </div>
+            <td colspan=" 3">
+                    <td align="center" style="border-radius: 15px 15px 0 0; overflow: hidden;">
+                        <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/prize_all.png" alt="Women's Day Banner" width="100%" height="auto"
+                            style="display: block;">
+                    </td>
             </td>
         </tr>
     </table>
