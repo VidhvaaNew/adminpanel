@@ -23,9 +23,21 @@ class AppNotInstalledController extends Controller
     {
 
         $ob = GetCommon::getUserDetails($request);
+
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planDetail  = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name', 'sub_title')->where('plan_status', '2')->get();
 
-        return view('aspirant.appnotinstalled.view',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail]);
+        return view('aspirant.appnotinstalled.view',  ['role' => $ob, 'v' => $version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail, 'type' => $type]);
 
     }
 
@@ -35,6 +47,18 @@ class AppNotInstalledController extends Controller
         //Store 
 
         $ob = GetCommon::getUserDetails($request);
+
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
 
         $planCode = $request->plan_code;
         $paymentStatus = $request->payment_status;
@@ -66,7 +90,7 @@ class AppNotInstalledController extends Controller
         ->orderBy('razorpay_all_payments.created_at','desc')->get();
 
 
-        return view('aspirant.appnotinstalled.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'razorpayPayment' => $razorpayPayment, 'planCode' => $planCode, 'planDetails' => $planDetails, 'paymentStatus' => $paymentStatus, 'appStatus' => $appStatus, 'from_date_time' => $request->from_date_time, 'to_date_time' => $request->to_date_time]);
+        return view('aspirant.appnotinstalled.list',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'razorpayPayment' => $razorpayPayment, 'planCode' => $planCode, 'planDetails' => $planDetails, 'paymentStatus' => $paymentStatus, 'appStatus' => $appStatus, 'from_date_time' => $request->from_date_time, 'to_date_time' => $request->to_date_time, 'type' => $type]);
        
     }
 

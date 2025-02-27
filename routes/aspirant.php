@@ -381,6 +381,9 @@ Route::get('digital/user/view', 'Aspirant\DmUserController@index');
 Route::post('digital/user/get-detail', 'Aspirant\DmUserController@getDetail');
 Route::post('digital/user/get-plan-detail', 'Aspirant\DmUserController@getPlanDetail');
 
+Route::get('digital/multiple/user/view', 'Aspirant\DmMultipleUserController@index');
+Route::post('digital/multiple/user/get-detail', 'Aspirant\DmMultipleUserController@getDetailMultiple');
+
 Route::get('digital/Whatsapp/send/one', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'index'] );
 Route::post('digital/Whatsapp/send/two', [App\Http\Controllers\Aspirant\WhatsappSendController::class,'sendData'] );
 Route::get('digital/Whatsapp/enquiry-detail', [App\Http\Controllers\Aspirant\WhatsappEnquiryController::class,'index'] );
@@ -627,3 +630,9 @@ Route::post('facebook/enquiry/update-status', 'Aspirant\FacebookEnquiryControlle
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
 
 Route::get('enquiry/download/excel/{type}/{planCode}/{from_date_time}/{to_date_time}', 'Aspirant\MongoEnquiryController@downloadExcel');
+
+//App Not Installed Users
+Route::get('app/installed/users', 'Aspirant\AppInstalledController@index');
+Route::post('app/installed/users/list', 'Aspirant\AppInstalledController@store');
+Route::get('app/installed/download/{planCode}/{paymentStatus}/{from_date_time}/{to_date_time}', 'Aspirant\AppInstalledController@downloadExcel');
+

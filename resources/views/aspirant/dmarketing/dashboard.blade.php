@@ -35,26 +35,26 @@
 <div class="col-sm-12 col-xs-12 col-md-8 col-lg-8">
   <div class="row">
       <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-          <div class="card"><a class="btn bg-first big-font txt-white" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Enquired Users</a></div>
+          <div class="card"><a class="btn bg-first big-font txt-white" href ="{{url('aspirant/digital/mongo/enquiry/one')}}?type=DM">Enquired Users</a></div>
       </div>
       <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card"><a class="btn bg-first big-font txt-white" href ="{{url('aspirant/digital/mongo/enquiry/register/one')}}">Enquired Subscribed Users</a></div>
       </div>
       <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-          <div class="card"><a class="btn bg-first big-font txt-white" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}">Enquired Not Subscribed Users</a></div>
+          <div class="card"><a class="btn bg-first big-font txt-white" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}?type=DM">Enquired Not Subscribed Users</a></div>
       </div>
       
     </div>
     <br>
     <div class="row">
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-          <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/plan/subscribe/view/one')}}">Plan Subscribed Users</a></div>
+          <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/plan/subscribe/view/one')}}?type=DM">Plan Subscribed Users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}">Paid- App Not Installed User</a></div>
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}?type=DM">Paid- App Not Installed User</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/facebook/enquiry')}}">Facebook-Whatsapp Enquiries</a></div>
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/facebook/enquiry')}}?type=DM">Facebook-Whatsapp Enquiries</a></div>
         </div>
   
     </div>
@@ -171,6 +171,9 @@
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
         </div>
     </div>
     <br>

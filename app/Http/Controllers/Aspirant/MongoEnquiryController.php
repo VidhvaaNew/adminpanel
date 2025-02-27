@@ -21,28 +21,74 @@ class MongoEnquiryController extends Controller
     public function index(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planDetail  = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name', 'sub_title')->where('plan_status', '2')->get();
 
-        return view('aspirant.dmarketing.enquiry.mongo_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail]);
+        return view('aspirant.dmarketing.enquiry.mongo_one',  ['role' => $ob, 'v' => $version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail, 'type' => $type]);
     }
     public function registerindex(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planDetail  = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name')->where('plan_status', '2')->get();
 
-        return view('aspirant.dmarketing.enquiry.register.one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail]);
+        return view('aspirant.dmarketing.enquiry.register.one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail, 'type' => $type]);
     }
     public function notregisterindex(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
+
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planDetail  = DB::connection($ob->db)->table('plan_details')->select('plan_code', 'plan_name')->where('plan_status', '2')->get();
 
-        return view('aspirant.dmarketing.enquiry.notregister.one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail]);
+        return view('aspirant.dmarketing.enquiry.notregister.one',  ['role' => $ob, 'v' => $version, 'pageName' => $this->pageName, 'Enquiries' => $planDetail, 'type' => $type]);
     }
     public function view(Request $request)
     {
 
         $ob = GetCommon::getUserDetails($request);
+
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planCode = trim($request->page_type);
         $passWord = trim($request->pass_word);
         $from_date_time = $request->from_date_time;
@@ -118,13 +164,24 @@ class MongoEnquiryController extends Controller
             }
         }
 
-        return view('aspirant.dmarketing.enquiry.mongo_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $pageType,
+        return view('aspirant.dmarketing.enquiry.mongo_two',  ['role' => $ob, 'v' => $version, 'pageName' => $this->pageName, 'pageType' => $pageType,
                                                             'payments' => $enquiryDetail, 'totalCount' => $totalCount, 'paidUsers' => $paidUsers,
-                                                            'planCode' => $planCode, 'paid' => $subscribed, 'unPaid' => $unSubscribed, 'whatsAppNames' => $whatsAppNames, 'from_date_time' => $from_date_time, 'to_date_time' => $to_date_time]);
+                                                            'planCode' => $planCode, 'paid' => $subscribed, 'unPaid' => $unSubscribed, 'whatsAppNames' => $whatsAppNames, 'from_date_time' => $from_date_time, 'to_date_time' => $to_date_time, 'type' => $type]);
     }
     public function registerview(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planCode = trim($request->page_type);
         $passWord = trim($request->pass_word);
         $from_date_time = $request->from_date_time;
@@ -187,14 +244,25 @@ class MongoEnquiryController extends Controller
         }
 
         
-        return view('aspirant.dmarketing.enquiry.register.two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
+        return view('aspirant.dmarketing.enquiry.register.two',  ['role' => $ob, 'v' => $version, 'pageName' => $this->pageName, 
                                                             'pageType' => $pageType, 'payments' => $finalUsers, 'totalCount' => $totalCount, 
-                                                             'planCode' => $planCode, 'paid' => $subscribed]);
+                                                             'planCode' => $planCode, 'paid' => $subscribed, 'type' => $type]);
     }
     
     public function notregisterview(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
+        $type = request()->query('type');
+
+        if($type == 'support'){
+
+            $version = "12";
+
+        }else{
+
+            $version = $this->version;
+
+        }
         $planCode = trim($request->page_type);
         $passWord = trim($request->pass_word);
         $from_date_time = $request->from_date_time;
@@ -257,9 +325,9 @@ class MongoEnquiryController extends Controller
         }
 
         
-        return view('aspirant.dmarketing.enquiry.notregister.two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
+        return view('aspirant.dmarketing.enquiry.notregister.two',  ['role' => $ob, 'v' => $version, 'pageName' => $this->pageName, 
                                                             'pageType' => $pageType, 'payments' => $finalUsers, 'totalCount' => $totalCount, 
-                                                             'planCode' => $planCode, 'paid' => $subscribed]);
+                                                             'planCode' => $planCode, 'paid' => $subscribed, 'type' => $type]);
     }
 
     public function downloadExcel(Request $request, $type, $planCode, $from_date_time, $to_date_time)
