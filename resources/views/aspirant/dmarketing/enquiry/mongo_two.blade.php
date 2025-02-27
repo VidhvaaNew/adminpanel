@@ -42,7 +42,11 @@
                       <li><a class="dropdown-item" href="{{ $downloadUrlNotSubscribed }}">Not Subscribed Users</a></li>
                     </ul>
                   </div>
-                  <a class="btn btn-outline-primary btn-sm me-2" href="{{ url('aspirant/digital/mongo/enquiry/one') }}">Back</a>
+                  @if($type == 'support')
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/digital/mongo/enquiry/one') }}?type={{$type}}">Back</a>
+                  @else
+                  <a class="btn btn-outline-primary btn-sm mb-0" href ="{{ url('aspirant/digital/mongo/enquiry/one') }}?type={{$type}}">Back</a>
+                  @endif
                   <label class="mb-0" style="font-size: 10px;">
                     <span style="font-size: 60px;">{{ $totalCount }}</span>
                   </label>

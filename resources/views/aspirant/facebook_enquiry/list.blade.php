@@ -23,9 +23,12 @@
       <div class="card-header pb-0 d-flex justify-content-between align-items-center">
         <h6 class="mb-0">Facebook Enquiry Users <b>(Total: {{ count($messageDetails) }})</b></h6>
         <div class="d-flex">
-          <a href="{{ url()->previous() }}" class="btn btn-outline-secondary btn-sm me-2">
-            <i class="fas fa-arrow-left"></i> Back
-          </a>
+           @if($type == 'support')
+            <a href="{{ url('aspirant/facebook/enquiry') }}?type={{$type}}" class="btn btn-outline-secondary btn-sm me-2"><i class="fas fa-arrow-left"></i> Back</a>
+            @else
+            <a href="{{ url('aspirant/facebook/enquiry') }}?type={{$type}}" class="btn btn-outline-secondary btn-sm me-2"><i class="fas fa-arrow-left"></i> Back</a>
+            @endif
+          
 
           @php
             $encodedPlanCode = base64_encode($planCode);

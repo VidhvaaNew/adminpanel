@@ -19,7 +19,6 @@ class SupportDashboardController extends Controller
 	public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-
     	return view('aspirant.support.dashboard',  ['role' => $ob, 'v' => '12', 'pageName' => 'Support Details']);
     }
     
