@@ -419,6 +419,7 @@ Route::get('guest/excel/view', 'Aspirant\UserExcelController@index');
 
 Route::get('guest/check-mail', 'Aspirant\MailOnlyController@sendMail');
 Route::get('guest/send-ind-mail', 'Aspirant\MailOnlyController@sendINDMail');
+Route::get('guest/womens-day-mail', 'Aspirant\MailOnlyController@sendWomensDayMail');
 
 Route::get('guest/plan-change', 'Aspirant\TestExamController@changePlanDate');
 
