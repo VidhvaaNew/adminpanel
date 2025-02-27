@@ -13,7 +13,7 @@
         style="border-radius: 15px; box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);">
         <tr>
             <td align="center" style="border-radius: 15px 15px 0 0; overflow: hidden;">
-                <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/womensday_banner1.jpg"
+                <img src="  https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/Email+temp.jpg"
                     alt="Women's Day Banner" width="100%" height="auto" style="display: block;">
             </td>
         </tr>
@@ -56,7 +56,7 @@
         <tr>
             <td colspan="3">
                     <td align="center" style="border-radius: 15px 15px 0 0; overflow: hidden;">
-                        <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/prize_all.png" alt="Women's Day Banner" width="100%" height="auto"
+                        <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/Email+templatev1.jpg" alt="Women's Day Banner" width="100%" height="auto"
                             style="display: block;">
                     </td>
             </td>
