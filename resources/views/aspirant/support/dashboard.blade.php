@@ -34,13 +34,13 @@
 
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Website Enquiry</a>
+            <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a>
           </div>
         </div>
 
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a>
+            <a class="btn btn-high1" href ="{{url('aspirant/support/user-ticket')}}">User Tickets</a>
           </div>
         </div>
 
@@ -50,11 +50,7 @@
 
       <div class="row">
       
-        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-          <div class="card">
-            <a class="btn btn-high1" href ="{{url('aspirant/support/user-ticket')}}">User Tickets</a>
-          </div>
-        </div>
+        
 
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
@@ -68,6 +64,12 @@
           </div>
         </div>
 
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+          <div class="card">
+            <a class="btn btn-high1" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}?type=support">Enquired Not Subscribed Users</a>
+          </div>
+        </div>
+
       </div>
       
       <br>
@@ -75,13 +77,7 @@
       
 
     <div class="row">
-
-        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-          <div class="card">
-            <a class="btn btn-high1" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}?type=support">Enquired Not Subscribed Users</a>
-          </div>
-        </div>
-
+    
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high1" href ="{{url('aspirant/appnotinstalled/users')}}?type=support">Paid- App Not Installed User</a>
@@ -94,6 +90,12 @@
           </div>
         </div>
 
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+          <div class="card">
+            <a class="btn btn-high3" href ="{{url('aspirant/app/installed/users')}}?type=support">App Installed Users</a>
+          </div>
+        </div>
+
     </div>
 
     <br>
@@ -101,11 +103,7 @@
     <div class="row">
       
 
-        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-          <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/app/installed/users')}}?type=support">App Installed Users</a>
-          </div>
-        </div>
+        
       </div>
 
     
