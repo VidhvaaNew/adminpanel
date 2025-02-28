@@ -299,7 +299,8 @@ class PlanOpenController extends Controller
                     //$smsResult = SendSms::sendCustomSubscriptionSms($userName, strip_tags($planName), $registerNo, $userMpin, $userMobile, $ob->db);
 
                     if($planCode == "PLA202407D91"){
-                        $whStatus = $this->sendWhatsApp($userMobile, $registerNo, $mPin);
+                        $whStatus = $this->sendWhatsApp($userMobile, $planName, $registerNo, $userMpin, $planCode);
+                        
                     }
 
                     //Sending Email
@@ -744,26 +745,40 @@ class PlanOpenController extends Controller
 
     }
 
-    public function sendWhatsApp($userMobile, $regNo, $mPin)
+
+    public function sendWhatsApp($userMobile, $planName, $regNo, $mPin, $planCode)
     {
-        $chdb       = "chat-db";
+
+        $chdb       = "chat_db";
         $mobileNo   = "91" . $userMobile;
         $whMobileId = "233602513163523";
         $authToken  = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
         $apiUrl    = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
-        $tempName  = "78_independece_day_exam_subscription";
+        $tempName  = "exam_subscription";
+        $tamilLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/Tamil.pdf";
+        $englishLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/English.pdf";
 
         $params   = [];
+        array_push($params, ["type" => "text", "text" => $planName]);
         array_push($params, ["type" => "text", "text" => $regNo]);
         array_push($params, ["type" => "text", "text" => $mPin]);
-        $headerParams = [];
-        array_push($headerParams, ["type" => "image", "image" => [ "link" => "https://d3t1ql1vwawnhc.cloudfront.net/independence-day/whatsapp_ind.jpg"]  ]);
+        $headerParams  = [];
+        $headeImageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/logo/logo_whatsapp.png";
+        
+        if($planCode == "PLA202502D115"){
+            $tempName  = "exam_subscription_latest";
+            array_push($params, ["type" => "text", "text" => $tamilLink]);
+            array_push($params, ["type" => "text", "text" => $englishLink]);
+            $headeImageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_logo.jpg";
+        }
+        
+        array_push($headerParams, ["type" => "image", "image" => [ "link" => $headeImageUrl]  ]);
         $components = [];
         array_push($components, ["type" => "header", "parameters" => $headerParams]);
         array_push($components, ["type" => "body", "parameters" => $params]);
-        $template = array( "name" => "78_independece_day_exam_subscription", "language"=> array("code" => "en_GB"), "components" => $components );
+        $template = array( "name" => $tempName, "language"=> array("code" => "en_GB"), "components" => $components );
         $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
-
+    
         $curl = curl_init();
         curl_setopt_array($curl, array(
             CURLOPT_URL => $apiUrl,
@@ -780,7 +795,7 @@ class PlanOpenController extends Controller
 
         $response  = curl_exec($curl);
         $curlError = curl_errno($curl);
-
+    
         if ($curlError) {
             $errorMsg = curl_error($curl);
             return "Whatsapp Error :".$errorMsg."\n";
@@ -829,8 +844,10 @@ class PlanOpenController extends Controller
             
             
         }
-
     }
+
+
+   
     public function getCoupon(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);

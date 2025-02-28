@@ -71,6 +71,20 @@ class PlanOpenController extends Controller
             return redirect()->back()->with('Result', ['Status' => false, 'Message' => 'User is already Paid to this Plan']);
         }
 
+         //check other plans
+        if($planCode == "PLA2025BIBLE26"){
+            $userPlanDetail = DB::connection($this->db)->table('user_plan_details')->where('user_code', $userCode)->where('plan_code', "PLA2025BIBLE27")->first(); 
+            if(!empty($userPlanDetail)){
+                return response()->json(['Status' => false, 'Message' => 'You have already registered to தபசு கால வேதாகம வினாடி வினா - 2025'], 200);
+            }
+        }
+        if($planCode == "PLA2025BIBLE27"){
+            $userPlanDetail = DB::connection($this->db)->table('user_plan_details')->where('user_code', $userCode)->where('plan_code', "PLA2025BIBLE26")->first(); 
+            if(!empty($userPlanDetail)){
+                return response()->json(['Status' => false, 'Message' => 'தவக்காலத் திருப்பாடுகளின் விவிலிய வினாடி வினா - 2025'], 200);
+            }
+        }
+
         $planEdDate  = $planDetails->plan_end_date;
         $expireDate  = date('Y-m-d', strtotime($planDetails->plan_end_date));
         $examType    = "online";
