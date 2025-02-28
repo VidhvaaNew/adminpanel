@@ -1,50 +1,79 @@
 @extends('layouts.aspirant')
 
 @section('styles')  
-  <link href="{{ asset('assets/css/dataTables.min.css') }}" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    .description-cell {
-      max-width: 150px;
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      cursor: pointer;
-      color: blue;
-      text-decoration: underline;
+<style>
+  @media (max-width: 768px) {
+    .table-responsive {
+      overflow-x: auto;
     }
-  </style>
+    .btn-sm {
+      font-size: 12px;
+      padding: 5px 8px;
+    }
+    .breadcrumb {
+      flex-wrap: wrap;
+    }
+    .card-header h6 {
+      font-size: 14px;
+    }
+    .table thead {
+      display: none;
+    }
+    .table tbody tr {
+      display: block;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+    }
+    .table tbody td {
+      display: block;
+      text-align: right;
+      padding-left: 50%;
+      position: relative;
+    }
+    .table tbody td:before {
+      content: attr(data-label);
+      position: absolute;
+      left: 10px;
+      text-align: left;
+      font-weight: bold;
+    }
+  }
+</style>
+@stop
+
+@section('content-nav')
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
+    <li class="breadcrumb-item text-sm">
+      <a class="opacity-5 text-dark" href="javascript:;">Vidhvaa</a>
+    </li>
+    <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Aspirant</li>
+  </ol>
+  <h6 class="font-weight-bolder mb-0">Facebook Enquiry Users</h6>
+</nav>
 @stop
 
 @section('content')
 <div class="row">
   <div class="col-12">
     <div class="card mb-4">
-      <div class="card-header pb-0 d-flex justify-content-between align-items-center">
-        <h6 class="mb-0">Facebook Enquiry Users <b>(Total: {{ count($messageDetails) }})</b></h6>
-        <div class="d-flex">
-           @if($type == 'support')
-            <a href="{{ url('aspirant/facebook/enquiry') }}?type={{$type}}" class="btn btn-outline-secondary btn-sm me-2"><i class="fas fa-arrow-left"></i> Back</a>
-            @else
-            <a href="{{ url('aspirant/facebook/enquiry') }}?type={{$type}}" class="btn btn-outline-secondary btn-sm me-2"><i class="fas fa-arrow-left"></i> Back</a>
-            @endif
-          
+      <div class="card-header pb-0 d-flex justify-content-between align-items-center flex-wrap">
+        <h6 class="mb-2">Facebook Enquiry Users <b>(Total: {{ count($messageDetails) }})</b></h6>
+        
+        @php
+          $encodedPlanCode = base64_encode($planCode);
+          $from_date_time = $from_date_time ?? 'null';
+          $to_date_time = $to_date_time ?? 'null';
+          $downloadUrl = url('/aspirant/facebook/enquiry/download/' . $encodedPlanCode . '/' . $from_date_time . '/' . $to_date_time . '/'. $msgData);
+        @endphp
 
-          @php
-            $encodedPlanCode = base64_encode($planCode);
-            $from_date_time = $from_date_time ?? 'null';
-            $to_date_time = $to_date_time ?? 'null';
-            $msgData = $msgData;
-            $downloadUrl = url('/aspirant/facebook/enquiry/download/' . $encodedPlanCode . '/' . $from_date_time . '/' . $to_date_time . '/'. $msgData);
-          @endphp
-
-          <a href="{{ $downloadUrl }}" class="btn btn-success btn-sm">
-            <i class="fas fa-file-excel"></i> Download Excel
-          </a>
+        <div class="text-end">
+          <a href="{{ $downloadUrl }}" class="btn btn-outline-success btn-sm mb-2">Download Excel</a>
+          <a href="{{ url('aspirant/facebook/enquiry') }}?type={{$type}}" class="btn btn-outline-primary btn-sm mb-2">Back</a>
         </div>
       </div>
 
-      <div class="card-body px-4 pt-2 pb-2">
+      <div class="card-body px-2 pt-2 pb-2">
         <div class="table-responsive">
           <table id="data_table" class="table table-striped align-items-center mb-0">
             <thead>
@@ -62,10 +91,10 @@
             <tbody id="tbl_body">
               @foreach($messageDetails as $index => $message)
                 <tr>
-                  <td class="text-center">{{ $index + 1 }}</td>
-                  <td class="text-center">{{ $message->from_user_name }}</td>
-                  <td class="text-center">{{ $message->from_user_mobile }}</td>
-                  <td class="text-center">
+                  <td class="text-center" data-label="No">{{ $index + 1 }}</td>
+                  <td class="text-center" data-label="User Name">{{ $message->from_user_name }}</td>
+                  <td class="text-center" data-label="User Number">{{ $message->from_user_mobile }}</td>
+                  <td class="text-center" data-label="Status">
                     @php
                       $statusColors = [
                         'Attended' => 'bg-primary',
@@ -78,16 +107,16 @@
                       {{ $message->status }}
                     </span>
                   </td>
-                  <td class="text-center description-cell" data-description="{{ $message->description }}">
+                  <td class="text-center description-cell" data-label="Description" data-description="{{ $message->description }}">
                     {{ Str::limit($message->description, 30, '...') }}
                   </td>
-                  <td class="text-center">{{ \Carbon\Carbon::parse($message->created_at)->format('d-m-Y H:i') }}</td> 
-                  <td class="text-center">
+                  <td class="text-center" data-label="Enquiry Date">{{ \Carbon\Carbon::parse($message->created_at)->format('d-m-Y H:i') }}</td> 
+                  <td class="text-center" data-label="Payment Status">
                     <span class="badge {{ @$message->payment_status == 'Subscribed' ? 'bg-success' : 'bg-danger' }}">
                       {{ $message->payment_status }}
                     </span>
                   </td>
-                  <td class="text-center">
+                  <td class="text-center" data-label="Action">
                     <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#statusModal" 
                       data-id="{{ $message->from_user_mobile }}" 
                       data-name="{{ $message->from_user_name }}">
@@ -103,59 +132,6 @@
     </div>
   </div>
 </div>
-
-<!-- Status Update Modal -->
-<div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="modalLabel">Update Status</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <form id="statusForm">
-          <input type="hidden" id="messageId" name="messageId">
-          <div class="mb-3">
-            <label class="form-label">Description</label>
-            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Status</label>
-            <select class="form-select" id="status" name="status" required>
-              <option value="Attended">Attended</option>
-              <option value="Not Attended">Not Attended</option>
-              <option value="Not Interested">Not Interested</option>
-              <option value="Conversion">Conversion</option>
-            </select>
-          </div>
-          <div class="d-flex justify-content-end">
-            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-success">Save</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Description Modal -->
-<div class="modal fade" id="descriptionModal" tabindex="-1" aria-labelledby="descriptionModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="descriptionModalLabel">Full Description</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <p id="fullDescription"></p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 @stop
 
 @section('scripts')
