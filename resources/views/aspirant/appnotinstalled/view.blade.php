@@ -66,7 +66,9 @@
                         <div class="mb-3">
                           <select class="form-control" id= "app_status" name = "app_status">
                               <option value = ''>-----Select App Status-----</option>
+                              @if($type == "DM")
                               <option value = '1'>App Installed</option>
+                              @endif
                               <option value = '0'>App Not Installed</option>
                           </select>
                         </div>
