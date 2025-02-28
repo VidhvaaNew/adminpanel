@@ -61,10 +61,16 @@ class PlanSubscribedUserController extends Controller
             }
         }
 
+        $query1 = "SELECT user_district, count(user_district) as mx_count FROM admin_development.user_details
+                             where user_code in (select user_code from admin_development.user_plan_details where plan_code = '".$planCode."')
+                            group by user_district order by cast(mx_count as unsigned) DESC;";
+
+        $cityDetail = DB::connection($this->db)->select($query1);
+
         return view('bible.plan.subscription.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Subscribed Users', 'planCode' => $planCode, 
                                                                     'planName' => $planName, 'payments' => $paymentDetail, 
                                                                     'totalCount' => $totalCount, 'activeCount' => $active,
-                                                                    'expiredCount' => $expired
+                                                                    'expiredCount' => $expired,'cityDetail' => $cityDetail,
                                                                 ]);
     }
 

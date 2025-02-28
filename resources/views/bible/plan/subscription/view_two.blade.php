@@ -112,6 +112,18 @@
                     </div>
                 </div>
               </div>
+              <div class="row">
+                  <div class="col-12 col-sm-12 col-md-12 col-lg-12">
+                    <div class="card">
+                      <div class="card-body p-3">
+                    <?php 
+                        foreach($cityDetail as $ct){
+                            echo "<label style='font-size:18px;'>".$ct->user_district ."-->". $ct->mx_count ."</label>&nbsp;&nbsp;&nbsp;";
+                        }
+                    ?>
+                      </div></div>
+                  </div>
+              </div>
               <div class="table-responsive">
               <table id="data_table" class="table table-striped align-items-center mb-0">
                   <thead>
