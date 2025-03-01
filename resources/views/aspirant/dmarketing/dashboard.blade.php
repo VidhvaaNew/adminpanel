@@ -51,7 +51,7 @@
           <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/plan/subscribe/view/one')}}?type=DM">Plan Subscribed Users</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}">Paid- App Not Installed User</a></div>
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/appnotinstalled/users')}}?type=DM">Paid- App Not Installed User</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/facebook/enquiry')}}?type=DM">Facebook-Whatsapp Enquiries</a></div>
@@ -82,7 +82,6 @@
             <a class="btn bg-third txt-white big-font" href ="{{url('aspirant/digital/Whatsapp/enquiry-detail')}}">Whatsapp Enquiry Details</a>
           </div>
       </div>
-
       <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn bg-third txt-white big-font" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
@@ -113,8 +112,6 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/node-notification/send/one')}}">Push Notification</a></div>
         </div>
-        
-       
     </div>
     <br>
     <div class="row">
@@ -174,6 +171,9 @@
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/digital/text-msg')}}">Node SMS Send</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
         </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>

@@ -55,18 +55,24 @@ class DmMultipleUserController extends Controller
 
         $planCode = "PLA202502D115";
 
-        $userDetail = DB::connection($db)->table('user_plan_details as a')
-    ->leftJoin('admin_development.user_details as b', 'a.user_code', '=', 'b.user_code')
-    ->select(
-        DB::raw("IFNULL(b.user_name, 'No record found') as user_name"),
-        DB::raw("IFNULL(b.user_mobile, 'No record found') as user_mobile"),
-        DB::raw("IFNULL(a.created_at, 'No record found') as created_at"),
-        DB::raw("IFNULL(b.user_type, 'No record found') as user_type"),
-        DB::raw("IFNULL(a.plan_status, 'No record found') as plan_status")
-    )
-    ->where('a.plan_code', $planCode)
-    ->whereIn('b.user_mobile', $userMultiMobile)
-    ->get();
+		$userDetail = DB::connection($db)->table('admin_development.user_details as b')
+        ->leftJoin('user_plan_details as a', 'b.user_code', '=', 'a.user_code')
+        ->select(
+            DB::raw("COALESCE(b.user_name, 'No record found') as user_name"),
+            DB::raw("COALESCE(b.user_mobile, 'No record found') as user_mobile"),
+            DB::raw("COALESCE(a.created_at, 'No record found') as created_at"),
+            DB::raw("COALESCE(b.user_type, 'No record found') as user_type"),
+            DB::raw("COALESCE(a.plan_status, 'No record found') as plan_status")
+        )
+        ->whereIn('b.user_mobile', $userMultiMobile)
+        ->where(function ($query) use ($planCode) {
+            if (!empty($planCode)) {
+                $query->where('a.plan_code', $planCode);
+            }
+        })
+        ->get();
+
+	
 		
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $userDetail], 200);
     }
