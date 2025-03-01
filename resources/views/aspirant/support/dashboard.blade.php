@@ -55,7 +55,7 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high2" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
-          </div>
+          </div>  
         </div>
 
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
