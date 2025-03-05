@@ -108,7 +108,8 @@ Route::post('digital/node-whatsapp/send/three', [App\Http\Controllers\Bible\Node
 
 
 //PLAN 
-Route::get('plan/dashboard', [App\Http\Controllers\Bible\PlanDashboardController::class, 'index'])->name('plan.dashboard');
+Route::get('plan/dashboard', [App\Http\Controllers\Bible\PlanDashboardController::class, 'index'])->name('
+plan.dashboard');
 Route::get('plan/get-chart', [App\Http\Controllers\Bible\PlanDashboardController::class, 'getPlanData']);
 Route::get('plan/detail/view', [App\Http\Controllers\Bible\PlanController::class, 'index']);
 Route::get('plan/detail/entry', [App\Http\Controllers\Bible\PlanController::class, 'create']);
