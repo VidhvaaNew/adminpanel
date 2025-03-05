@@ -67,6 +67,11 @@
             <a class="btn btn-style" href ="{{url('bible/plan/instr/view/one')}}">Exam Instructions</a>
           </div>
         </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-style" href ="{{url('bible/result/merge')}}">RC CSI Result Change</a>
+          </div>
+        </div>
       </div>
       <br>
       
