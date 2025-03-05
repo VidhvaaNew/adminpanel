@@ -108,7 +108,7 @@ Route::post('digital/node-whatsapp/send/three', [App\Http\Controllers\Bible\Node
 
 
 //PLAN 
-Route::get('plan/dashboard', [App\Http\Controllers\Bible\PlanDashboardController::class, 'index']);
+Route::get('plan/dashboard', [App\Http\Controllers\Bible\PlanDashboardController::class, 'index'])->name('plan.dashboard');
 Route::get('plan/get-chart', [App\Http\Controllers\Bible\PlanDashboardController::class, 'getPlanData']);
 Route::get('plan/detail/view', [App\Http\Controllers\Bible\PlanController::class, 'index']);
 Route::get('plan/detail/entry', [App\Http\Controllers\Bible\PlanController::class, 'create']);
@@ -185,16 +185,16 @@ Route::get('schedule/question/view/print', [App\Http\Controllers\Bible\ScheduleE
 Route::get('schedule/question/getExamCodes', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'getExamCodes'] );
 Route::get('schedule/question/create/{code}/{langCode}', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'create'] );
 Route::post('schedule/question/store', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'store']);
-Route::get('schedule/question/edit/{code}', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'edit'] );
-Route::post('schedule/question/update', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'update'] );
+Route::get('schedule/question/edit/{code}', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'edit']);
+Route::post('schedule/question/update', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'update']);
+
+Route::get('result/merge', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class,'mergeResult']);
 
 //NOTIFICATION
 Route::get('notification/send/one', [App\Http\Controllers\Bible\PushNotificationController::class, 'index']);
 Route::post('notification/send/two', [App\Http\Controllers\Bible\PushNotificationController::class, 'viewTwo'] );
 Route::post('notification/send/three', [App\Http\Controllers\Bible\PushNotificationController::class, 'sendNotification'] );
 Route::get('whatsapp-send-new', [App\Http\Controllers\Bible\NotifyRegisterController::class, 'dataSend'] );
-
-
 
 //NOTIFICATION
 
@@ -305,3 +305,4 @@ Route::get('digital/whatsapp/view/one', [App\Http\Controllers\Bible\WhatsappView
 Route::get('digital/whatsapp/view/get-last-whatsapp', [App\Http\Controllers\Bible\WhatsappViewController::class,'getLastMsgDetail']);
 Route::get('digital/whatsapp/view/get-ind-whatsapp', [App\Http\Controllers\Bible\WhatsappViewController::class,'getIndMsgDetail']);
 Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Bible\WhatsappViewController::class,'sendReply']);
+
