@@ -511,4 +511,59 @@ class ScheduleExamQuestionController extends Controller
 
         return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Schedule Exam Question not is Found..."]);
     }
+
+
+    public function mergeResult(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        $scheduleExamResults = DB::connection($this->db)
+        ->table('schedule_exam_results')
+        ->where('plan_code', 'PLA2025BIBLE27')
+        ->get();
+    
+         $insertData = [];
+         $batchSize = 1000; // Define batch size
+         
+         DB::connection($this->db)->beginTransaction(); // Start Transaction
+         
+         foreach ($scheduleExamResults as $value) {
+             $insertData[] = [
+                 'trans_id'       => $value->trans_id,
+                 'user_code'      => $value->user_code,
+                 'plan_code'      => 'PLA2025BIBLE26',
+                 'sh_code'        => $value->sh_code,
+                 'ln_code'        => $value->ln_code,
+                 'exam_date'      => $value->exam_date,
+                 'correct_answer' => $value->correct_answer,
+                 'wrong_answer'   => $value->wrong_answer,
+                 'not_answer'     => $value->not_answer,
+                 'time_taken'     => $value->time_taken,
+                 'all_answer'     => $value->all_answer,
+                 'revision_score' => $value->revision_score,
+                 'star_count'     => $value->star_count,
+                 'start_time'     => $value->start_time,
+                 'created_at'     => now(),
+                 'updated_at'     => now(),
+             ];
+         
+             // Insert in batches of 1000
+             if (count($insertData) >= $batchSize) {
+                 DB::connection($this->db)->table('schedule_exam_results')->insert($insertData);
+                 $insertData = []; // Reset array
+             }
+         }
+         
+         // Insert remaining records
+         if (!empty($insertData)) {
+             DB::connection($this->db)->table('schedule_exam_results')->insert($insertData);
+         }
+         
+         DB::connection($this->db)->commit(); // Commit Transaction
+    
+       
+
+         return redirect()->route('plan.dashboard')->with('success', 'Data stored successfully!');
+
+    }
 }

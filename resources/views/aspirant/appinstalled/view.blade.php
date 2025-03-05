@@ -51,7 +51,9 @@
                        <div class="mb-3">
                            <select class="form-control" id="payment_status" name="payment_status">
                                <option value="1" selected>UnPaid</option>
+                               @if($type == "DM")
                                <option value="0">Paid</option>
+                               @endif
                                <!-- <option value="created">Created</option> -->
                            </select>
                        </div>

@@ -20,128 +20,138 @@
 @stop
 @section('content')
 <div class="container-fluid py-4">
-    
-      <div class="row mt-4">
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high2" href ="{{url('aspirant/logdetails/adminwise')}}">All Log Details</a>
-          </div>
-        </div>
+<div class="row">
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+
+<div class="col-sm-12 col-xs-12 col-md-8 col-lg-8">
+      <div class="row mt-4">
+     
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high2" href ="{{url('aspirant/digital/user/view')}}">User Detail</a>
           </div>
         </div>
 
-        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high" href ="{{url('aspirant/plan/subscribe/view/one')}}">Plan Subscribed Users</a>
-          </div>
-        </div> -->
-
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/digital/mongo/enquiry/one')}}">Website Enquiry</a>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/paid/one')}}">Razorpay Paid users</a>
-          </div>
-        </div>
-      </div>
-
-        <br>
-
-      <div class="row">
-        
-
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a>
           </div>
         </div>
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high1" href ="{{url('aspirant/support/user-ticket')}}">User Tickets</a>
           </div>
         </div>
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high2" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
-          </div>
       </div>
 
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high4" href ="{{url('aspirant/digital/razor/unpaid/one')}}">Razorpay Failed users</a>
-          </div>
-        </div>
+        <br>
 
+      <div class="row">
+      
         
 
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+          <div class="card">
+            <a class="btn btn-high2" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
+          </div>  
+        </div>
 
-      </div>
- 
-      <br>
-
-      
-
-    <div class="row">
-
-    <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high4" href ="{{url('aspirant/digital/mongo/enquiry/one')}}?type=support">Enquired Users</a>
           </div>
         </div>
 
-      <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high1" href ="{{url('aspirant/digital/mongo/enquiry/notregister/one')}}?type=support">Enquired Not Subscribed Users</a>
           </div>
         </div>
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/plan/subscribe/view/one')}}?type=support">Plan Subscribed Users</a>
-          </div>
-        </div>
+      </div>
+      
+      <br>
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+      
+
+    <div class="row">
+    
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high1" href ="{{url('aspirant/appnotinstalled/users')}}?type=support">Paid- App Not Installed User</a>
           </div>
         </div>
-      
-        
 
-    </div>
-
-    <br>
-
-    <div class="row">
-
-   
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high3" href ="{{url('aspirant/facebook/enquiry')}}?type=support">Facebook-Whatsapp Enquiries</a>
           </div>
         </div>
 
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
             <a class="btn btn-high3" href ="{{url('aspirant/app/installed/users')}}?type=support">App Installed Users</a>
           </div>
         </div>
 
     </div>
+
+    <br>
+
+    <div class="row">
+      
+
+        
+      </div>
+
     
     </div>
 
+  
+<!-- Second Column -->
+<div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+  <!-- chart data -->
+  <div class="row ">
+    <div class="col-sm-12 col-xs-12 col-md-12 col-lg-12">
+          <div class="card h-100">
+            <div class="card-header pb-0">
+              <h6>Last Few Payment tried Users</h6>
+            </div>
+            <div class="card-body p-3">
+              <div class="timeline timeline-one-side">
+                  @php($j = 1)
+                  @foreach($lastUsers as $usr)
+                      <div class="timeline-block mb-3">
+                        <span class="timeline-step">
+                          @if($usr->payment_status == "true")
+                            <i class="fa-solid fa-circle-check text-success text-gradient" style="font-size: 26px"></i>
+                          @elseif ($usr->payment_status == "false")
+                            <i class="fa-solid fa-circle-xmark text-danger text-gradient" style="font-size: 26px"></i>
+                          @elseif ($usr->payment_status == "PENDING")
+                            <i class="fa-solid fa-bicycle text-info text-gradient" style="font-size: 26px"></i>
+                          @endif
+                        </span>
+                        <div class="timeline-content">
+                          <h6 class="text-dark text-sm font-weight-bold mb-0">{{$usr->user_code}} -{{$usr->user_name}} </h6>
+                          <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">{{$usr->plan_code}} - {{$usr->user_mobile}} -{{$usr->created_at}}</p>
+                        </div>
+                      </div>
+                    @php($j++)
+                  @endforeach
+              </div>
+            </div>
+          </div>
+      </div>
+  </div>
+</div>  
+
+    </div>
+    </div>
+
+
+    
 
 @stop
 @section('scripts')
