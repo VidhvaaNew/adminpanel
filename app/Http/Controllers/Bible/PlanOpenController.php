@@ -75,13 +75,16 @@ class PlanOpenController extends Controller
         if($planCode == "PLA2025BIBLE26"){
             $userPlanDetail = DB::connection($this->db)->table('user_plan_details')->where('user_code', $userCode)->where('plan_code', "PLA2025BIBLE27")->first(); 
             if(!empty($userPlanDetail)){
-                return response()->json(['Status' => false, 'Message' => 'You have already registered to தபசு கால வேதாகம வினாடி வினா - 2025'], 200);
+                // return response()->json(['Status' => false, 'Message' => 'You have already registered to தபசு கால வேதாகம வினாடி வினா - 2025'], 200);
+                return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "User Details is already updated...."]);
             }
         }
         if($planCode == "PLA2025BIBLE27"){
             $userPlanDetail = DB::connection($this->db)->table('user_plan_details')->where('user_code', $userCode)->where('plan_code', "PLA2025BIBLE26")->first(); 
             if(!empty($userPlanDetail)){
-                return response()->json(['Status' => false, 'Message' => 'தவக்காலத் திருப்பாடுகளின் விவிலிய வினாடி வினா - 2025'], 200);
+                // return response()->json(['Status' => false, 'Message' => 'தவக்காலத் திருப்பாடுகளின் விவிலிய வினாடி வினா - 2025'], 200);
+                return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "User Details is already updated...."]);
+                 
             }
         }
 

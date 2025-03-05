@@ -34,7 +34,7 @@ class WhatsappViewController extends Controller
         $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
                                                                     ->where('to_user_mobile', '9384093936')
                                                                     ->where('app_type', '1')
-                                                                    ->orderBy('id', 'DESC')->limit(100)
+                                                                    ->orderBy('id', 'DESC')->limit(500)
                                                                     ->get();
 
 
@@ -54,9 +54,35 @@ class WhatsappViewController extends Controller
                                                                             })
                                                                             ->where('app_type', '1')
                                                                             ->orderBy('id', 'ASC')->get();
+        $name = "whatsapp-user";
+        if(!empty($msgDetail)){
+            $name = $msgDetail[0]->from_user_name;
+            if($name == "careemateadmin"){
+                $name = $msgDetail[0]->to_user_name;
+            }
+        }
+
+         $userDetail = DB::connection($ob->db)->table('user_details')->select('user_code','user_type')->where('user_mobile', $mobile)->first();
+
+         if(empty($userDetail)){
+            $name = $name."--App Not Installed";
+         }
+         else{
+            $userPlanDetail = DB::connection($ob->db)->table('user_plan_details')->select('user_code')->where('user_code', $userDetail->user_code)
+                                    ->where('plan_code', 'PLA202502D115')->first();
+
+            if(empty($userPlanDetail)){
+                $name = $name."--App Installed but Not Subscribed";
+            }
+            else{
+                $name = $name."--Subscribed";
+            }
+         }
 
 
-        return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $msgDetail], 200);
+
+
+        return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $msgDetail, 'urName' => $name], 200);
     }
 
      public function sendReply(Request $request)
@@ -123,5 +149,13 @@ class WhatsappViewController extends Controller
         }
 
         return response()->json(['Status' => false, 'Message' => "Message is not sent.."], 200);
+    }
+
+    public function indexNew(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        
+        $userWhatDetail = DB::connection($this->chtdb)->table('message_details')->where('msg_img_id', $this->templateName)->get();
+        return view('aspirant.dmarketing.whatsapp.view_data_one1',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'userDetail' => $userWhatDetail]);    
     }
 }

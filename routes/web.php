@@ -102,8 +102,6 @@ Route::post('aspirant/digital/watsapp-msg/send', [App\Http\Controllers\Aspirant\
 //BIBLE WATSAPP  NOTIFICATION 
 Route::get('bible/digital/watsapp-msg', [App\Http\Controllers\Bible\NodeWatsappController::class,'nodeWatsAppData'] );
 Route::post('bible/digital/watsapp-msg/send', [App\Http\Controllers\Bible\NodeWatsappController::class,'nodeWatsAppSend'] );
-// Ajax request for get coupon
-Route::post('/getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class,'getCoupon']);
 
 
 Route::get('/whatsapp-direct-send', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'index']);

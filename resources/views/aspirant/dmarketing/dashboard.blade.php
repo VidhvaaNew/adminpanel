@@ -84,7 +84,7 @@
       </div>
       <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
           <div class="card">
-            <a class="btn bg-third txt-white big-font" href ="{{url('aspirant/digital/user')}}">User Attendence</a>
+            <a class="btn txt-white big-font" style = "background: #d4ac0d" href ="{{url('aspirant/digital/demo-exam-users')}}">Demo Website Exam</a>
           </div>
       </div>
       </div>
@@ -172,22 +172,20 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-first txt-white big-font" href ="{{url('aspirant/digital/text-msg')}}">Node SMS Send</a></div>
         </div>
-        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
-        </div>
-        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
-            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
-        </div>
     </div>
-<br>
+    <br>
     <div class="row">
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
+        </div>
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
+        </div>
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/email/send/three')}}">Email send via template</a></div>
         </div>
-  
     </div>
-
-    <br>
+    
 
     <br>
     <div class="row">

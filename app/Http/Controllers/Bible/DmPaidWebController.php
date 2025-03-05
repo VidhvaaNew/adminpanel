@@ -38,26 +38,27 @@ class DmPaidWebController extends Controller
 
         $planCode = trim($request->plan_code);
         $passWord = trim($request->pass_word);
-        $userDate = trim($request->user_date);
+        $fromDate = trim($request->from_date);
+        $toDate   = trim($request->to_date);
         $pageType = "";
 
         if($passWord != "2421"){
             return "<h3>Invalid Password...</h3>";
         }
 
-        $from = $userDate. " 00:00:00";
-        $to   = $userDate. " 23:59:59";
+        // $from = $userDate. " 00:00:00";
+        // $to   = $userDate. " 23:59:59";
 
-        $razorDetails  = DB::connection($this->adb)->table('razorpay_all_payments')->where('plan_code', $planCode)->whereBetween('created_at', [$from, $to])
+        $razorDetails  = DB::connection($this->adb)->table('razorpay_all_payments')->where('plan_code', $planCode)->whereBetween('created_at', [$fromDate, $toDate])
                                                         ->where(function ($query) {
                                                             $query->where('pay_status', '=', 'created')
                                                                   ->orWhere('pay_status', '=', 'failed');
                                                         })->get();
 
         $planDetail  = DB::connection($this->db)->table('plan_details')->select('plan_name')->where('plan_code', $planCode)->first();
-
+        $count = count($razorDetails);
         return view('bible.dmarketing.razor.failed_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'razorDetails' => $razorDetails, 
-                                                'planName' => $planDetail->plan_name, 'userDate' => $userDate, 'planCode' => $planCode]);
+                                                'planName' => $planDetail->plan_name,'fromDate'=>$fromDate,'toDate'=>$toDate,  'planCode' => $planCode,'count'=>$count]);
     } 
 
     public function appFailedOne(Request $request)

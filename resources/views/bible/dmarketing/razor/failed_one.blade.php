@@ -29,9 +29,17 @@
     <input type="hidden" name="_token" value="{{ csrf_token() }}" />
     <div class="row">
         <div class="col-12 col-sm-12 col-md-4 col-lg-4">
-            <label>Date</label>
+            <label>From Date</label>
             <div class="mb-3">
-              <input type = "text" class="form-control" id= "user_date" name = "user_date" />
+              <input type = "text" class="form-control user_date" id= "from_date" name = "from_date" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-4 col-lg-4">
+            <label>To Date</label>
+            <div class="mb-3">
+              <input type = "text" class="form-control user_date" id= "to_date" name = "to_date" />
             </div>
         </div>
     </div>
@@ -78,7 +86,7 @@
 <script>
 $(document).ready(function() 
 {
-  $('#user_date').datetimepicker({
+  $('.user_date').datetimepicker({
         format: 'YYYY-MM-DD'
   });
   

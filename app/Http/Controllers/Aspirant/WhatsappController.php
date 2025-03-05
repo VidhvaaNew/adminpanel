@@ -133,7 +133,7 @@ class WhatsappController extends Controller
 
                     //SEND DIWALI AUTOMATED MESSAGE
                     if (str_contains($message, 'Hello! Can I get more info on this?')) { 
-                        $response = $this->sendWomensDay2025($cusMobData);
+                        $response = $this->sendWomensDayAll2025($cusMobData);
                     }
                 }
 
@@ -325,6 +325,81 @@ class WhatsappController extends Controller
         $components = [];
         array_push($components, ["type" => "header", "parameters" => $headerParams]);
         //array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
+        $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        curl_close($curl);
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $irStatus1 = DB::connection($this->chtdb)->table('message_details')
+                                        ->insert(['from_user_code' => 'UCR10', 'from_user_name' => 'careemateadmin', 'from_user_mobile' => "9384093936", 
+                                                    'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
+                                                    'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
+                                                    'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName."-REPLY", 
+                                                    'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+
+
+            return $msgId;
+        }
+
+        return "Not Send..";
+    }
+
+
+    public function sendWomensDayAll2025($mobileNo)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/233602513163523/messages";
+        $whMobileNo = "919384093936";
+        $templateName = "womens_day_2025_all";
+        $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
+        $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_2025_prasanth.mp4";
+
+        $userMsgDetail = DB::connection($this->chtdb)->table('message_details')->where('to_user_mobile', $orgMobile)->where('msg_img_id', $templateName."-REPLY")->first();
+        if(!empty($userMsgDetail)){
+            return "already Send..";
+        }
+
+
+        $params   = [];
+        array_push($params, ["type" => "text", "text" => $orgMobile]);
+        $headerParams = [];
+        array_push($headerParams, ["type" => "video", "video" => [ "link" => $imageUrl]  ]);
+        $components = [];
+        array_push($components, ["type" => "header", "parameters" => $headerParams]);
+        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
+        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "1",  "parameters" => $params]);
         $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
         $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
         $curl = curl_init();

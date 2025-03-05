@@ -161,7 +161,7 @@
             
             <div class="card-body px-0" style="padding-top:4px !important; padding-bottom:4px !important;">
                <div class="row">
-                <div class="col-sm-12 col-md-12 col-lg-6 text-left"  style="padding-left:15px;">
+                <div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
                    <p>Womens Day Whatsapp Enquiries (From 18.02.2025 10:40 AM)</p>
                   <table class="table align-items-center mb-0">
                     <tbody id = "what_body">
@@ -169,10 +169,18 @@
                     </tbody>
                   </table>
                </div> 
-               <div class="col-sm-12 col-md-12 col-lg-6 text-left"  style="padding-left:15px;">
+               <div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
                  <p>Womens Day App Download Enquiries (From 12.02.2025 07:00 PM)</p>
                   <table class="table align-items-center mb-0">
                     <tbody id = "app_body">
+                     
+                    </tbody>
+                  </table>
+               </div> 
+                <div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
+                 <p>Demo Exam Details (From 01.03.2025 04:00 PM)</p>
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "demo_body">
                      
                     </tbody>
                   </table>
@@ -193,7 +201,7 @@
               <div class="row">
                 <div class="col-lg-6 col-7">
                   <h6>Subscriptions</h6>
-                  <p class="text-sm" id = "id_over" style="margin-bottom:4px !important;"></p>
+                  <!--<p class="text-sm" id = "id_over" style="margin-bottom:4px !important;"></p>-->
                 </div>
                 <div class="col-lg-6 col-5 my-auto text-end">
                   <div class="dropdown float-lg-end pe-4">
@@ -269,6 +277,7 @@
             <div class="card-header pb-0">
               <h6>Whatsapp Replies</h6>
               <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/one')}}">Send Message</a>
+              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/individual')}}">Send Individual Msg</a>
             </div>
             <div class="card-body p-3">
               <div class="timeline timeline-one-side" id = "what_data">
@@ -401,6 +410,7 @@
 
                     $('#what_body').html(response.whatEnq);
                     $('#app_body').html(response.appEnq);
+                    $('#demo_body').html(response.demoEnq);
             
 
                     var str = "";

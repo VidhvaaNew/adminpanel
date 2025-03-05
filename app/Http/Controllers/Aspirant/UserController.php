@@ -78,7 +78,7 @@ class UserController extends Controller
 		
 		//echo $contents;
 
-		$contents = "No \t Code \t Name \t Mobile \t Email \t Type \t Free Reg No \t Date \t \n";
+		$contents = "No \t Code \t Name \t Mobile \t Email \t District \t Type \t Free Reg No \t Date \t \n";
 		$j = 1;
 		foreach ($userDetails as $user) 
 		{
@@ -87,6 +87,7 @@ class UserController extends Controller
 			$contents .= "".$user->user_name." \t ";
 			$contents .= "".$user->user_mobile." \t ";
 			$contents .= "".$user->user_email." \t ";
+			$contents .= "".$user->user_district." \t ";
 			$contents .= "".$user->user_type." \t ";
 			$contents .= "".$user->user_reg_no." \t ";
 			$contents .= "".$user->created_at." \t ";

@@ -96,25 +96,15 @@
           </div>
         </div>
 
-  
     </div>
 
     <br>
 
     <div class="row">
+      
 
-   
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/facebook/enquiry')}}?type=support">Facebook-Whatsapp Enquiries</a>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-          <div class="card">
-            <a class="btn btn-high3" href ="{{url('aspirant/app/installed/users')}}?type=support">App Installed Users</a>
-          </div>
-        </div>
+        
+      </div>
 
     
     </div>

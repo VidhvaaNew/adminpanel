@@ -4,14 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
     <title>Women's Day Quiz Invitation</title>
 </head>
 
 <body style="  font-family: 'Poppins', sans-serif;
-height: 100vh; 
+height: auto; 
 margin: 0;
 padding: 0;
-background-image: url('https://img.freepik.com/free-photo/blue-toned-set-triangular-paper-sheets-with-copy-space_23-2148320443.jpg?t=st=1740748690~exp=1740752290~hmac=a1aef2f9e67abddd037037e00e5ea544569bdfd471b410d2680f13d17cbc730b&w=1060');
+background-image: url('https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/background.jpg');
 background-size: cover;
 background-repeat: no-repeat;
 background-position: center;
@@ -19,47 +22,31 @@ background-attachment: fixed;
 color: white;
 text-align: center;">
 
-    <!-- Header Logo -->
-    <table align="center" width="100%" style="margin-bottom: 25px;background-color: #00375c">
+
+    <!-- Event Title -->
+    <table align="center" width="90%"
+        style="max-width: 800px; background: #010d42;border-radius: 15px;padding: 16px; margin-bottom: 20px; margin-top: 20px;">
         <tr>
             <td align="center" style="border-radius: 15px 15px 0 0; overflow: hidden; padding: 10px;">
                 <img src="https://d3t1ql1vwawnhc.cloudfront.net/WEB/common/white_hdr_logo.png" alt="Women's Day Banner"
                     style="display: block; max-width: 180px; height: auto;">
             </td>
         </tr>
-    </table>
-
-    <!-- Event Title -->
-    <table align="center" width="90%"
-        style="max-width: 800px; background-color: #000F56; margin: 0; padding: 0;border-radius: 15px;padding: 16px; margin-bottom: 20px;">
         <tr>
-            <!-- <td align="center" style="color: #000000; font-weight: 600; font-size: 26px; padding-bottom: 10px;">
-                VIDHVAA PRESENTS
-            </td> -->
-            <td align="center" style="color: #ffffff; font-weight: 600; font-size: 26px; padding-bottom: 10px;">
-                VIDHVAA INVITES YOU
-            </td>
-        </tr>
-        <tr>
-
-            <td align="center" style="color: #ffffff; font-weight: 600; font-size: 18px; padding-bottom: 10px;">
-                <i>for</i>
-            </td>
-        </tr>
-        <tr>
-            <td align="center" style="color: #FFD700; font-weight: bold; font-size: 50px;line-height: 1.5;">
-                WOMEN'S DAY QUIZ 2025
+            <td align="center" style="color: #FFD700;font-size: 48px;">
+                <span style="font-family: 'Playfair Display', cursive;">WOMEN'S DAY</span> 
+                <span style="font-family: 'Playfair Display', serif;">QUIZ 2025</span>
             </td>
         </tr>
     </table>
 
     <!-- Main Content -->
     <table align="center" width="90%"
-        style="max-width: 800px; background: #000000B3; border-radius: 15px; padding: 20px; margin-bottom: 25px;">
+        style="max-width: 800px; background: rgba(0, 0, 0, 0.7); border-radius: 15px; padding: 20px; margin-bottom: 25px;">
         <tr>
             <td align="left">
                 <h1 style="font-size: 22px; margin-bottom: 10px; color: #FFD700;">Dear Principal,</h1>
-                <p style="margin: 0; line-height: 1.6; font-size: 16px;">
+                <p style="margin: 0; line-height: 1.6; font-size: 16px; color:white">
                     Greetings from <strong style="color: #FFD700;">Vidhvaa!</strong>
                 </p>
                 <p style="margin-bottom: 0; line-height: 1.8; font-size: 16px;">
@@ -68,7 +55,7 @@ text-align: center;">
                     <strong style="color: #FFD700;">Vidhvaa Careermate app</strong> on
                     <strong>March 8, 2025, at 7:00 PM.</strong>
                 </p>
-                <p style="margin-bottom: 0; line-height: 1.8; font-size: 16px;">
+                <p style="margin-bottom: 0; line-height: 1.8; font-size: 16px;color:white">
                     This quiz is based on <strong>Vidhvaa’s bilingual syllabus</strong>,
                     <strong><i style="color: #FFD700;">“Women in History,”</i></strong>
                     available in PDF format, designed to enrich participants with knowledge about influential women in
@@ -79,7 +66,7 @@ text-align: center;">
     </table>
 
     <table align="center" width="100%"
-        style="max-width: 800px; background: rgb(0 15 86); border-radius: 15px; padding: 20px;">
+        style="max-width: 800px; background: #010d42; border-radius: 15px; padding: 20px;">
         <tr>
             <td align="center" style="padding-bottom: 20px;">
                 <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/gold2.png" alt="Women's Day Ribbon" style="display: block; max-width: 100%; height: auto;">
@@ -91,10 +78,12 @@ text-align: center;">
                 <table width="100%">
                     <tr style="display: flex; flex-wrap: wrap;">
                         <td style="width: 48%; padding-bottom: 10px; text-align: center;">
-                            <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/pp1.png" alt="" style="width: 100%; max-width: 300px; height: auto;">
+                            <img src="http://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/prize1.png"
+                                alt="" style="width: 100%; max-width: 300px; height: auto;">
                         </td>
                         <td style="width: 48%; padding-bottom: 10px; text-align: center;">
-                            <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/pp2.png" alt="" style="width: 100%; max-width: 300px; height: auto;">
+                            <img src="http://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/prize2.png"
+                                alt="" style="width: 100%; max-width: 300px; height: auto;">
                         </td>
                     </tr>
                 </table>
@@ -106,10 +95,12 @@ text-align: center;">
                 <table width="100%">
                     <tr style="display: flex; flex-wrap: wrap;">
                         <td style="width: 48%; padding-bottom: 10px; text-align: center;">
-                            <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/pp3.png" alt="" style="width: 100%; max-width: 300px; height: auto;">
+                            <img src="http://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/prize3.png"
+                                alt="" style="width: 100%; max-width: 300px; height: auto;">
                         </td>
                         <td style="width: 48%; padding-bottom: 10px; text-align: center;">
-                            <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/pp4.png" alt="" style="width: 100%; max-width: 300px; height: auto;">
+                            <img src="http://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/prize4.png"
+                                alt="" style="width: 100%; max-width: 300px; height: auto;">
                         </td>
                     </tr>
                 </table>
@@ -122,7 +113,8 @@ text-align: center;">
                 <table width="100%">
                     <tr style="display: flex; flex-wrap: wrap;">
                         <td style="width: 48%; padding-bottom: 10px; text-align: center;">
-                            <img src="https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/pp5.png " alt="" style="width: 100%; max-width: 300px; height: auto;">
+                            <img src="http://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/email_images/prize5.png "
+                                alt="" style="width: 100%; max-width: 300px; height: auto;">
                         </td>
                     </tr>
                 </table>
@@ -135,7 +127,7 @@ text-align: center;">
         The next 50 successive winners will be awarded Rs 1000/- Each.</p>
 
     <table align="center" width="90%"
-        style="max-width: 800px; background: #000000B3; 
+        style="max-width: 800px; background: rgba(0, 0, 0, 0.7); 
         border-radius: 15px; padding: 20px; margin-bottom: 25px; color: white; text-align: center; padding-left: 0;padding-right: 0;border: 1px solid white">
 
         <tr>
@@ -144,7 +136,7 @@ text-align: center;">
             </td>
         </tr>
 
-        <tr style="background: #FFFFFF4D;">
+        <tr style="background: #ffffff4d;">
             <th style="padding: 10px; border-bottom: 1px solid white;">Date</th>
             <th style="padding: 10px; border-bottom: 1px solid white;">Time</th>
             <th style="padding: 10px; border-bottom: 1px solid white;">Fee</th>
@@ -158,14 +150,13 @@ text-align: center;">
     </table>
 
 
-    <table align="center" width="90%" style="max-width: 800px;  
+    <table align="center" width="90%" style="max-width: 800px; background: rgba(0, 0, 0, 0.7);
     border-radius: 15px; padding: 20px; margin-bottom: 25px; color: white; text-align: left; 
    ">
-
         <tr>
-            <td style="width: 60%; padding: 20px; vertical-align: top;">
-                <h2 style="color: teal; margin-bottom: 10px;">Orientation Program</h2>
-                <p style="line-height: 1.6; font-size: 16px; margin: 0;color: black;">
+            <td style="width: 60%; vertical-align: top;">
+                <h2 style="color: #FFD700;margin-bottom: 10px;margin-top: 0;">Orientation Program</h2>
+                <p style="line-height: 1.6; font-size: 16px; margin: 0;color: rgb(255, 255, 255);">
                     To ensure smooth participation, we are pleased to provide guidance for your students on how to take
                     part in this
                     state-level competition. We believe this event will be highly beneficial for students, enhancing
@@ -173,23 +164,13 @@ text-align: center;">
                     awareness of history and competitive exams such as...
                 </p>
             </td>
-
-            <td style="width: 40%; padding: 20px; vertical-align: top; border-left: 1px solid rgb(0, 0, 0);">
-                <h2 style="color: teal; margin-bottom: 10px;">Why Participate?</h2>
-                <ul style="list-style-type: none; padding: 0; margin: 0; line-height: 1.8;color: black;">
-                    <li>✔ Enhance historical awareness</li>
-                    <li>✔ Boost competitive exam skills</li>
-                    <li>✔ Prepare for <strong>TNPSC, UPSC, and Banking</strong></li>
-                </ul>
-            </td>
         </tr>
     </table>
 
 
     <table align="center" width="90%" style="max-width: 800px; 
-    border-radius: 15px; padding: 20px; margin-bottom: 25px; color: white; text-align: left; background: #000000B3;
+    border-radius: 15px; padding: 20px; margin-bottom: 25px; color: white; text-align: left; background: rgba(0, 0, 0, 0.7);
    ">
-
         <tr>
             <td style="font-weight: 600; line-height: 1.5;">
                 <i>We warmly invite your esteemed institution to participate in this prestigious event and encourage
@@ -204,7 +185,7 @@ text-align: center;">
     border-radius: 15px; margin-bottom: 25px; color: rgb(0, 0, 0); text-align: left;
    ">
         <tr>
-            <td style="padding-bottom: 10px;"><strong>Register Now in Vidhvaa Careermate</strong></td>
+            <td style="padding-bottom: 10px;color:black;"><strong>Register Now in Vidhvaa Careermate</strong></td>
         </tr>
         <tr>
             <td style="color: #000000; font-weight: bold;">
@@ -216,10 +197,10 @@ text-align: center;">
     </table>
 
     <table align="center" width="90%" style="max-width: 800px; 
-    border-radius: 15px; margin-bottom: 25px; color: rgb(0, 0, 0); text-align: left;
+    border-radius: 15px; margin-bottom: 15px; color: black; text-align: left;
    ">
         <tr>
-            <td style="padding-bottom: 10px;"><strong>To download APP</strong></td>
+            <td style="color: black;"><strong>To download APP</strong></td>
         </tr>
         <tr>
             <td style="color: #fff; font-weight: bold;">
@@ -280,17 +261,6 @@ background: rgba(0, 0, 0, 0.8); border-radius: 15px; padding: 20px; color: rgb(2
                     style="color: #FFD700; text-decoration: none;">www.vidhvaa.com</a>
             </td>
         </tr>
-        <!-- <tr>
-    <td style="padding-bottom: 10px; font-size: 14px;">
-        📍 Address: XYZ Street, City, State - ZIP Code | 📧 Email: <a href="mailto:support@vidhvaa.com"
-            style="color: #FFD700; text-decoration: none;">support@vidhvaa.com</a>
-    </td>
-</tr> -->
-        <!-- <tr>
-    <td style="padding-bottom: 10px; font-size: 14px;">
-        📞 Contact: +91 XXXXXXXXXX
-    </td>
-</tr> -->
         <tr>
             <td style="padding-top: 10px; font-size: 14px; border-top: 1px solid #FFD700;">
                 © 2025 Vidhvaa. All Rights Reserved.
