@@ -19,6 +19,10 @@ Route::post('login-check', 'LoginController@loginCheck');
 Route::get('login-mode', 'LoginController@getMode');
 Route::get('logout', 'LoginController@logout');
 
+Route::get('result/merge', 'LoginController@mergeResult');
+
+Route::post('willing-form', 'WillingFormController@submitWillingForm');
+
 Route::get('view-pdf', 'Aspirant\PdfViewController@index');
 
 Route::post('whatsapp-reply', 'Aspirant\WhatsappController@getData');
@@ -109,6 +113,7 @@ Route::post('/getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController
 Route::get('/whatsapp-direct-send', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'index']);
 Route::post('/whatsapp-direct-send-msg', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'sendMessage']);
 
+Route::get('/whatsapp-direct-send', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'index']);
 
 
 
