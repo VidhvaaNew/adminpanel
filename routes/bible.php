@@ -189,7 +189,6 @@ Route::post('schedule/question/store', [App\Http\Controllers\Bible\ScheduleExamQ
 Route::get('schedule/question/edit/{code}', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'edit']);
 Route::post('schedule/question/update', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class, 'update']);
 
-Route::get('result/merge', [App\Http\Controllers\Bible\ScheduleExamQuestionController::class,'mergeResult']);
 
 //NOTIFICATION
 Route::get('notification/send/one', [App\Http\Controllers\Bible\PushNotificationController::class, 'index']);
