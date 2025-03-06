@@ -178,12 +178,16 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
         </div>
-        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+        <!-- <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-four txt-white big-font" href ="{{url('aspirant/digital/multiple/user/view')}}">User Detail Multiple</a></div>
-        </div>
+        </div> -->
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/email/send/three')}}">Email send via template</a></div>
         </div>
+        <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/imageupload/send')}}">S3 Bucket</a></div>
+        </div>
+  
     </div>
     
 
