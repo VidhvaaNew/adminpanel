@@ -73,6 +73,30 @@ class MailOnlyController extends Controller
         echo $mailResult;
     }
 
+    public function sendWomensDayMail(Request $request)
+    {
+        $userEmail   = trim($request->userEmail);
+        $userName    = trim($request->userName);
+        
+
+
+        $contentData = ['userName'    => $userName, 
+                        'registerNo'  => "", 
+                        'examName'    => "",
+                        'examPackage' => "",
+                        'mpin'        => "",
+                        'examDate'    => ""];
+
+        if($this->sendToHTML($contentData, $userEmail, "Vidhvaa's WOMENS DAY QUIZ - 2025", "7")) {
+            $mailResult = "Mail has been sent successfully";
+        }
+        else {
+            $mailResult = "Mail is not sent..";
+        }
+
+        echo $mailResult;
+    }
+
 
     public function schoolSendMail(Request $request)
     {
@@ -237,6 +261,19 @@ class MailOnlyController extends Controller
                 $message->subject($mailData['subject']);
                 $message->returnPath('info@vidhvaa.co.in');
                 $message->from('info@vidhvaa.co.in','Vidhvaa');
+            });
+
+            return $result;
+        }
+
+        if($type == "7")
+        {
+            $result = Mail::send('email.womens_day_2025_mail',$contentData, function($message) use ($mailData)
+            {
+                $message->to($mailData['userEmail'], 'Vidhvaa');
+                $message->subject($mailData['subject']);
+                $message->returnPath('support@vidhvaa.co.in');
+                $message->from('support@vidhvaa.co.in','Vidhvaa');
             });
 
             return $result;

@@ -30,7 +30,8 @@
       <br>
       <h6>Plan Code : {{$planCode}}</h6>
       <h6>Plan Name : {{$planName}}</h6>
-      <h6>Date &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: {{$userDate}}</h6>
+      <h6>Date &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: {{$fromDate}} to {{$toDate}}</h6>
+      <h6>total count : {{$count}}</h6>
       <div class="row">          
         <div class="table-responsive">
            <table class="table table-striped align-items-center mb-0">

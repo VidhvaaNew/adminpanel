@@ -65,7 +65,7 @@ class DashboardController extends Controller
     	$messageCount = count($whatsUsers);
 
     	$todayWhatsUsers = DB::connection($this->chtdb)->table('vidhvaa_chat.message_details')
-    											->where('msg_data', 'Hello! Can I get more info on this?')
+    											->where('msg_data', 'like', '%Hello! Can I get more info on this?%')
     											->whereBetween('created_at', [$fromDate1, $toDate1])
     											->count();
 
@@ -148,9 +148,12 @@ class DashboardController extends Controller
 			$n9count = ($userSubDetail[0]->day_9 != "") ? $userSubDetail[0]->day_9 : "0";
 		}
 
-    	$overCoupon  = DB::connection($ob->db)->table('user_referal_transactions')->where('amount_earned' ,"!=","0")->count();
+    	/*$overCoupon  = DB::connection($ob->db)->table('user_referal_transactions')->where('amount_earned' ,"!=","0")->count();
     	$todayCoupon = DB::connection($ob->db)->table('user_referal_transactions')->where('amount_earned' ,"!=","0")
-    												->whereBetween('updated_at', [date('Y-m-d') ." 00:00:00", date('Y-m-d') ." 23:59:59"])->count();
+    												->whereBetween('updated_at', [date('Y-m-d') ." 00:00:00", date('Y-m-d') ." 23:59:59"])->count();*/
+
+    	$overCoupon  = 0;
+    	$todayCoupon = 0;
 
     	$query = "SELECT 
 					    a.plan_code,
@@ -228,6 +231,44 @@ class DashboardController extends Controller
 		$appEnq .= "<tr><th>Not Subscribed</th><td>" . $appPaid[0]->GUEST."</td></tr>";
 
 
+		$examWrittenUsers  = DB::connection($ob->db)->select("SELECT 
+                                                                    IF(b.user_code is not null, b.user_code, '-') as user_code, a.user_mobile,  a.user_grade as user_mark,  a.user_dept as time_taken
+                                                                FROM
+                                                                    admin_development.user_compaign_details as a 
+                                                                    left join admin_development.user_details as b on b.user_mobile = a.user_mobile
+                                                                WHERE
+                                                                    a.page_type = 'WOMENS_DAY'
+                                                                ORDER BY CAST(a.user_grade AS UNSIGNED) DESC , CAST(a.user_dept AS SIGNED) ASC;;");
+
+		$paidUsers = DB::connection($ob->db)->table('user_plan_details')->select('user_code', 'amount', 'plan_registered_date')->where('plan_code', "PLA202502D115")->get();
+
+		$paidUsers1 = json_decode(json_encode($paidUsers), true);
+        $paidTotal  = 0;
+        $writTotal  = count($examWrittenUsers);
+        foreach($examWrittenUsers as $user){
+          if($user->user_code != "-")
+          {
+              $object = array_column($paidUsers1, null, 'user_code')[$user->user_code] ?? false;
+              if($object != false){
+                  $paidTotal++;
+              }
+          }
+        }
+
+        $demoTopper = "";
+        if(count($examWrittenUsers) > 3){
+        	$user3 = $examWrittenUsers[0];
+        	$user4 = $examWrittenUsers[1];
+        	$user5 = $examWrittenUsers[2];
+        	$demoTopper = $user3->user_mobile."-".$user3->user_mark. " Mark-".number_format((float)$user3->time_taken, 4, '.', '') ." Secs<br>";
+        	$demoTopper .= $user4->user_mobile."-".$user4->user_mark. " Mark-".number_format((float)$user4->time_taken, 4, '.', '') ." Secs<br>";
+        	$demoTopper .= $user5->user_mobile."-".$user5->user_mark. " Mark-".number_format((float)$user5->time_taken, 4, '.', '')  ." Secs";
+        }
+
+        $demoEnq = "<tr><th>Total</th><td>" . $writTotal."</td></tr>";
+		$demoEnq .= "<tr><th>Subscribed</th><td>" . $paidTotal."</td></tr>";
+		$demoEnq .= "<tr><th>Top 3 Users</th><td>" . $demoTopper."</td></tr>";;
+
     	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $resultArray, 
     												'cOneValue' => $cOneValue, 'cOneTitle' => $cOnetitle,
     												'cTwoValue' => $cTwoValue, 'cTwoTitle' => $cTwotitle,
@@ -236,7 +277,7 @@ class DashboardController extends Controller
     												'n9' => $n9count, 'n8' => $n8count,  'n7' => $n7count, 'n6' => $n6count,
     												'n5' => $n5count, 'n4' => $n4count,  'n3' => $n3count, 'n2' => $n2count,
     												'n1' => $n1count, 'planName' => 'TNPSC MISSION 2025 (FULL Package)', 'overCoupon' => $overCoupon, 
-    												'todayCoupon' => $todayCoupon, 'examDetail' => $examDetail, 'whatEnq' => $whatEnq, 'appEnq' => $appEnq
+    												'todayCoupon' => $todayCoupon, 'examDetail' => $examDetail, 'whatEnq' => $whatEnq, 'appEnq' => $appEnq, 'demoEnq' => $demoEnq
     												 ], 200);
     }
 

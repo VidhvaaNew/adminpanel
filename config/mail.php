@@ -36,11 +36,11 @@ return [
     'mailers' => [
         'smtp' => [
             'transport'  => 'smtp',
-            'host'       => env('MAIL_HOST', 'email-smtp.ap-south-1.amazonaws.com'),
-            'port'       => env('MAIL_PORT', 587),
+            'host'       => env('MAIL_HOST_ZOHO'),
+            'port'       => env('MAIL_PORT_ZOHO', 587),
             'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username'   => env('MAIL_USERNAME'),
-            'password'   => env('MAIL_PASSWORD'),
+            'username'   => env('MAIL_USERNAME_ZOHO'),
+            'password'   => env('MAIL_PASSWORD_ZOHO'),
             'timeout'    => null,
             'auth_mode'  => null,
         ],

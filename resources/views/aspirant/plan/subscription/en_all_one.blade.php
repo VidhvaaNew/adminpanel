@@ -26,12 +26,12 @@
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-              <form role="form" method = "GET" action = "{{url('aspirant/enquiry/all/add')}}">
+              <form id = "paid_form" role="form" method = "GET" action = "{{url('aspirant/enquiry/all/add')}}">
                 <div class="row">
                     <div class="col-12 col-sm-12 col-xs-12 col-md-4 col-lg-4">
                         <label>Mobile No</label>
                         <div class="mb-3">
-                          <input type="text" class="form-control" placeholder="98xxx xxxxx" id = "user_mobile" name = "user_mobile">
+                          <input type="text" class="form-control" placeholder="98xxx xxxxx" id = "user_mobile" name = "user_mobile" style="font-size: 25px;">
                         </div>
                     </div>
                 </div>
@@ -133,7 +133,7 @@
 
 @stop
 @section('scripts')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.js"></script>
 <?php
   if(session()->has('Result'))
   {
@@ -173,24 +173,9 @@
   }
 ?>
 <script>
-        //TO RENDER COUPON CODE FOR PARTICULAR USER
-       $("#user_mobile").keyup(function() {
-            var userMobile = $("#user_mobile").val();
-            $.ajax({
-                url: '/getuser-coupon',
-                method: 'POST',
-                data: {
-                     userMobile: userMobile,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                  $('#coupon_code').val(response);
-                },
-            });
-        });
-
 $(document).ready(function() 
 {
+
   $(document).on('change', '#plan_code', function(e){
    
       var plCode  = $("#plan_code option:selected").text();
@@ -210,13 +195,34 @@ $(document).ready(function()
           var amounts = plDuration.split("-");
           $('#plan_amount').val(amounts[1]);
       }
-
-      
   });
+
+   //TO RENDER COUPON CODE FOR PARTICULAR USER
+   $("#user_mobile").keyup(function() {
+        var userMobile = $("#user_mobile").val();
+        $.ajax({
+            url: '/aspirant/getuser-coupon',
+            method: 'POST',
+            data: { userMobile: userMobile, _token: '{{ csrf_token() }}' },
+            success: function(response) {
+              $('#coupon_code').val(response);
+            },
+            error: function(response){
+              console.log(response);
+            }
+        });
+    });
+
+   $.validator.addMethod("noSpace", function(value, element) { 
+      return value.indexOf(" ") < 0 && value != ""; 
+    }, "No space please and don't leave it empty");
 
   $("#paid_form").validate({
           rules: {                      
-              user_mobile  : "required",
+              user_mobile  : {
+                 required: true,
+                 noSpace: true
+              },
               plan_code    : "required",
               plan_amount  : "required",
               pay_mode     : "required",
@@ -254,6 +260,10 @@ $(document).ready(function()
                     ['<button><b>YES</b></button>', function (instance, toast) {
              
                         instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+
+                        
+                    
+
                         form.submit();
                        
              
@@ -273,6 +283,11 @@ $(document).ready(function()
             });
           }
       });
+
+      function hasWhiteSpace(s) {
+        console.log("Index :" + s.indexOf(' '));
+        return s.indexOf(' ') >= 0;
+      }
 
 }); 
 </script>

@@ -195,7 +195,7 @@ box-shadow: 10px 7px 22px 1px rgba(227,224,227,1);
     function callUserView(uMobile, uName)
     {
         $('#fr_mobile').html("Mobile No : " + uMobile);
-        $('#fr_name').html("Name : " + uName);
+    
         $('#to_mobile').html("Admin  No : 9384093936");
         $('#id_usr_mobile').val(uMobile);
         jQuery.ajax({
@@ -207,7 +207,7 @@ box-shadow: 10px 7px 22px 1px rgba(227,224,227,1);
                if(!response.Status) {
                  return false;
                }
-
+               $('#fr_name').html("Name : " + response.urName);
               var result = response.Data;
               var str = "<div class='card card-frame' style='margin:12px 4px !important;background:#fef9e7;' id = 'msg_ind_id_" + uMobile + "'><div class='card-body p-1'>";
               var i =0;

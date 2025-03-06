@@ -5,247 +5,223 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Womens Day-Whatsapp Send</title>
+    <meta name="theme-color" content="#633974" />
     <link rel="apple-touch-icon" sizes="76x76" href="{{asset('assets/img/logos/apple-icon.png')}}">
-  <link rel="icon" type="image/png" href="{{asset('assets/img/logos/logo_mini.png')}}">
+    <link rel="icon" type="image/png" href="{{asset('assets/img/logos/logo_mini.png')}}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.4.1/css/simple-line-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
     <style type="text/css">
-        body{
-    background-color: #dee9ff;
-}
+        .registration-form{
+            padding: 50px 0;
+        }
 
-.registration-form{
-    padding: 50px 0;
-}
+        .registration-form form{
+            background-color: #ebdef0;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px 70px;
+            border-radius: 30px;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.075);
+        }
 
-.registration-form form{
-    background-color: #fff;
-    max-width: 600px;
-    margin: auto;
-    padding: 50px 70px;
-    border-top-left-radius: 30px;
-    border-top-right-radius: 30px;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.075);
-}
+        .registration-form .form-icon{
+            text-align: center;
+            border-radius: 50%;
+            font-size: 40px;
+            color: white;
+            width: 100px;
+            height: 100px;
+            margin: auto;
+            margin-bottom: 50px;
+            line-height: 100px;
+        }
 
-.registration-form .form-icon{
-    text-align: center;
-    
-    border-radius: 50%;
-    font-size: 40px;
-    color: white;
-    width: 100px;
-    height: 100px;
-    margin: auto;
-    margin-bottom: 50px;
-    line-height: 100px;
-}
+        .registration-form .item{
+            border-radius: 20px;
+            margin-bottom: 25px;
+            padding: 10px 20px;
+        }
 
-.registration-form .item{
-    border-radius: 20px;
-    margin-bottom: 25px;
-    padding: 10px 20px;
-}
+        .registration-form .create-account{
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: #5b2c6f;
+            border: none;
+            color: white;
+            margin-top: 20px;
+        }
 
-.registration-form .create-account{
-    border-radius: 30px;
-    padding: 10px 20px;
-    font-size: 18px;
-    font-weight: bold;
-    background-color: #5791ff;
-    border: none;
-    color: white;
-    margin-top: 20px;
-}
+        @media (max-width: 576px) {
+            .registration-form form{
+                padding: 50px 20px;
+            }
 
-.registration-form .social-media{
-    max-width: 600px;
-    background-color: #fff;
-    margin: auto;
-    padding: 35px 0;
-    text-align: center;
-    border-bottom-left-radius: 30px;
-    border-bottom-right-radius: 30px;
-    color: #9fadca;
-    border-top: 1px solid #dee9ff;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.075);
-}
+            .registration-form .form-icon{
+                width: 65px;
+                height: 65px;
+                font-size: 30px;
+                line-height: 65px
+            }
+        }
 
-.registration-form .social-icons{
-    margin-top: 30px;
-    margin-bottom: 16px;
-}
+        * {
+            border: 0;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --hue: 223;
+            --bg: #633974;
+            --fg: hsl(var(--hue),90%,5%);
+            --trans-dur: 0.3s;
+            font-size: calc(16px + (24 - 16) * (100vw - 320px) / (1280 - 320));
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font: 1em/1.5 sans-serif;
+            height: 100vh;
+            display: grid;
+            place-items: center;
+            transition: background-color var(--trans-dur);
+        }
+        main {
+            padding: 1.5em 0;
+        }
+        .ip {
+            width: 10em;
+            height: 5em;
+        }
+        .ip__track {
+            stroke: hsl(var(--hue),90%,90%);
+            transition: stroke var(--trans-dur);
+        }
+        .ip__worm1,
+        .ip__worm2 {
+            animation: worm1 2s linear infinite;
+        }
+        .ip__worm2 {
+            animation-name: worm2;
+        }
 
-.registration-form .social-icons a{
-    font-size: 23px;
-    margin: 0 3px;
-    color: #5691ff;
-    border: 1px solid;
-    border-radius: 50%;
-    width: 45px;
-    display: inline-block;
-    height: 45px;
-    text-align: center;
-    background-color: #fff;
-    line-height: 45px;
-}
+        /* Dark theme */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: hsl(var(--hue),90%,5%);
+                --fg: hsl(var(--hue),90%,95%);
+            }
+            .ip__track {
+                stroke: hsl(var(--hue),90%,15%);
+            }
+        }
 
-.registration-form .social-icons a:hover{
-    text-decoration: none;
-    opacity: 0.6;
-}
+        /* Animation */
+        @keyframes worm1 {
+            from {
+                stroke-dashoffset: 0;
+            }
+            50% {
+                animation-timing-function: steps(1);
+                stroke-dashoffset: -358;
+            }
+            50.01% {
+                animation-timing-function: linear;
+                stroke-dashoffset: 358;
+            }
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        @keyframes worm2 {
+            from {
+                stroke-dashoffset: 358;
+            }
+            50% {
+                stroke-dashoffset: 0;
+            }
+            to {
+                stroke-dashoffset: -358;
+            }
+        }
+        div.loading{
+          position: fixed;
+          top: 0;
+          left: 0;
+          right:0;
+            bottom:0;
+          width: 100%;
+          height: 100%;
+          vertical-align: middle;
+          text-align: center;
+          background-color: rgba(16, 16, 16, 0.5);
+        }
 
-@media (max-width: 576px) {
-    .registration-form form{
-        padding: 50px 20px;
-    }
+        svg{
+            max-height: 100%;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            margin: auto;
+        }
 
-    .registration-form .form-icon{
-        width: 65px;
-        height: 65px;
-        font-size: 30px;
-        line-height: 65px
-    }
-}
-
-* {
-    border: 0;
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-:root {
-    --hue: 223;
-    --bg: hsl(var(--hue),90%,95%);
-    --fg: hsl(var(--hue),90%,5%);
-    --trans-dur: 0.3s;
-    font-size: calc(16px + (24 - 16) * (100vw - 320px) / (1280 - 320));
-}
-body {
-    background-color: var(--bg);
-    color: var(--fg);
-    font: 1em/1.5 sans-serif;
-    height: 100vh;
-    display: grid;
-    place-items: center;
-    transition: background-color var(--trans-dur);
-}
-main {
-    padding: 1.5em 0;
-}
-.ip {
-    width: 16em;
-    height: 8em;
-}
-.ip__track {
-    stroke: hsl(var(--hue),90%,90%);
-    transition: stroke var(--trans-dur);
-}
-.ip__worm1,
-.ip__worm2 {
-    animation: worm1 2s linear infinite;
-}
-.ip__worm2 {
-    animation-name: worm2;
-}
-
-/* Dark theme */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: hsl(var(--hue),90%,5%);
-        --fg: hsl(var(--hue),90%,95%);
-    }
-    .ip__track {
-        stroke: hsl(var(--hue),90%,15%);
-    }
-}
-
-/* Animation */
-@keyframes worm1 {
-    from {
-        stroke-dashoffset: 0;
-    }
-    50% {
-        animation-timing-function: steps(1);
-        stroke-dashoffset: -358;
-    }
-    50.01% {
-        animation-timing-function: linear;
-        stroke-dashoffset: 358;
-    }
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-@keyframes worm2 {
-    from {
-        stroke-dashoffset: 358;
-    }
-    50% {
-        stroke-dashoffset: 0;
-    }
-    to {
-        stroke-dashoffset: -358;
-    }
-}
-div.loading{
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  padding-top:60%;
-  background-color: rgba(16, 16, 16, 0.5);
-}
-
-@-webkit-keyframes uil-ring-anim {
-  0% {
-    -ms-transform: rotate(0deg);
-    -moz-transform: rotate(0deg);
-    -webkit-transform: rotate(0deg);
-    -o-transform: rotate(0deg);
-    transform: rotate(0deg);
-  }
-  100% {
-    -ms-transform: rotate(360deg);
-    -moz-transform: rotate(360deg);
-    -webkit-transform: rotate(360deg);
-    -o-transform: rotate(360deg);
-    transform: rotate(360deg);
-  }
-}
+        @-webkit-keyframes uil-ring-anim {
+          0% {
+            -ms-transform: rotate(0deg);
+            -moz-transform: rotate(0deg);
+            -webkit-transform: rotate(0deg);
+            -o-transform: rotate(0deg);
+            transform: rotate(0deg);
+          }
+          100% {
+            -ms-transform: rotate(360deg);
+            -moz-transform: rotate(360deg);
+            -webkit-transform: rotate(360deg);
+            -o-transform: rotate(360deg);
+            transform: rotate(360deg);
+          }
+        }
     </style>
 </head>
+
 <body>
+    <!-- Loader -->
     <div id = "id_loader" class="loading" style="display: none;">
-<svg class="ip" viewBox="0 0 256 128" width="256px" height="128px" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#5ebd3e" />
-                <stop offset="33%" stop-color="#ffb900" />
-                <stop offset="67%" stop-color="#f78200" />
-                <stop offset="100%" stop-color="#e23838" />
-            </linearGradient>
-            <linearGradient id="grad2" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0%" stop-color="#e23838" />
-                <stop offset="33%" stop-color="#973999" />
-                <stop offset="67%" stop-color="#009cdf" />
-                <stop offset="100%" stop-color="#5ebd3e" />
-            </linearGradient>
-        </defs>
-        <g fill="none" stroke-linecap="round" stroke-width="16">
-            <g class="ip__track" stroke="#ddd">
-                <path d="M8,64s0-56,60-56,60,112,120,112,60-56,60-56"/>
-                <path d="M248,64s0-56-60-56-60,112-120,112S8,64,8,64"/>
+        <svg class="ip" viewBox="0 0 256 168" width="168px" height="84px" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#5ebd3e" />
+                    <stop offset="33%" stop-color="#ffb900" />
+                    <stop offset="67%" stop-color="#f78200" />
+                    <stop offset="100%" stop-color="#e23838" />
+                </linearGradient>
+                <linearGradient id="grad2" x1="1" y1="0" x2="0" y2="0">
+                    <stop offset="0%" stop-color="#e23838" />
+                    <stop offset="33%" stop-color="#973999" />
+                    <stop offset="67%" stop-color="#009cdf" />
+                    <stop offset="100%" stop-color="#5ebd3e" />
+                </linearGradient>
+            </defs>
+            <g fill="none" stroke-linecap="round" stroke-width="16">
+                <g class="ip__track" stroke="#ddd">
+                    <path d="M8,64s0-56,60-56,60,112,120,112,60-56,60-56"/>
+                    <path d="M248,64s0-56-60-56-60,112-120,112S8,64,8,64"/>
+                </g>
+                <g stroke-dasharray="180 656">
+                    <path class="ip__worm1" stroke="url(#grad1)" stroke-dashoffset="0" d="M8,64s0-56,60-56,60,112,120,112,60-56,60-56"/>
+                    <path class="ip__worm2" stroke="url(#grad2)" stroke-dashoffset="358" d="M248,64s0-56-60-56-60,112-120,112S8,64,8,64"/>
+                </g>
             </g>
-            <g stroke-dasharray="180 656">
-                <path class="ip__worm1" stroke="url(#grad1)" stroke-dashoffset="0" d="M8,64s0-56,60-56,60,112,120,112,60-56,60-56"/>
-                <path class="ip__worm2" stroke="url(#grad2)" stroke-dashoffset="358" d="M248,64s0-56-60-56-60,112-120,112S8,64,8,64"/>
-            </g>
-        </g>
-    </svg>
-</main>
+        </svg>
     </div>
+    <!-- Registration Form -->
     <div class="registration-form">
         <form>
             <div class="form-icon">

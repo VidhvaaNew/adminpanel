@@ -21,6 +21,7 @@ Route::get('dashboard', 'Aspirant\DashboardController@index');
 Route::get('bookback/view', 'Aspirant\BookBackController@index');
 Route::get('get-today-subscribe', 'Aspirant\DashboardController@getTodaySubscription');
 Route::get('get-last-whatsapp', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastMsgDetail'] );
+Route::post('getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class, 'getCoupon'] );
 
 
 //COMMON
@@ -422,6 +423,7 @@ Route::get('guest/excel/view', 'Aspirant\UserExcelController@index');
 
 Route::get('guest/check-mail', 'Aspirant\MailOnlyController@sendMail');
 Route::get('guest/send-ind-mail', 'Aspirant\MailOnlyController@sendINDMail');
+Route::get('guest/womens-day-mail', 'Aspirant\MailOnlyController@sendWomensDayMail');
 
 Route::get('guest/plan-change', 'Aspirant\TestExamController@changePlanDate');
 
@@ -619,6 +621,14 @@ Route::get('digital/whatsapp/view/get-last-whatsapp', [App\Http\Controllers\Aspi
 Route::get('digital/whatsapp/view/get-ind-whatsapp', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getIndMsgDetail']);
 Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'sendReply']);
 
+//whatsapp view -for womens day -duplicate
+Route::get('digital/whatsapp/view/one1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'indexNew']);
+Route::get('digital/whatsapp/view/get-last-whatsapp1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getLastMsgDetail']);
+Route::get('digital/whatsapp/view/get-ind-whatsapp1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getIndMsgDetail']);
+Route::post('digital/whatsapp/view/send-reply1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'sendReply']);
+
+Route::get('digital/whatsapp/view/individual', [App\Http\Controllers\Aspirant\WhatsappReplyController::class,'index']);
+
 //App Not Installed Users
 Route::get('appnotinstalled/users', 'Aspirant\AppNotInstalledController@index');
 Route::post('appnotinstalled/users/list', 'Aspirant\AppNotInstalledController@store');
@@ -642,4 +652,10 @@ Route::get('enquiry/download/excel/{type}/{planCode}/{from_date_time}/{to_date_t
 Route::get('app/installed/users', 'Aspirant\AppInstalledController@index');
 Route::post('app/installed/users/list', 'Aspirant\AppInstalledController@store');
 Route::get('app/installed/download/{planCode}/{paymentStatus}/{from_date_time}/{to_date_time}', 'Aspirant\AppInstalledController@downloadExcel');
+
+Route::get('digital/demo-exam-users', [App\Http\Controllers\Aspirant\DemoExamController::class,'index']);
+
+Route::get('whatsapp-pay', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'index']);
+
+
 
