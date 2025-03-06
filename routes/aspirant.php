@@ -614,3 +614,7 @@ Route::get('digital/text-msg', [App\Http\Controllers\Aspirant\NodePushNotificati
 Route::post('digital/text-msg/send', [App\Http\Controllers\Aspirant\NodePushNotificationController::class,'msgSend']);
 
 Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::class,'createOrder']);
+
+//Image upload to s3 bucket
+ Route::get('digital/imageupload/send', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadImage']);
+ Route::post('digital/imageupload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'getImageUrl']);

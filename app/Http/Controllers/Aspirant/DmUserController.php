@@ -5,7 +5,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\PaytmChecksum;
-
+use App\Libraries\ImageUpload;
 use App\Models\Aspirant\Staging\UserDetail;
 use App\Models\Aspirant\Staging\LogDetail;
 use App\Models\Aspirant\Staging\UserCompaignDetail;
@@ -239,4 +239,38 @@ class DmUserController extends Controller
 
     	    	return response()->json(['Status' => true, 'Message' => 'success', 'Data' => ['logs'=>$getLogs, 'userCode' => $userCode]], 200);
     }
+
+    public function uploadImage(Request $request)
+    {
+    	$ob = GetCommon::getUserDetails($request);
+
+    	return view('aspirant.s3_bucket.view',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $this->pageType]);
+
+    }
+
+ 	public function getImageUrl(Request $request)
+ 	{
+ 		
+     $userPwd = trim($request->user_pwd);
+
+    	if ($userPwd != "2421") {
+    	    return response()->json(['Status' => false, 'Message' => 'Invalid Password!'], 200);
+    	}
+
+    	if (!$request->hasFile('images')) {
+    	    return response()->json(['status' => false, 'message' => 'No image uploaded.'], 400);
+    	}
+
+    	$imageUrls = '';
+    	$imgCode = "101" . rand(10000, 99999);
+
+     	// foreach ($request->file('images') as $file) {
+     	 $file       = $request->file('images');
+         $imageUrls = ImageUpload::addS3ImgUploadAdmin($imgCode, $file, '/adminpanel/carrermate/');
+    	 // }
+
+     	return response()->json(['status' => true, 'message' => 'Images uploaded successfully!', 'image_urls' => $imageUrls ]);
+
+ 	}    
+ 	
 }
