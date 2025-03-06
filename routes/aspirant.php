@@ -664,3 +664,6 @@ Route::post('get/user/details', 'Aspirant\ExamUsersController@userData');
 
 
 
+//Image upload to s3 bucket
+ Route::get('digital/imageupload/send', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadImage']);
+ Route::post('digital/imageupload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'getImageUrl']);
