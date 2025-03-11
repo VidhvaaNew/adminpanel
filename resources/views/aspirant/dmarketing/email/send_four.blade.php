@@ -37,7 +37,7 @@
             <table class="table table-striped align-items-center mb-0">
               <tr><th>Mail Provider</th><td>{{$smtpServer}}</td></tr>
               <tr><th>Sender Name</th><td>{{$from_mail}}</td></tr>
-              <tr><th>Mail Template</th><td>{{$templateName}}</td></tr>
+              <tr><th>Mail Template</th><td>{{$tempName}}</td></tr>
               <tr><th>Mail Subject</th><td>{{$subject}}</td></tr>
             </table>
           </div>
@@ -46,8 +46,9 @@
             <input type = "hidden" id = "_token"      name = "_token"      value="{{ csrf_token() }}" />
             <input type = "hidden" id = "smtpServer"  name = "smtpServer"  value = "{{$smtpServer}}" />
             <input type = "hidden" id = "from_mail"   name = "from_mail"   value = "{{$from_mail}}" />
-            <input type = "hidden" id = "templateName"name = "templateName"value = "{{$templateName}}" />
+
             <input type = "hidden" id = "subject"     name = "subject"     value = "{{$subject}}" />
+            <input type = "hidden" id = "temp_id"     name = "temp_id"     value = "{{$templateId}}" />
           
           </div>
         </div>
@@ -147,13 +148,14 @@ $(document).ready(function()
   {
         var smtpServer    = $('#smtpServer').val().trim();  // Encode to Base64
         var from_mail     = $('#from_mail').val().trim();
-        var templateName  = $('#templateName').val().trim();
+        
         var subject       = $('#subject').val().trim();
+        var templateId    = $('#temp_id').val().trim();
         var mail_ids      = $('#mail_ids').val().trim();  // List of emails (comma-separated)
         var keyValue      = $('#key_value').val().trim();
         var csrf          = $('#_token').val();
 
-        if (!smtpServer || !from_mail || !templateName || !mail_ids || !keyValue) {
+        if (!smtpServer || !from_mail ||  !mail_ids || !keyValue) {
             iziToast.error({ title: 'Error', message: 'All fields are required!', position: 'center' });
             return;
         }
@@ -167,8 +169,9 @@ $(document).ready(function()
           data: {
                 smtpServer  : smtpServer,
                 from_mail   : from_mail,
-                templateName: templateName,
+                
                 subject     : subject,
+                templateId  : templateId,
                 mail_ids    : mail_ids,
                 keyValue    : keyValue,
                 _token      : csrf

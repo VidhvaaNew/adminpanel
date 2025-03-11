@@ -166,7 +166,9 @@ class DmEmailSendController extends Controller
     public function index1(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
-        return view('aspirant.dmarketing.email.send_three',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName ]);    
+        $template = DB::connection($ob->db)->table('email_templates')->get();
+        // dd($template);
+        return view('aspirant.dmarketing.email.send_three',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName,'template'=> $template]);
     }
 
      public function sendData1(Request $request)
@@ -179,14 +181,20 @@ class DmEmailSendController extends Controller
         $templateName  = trim($request->template_name);
         $smtpServer    = trim($request->smtp);
         $subject       = trim($request->subject);
+        $templateId    = trim($request->template_name);
+        $templateName  = DB::connection($ob->db)->table('email_templates')->where('id',$templateId)->select('template_name')->first();
+        $tempName      = $templateName->template_name;
+
+        // dd($tempName);
 
          return view('aspirant.dmarketing.email.send_four',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName,
-                                                                            'from_mail'=> $from_mail,  'templateName'=> $templateName, 'smtpServer'=> $smtpServer,'subject'=>$subject]);
+                                                                            'from_mail'=> $from_mail,  'templateName'=> $templateName, 'smtpServer'=> $smtpServer,'subject'=>$subject,'tempName'=>$tempName,'templateId'=>$templateId]);
      }
 
 
     public function sendData2(Request $request)
     {
+        // dd(325);
          $ob = GetCommon::getUserDetails($request);
 
        // Decode the Base64-encoded values
@@ -194,6 +202,8 @@ class DmEmailSendController extends Controller
          $from_mail    = trim($request->from_mail);
          $templateName = trim($request->templateName);
          $subject      = trim($request->subject);
+         $subject      = trim($request->subject);
+         $templateId   = trim($request->templateId);
 // dd($smtpServer);
 // dd($request->mail_ids);
          $password     = trim($request->keyValue);
@@ -211,7 +221,8 @@ class DmEmailSendController extends Controller
         if(empty($mail_ids)){
         return response()->json(['Status' => false, 'Message' => 'No Mail Address Available'], 200);
         }
-       
+        $templateData  = DB::connection($ob->db)->table('email_templates')->where('id',$templateId)->select('html_template')->first();
+        $data = $templateData->html_template;
         $principalName = "Respected Sir/Mam,";
 
         try {
@@ -221,7 +232,8 @@ class DmEmailSendController extends Controller
         // Mail::mailer($smtpServer)->to($mail_ids)->send(new TNPSCMission2025($principalName,$templateName,$subject));
 
         foreach ($mail_ids as $email) {
-         Mail::mailer($smtpServer)->to($email)->send(new TNPSCMission2025($principalName, $templateName, $subject));
+        // Mail::mailer($smtpServer)->to($email)->send(new TNPSCMission2025($principalName, $templateName, $subject,$data));
+         Mail::mailer($smtpServer)->to($email)->send(new TNPSCMission2025($principalName, $subject, $data));
         }
 
         return response()->json(['Status' => true, 'Message' => 'Mail Sent Successfully'], 200);

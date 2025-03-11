@@ -26,8 +26,8 @@
     <div style="width: 33%;" class="alert alert-success alert-dismissible fade show" role="alert" id="success-message">
         {{ session('message') }}
     </div>
-  @endif
-  </div>
+    @endif
+    </div>
 
   <div class="card-body px-4 pt-2 pb-2">
   <form role="form" id="paid_form" method = "POST" action = "{{url('aspirant/digital/email/send/three/mail')}}">
@@ -94,8 +94,12 @@
           <div class="mb-3">
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
-                <option selected value = "tnpsc_mission_2025">Tnpsc Mission 2025</option>
-                <option selected value = "women's_day_quiz_template">women's Day 2025</option>
+                <!-- <option selected value = "tnpsc_mission_2025">Tnpsc Mission 2025</option>
+                <option selected value = "women's_day_quiz_template">women's Day 2025</option> -->
+
+                @foreach($template as $sub)
+                   <option value = '{{$sub->id}}'>{{$sub->template_name}} - {{$sub->slug}}</option>
+                 @endforeach
                 <!-- <option value = "7"></option> -->
             </select>
           </div>

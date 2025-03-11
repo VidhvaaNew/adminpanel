@@ -13,19 +13,33 @@ class TNPSCMission2025 extends Mailable
 
       public $principalName;
 
-    public function __construct($principalName,$templateName,$subject)
+    public function __construct($principalName,$subject,$data)
     {
         $this->principalName = $principalName;
-        $this->templateName = $templateName;
-        $this->subject = $subject;
+        // $this->templateName  = $templateName;
+        $this->subject       = $subject;
+        $this->data          = $data;
     }
+
+   /* public function build()
+    {
+      return $this->subject($this->subject)
+                    // ->view('email.'. $this->templateName)
+                    ->html(view('email.email_sample')
+                    ->with([
+                        'principalName' => $this->principalName,
+                        'data' => $this->data
+                    ]) ->render());
+           
+    }*/
 
     public function build()
     {
+        $htmlContent = view('email.email_sample', [
+            'principalName' => $this->principalName,
+            'data' => $this->data
+        ])->render();
         return $this->subject($this->subject)
-                    ->view('email.'. $this->templateName)
-                    ->with([
-                        'principalName' => $this->principalName
-                    ]);
+                    ->html($htmlContent);
     }
 }
