@@ -132,7 +132,7 @@ class WhatsappController extends Controller
                                                         "created_at"  => date('Y-m-d H:i:s'), "updated_at"  => date('Y-m-d H:i:s')]);
 
                     //SEND DIWALI AUTOMATED MESSAGE
-                    if (str_contains($message, 'Hello! Can I get more info on this?')) { 
+                    if (str_contains($message, 'Hello! Can I get more info on TNPSC Mission 2025?')) { 
                         $response = $this->sendWomensDayAll2025($cusMobData);
                     }
                 }

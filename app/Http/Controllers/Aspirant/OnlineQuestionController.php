@@ -31,7 +31,7 @@ class OnlineQuestionController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-        $scheduleExams = DB::connection($ob->db)->table('online_exams')->orderBy('id', 'DESC')->get();
+        $scheduleExams = DB::connection($ob->db)->table('online_exams')->where('direct_status', '0')->orderBy('id', 'DESC')->get();
         $examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory   = DB::connection($ob->db)->table('exams')->get();
     	
@@ -94,7 +94,7 @@ class OnlineQuestionController extends Controller
 
         
 
-        $scheduleExams = DB::connection($ob->db)->table('online_exams')->where('ct_code', $catCode)
+        $scheduleExams = DB::connection($ob->db)->table('online_exams')->where('direct_status', '0')->where('ct_code', $catCode)
                                     ->where('ex_code', $exCode)->orderBy('id', 'DESC')->get();
 
     

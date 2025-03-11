@@ -30,6 +30,9 @@ Route::group(['prefix' => 'prayer/v1'], function()
     Route::get('sendbulkmessage', [App\Http\Controllers\Bible\DmWhatsappBulkController::class, 'sendData']);   
 });
 
+
+Route::get('prayer/v1/schedule/move-csi-answers', [App\Http\Controllers\Api\BibleScheduleExamMoveController::class, 'mergeResult']); 
+
 Route::post('chat/registration', [App\Http\Controllers\Chat\RegistrationController::class, 'userRegistration']);
 Route::post('chat/otp-check', [App\Http\Controllers\Chat\RegistrationController::class, 'userOtpCheck']);
 Route::post('chat/login', [App\Http\Controllers\Chat\RegistrationController::class, 'userLogin']);

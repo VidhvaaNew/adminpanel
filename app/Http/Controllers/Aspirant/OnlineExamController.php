@@ -20,7 +20,7 @@ class OnlineExamController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
 
-        $scheduleExams = DB::connection($ob->db)->table('online_exams')->orderBy('id', 'DESC')->get();
+        $scheduleExams = DB::connection($ob->db)->table('online_exams')->where('direct_status', '0')->orderBy('id', 'DESC')->get();
         $examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory   = DB::connection($ob->db)->table('exams')->get();
     	

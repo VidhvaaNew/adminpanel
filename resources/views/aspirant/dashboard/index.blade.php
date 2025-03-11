@@ -161,15 +161,15 @@
             
             <div class="card-body px-0" style="padding-top:4px !important; padding-bottom:4px !important;">
                <div class="row">
-                <div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
-                   <p>Womens Day Whatsapp Enquiries (From 18.02.2025 10:40 AM)</p>
+                <div class="col-sm-12 col-md-12 col-lg-12 text-left"  style="padding-left:15px;">
+                   <p>Mission 2025 Whatsapp Enquiries (From 10.03.2025 02:00 PM)</p>
                   <table class="table align-items-center mb-0">
                     <tbody id = "what_body">
                      
                     </tbody>
                   </table>
                </div> 
-               <div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
+               <!--<div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
                  <p>Womens Day App Download Enquiries (From 12.02.2025 07:00 PM)</p>
                   <table class="table align-items-center mb-0">
                     <tbody id = "app_body">
@@ -184,7 +184,7 @@
                      
                     </tbody>
                   </table>
-               </div> 
+               </div> -->
 
             </div>
           </div>

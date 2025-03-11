@@ -222,6 +222,7 @@ Route::get('accounts/get-chart', 'Aspirant\AccountsController@getAccountUsersDat
 Route::get('accounts/plan/user/one', 'Aspirant\PaidUserController@index');
 Route::post('accounts/plan/user/two', 'Aspirant\PaidUserController@view');
 Route::get('accounts/plan/user/download/{planCode}', 'Aspirant\PaidUserController@downloadPaidUser');
+Route::get('plan/users_list/{id}', [App\Http\Controllers\Aspirant\ExamUsersController::class,'planUserLists']);
 
 //TRANSACTION DETAILS
 Route::get('accounts/transaction/one', 'Aspirant\AccountsTransactionController@index');
@@ -656,6 +657,10 @@ Route::get('app/installed/download/{planCode}/{paymentStatus}/{from_date_time}/{
 Route::get('digital/demo-exam-users', [App\Http\Controllers\Aspirant\DemoExamController::class,'index']);
 
 Route::get('whatsapp-pay', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'index']);
+
+Route::get('log-user', [App\Http\Controllers\Aspirant\UserViewController::class,'viewUser']);
+Route::post('log-user-view-data', [App\Http\Controllers\Aspirant\UserViewController::class,'viewLogData']);
+Route::post('get/user/details', 'Aspirant\ExamUsersController@userData');
 
 
 

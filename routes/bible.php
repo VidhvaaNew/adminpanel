@@ -306,3 +306,9 @@ Route::get('digital/whatsapp/view/one', [App\Http\Controllers\Bible\WhatsappView
 Route::get('digital/whatsapp/view/get-last-whatsapp', [App\Http\Controllers\Bible\WhatsappViewController::class,'getLastMsgDetail']);
 Route::get('digital/whatsapp/view/get-ind-whatsapp', [App\Http\Controllers\Bible\WhatsappViewController::class,'getIndMsgDetail']);
 Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Bible\WhatsappViewController::class,'sendReply']);
+
+Route::get('plan/get-summary', [App\Http\Controllers\Bible\ExamSummaryController::class,'sendNotification']);
+
+//LENT DAY
+Route::get('lent-day/compare-results', [App\Http\Controllers\Bible\LentDayCompareController::class,'index']);
+Route::get('lent-day/move-results', [App\Http\Controllers\Bible\LentDayCompareController::class,'changeAnswers']);

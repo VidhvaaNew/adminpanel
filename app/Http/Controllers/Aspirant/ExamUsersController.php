@@ -200,8 +200,20 @@ class ExamUsersController extends Controller
         return view('aspirant.plan.not_reg_user.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Exam Registered Users List', 
                                                             'planCode' => $planCode, 'examName' => $examName, 'examCode' => $examCode,
                                                             'usersCount' => $totalCount, 'examType' => $examType,
-                                                            'examDate' => $examDate, 'paidUsers' => $paidUserList]);
+                                                            'examDate' => $examDate, 'paidUsers' => $paidUserList, 'listNo' => $id]);
        
+    }
+
+    public function userData(Request $request)
+    {
+     
+        $ob = GetCommon::getUserDetails($request);
+        $user = DB::connection($ob->db)->table('user_details')->leftJoin('user_payment_details','user_payment_details.user_code','user_details.user_code')
+                                        ->select('register_no','user_details.user_mpin','user_name')
+                                        ->where('plan_code','PLA202502D115')->where('user_details.user_mobile',trim($request->search))->first();
+         
+        return response()->json(['user' => $user]);
+     
     }
 
 }

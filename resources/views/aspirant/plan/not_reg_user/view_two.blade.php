@@ -1,5 +1,16 @@
-@extends('layouts.aspirant')
+@extends('layouts.aspirant_without_nav')
 @section('styles')  
+<style>
+
+.bg-white {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    #searchBtn {
+      margin-bottom: 0rem;
+    }
+  </style>
     <meta http-equiv="refresh" content="120" />
 @stop
 @section('content-nav')
@@ -9,43 +20,65 @@
     <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Aspirant</li>
   </ol>
   <h6 class="font-weight-bolder mb-0">Exam Not Registered User Details</h6>
+  
 </nav>
 @stop
 @section('content')
 <div class="row">
         <div class="col-12">
           <div class="card mb-4">
-            <div class="card-header pb-0">
+            <div class="card-header" style="margin-top:10px !important; padding:10px !important">
               <div class="row">
-                <div class="col-6 d-flex align-items-center">
-                  <h6 class="mb-0">Exam Not Registered User List</h6>
+              <h6 class="mb-0">Exam Not Registered User List - <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/exam/users')}}">Back</a>
+                  <label style="font-size: 16px;"> Exam Date : {{$examDate}} - Plan Code : {{$planCode}}</label>
+
+              </h6>
+              <div class="col-md-9 col-lg-6 p-1 border rounded shadow bg-white">
+                
+                <div class="d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3 w-100">                
+                        <div class="form-group mb-0 flex-grow-1">
+                            <input class="form-control form-control-sm  fs-3" id="mobile_no" type="text" placeholder="Enter Mobile No..." style="min-width: 200px;">
+                        </div>
+
+                        <div class="d-flex align-items-center ms-4">
+                        <button class="btn btn-primary btn-sm px-4 fs-5" id="searchBtn">Submit</button>
+                        </div>
+                        <!-- User Details Section -->
+                        <div class="d-flex align-items-center ms-4">
+                            <label class="me-2 mb-0 fw-bold text-dark fs-5">Name:</label>
+                            <span class="fw-bold text-primary fs-5 user_name">---</span>
+                        </div>
+                        <div class="d-flex align-items-center ms-4">
+                            <label class="me-2 mb-0 fw-bold text-dark fs-5">RegNo:</label>
+                            <span class="fw-bold text-primary fs-5 regNo">---</span>
+                        </div>
+                        <div class="d-flex align-items-center ms-4">
+                            <label class="me-2 mb-0 fw-bold text-dark fs-5">Mpin:</label>
+                            <span class="fw-bold text-primary fs-5 mpin">---</span>
+                        </div>
+                        <div class="d-flex align-items-center ms-4">
+                            <label class="me-2 mb-0 fw-bold text-dark fs-5">&nbsp;</label>
+                            <span class="fw-bold text-primary fs-5 ">&nbsp;</span>
+                        </div>
+                        <div class="d-flex align-items-center ms-4">
+                            <label class="me-2 mb-0 fw-bold text-dark fs-5">&nbsp;</label>
+                            <span class="fw-bold text-primary fs-5 ">&nbsp;</span>
+                        </div>
+                        <div class="d-flex align-items-center ms-4">
+                          <label style="font-size: 18px;">  <span style="font-size: 70px">{{$listNo}}/{{$usersCount}}</span></label> <br>
+                          <input type = "hidden" id = "plan_code" name = "plan_code" value = "{{base64_encode($planCode)}}" />
+                          <input type = "hidden" id = "exam_code" name = "exam_code" value = "{{base64_encode($examCode)}}" />
+                        </div>
+                    </div>
+                    </div>
                 </div>
                 @php($plnCode = base64_encode($planCode))
                 @php($exmCode = base64_encode($examCode))
                 @php($exmType = base64_encode($examType))
-                <?php $dwnUrl  = url('/')."/aspirant/plan/not-reg-user/download/".$plnCode."/".$exmCode."/".$examType;?>
-            
-                <div class="col-6 text-end">
-                  <a class="btn btn-outline-primary btn-sm mb-0" onclick="history.back()" >Back</a>
-                  <a class="btn btn-primary btn-sm mb-0" href ="{{$dwnUrl}}">Download Excel</a>
-                </div>
+                <?php $dwnUrl  = url('/')."/aspirant/plan/not-reg-user/download/".$plnCode."/".$exmCode."/".$examType;?>        
               </div>
-
-              <hr>
-
-              <div class="row">
-                <div class="col-12 col-sm-12 col-md-6 col-lg-6 align-items-left">
-                  <label style="font-size: 14px;"> Plan Code : {{$planCode}} </label> <br>
-                  <label style="font-size: 14px;"> Exam Name : {{$examName}} </label> <br>
-                  <label style="font-size: 14px;"> Exam Date : {{$examDate}} </label> 
-                </div>
-                <div class="col-6 text-end">
-                  <label style="font-size: 18px;"> Total Users : <span style="font-size: 70px">{{$usersCount}} </span></label> <br>
-                  <input type = "hidden" id = "plan_code" name = "plan_code" value = "{{base64_encode($planCode)}}" />
-                  <input type = "hidden" id = "exam_code" name = "exam_code" value = "{{base64_encode($examCode)}}" />
-                </div>
-              </div>
-              <hr>
+             
             </div>
             <div class="card-body px-4 pt-2 pb-2">
               <!--
@@ -69,7 +102,7 @@
               </div>
             -->
 
-              <h5>PAID USER LIST</h5>
+              
               <table id="data_table" class="table table-striped align-items-center mb-0">
                   <thead>
                     <tr>
@@ -93,21 +126,17 @@
                             <td>{{ $j }}</td>
                             <td>{{ $result->user_code }}</td>
                             <td>{{ $result->user_name }}</td>
-                            <td>{{ $result->user_mobile }}</td>
+                            <td style="font-size:25px !important;padding:4px">{{ $result->user_mobile }}</td>
                             <td>{{ $result->user_email }}</td>
                             <td>{{ $result->user_district }}</td>
                             <td>{{ $result->user_state }}</td>
                             <td>{{ $result->register_no }}</td>
                             <td>{{ $result->user_mpin }}</td>
-                           
                         </tr>
-
                         @php ($j++)
                     @endforeach
-                   
                   </tbody>
               </table>
-
             </div>
           </div>
         </div>
@@ -155,6 +184,36 @@ $(document).ready(function()
               }
           });
       }
+
+      $("#searchBtn").click(function() {
+        var query = $("#mobile_no").val().trim();
+
+        if (query === "") {
+            alert("Please enter a number!");
+            return;
+        }
+
+        $.ajax({
+            url: "{{url('aspirant/get/user/details')}}", // Change to your API or backend URL
+            type: "POST",
+            data: { search: query },
+            beforeSend: function() {
+                $("#searchBtn").text("Searching...").prop("disabled", true);
+            },
+            success: function(response) {
+                $("#result").html("<div class='alert alert-success'>Users Found: " + response.user + "</div>");
+                $(".user_name").text(response.user.user_name); // Update total users dynamically
+                $(".regNo").text(response.user.register_no);
+                $(".mpin").text(response.user.user_mpin);
+            },
+            error: function() {
+                $("#result").html("<div class='alert alert-danger'>Error fetching data!</div>");
+            },
+            complete: function() {
+                $("#searchBtn").text("Submit").prop("disabled", false);
+            }
+        });
+    });
 
      
 }); 
