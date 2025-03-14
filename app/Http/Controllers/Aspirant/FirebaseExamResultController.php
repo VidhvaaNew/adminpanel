@@ -175,7 +175,7 @@ class FirebaseExamResultController extends Controller
         $examDates   = DB::connection($ob->db)->table('plan_schedule_exams')->where('plan_code', $planCode)->get();
         $onlineDates = DB::connection($ob->db)->table('plan_online_exams')->where('plan_code', $planCode)->get();
         $dailyDates  = DB::connection($ob->db)->table('plan_daily_tasks')->where('plan_code', $planCode)->get();
-        $modelDates  = DB::connection($ob->db)->table('plan_model_exams')->where('plan_code', $planCode)->get();
+        $modelDates  = DB::connection($ob->db)->table('model_exams')->where('plan_code', $planCode)->get();
 
         $str = "<option value = ''>-----Select Date-----</option>";
 
@@ -206,14 +206,14 @@ class FirebaseExamResultController extends Controller
 
         }
 
-        /*foreach($modelDates as $dates)
+        foreach($modelDates as $dates)
         {
-            $dateAndTime = $dates->exam_date." ".$dates->exam_time;
+          //  $dateAndTime = $dates->exam_date." ".$dates->exam_time;
             $currentDate = date('Y-m-d H:i:s');
 
-            $str .= "<option value ='".$dates->id."'>Model Exam-".$dates->exam_name."-".$dateAndTime."</option>";
+            $str .= "<option value ='".$dates->mq_code."'>Model Exam-".$dates->mq_name."</option>";
 
-        }*/
+        }
 
         echo $str;
     }

@@ -55,18 +55,31 @@ class ExamCheckResultController extends Controller
     {
         $db = "prod-asp-db";
         $ob = GetCommon::getUserDetails($request);
-        if($request->exam_type == 1){
-            $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code',$request->exam_code)->select('exam_date','plan_code')->first();
-        }else{
+        // dd($request->exam_type);
 
-            $getExamDate = DB::connection("prod-asp-db")->table("plan_online_exams")->where('plan_code',$request->plan_code)->where('online_exam_code',$request->exam_code)->select('exam_date','plan_code')->first();
-        }
 
-        $examDate           = $getExamDate->exam_date;
+
+
+        if($request->exam_type == "1"){
+            // dd(1);
+            $getExamDate = DB::connection("prod-asp-db")->table("plan_schedule_exams")->where('plan_code',$request->plan_code)->where('schedule_exam_code', $request->exam_code)->select('exam_date','plan_code')->first();
+            
+        }else if($request->exam_type =="2"){
+            // dd(2);
+            $getExamDate = DB::connection("prod-asp-db")->table("plan_online_exams")->where('plan_code',$request->plan_code)->where('online_exam_code', $request->exam_code)->select('exam_date','plan_code')->first();
+        }/*else if($request->exam_type == "3"){
+            $getExamDate = DB::connection("prod-asp-db")->table("model_exams")->where('mq_code', $request->exam_code)->select('mq_code')->first();
+            // dd(3);
+        }*/
+      
+   
+           
+
+        $examDate           = @$getExamDate->exam_date;
         $planCode           = $request->plan_code;
         $examCode           = $request->exam_code;
-
-
+        // $modelExamCode      = @$getExamDate->mq_code;
+// dd($examDate);
         if($request->status == 1 ){
             if($request->exam_type == 1 ){
             $results =  DB::connection($db)->table('admin_development.schedule_exam_results as a')
@@ -110,7 +123,7 @@ class ExamCheckResultController extends Controller
                     ->orderBy('not_ans_result')
                     ->get();
                     // dd($results);
-            }else{
+            }else if ($request->exam_type == 2 ){
                 $results =  DB::connection($db)->table('admin_development.online_exam_results as a')
                             ->select(
                                 'c.user_name',
@@ -147,6 +160,42 @@ class ExamCheckResultController extends Controller
                             ->orderBy('not_ans_result')
                             ->get();
 
+            }else{
+                 $results =  DB::connection($db)->table('admin_development.model_exam_results as a')
+                            ->select(
+                                'c.user_name',
+                                'c.user_mobile',
+                                'a.user_code',
+                                'b.plan_code',
+                                'b.time_taken as c_time_taken',
+                                'a.time_taken',
+                                'a.correct_answer',
+                                'b.correct_answer as new_answer',
+                                DB::raw('IF(a.correct_answer != b.correct_answer, "different", "same") as result'),
+                                'a.wrong_answer',
+                                'b.wrong_answer as new_wrong_ans',
+                                DB::raw('IF(a.wrong_answer != b.wrong_answer, "different", "same") as correct_result'),
+                                'a.not_answer',
+                                'b.not_answer as res_notans',
+                                DB::raw('IF(a.not_answer != b.not_answer, "different", "same") as not_ans_result'),
+                            )
+                            ->leftJoin('admin_development.exam_results as b', function($join) {
+                            $join->on('b.user_code', '=', 'a.user_code')
+                                 ->on('b.exam_code', '=', 'a.mq_code');
+                            })
+                            ->leftJoin('admin_development.user_details as c', function($join) {
+                                $join->on('c.user_code','=', 'a.user_code');
+                            })
+                            ->where('a.plan_code', $planCode)
+                            ->where('a.mq_code', $examCode)
+                            ->whereNotNull('b.correct_answer')
+                            ->having('result', 'different')
+                            ->orHaving('correct_result', 'different')
+                            ->orHaving('not_ans_result', 'different')
+                            ->orderBy('result')
+                            ->orderBy('correct_result')
+                            ->orderBy('not_ans_result')
+                            ->get();
             }
         }
         else if ($request->status == 2) {
@@ -173,7 +222,7 @@ class ExamCheckResultController extends Controller
                       AND a.all_answer != '-'
                       AND b.correct_answer IS NULL
                       ORDER BY result ASC";
-            }else{
+            }else if($request->exam_type == 2 ){
                 $query = "SELECT a.user_code, 
                          c.user_name,
                          c.user_mobile, 
@@ -196,7 +245,31 @@ class ExamCheckResultController extends Controller
                       AND a.all_answer != '-'
                       AND b.correct_answer IS NULL
                       ORDER BY result ASC";
+            }else if($request->exam_type == 3 ){
+                     $query = "SELECT a.user_code, 
+                         c.user_name,
+                         c.user_mobile, 
+                         b.time_taken as c_time_taken,
+                         a.time_taken,
+                         a.correct_answer, 
+                         b.correct_answer as new_answer, 
+                         a.wrong_answer,
+                         b.wrong_answer as new_wrong_ans, 
+                         a.not_answer,
+                         b.not_answer as res_notans, 
+                         b.time_taken, 
+                         IF(a.correct_answer != b.correct_answer, 'DIFF', 'SAME') AS result,
+                         IF(a.wrong_answer != b.wrong_answer, 'DIFF', 'SAME') AS correct_result,
+                         IF(a.not_answer != b.not_answer, 'DIFF', 'SAME') AS not_ans_result
+                      FROM admin_development.model_exam_results as a 
+                      LEFT JOIN admin_development.exam_results as b ON b.user_code = a.user_code AND b.exam_code = a.mq_code 
+                      LEFT JOIN admin_development.user_details as c ON c.user_code = a.user_code 
+                      WHERE a.mq_code = '" . $examCode . "'
+                      AND a.all_answer != '-'
+                      AND b.correct_answer IS NULL
+                      ORDER BY result ASC";
             }
+
             $results = DB::connection("prod-asp-db")->select($query);
 
         }
@@ -213,7 +286,7 @@ class ExamCheckResultController extends Controller
                      ]);
                     }*/
 
-        return view('aspirant.examresults.exam_result_compare.view_two',  ['role' => $ob, 'v' => '11', 'pageName' => $this->pageName, 'pageType' => $this->pageType, 'results'=> $results, 'examDate'=>$examDate, 'planCode'=>$planCode,'examCode' =>$examCode,'examType'=>$request->exam_type,'status'=>$request->status]);
+        return view('aspirant.examresults.exam_result_compare.view_two',  ['role' => $ob, 'v' => '11', 'pageName' => $this->pageName, 'pageType' => $this->pageType, 'results'=> $results, 'examDate'=>@$examDate, 'planCode'=>$planCode,'examCode' =>$examCode,'examType'=>$request->exam_type,'status'=>$request->status]);
 
     }
 
