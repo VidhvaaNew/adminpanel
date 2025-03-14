@@ -657,6 +657,10 @@ Route::get('app/installed/download/{planCode}/{paymentStatus}/{from_date_time}/{
 Route::get('digital/demo-exam-users', [App\Http\Controllers\Aspirant\DemoExamController::class,'index']);
 
 Route::get('whatsapp-pay', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'index']);
+Route::get('whatsapp-survey', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'getSurvey']);
+Route::get('whatsapp-option', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'getInteractive']);
+
+Route::get('whatsapp-step1', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'getStep2']);
 
 Route::get('log-user', [App\Http\Controllers\Aspirant\UserViewController::class,'viewUser']);
 Route::post('log-user-view-data', [App\Http\Controllers\Aspirant\UserViewController::class,'viewLogData']);
@@ -667,3 +671,7 @@ Route::post('get/user/details', 'Aspirant\ExamUsersController@userData');
 //Image upload to s3 bucket
  Route::get('digital/imageupload/send', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadImage']);
  Route::post('digital/imageupload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'getImageUrl']);
+
+  //PDF upload to s3 bucket
+ Route::get('digital/pdf/upload', [App\Http\Controllers\Aspirant\DmUserController::class,'viewPdf']);
+ Route::post('digital/pdf/upload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadPdf']);

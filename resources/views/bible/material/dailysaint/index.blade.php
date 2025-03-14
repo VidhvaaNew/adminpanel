@@ -30,79 +30,51 @@
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-              <div class="table-responsive">
-            <table id="example" style="letter-spacing: 1px; font-family: Times New Roman, Times, serif;font-size: 16px;"  class="table table-striped table-bordered" style="width:100%" class="table table-striped" style="width:100%">
-                 <thead>
-                      <tr>
-                         <th>No</th>
-                         <!--<th>Image Code</th>-->
-                         <th>Date</th>
-                         <th>Language</th>
-                         <th>Saint Name</th>
-                         <!-- <th>Saint Content</th>
-                        <th>IOS Content</th>-->
-                         <th>Status</th>
-                         <th>Action</th>
-                    </tr>
-                </thead>
-               
-                      <tbody id="tbl_body">
-                        <?php
-                            $str = "";
-                            $j = 1;
-                        ?>
+            <div class="table-responsive-md">
+                <table id="example" class="table table-striped table-bordered w-100" style="letter-spacing: 1px; font-family: Times New Roman, Times, serif;font-size: 16px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">No</th>
+                            <th style="width: 15%;">Date</th>
+                            <th style="width: 20%;">Language</th>
+                            <th style="width: 30%;">Saint Name</th>
+                            <th style="width: 15%;">Status</th>
+                            <th style="width: 15%;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbl_body">
+                        @php $j = 1; @endphp
                         @foreach($categories as $task)
                         <tr>
-                               <td><?php echo $j; ?></td> 
-                               <!--<td>{{$task->img_code}}</td>-->
-                               <td>{{$task->img_date}}</td>
-                              <td> <?php
-                                    $stat1 = "English";
-                                    if($task->ln_type == 'ta') {
-                                        $stat1 = "Tamil - தமிழ்";
-                                        ?><span >{{$stat1}}</span>
-                                        <?php }else if ($task->ln_type == 'ma'){ 
-                                            $stat1 = "Malayalam - മലയാളം";?>
-                                            <span >{{$stat1}}</span>
-                                        <?php
-                                        }
-                                        else{?>
-                                            <span >{{$stat1}}</span>
-                                        <?php
-                                        }?>
-                                        
-                                   </td>
-                              <td style="height: 50px;">{{$task->saint_name}}</td>
-                            
-                                  <td> <?php
-                                    $stat = "In Active";
-                                    if($task->saint_status == 1) {
-                                        $stat = "Active";
-                                        ?><span style="color:green;font-weight:bold;font-size:18px;" >{{$stat}}</span>
-                                        <?php }else{?>
-                                            <span style="color:red;font-weight:bold;font-size:18px;" >{{$stat}}</span>
-                                        <?php
-                                        }?>
-                                        
-                                   </td>
-                               <td style = 'padding:0.2px 0.2px;'> &nbsp;&nbsp;<a href="{{ url('bible/material/dailysaint/edit',$task->id) }}" class=''><i class="fas fa-edit"></i></a>&nbsp;&nbsp;
-                              
-                                </td>
+                            <td>{{$j}}</td>
+                            <td>{{$task->img_date}}</td>
+                            <td>
+                                @php
+                                    $lang = match($task->ln_type) {
+                                        'ta' => 'Tamil - தமிழ்',
+                                        'ma' => 'Malayalam - മലയാളം',
+                                        default => 'English'
+                                    };
+                                @endphp
+                                <span>{{$lang}}</span>
+                            </td>
+                            <td>{{$task->saint_name}}</td>
+                            <td>
+                                @php $status = $task->saint_status == 1 ? 'Active' : 'In Active'; @endphp
+                                <span style="color: {{ $task->saint_status == 1 ? 'green' : 'red' }}; font-weight:bold; font-size:18px;">
+                                    {{$status}}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <a href="{{ url('bible/material/dailysaint/edit', $task->id) }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                            </td>
                         </tr>
-                              @php($j++)
-                       @endforeach
-                       
+                        @php $j++; @endphp
+                        @endforeach
                     </tbody>
                 </table>
-                <table border="0" cellpadding="0" cellspacing="0">
-                    <tbody>
-                         <tr>
-                              <td class="gutter"><div class="line number1 index0 alt2" style="display: none;">1
-                            </div>
-                            </td><td class="code"><div class="container" style="display: none;"><div class="line number1 index0 alt2" style="display: none;">&nbsp;</div></div></td></tr>
-                        
-                        
-                        </tbody></table>
             </div>
             </div>
           </div>

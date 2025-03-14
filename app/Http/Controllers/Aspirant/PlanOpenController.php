@@ -245,7 +245,7 @@ class PlanOpenController extends Controller
                 return $prefixRegNo;
             }
             else {
-                $paymDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->orderby('id', 'desc')->first();
+                $paymDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->orderby('id', 'desc')->first();
                 if(!empty($paymDetail)){
                     return $paymDetail->register_no;
                 }

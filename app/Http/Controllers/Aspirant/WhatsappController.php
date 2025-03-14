@@ -55,6 +55,11 @@ class WhatsappController extends Controller
                 $text     = $mesData['text'];
                 $message  = $text['body'];
             }
+            if($msgType == "button") 
+            {
+                $text     = $mesData['button'];
+                $message  = $text['text'];
+            }
             else if($msgType == "image") 
             {
                 $imageData  = $mesData['image'];
@@ -82,11 +87,21 @@ class WhatsappController extends Controller
             }
             else if($msgType == "interactive") 
             {
-                $interData  = $mesData['interactive'];
-                $nfmReply   = $interData['nfm_reply'];
-                $formResp   = $nfmReply['response_json'];
-                $imgId      = $formResp;
+                $btnData   = (array)$mesData['interactive'];
+                $btnReply = $btnData['button_reply'];
+                $message  = $btnReply['title'];
+                $imgId    = $btnReply['id'];
+                file_put_contents("whatsapp1.txt", print_r($btnReply, true).PHP_EOL, FILE_APPEND);
+                file_put_contents("whatsapp1.txt", $message."--".$imgId.PHP_EOL, FILE_APPEND);
+                /*else if($interData['type'] == "nfm_reply")
+                {
+                    $nfmReply   = $interData['nfm_reply'];
+                    $formResp   = $nfmReply['response_json'];
+                    $imgId      = $formResp;
+                }*/
+                
             }
+
 
             $iStatus = DB::connection($db)->table('whatsapp_messages')
                                             ->insert(['mobile_id' => $toMobId, 'mobile_no' =>$toMobile, 'user_mobile' => $cusMobile,
@@ -132,8 +147,43 @@ class WhatsappController extends Controller
                                                         "created_at"  => date('Y-m-d H:i:s'), "updated_at"  => date('Y-m-d H:i:s')]);
 
                     //SEND DIWALI AUTOMATED MESSAGE
+                    if (str_contains($message, 'Hello! Can I get more info on Current Affairs Quiz?')) { 
+                        $response = $this->sendYesNoAnswer($cusMobData);
+                    }
+
                     if (str_contains($message, 'Hello! Can I get more info on TNPSC Mission 2025?')) { 
                         $response = $this->sendWomensDayAll2025($cusMobData);
+                    }
+
+                    if($msgType == "interactive" && $imgId == "ca_option_2" ){
+                        $response = $this->sendCANoModelExam($cusMobData);
+                    }
+
+                    if($msgType == "interactive" && $imgId == "ca_option_1" ){
+                        $response = $this->sendCAYesInterested($cusMobData);
+                    }
+                }
+                else {
+                    if($msgType == "interactive"){
+                        $irStatus = DB::connection($this->chdb)->table('message_details')
+                                            ->insert(['from_user_code' => $frUserCode, 'from_user_name' => $frUserName, 'from_user_mobile' => $cusMobData, 
+                                                        'from_profile_photo' => $frProfile, 'to_user_code' => $toUserCode, 'to_user_name' => $toUserName, 
+                                                        'to_user_mobile' => "9384093936", 'to_profile_photo' => $toProfile, 
+                                                        'msg_mode' => 'WHATSAPP', 'msg_type' => $msgType, 'msg_img_id' => $imgId, 
+                                                        'msg_data' => $message, 'app_type'=> '1', 'msg_status' => 1,
+                                                        "created_at"  => date('Y-m-d H:i:s'), "updated_at"  => date('Y-m-d H:i:s')]);
+
+                    if (str_contains($message, 'Hello! Can I get more info on Current Affairs Quiz?')) { 
+                        $response = $this->sendYesNoAnswer($cusMobData);
+                    }
+
+                    if($msgType == "interactive" && $imgId == "ca_option_2" ){
+                        $response = $this->sendCANoModelExam($cusMobData);
+                    }
+
+                    if($msgType == "interactive" && $imgId == "ca_option_1" ){
+                        $response = $this->sendCAYesInterested($cusMobData);
+                    }
                     }
                 }
 
@@ -234,6 +284,8 @@ class WhatsappController extends Controller
 
         
     }
+
+
 
     public function sendDiwaliStory($mobileNo)
     {
@@ -450,4 +502,216 @@ class WhatsappController extends Controller
         return "Not Send..";
     }
 
+    public function sendCANoModelExam($mobileNo)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/233602513163523/messages";
+        $whMobileNo = "919384093936";
+        $templateName = "ca_model_exam";
+        $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
+        $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/adminpanel/carrermate/1019141950530_IMG.jpg";
+
+        $userMsgDetail = DB::connection($this->chtdb)->table('message_details')->where('to_user_mobile', $orgMobile)->where('msg_img_id', $templateName."-REPLY")->first();
+        if(!empty($userMsgDetail)){
+            return "already Send..";
+        }
+
+
+        $params   = [];
+        array_push($params, ["type" => "text", "text" => $orgMobile]);
+        $headerParams = [];
+        array_push($headerParams, ["type" => "image", "image" => [ "link" => $imageUrl]  ]);
+        $components = [];
+        array_push($components, ["type" => "header", "parameters" => $headerParams]);
+        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
+        $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        curl_close($curl);
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $irStatus1 = DB::connection($this->chtdb)->table('message_details')
+                                        ->insert(['from_user_code' => 'UCR10', 'from_user_name' => 'careemateadmin', 'from_user_mobile' => "9384093936", 
+                                                    'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
+                                                    'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
+                                                    'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName."-REPLY", 
+                                                    'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+
+
+            return $msgId;
+        }
+
+        return "Not Send..";
+    }
+
+    public function sendCAYesInterested($mobileNo)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/233602513163523/messages";
+        $whMobileNo = "919384093936";
+        $templateName = "ca_interested";
+        $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
+        $imageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/adminpanel/carrermate/1019141950530_IMG.jpg";
+
+        $userMsgDetail = DB::connection($this->chtdb)->table('message_details')->where('to_user_mobile', $orgMobile)->where('msg_img_id', $templateName."-REPLY")->first();
+        if(!empty($userMsgDetail)){
+            return "already Send..";
+        }
+
+
+        $params   = [];
+        array_push($params, ["type" => "text", "text" => $orgMobile]);
+        $headerParams = [];
+        array_push($headerParams, ["type" => "image", "image" => [ "link" => $imageUrl]  ]);
+        $components = [];
+        array_push($components, ["type" => "header", "parameters" => $headerParams]);
+        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
+        $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        curl_close($curl);
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $irStatus1 = DB::connection($this->chtdb)->table('message_details')
+                                        ->insert(['from_user_code' => 'UCR10', 'from_user_name' => 'careemateadmin', 'from_user_mobile' => "9384093936", 
+                                                    'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
+                                                    'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
+                                                    'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName."-REPLY", 
+                                                    'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+
+
+            return $msgId;
+        }
+
+        return "Not Send..";
+    }
+
+    public function sendYesNoAnswer($mobileNo)
+    {
+        $orgMobile  = $mobileNo;
+        $mobileNo   = "91" . $mobileNo;
+        $apiUrl     = "https://graph.facebook.com/v15.0/233602513163523/messages";
+        $whMobileNo = "919384093936";
+        $authToken    = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
+
+        $components = array();
+        $params = ["text" => "*Hello!*  *Have a nice day!* Do you get More details about this plan?" ];
+
+        $option1 = ['id' => "ca_option_1", 'title' => 'Yes'];
+        $option2 = ['id' => "ca_option_2", 'title' => 'Model Exam'];
+        $buttons = array();
+        array_push($buttons, ['type' => 'reply', 'reply' => $option1]);
+        array_push($buttons, ['type' => 'reply', 'reply' => $option2]);
+
+        $components= ["type" => "button",  "body" => $params, 'action' => ['buttons' => $buttons]];
+        $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "interactive", "interactive"=> $components );
+        $curl = curl_init();
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $apiUrl,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_ENCODING => '',
+            CURLOPT_MAXREDIRS => 10,
+            CURLOPT_TIMEOUT => 0,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+            CURLOPT_CUSTOMREQUEST => 'POST',
+            CURLOPT_POSTFIELDS => json_encode($msgData),
+            CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json'),
+        ));
+
+        $response  = curl_exec($curl);
+        $curlError = curl_errno($curl);
+
+        if ($curlError) {
+            $errorMsg = curl_error($curl);
+            return "Whatsapp Error :".$errorMsg."\n";
+        }
+
+        $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+
+        curl_close($curl);
+        if($httpcode == 200)
+        {
+            $result    = json_decode($response);
+            $reply     = $result->messages;
+            $replyData = $reply[0];
+            $msgId     = $replyData->id;
+            $dateTime = date('Y-m-d H:i:s');
+
+            $irStatus1 = DB::connection($this->chtdb)->table('message_details')
+                                        ->insert(['from_user_code' => 'UCR10', 'from_user_name' => 'careemateadmin', 'from_user_mobile' => "9384093936", 
+                                                    'from_profile_photo' => '-', 'to_user_code' => '-', 'to_user_name' => '-', 
+                                                    'to_user_mobile' => $orgMobile, 'to_profile_photo' => '-', 
+                                                    'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => "YES_NO-REPLY", 
+                                                    'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1, "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+
+
+            return $msgId;
+        }
+
+        return "Not Send..";
+    }
 }

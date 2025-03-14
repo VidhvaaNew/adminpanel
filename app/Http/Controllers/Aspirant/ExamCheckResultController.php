@@ -425,7 +425,7 @@ class ExamCheckResultController extends Controller
      public function getAllSummary(Request $request)
     {
 
-        dd("123");
+        // dd("123");
         $ob = GetCommon::getUserDetails($request);
 
         $planCode1 = $request->plan_code;

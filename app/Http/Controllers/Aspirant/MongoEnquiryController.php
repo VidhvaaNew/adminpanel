@@ -126,6 +126,7 @@ class MongoEnquiryController extends Controller
          $enquiryDetail = DB::connection($this->mdb)
              ->table('enquiry_details')
              ->where('plan_code', $planCode)
+             ->where('user_email', '!=', 'testuser@vidhvaa.com')
              ->whereBetween('created_at', [
                  new UTCDateTime($fromDateTime),
                  new UTCDateTime($toDateTime)

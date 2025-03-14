@@ -68,14 +68,19 @@ class WhatsappViewController extends Controller
             $name = $name."--App Not Installed";
          }
          else{
-            $userPlanDetail = DB::connection($ob->db)->table('user_plan_details')->select('user_code')->where('user_code', $userDetail->user_code)
-                                    ->where('plan_code', 'PLA202502D115')->first();
 
-            if(empty($userPlanDetail)){
-                $name = $name."--App Installed but Not Subscribed";
+            $userPlanDetails =DB::connection($ob->db)->select("SELECT plan_code FROM admin_development.user_plan_details where 
+                                                                    user_code = '".$userDetail->user_code."' and plan_code in 
+                                                                    (select plan_code from admin_development.plan_details where plan_status = '2')");
+
+            if(empty($userPlanDetails)){
+                $name = $name."--App Installed but No Plan Subscribed";
             }
-            else{
-                $name = $name."--Subscribed";
+            else {
+
+                foreach($userPlanDetails as $uplan){
+                    $name = $name."<br>".$uplan->plan_code." : Subscribed ";
+                }
             }
          }
 

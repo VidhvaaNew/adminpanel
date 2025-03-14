@@ -161,14 +161,23 @@
             
             <div class="card-body px-0" style="padding-top:4px !important; padding-bottom:4px !important;">
                <div class="row">
-                <div class="col-sm-12 col-md-12 col-lg-12 text-left"  style="padding-left:15px;">
+                <div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
                    <p>Mission 2025 Whatsapp Enquiries (From 10.03.2025 02:00 PM)</p>
                   <table class="table align-items-center mb-0">
-                    <tbody id = "what_body">
+                    <tbody id = "mission_what_body">
                      
                     </tbody>
                   </table>
                </div> 
+               <div class="col-sm-14 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
+                 <p>Current Affairs App Demo Exam (From 12.03.2025 07:00 PM)</p>
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "ca_demo_app_body">
+                     
+                    </tbody>
+                  </table>
+              </div>
+
                <!--<div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
                  <p>Womens Day App Download Enquiries (From 12.02.2025 07:00 PM)</p>
                   <table class="table align-items-center mb-0">
@@ -409,6 +418,8 @@
                     $('#id_over').html("Coupon Applied :"+response.overCoupon + "&nbsp;&nbsp;( + " + response.todayCoupon + " Today )");
 
                     $('#what_body').html(response.whatEnq);
+                    $('#mission_what_body').html(response.missionWhatEnq);
+                    $('#ca_demo_app_body').html(response.appDemoWritten);
                     $('#app_body').html(response.appEnq);
                     $('#demo_body').html(response.demoEnq);
             
@@ -746,7 +757,7 @@
                 str += '<div class="timeline-block mb-3"><span class="timeline-step">';
                 str +='<i class="ni ni-chat-round text-success text-gradient"></i>';
                 str += '</span><div class="timeline-content">';
-                if(data.msg_type == 'text'){
+                if(data.msg_type == 'text' || data.msg_type == 'button'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
                 }
                 else if(data.msg_type == 'reaction'){
