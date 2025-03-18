@@ -198,8 +198,8 @@ class ExamCheckResultController extends Controller
                             ->get();
             }
         }
-        else if ($request->status == 2) {
-            if($request->exam_type == 1 ){
+        else if ($request->status == 2) { // handels null values
+            if($request->exam_type == 1 ){ //exam type = 1 schedule exam result
             $query = "SELECT a.user_code, 
                          c.user_name,
                          c.user_mobile, 
@@ -222,7 +222,7 @@ class ExamCheckResultController extends Controller
                       AND a.all_answer != '-'
                       AND b.correct_answer IS NULL
                       ORDER BY result ASC";
-            }else if($request->exam_type == 2 ){
+            }else if($request->exam_type == 2 ){ //exam type = 2 online exam result
                 $query = "SELECT a.user_code, 
                          c.user_name,
                          c.user_mobile, 
@@ -245,7 +245,7 @@ class ExamCheckResultController extends Controller
                       AND a.all_answer != '-'
                       AND b.correct_answer IS NULL
                       ORDER BY result ASC";
-            }else if($request->exam_type == 3 ){
+            }else if($request->exam_type == 3 ){ //exam type = 3 Model exam result
                      $query = "SELECT a.user_code, 
                          c.user_name,
                          c.user_mobile, 
@@ -498,7 +498,7 @@ class ExamCheckResultController extends Controller
      public function getAllSummary(Request $request)
     {
 
-        dd("123");
+        // dd("123");
         $ob = GetCommon::getUserDetails($request);
 
         $planCode1 = $request->plan_code;
@@ -515,7 +515,7 @@ class ExamCheckResultController extends Controller
         $path     = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
         $token    = $this->getAccessToken($path);
         $dataNotfication = array (
-                                    'title'               => "TNPSC MISSION 2025 ", 
+                                    'title'               => "Vidhvaa", 
                                     'message'             => "All The Best For Upcoming Exams",
                                     'background_color'    => "#f8c471",
                                     'title_color'         => "#000000",

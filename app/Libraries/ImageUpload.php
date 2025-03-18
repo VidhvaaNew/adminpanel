@@ -166,7 +166,7 @@ class ImageUpload
         
         return $cdnUrl;
     }
-    public static function addS3ImgUploadAdmin($imageId, $files, $s3FolderName)
+   /* public static function addS3ImgUploadAdmin1($imageId, $files, $s3FolderName)
     {
         $uploadedUrls = []; // To store uploaded image URLs
 
@@ -182,5 +182,30 @@ class ImageUpload
         }
 
         return $uploadedUrls; // Return an array of uploaded URLs
+    }*/
+
+    public static function addS3ImgUploadAdmin($imageId, $files, $s3FolderName)
+    {
+        $uploadedUrls = []; // To store uploaded image URLs
+
+        foreach ($files as $file) {
+            // Get original file name and clean it
+            $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+            // $originalName = preg_replace('/[^A-Za-z0-9_\-]/', '_', $originalName); // Remove special characters
+            $extension = $file->extension();
+            
+            $imageName = $originalName . '.' . $extension; // Preserve original filename
+            $filePath = $s3FolderName . $imageName;
+            // dd($filePath);
+            // Upload file to S3
+            Storage::disk('s3')->put($filePath, file_get_contents($file));
+
+            $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net" . $filePath;
+            $uploadedUrls[] = $cdnUrl;
+        }
+
+        return $uploadedUrls; // Return an array of uploaded URLs
     }
+
+
 }

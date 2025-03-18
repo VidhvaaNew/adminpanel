@@ -33,7 +33,7 @@
              <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                  <label>Image Upload</label>
                  <div class="mb-3">
-                   <input type="file" class="form-control" id="images" name="images[]" multiple />
+                   <input type="file" class="form-control" id="images" name="images[]" multiple  style="font-size: 15px;" />
                  </div>
              </div>
              <div class="col-12 col-sm-12 col-md-3 col-lg-3">
