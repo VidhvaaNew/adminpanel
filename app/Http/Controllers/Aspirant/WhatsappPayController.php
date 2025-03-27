@@ -34,7 +34,9 @@ class WhatsappPayController extends Controller
        
       பரிசுகள்
       19 கிராம் தங்க நாணயங்கள்
-      50 பேருக்கு தலா 1000 ரூபாய்" 
+      50 பேருக்கு தலா 1000 ரூபாய்
+
+      - First Price Gold Chain - First Price Gold Chain" 
                   ], 
          "footer" => [
                         "text" => "Payment details" 
@@ -68,7 +70,7 @@ class WhatsappPayController extends Controller
                                                    "status" => "pending", 
                                                    "catalog_id" => "CD".rand(10000, 99999), 
                                                    "expiration" => [
-                                                      "timestamp" => "1741289484", 
+                                                      "timestamp" => "1742399349", 
                                                       "description" => "If You cancel this order" 
                                                    ], 
                                                    "items" => [
@@ -99,7 +101,7 @@ class WhatsappPayController extends Controller
         print "<pre>";
         //print_r($jayParsedAry);
 
-        $orgMobile  = "8682999447";
+        $orgMobile  = "9500406590";
         $mobileNo   = "91" . $orgMobile;
         $apiUrl     = "https://graph.facebook.com/v15.0/233602513163523/messages";
         $whMobileNo = "919384093936";

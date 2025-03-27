@@ -286,6 +286,7 @@ class DmUserController extends Controller
 
 	public function uploadPdf(Request $request)
 	{
+
 		$db = "prod-asp-db";
 	    $userPwd = trim($request->user_pwd);
 		if ($userPwd != "2421") {
@@ -297,7 +298,8 @@ class DmUserController extends Controller
 		}
 	   
 		$pdfUrl = ImageUpload::addS3PdfUploadAdmin("CA101" . rand(10000, 99999), $request->file('pdf'), '/adminpanel/carrermate/model_online_exam_pdf/');
-		$insertStatus = DB::connection($db)->table('dashboard_slider_details')->where('plan_code', 'PLA202503D117')->update(['banner_url' => $pdfUrl, 'updated_at' => date("Y-m-d H:i:s")]);
+		$imageUrl = ImageUpload::addS3ImgUpload("CAI101" . rand(10000, 99999), $request->file('image'), '/adminpanel/carrermate/model_exam/');
+		$insertStatus = DB::connection($db)->table('dashboard_slider_details')->where('plan_code', 'PLA202503D117')->update(['banner_url' => $pdfUrl, 'video_url' => $imageUrl, 'updated_at' => date("Y-m-d H:i:s")]);
 
 		if($insertStatus > 0){
 			return response()->json(['status' => true, 'message' => 'PDF uploaded successfully!']);

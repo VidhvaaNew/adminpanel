@@ -34,6 +34,7 @@ class WhatsappViewController extends Controller
         $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'msg_type', 'msg_img_id', 'msg_data','created_at')
                                                                     ->where('to_user_mobile', '9384093936')
                                                                     ->where('app_type', '1')
+                                                                    ->where('msg_type', '!=', 'interactive')
                                                                     ->orderBy('id', 'DESC')->limit(500)
                                                                     ->get();
 

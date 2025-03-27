@@ -22,7 +22,7 @@ Route::get('bookback/view', 'Aspirant\BookBackController@index');
 Route::get('get-today-subscribe', 'Aspirant\DashboardController@getTodaySubscription');
 Route::get('get-last-whatsapp', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastMsgDetail'] );
 Route::post('getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class, 'getCoupon'] );
-
+Route::get('user-chart', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastDaysData']);
 
 //COMMON
 Route::get('get-exam', 'Aspirant\BoardController@getExam');
@@ -675,3 +675,22 @@ Route::post('get/user/details', 'Aspirant\ExamUsersController@userData');
   //PDF upload to s3 bucket
  Route::get('digital/pdf/upload', [App\Http\Controllers\Aspirant\DmUserController::class,'viewPdf']);
  Route::post('digital/pdf/upload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadPdf']);
+
+
+ //LIVE ONLINE EXAM
+Route::get('model/dashboard', 'Aspirant\ModelDashboardController@index');
+Route::get('model/code/view', 'Aspirant\ModelExamController@index');
+Route::get('model/code/create', 'Aspirant\ModelExamController@create');
+Route::post('model/code/store', 'Aspirant\ModelExamController@store');
+Route::get('model/code/edit/{code}', 'Aspirant\ModelExamController@edit');
+Route::post('model/code/update', 'Aspirant\ModelExamController@update');
+
+//LIVE ONLINE EXAM QUESTION
+Route::get('model/question/view/one', 'Aspirant\ModelQuestionController@index');
+Route::get('model/question/view/two', 'Aspirant\ModelQuestionController@viewTwo');
+Route::get('model/question/view/print', 'Aspirant\ModelQuestionController@viewPrint');
+Route::get('model/question/getExamCodes', 'Aspirant\ModelQuestionController@getExamCodes');
+Route::get('model/question/create/{code}/{langCode}', 'Aspirant\ModelQuestionController@create');
+Route::post('model/question/store', 'Aspirant\ModelQuestionController@store');
+Route::get('model/question/edit/{code}', 'Aspirant\ModelQuestionController@edit');
+Route::post('model/question/update', 'Aspirant\ModelQuestionController@update');

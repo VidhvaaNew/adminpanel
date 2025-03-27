@@ -326,7 +326,7 @@
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
-<script src="//cdn.ckeditor.com/4.15.1/full/ckeditor.js"></script>
+<script src="{{asset('ckeditor/ckeditor.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <?php
     if(session()->has('Result'))
@@ -405,8 +405,6 @@ $(document).ready(function()
 
    $("#exam_form").validate({
           rules: {                      
-              exam_code     : "required",
-              exam_name     : "required",
               exam_date     : "required",
               exam_time     : "required",
               publish_date  : "required",
@@ -421,8 +419,6 @@ $(document).ready(function()
               question_count : "required",
           },                    
           messages: {
-              exam_code     : "Exam Code is required",
-              exam_name     : "Exam Name is required",
               exam_date     : "Exam Date is required",
               exam_time     : "Exam Time is required",
               publish_date  : "Publish Date is required",

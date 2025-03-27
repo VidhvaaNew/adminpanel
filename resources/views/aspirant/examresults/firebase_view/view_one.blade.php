@@ -83,6 +83,7 @@
                             <option value = '-'>---Select Exam Type---</option>
                              <option value ='1'>Schedule</option>
                              <option value ='2'>Online</option>
+                             <option value ='3'>Model</option>
                           </select>
                         </div>
                     </div>

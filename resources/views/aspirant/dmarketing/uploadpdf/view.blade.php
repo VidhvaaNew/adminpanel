@@ -63,7 +63,13 @@
            <div class="col-12 col-sm-12 col-md-3 col-lg-3">
                <label>PDF Upload</label>
                <div class="mb-3">
-                   <input type="file" class="form-control" id="pdf" name="pdf" accept="application/pdf" required />
+                   <input type="file" class="form-control" id="pdf" name="pdf" accept="application/pdf"/>
+               </div>
+           </div>
+           <div class="col-12 col-sm-12 col-md-3 col-lg-3">
+               <label>Image Upload</label>
+               <div class="mb-3">
+               <input type="file" class="form-control" id="image" name="image" accept="image/png, image/jpeg, image/gif"/>
                </div>
            </div>
              <div class="col-12 col-sm-12 col-md-3 col-lg-3">
@@ -100,6 +106,7 @@ $(document).ready(function() {
     $("#getDetail").click(function() {
         let formData = new FormData();
         let pdfInput = $("#pdf")[0].files;
+        let imageInput = document.getElementById("image").files[0];
         let password = $("#user_pwd").val();
 
         // Validate file selection
@@ -109,6 +116,7 @@ $(document).ready(function() {
         }
 
         let pdfFile = pdfInput[0];
+        let imageFile = imageInput;
 
         // Validate file type
         if (pdfFile.type !== "application/pdf") {
@@ -122,8 +130,25 @@ $(document).ready(function() {
             return;
         }
 
+         // Validate file type
+         
+
+        if (imageFile && !["image/png", "image/jpeg", "image/gif"].includes(imageFile.type)) {
+            showToast("errorToast", "Only image files are allowed!");
+            return;
+        }
+
+
+        const maxSize = 12 * 1024 * 1024; // 5MB in bytes
+
+        if (imageFile && imageFile.size > maxSize) {
+            showToast("errorToast", "File size should not exceed 5MB.");
+            return;
+        }
+
         // Append file and password to FormData
         formData.append("pdf", pdfFile);
+        formData.append("image", imageFile);
         formData.append("user_pwd", password);
 
         $.ajax({

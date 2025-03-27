@@ -63,7 +63,7 @@ class FirebaseExamResultController extends Controller
                    return response()->json(['error' => 'No exam found for the provided plan_code and exam_code in schedule exams.'], 404);
             }
 
-        }else{
+        }else if($request->exam_type == 2){
 
              $getExamDate = DB::connection("prod-asp-db")->table("plan_online_exams")->where('plan_code',$request->plan_code)->where('online_exam_code',$request->exam_code)->select('exam_date','total_question','plan_code')->first();
                if ($getExamDate) {
@@ -71,10 +71,18 @@ class FirebaseExamResultController extends Controller
                   } else {
                       return response()->json(['error' => 'No exam found for the provided plan_code and exam_code in online exams.'], 404);
                 }
+        }else if($request->exam_type == 3){
+            $getExamDate = DB::connection("prod-asp-db")->table("model_exams")->where('plan_code',$request->plan_code)->where('mq_code',$request->exam_code)->select('mq_date','total_question','plan_code')->first();
+              if ($getExamDate) {
+                     $getQuestionCount = $getExamDate->total_question;
+                    
+                 } else {
+                     return response()->json(['error' => 'No exam found for the provided plan_code and exam_code in online exams.'], 404);
+               }
         }
 
         $schedule_exam_code = $request->plan_code . '_' . $request->exam_code; # TO GET PLANCODE AND EXAMCODE
-        $examDate           = $getExamDate->exam_date;
+        $examDate           = $getExamDate->exam_date ?? $getExamDate->mq_date;
         $planCode           = $getExamDate->plan_code;
         $examCode           = $request->exam_code;
 
@@ -175,7 +183,7 @@ class FirebaseExamResultController extends Controller
         $examDates   = DB::connection($ob->db)->table('plan_schedule_exams')->where('plan_code', $planCode)->get();
         $onlineDates = DB::connection($ob->db)->table('plan_online_exams')->where('plan_code', $planCode)->get();
         $dailyDates  = DB::connection($ob->db)->table('plan_daily_tasks')->where('plan_code', $planCode)->get();
-        $modelDates  = DB::connection($ob->db)->table('plan_model_exams')->where('plan_code', $planCode)->get();
+        $modelDates  = DB::connection($ob->db)->table('model_exams')->where('plan_code', $planCode)->get();
 
         $str = "<option value = ''>-----Select Date-----</option>";
 
@@ -206,14 +214,14 @@ class FirebaseExamResultController extends Controller
 
         }
 
-        /*foreach($modelDates as $dates)
+        foreach($modelDates as $dates)
         {
-            $dateAndTime = $dates->exam_date." ".$dates->exam_time;
+          //  $dateAndTime = $dates->exam_date." ".$dates->exam_time;
             $currentDate = date('Y-m-d H:i:s');
 
-            $str .= "<option value ='".$dates->id."'>Model Exam-".$dates->exam_name."-".$dateAndTime."</option>";
+            $str .= "<option value ='".$dates->mq_code."'>Model Exam-".$dates->mq_name."</option>";
 
-        }*/
+        }
 
         echo $str;
     }
