@@ -28,6 +28,67 @@ class WhatsappViewController extends Controller
         return view('aspirant.dmarketing.whatsapp.view_data_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'userDetail' => $userWhatDetail]);    
     }
 
+    public function indexNew(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        
+        $userWhatDetail = DB::connection($this->chtdb)->table('message_details')->where('msg_img_id', $this->templateName)->get();
+        return view('aspirant.dmarketing.whatsapp.view_data_new',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'userDetail' => $userWhatDetail]);    
+    }
+
+    public function viewMobileOne(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        
+        $userWhatDetail = DB::connection($this->chtdb)->table('message_details')->where('msg_img_id', $this->templateName)->get();
+        return view('aspirant.dmarketing.whatsapp.view_data_mobile',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'userDetail' => $userWhatDetail]);    
+    }
+
+    public function viewMobileTwo(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $mobile     = trim($request->mobile);
+        $userName   = "";
+        $paidStatus = " App Not Installed";
+
+        $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'to_user_name', 'to_user_mobile', 
+                                                                            'msg_type', 'msg_img_id', 'msg_data','created_at')
+                                                                            ->where(function ($query) use ($mobile) {
+                                                                                $query->where('from_user_mobile', '=', $mobile)
+                                                                                      ->orWhere('to_user_mobile', '=', $mobile);
+                                                                            })
+                                                                            ->where('app_type', '1')
+                                                                            ->orderBy('id', 'ASC')->get();
+        $userName = "";
+        if(!empty($msgDetail)){
+            $userName = $msgDetail[0]->from_user_name;
+            if($userName == "careemateadmin"){
+                $userName = $msgDetail[0]->to_user_name;
+            }
+        }
+
+        $userDetail = DB::connection($ob->db)->table('user_details')->select('user_code','user_type')->where('user_mobile', $mobile)->first();
+        if(!empty($userDetail)){
+          
+            $userPlanDetails =DB::connection($ob->db)->select("SELECT plan_code FROM admin_development.user_plan_details where 
+                                                                    user_code = '".$userDetail->user_code."' and plan_code in 
+                                                                    (select plan_code from admin_development.plan_details where plan_status = '2')");
+
+            if(empty($userPlanDetails)){
+                $paidStatus = "App Installed <br> but No Plan Subscribed";
+            }
+            else {
+                $paidStatus = "";
+                foreach($userPlanDetails as $uplan){
+                    $paidStatus = $paidStatus." ".$uplan->plan_code." : Subscribed <br>";
+                }
+            }
+        }
+        
+        return view('aspirant.dmarketing.whatsapp.view_data_mobile_two',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'Data' => $msgDetail,
+                                                                                'userMobile' => $mobile, 'userName' => $userName, 'paidStatus' => $paidStatus]);    
+    }
+
     public function getLastMsgDetail(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
@@ -55,18 +116,18 @@ class WhatsappViewController extends Controller
                                                                             })
                                                                             ->where('app_type', '1')
                                                                             ->orderBy('id', 'ASC')->get();
-        $name = "whatsapp-user";
-        if(!empty($msgDetail)){
+        $name = "";
+        /*if(!empty($msgDetail)){
             $name = $msgDetail[0]->from_user_name;
             if($name == "careemateadmin"){
                 $name = $msgDetail[0]->to_user_name;
             }
-        }
+        }*/
 
          $userDetail = DB::connection($ob->db)->table('user_details')->select('user_code','user_type')->where('user_mobile', $mobile)->first();
 
          if(empty($userDetail)){
-            $name = $name."--App Not Installed";
+            $name = $name." App Not Installed";
          }
          else{
 
@@ -75,12 +136,12 @@ class WhatsappViewController extends Controller
                                                                     (select plan_code from admin_development.plan_details where plan_status = '2')");
 
             if(empty($userPlanDetails)){
-                $name = $name."--App Installed but No Plan Subscribed";
+                $name = $name."App Installed <br> but No Plan Subscribed";
             }
             else {
 
                 foreach($userPlanDetails as $uplan){
-                    $name = $name."<br>".$uplan->plan_code." : Subscribed ";
+                    $name = $name." ".$uplan->plan_code." : Subscribed <br>";
                 }
             }
          }
@@ -157,11 +218,5 @@ class WhatsappViewController extends Controller
         return response()->json(['Status' => false, 'Message' => "Message is not sent.."], 200);
     }
 
-    public function indexNew(Request $request)
-    {
-        $ob = GetCommon::getUserDetails($request);
-        
-        $userWhatDetail = DB::connection($this->chtdb)->table('message_details')->where('msg_img_id', $this->templateName)->get();
-        return view('aspirant.dmarketing.whatsapp.view_data_one1',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'userDetail' => $userWhatDetail]);    
-    }
+    
 }

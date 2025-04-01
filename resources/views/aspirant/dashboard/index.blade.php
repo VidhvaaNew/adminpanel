@@ -325,7 +325,7 @@
           <div class="card h-100">
             <div class="card-header pb-0">
               <h6>Whatsapp Replies</h6>
-              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/one')}}">Send Message</a>
+              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/new')}}">Send Message</a>
               <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/individual')}}">Send Individual Msg</a>
             </div>
             <div class="card-body p-3">
@@ -349,7 +349,7 @@
           <div class="card h-100">
             <div class="card-header pb-0">
               <h6>Whatsapp Replies</h6>
-              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/one')}}">Send Message</a>
+              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/new')}}">Send Message</a>
             </div>
             <div class="card-body p-3">
               <div class="timeline timeline-one-side" id = "what_data">

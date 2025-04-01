@@ -622,6 +622,10 @@ Route::get('digital/whatsapp/view/get-last-whatsapp', [App\Http\Controllers\Aspi
 Route::get('digital/whatsapp/view/get-ind-whatsapp', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getIndMsgDetail']);
 Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'sendReply']);
 
+Route::get('digital/whatsapp/view/new', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'indexNew']);
+Route::get('digital/whatsapp/view/mobile', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'viewMobileOne']);
+Route::get('digital/whatsapp/view/mobile-two', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'viewMobileTwo']);
+
 //whatsapp view -for womens day -duplicate
 Route::get('digital/whatsapp/view/one1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'indexNew']);
 Route::get('digital/whatsapp/view/get-last-whatsapp1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getLastMsgDetail']);
