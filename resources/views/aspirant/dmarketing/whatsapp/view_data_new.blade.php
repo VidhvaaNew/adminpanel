@@ -31,13 +31,11 @@
   
     <!--notification -->
     <div class="notif-box">
-      <i class="fa-solid fa-bell-slash"></i>
       <div class="notif-text">
-           <p>Get Notified of New Messages</p>
-           <a href="#">Turn on Desktop Notifications ›</a>
-
-          </div>
-      <i class="fa-solid fa-xmark"></i>
+           <p>Check Mobile Number</p>
+           <input type="text" id = "ind_mobile" placeholder="Mobile No" class="form-control1">
+      </div>
+      <button id = "btn_check" class="button-42" style="margin-top:10px;">Check</button>
     </div>
       
     <!--search-container -->
@@ -97,7 +95,6 @@
     }
 
     loadWhatsappData();
-
 
     var intervalId = window.setInterval(function(){
       loadWhatsappData();
@@ -182,90 +179,131 @@
       var hrData = "<div class='img-text'><div class='user-img'><p data-letters='" + strTwo.toUpperCase() + "'></p></div>";
       hrData    += "<h4>" + uName + "<br><span>" + uMobile +" </h4></div>";
       
-        //alert(uMobile);
-        $('#id_usr_mobile').val(uMobile);
+      //alert(uMobile);
+      $('#id_usr_mobile').val(uMobile);
+      jQuery.ajax({
+          url:'get-ind-whatsapp',
+          type: 'GET',
+          data:{mobile :uMobile},
+          dataType: "json",
+          success: function( response ){
+             if(!response.Status) {
+               return false;
+             }
+             hrData += "<div class='nav-icons' style ='font-size:0.8em; color:#555'>" + response.urName+ "</div>";
+             $('#header_data').html(hrData);
+             
+            var result = response.Data;
+            rightSideView(result, uMobile);
+          },
+          error: function (xhr, b, c) {
+              console.log("xhr=" + xhr + " b=" + b + " c=" + c);
+          }
+      });
+
+    }
+
+    function rightSideView(result, uMobile)
+    {
+      var str = "<div id = 'msg_ind_id_" + uMobile + "'>";
+      result.forEach(data => 
+      {
+        let spDate = data.created_at.split(" ");
+        let urTime = convertTime(spDate[1]);
+        let urDate = checkToday(spDate[0]) ? "" : spDate[0];
+        var i = 0;
+        
+        if(data.from_user_mobile == uMobile)
+        {
+          
+            //Incoming
+            str += "<div class ='message-box friend-message'>";
+            if(data.msg_type == 'text' || data.msg_type == 'reaction' || data.msg_type == 'REPLY'){
+              str += "<p>"+ data.msg_data +" <br><span>" +  urDate + " " + urTime + "</span></p>";
+            }
+            else if(data.msg_type == 'image'){
+              str += '<p><button class="btn btn-sm btn-info what-btn" id="view_'+ data.msg_img_id +'" >Image</button><span>' +  urDate + " " + urTime + '</span></p>';
+            }
+            else if(data.msg_type == 'video'){
+              str += '<p><button class="btn btn-sm btn-danger what-btn" id="view_'+ data.msg_img_id +'" >Video</button><span>' +  urDate + " " + urTime + '</span></p>';
+            }
+            else if(data.msg_type == 'audio'){
+              str += '<p><button class="btn btn-sm btn-warning what-btn" id="view_'+ data.msg_img_id +'" >Audio</button><span>' +  urDate + " " + urTime + '</span></p>';
+            }
+            else if(data.msg_type == 'TEMPLATE'){
+              str += "<p>"+ data.msg_img_id +"<span>" +  urDate + " " + urTime + "</span><p>";
+            }
+            str += "</div>";
+        }
+        else if(data.to_user_mobile == uMobile)
+        {
+            //OutGoing
+            str += "<div class ='message-box my-message'>";
+            if(data.msg_type == 'text' || data.msg_type == 'reaction' || data.msg_type == 'REPLY'){
+              str += "<p>"+ data.msg_data +"<br><span>" +  urDate + " " + urTime + "</span></p>";
+            }
+            else if(data.msg_type == 'image'){
+              str += '<p><button class="btn btn-sm btn-info what-btn" id="view_'+ data.msg_img_id +'" >Image</button><span>' +  urDate + " " + urTime + '</span></p>';
+            }
+            else if(data.msg_type == 'video'){
+              str += '<p><button class="btn btn-sm btn-danger what-btn" id="view_'+ data.msg_img_id +'" >Video</button><span>' +  urDate + " " + urTime + '</span></p>';
+            }
+            else if(data.msg_type == 'audio'){
+              str += '<p><button class="btn btn-sm btn-warning what-btn" id="view_'+ data.msg_img_id +'" >Audio</button><span>' +  urDate + " " + urTime + '</span></p>';
+            }
+            else if(data.msg_type == 'TEMPLATE'){
+              str += "<p>"+ data.msg_img_id +"<span>" +  urDate + " " + urTime + "</span></p>";
+            }
+            str += "</div>";
+            
+        }
+
+        i++;
+      });
+      
+      $('#chat_data').html(str);
+    }
+
+    $("#btn_check").click(function(event){
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        event.preventDefault();
+        var urMobile = $('#ind_mobile').val();
+
+        //alert(urMobile);
+        if(urMobile == ""){
+          iziToast.error({title: 'Error', position: 'center', message: "User Mobile is required." });
+          return false;
+        }
+
+        $('#id_usr_mobile').val(urMobile);
+
         jQuery.ajax({
-            url:'get-ind-whatsapp',
+            url:'get-ind-detail',
             type: 'GET',
-            data:{mobile :uMobile},
+            data:{mobile :urMobile},
             dataType: "json",
             success: function( response ){
-               if(!response.Status) {
-                 return false;
-               }
-               hrData += "<div class='nav-icons' style ='font-size:0.8em; color:#555'>" + response.urName+ "</div>";
-               $('#header_data').html(hrData);
+                if(!response.Status) {
+                  console.log("sorry");
+                  return false;
+                }
+
+                let strTwo = response.userName.substring(0,2);
+                var hrData = "<div class='img-text'><div class='user-img'><p data-letters='" + strTwo.toUpperCase() + "'></p></div>";
+                hrData    += "<h4>" + response.userName + "<br><span>" + urMobile +" </h4></div>";
+                hrData += "<div class='nav-icons' style ='font-size:0.8em; color:#555'>" + response.paidStatus+ "</div>";
+                $('#header_data').html(hrData);
                
-              var result = response.Data;
-              var str = "<div id = 'msg_ind_id_" + uMobile + "'>";
-              var i =0;
-
-              result.forEach(data => 
-              {
-                let spDate = data.created_at.split(" ");
-                let urTime = convertTime(spDate[1]);
-                let urDate = checkToday(spDate[0]) ? "" : spDate[0];
-
-                if(data.from_user_mobile == uMobile)
-                {
-                  
-                    //Incoming
-                    str += "<div class ='message-box friend-message'>";
-                    if(data.msg_type == 'text' || data.msg_type == 'reaction' || data.msg_type == 'REPLY'){
-                      str += "<p>"+ data.msg_data +" <br><span>" +  urDate + " " + urTime + "</span></p>";
-                    }
-                    else if(data.msg_type == 'image'){
-                      str += '<p><button class="btn btn-sm btn-info what-btn" id="view_'+ data.msg_img_id +'" >Image</button><span>' +  urDate + " " + urTime + '</span></p>';
-                    }
-                    else if(data.msg_type == 'video'){
-                      str += '<p><button class="btn btn-sm btn-danger what-btn" id="view_'+ data.msg_img_id +'" >Video</button><span>' +  urDate + " " + urTime + '</span></p>';
-                    }
-                    else if(data.msg_type == 'audio'){
-                      str += '<p><button class="btn btn-sm btn-warning what-btn" id="view_'+ data.msg_img_id +'" >Audio</button><span>' +  urDate + " " + urTime + '</span></p>';
-                    }
-                    else if(data.msg_type == 'TEMPLATE'){
-                      str += "<p>"+ data.msg_img_id +"<span>" +  urDate + " " + urTime + "</span><p>";
-                    }
-                    str += "</div>";
-                }
-                else if(data.to_user_mobile == uMobile)
-                {
-                    //OutGoing
-                    str += "<div class ='message-box my-message'>";
-                    if(data.msg_type == 'text' || data.msg_type == 'reaction' || data.msg_type == 'REPLY'){
-                      str += "<p>"+ data.msg_data +"<br><span>" +  urDate + " " + urTime + "</span></p>";
-                    }
-                    else if(data.msg_type == 'image'){
-                      str += '<p><button class="btn btn-sm btn-info what-btn" id="view_'+ data.msg_img_id +'" >Image</button><span>' +  urDate + " " + urTime + '</span></p>';
-                    }
-                    else if(data.msg_type == 'video'){
-                      str += '<p><button class="btn btn-sm btn-danger what-btn" id="view_'+ data.msg_img_id +'" >Video</button><span>' +  urDate + " " + urTime + '</span></p>';
-                    }
-                    else if(data.msg_type == 'audio'){
-                      str += '<p><button class="btn btn-sm btn-warning what-btn" id="view_'+ data.msg_img_id +'" >Audio</button><span>' +  urDate + " " + urTime + '</span></p>';
-                    }
-                    else if(data.msg_type == 'TEMPLATE'){
-                      str += "<p>"+ data.msg_img_id +"<span>" +  urDate + " " + urTime + "</span></p>";
-                    }
-                    str += "</div>";
-                    
-                }
-  
-                
-                
-                i++;
-              });
-              
-              $('#chat_data').html(str);
+                var result = response.Data;
+                rightSideView(result, urMobile);
             },
             error: function (xhr, b, c) {
                 console.log("xhr=" + xhr + " b=" + b + " c=" + c);
             }
         });
 
-    
-
-    }
+    })
 
     $("#btn_send").click(function(event){
         event.stopPropagation();
@@ -332,24 +370,23 @@
         });
     }
 
+    $("#btn_clear").click(function(event){
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+      clearData();
+    });
 
-     $("#btn_clear").click(function(event){
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-        clearData();
-      });
+    function clearData()
+    {
+      $('#id_usr_mobile').val("");
+      $('#id_msg_send').val("");
+      $('#fr_mobile').html("" );
+      $('#to_mobile').html("");
+      $('#ind_data').html("");
+      $('#fr_name').html("");
+    }
 
-     function clearData()
-     {
-        $('#id_usr_mobile').val("");
-        $('#id_msg_send').val("");
-        $('#fr_mobile').html("" );
-        $('#to_mobile').html("");
-        $('#ind_data').html("");
-        $('#fr_name').html("");
-     }
-
-      $(document).on('click', '.btn-warning', function(event){ 
+    $(document).on('click', '.btn-warning', function(event){ 
         event.stopPropagation();
         event.stopImmediatePropagation();
         var gid=this.id;
@@ -359,7 +396,7 @@
         window.open(url, 'Whatsapp Images', strWindowFeatures);
     });
 
-      $(document).on('click', '.btn-danger', function(event){ 
+    $(document).on('click', '.btn-danger', function(event){ 
         event.stopPropagation();
         event.stopImmediatePropagation();
         var gid=this.id;
@@ -398,7 +435,7 @@
       return toMatch.some((toMatchItem) => {
           return navigator.userAgent.match(toMatchItem);
       });
-  }
+    }
 
 
      

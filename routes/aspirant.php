@@ -566,6 +566,11 @@ Route::get('plan/not-reg-user/eight', [App\Http\Controllers\Aspirant\PlanRegiste
 Route::get('plan/not-reg-user/nine', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndNine']);
 Route::get('plan/not-reg-user/ten', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTen']);
 
+Route::get('plan/exam/result/deviation/one', [App\Http\Controllers\Aspirant\DeviationController::class,'viewOne']);
+Route::post('plan/exam/result/deviation/two', [App\Http\Controllers\Aspirant\DeviationController::class,'viewTwo']);
+Route::get('plan/exam/result/deviation/change-mark/{planCode}/{examCode}/{userCode}/{examType}', [App\Http\Controllers\Aspirant\DeviationController::class,'changeMarks']);
+Route::post('plan/exam/result/deviation/final-change', [App\Http\Controllers\Aspirant\DeviationController::class,'finalChange']);
+
 Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
 //Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
 //Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);
@@ -625,6 +630,7 @@ Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Aspirant\W
 Route::get('digital/whatsapp/view/new', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'indexNew']);
 Route::get('digital/whatsapp/view/mobile', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'viewMobileOne']);
 Route::get('digital/whatsapp/view/mobile-two', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'viewMobileTwo']);
+Route::get('digital/whatsapp/view/get-ind-detail', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getIndMsgDetailOne']);
 
 //whatsapp view -for womens day -duplicate
 Route::get('digital/whatsapp/view/one1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'indexNew']);

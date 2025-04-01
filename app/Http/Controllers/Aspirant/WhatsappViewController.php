@@ -152,6 +152,52 @@ class WhatsappViewController extends Controller
         return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $msgDetail, 'urName' => $name], 200);
     }
 
+    public function getIndMsgDetailOne(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $mobile     = trim($request->mobile);
+        $userName   = "";
+        $paidStatus = "";
+        $msgDetail = DB::connection($this->chtdb)->table('message_details')->select('from_user_name', 'from_user_mobile', 'to_user_name', 'to_user_mobile', 
+                                                                            'msg_type', 'msg_img_id', 'msg_data','created_at')
+                                                                            ->where(function ($query) use ($mobile) {
+                                                                                $query->where('from_user_mobile', '=', $mobile)
+                                                                                      ->orWhere('to_user_mobile', '=', $mobile);
+                                                                            })
+                                                                            ->where('app_type', '1')
+                                                                            ->orderBy('id', 'ASC')->get();
+        if(!empty($msgDetail)){
+            $userName = $msgDetail[0]->from_user_name;
+            if($userName == "careemateadmin"){
+                $userName = $msgDetail[0]->to_user_name;
+            }
+        }
+
+        $userDetail = DB::connection($ob->db)->table('user_details')->select('user_code','user_type')->where('user_mobile', $mobile)->first();
+        $paidStatus = "";
+        if(empty($userDetail)){
+            $paidStatus = $paidStatus." App Not Installed";
+        }
+        else{
+
+            $userPlanDetails =DB::connection($ob->db)->select("SELECT plan_code FROM admin_development.user_plan_details where 
+                                                                user_code = '".$userDetail->user_code."' and plan_code in 
+                                                                (select plan_code from admin_development.plan_details where plan_status = '2')");
+
+            if(empty($userPlanDetails)){
+                $paidStatus = $paidStatus."App Installed <br> but No Plan Subscribed";
+            }
+            else {
+
+                foreach($userPlanDetails as $uplan){
+                    $paidStatus = $paidStatus." ".$uplan->plan_code." : Subscribed <br>";
+                }
+            }
+        }
+
+        return response()->json(['Status' => true, 'Message' => 'success', 'Data' => $msgDetail, 'paidStatus' => $paidStatus, 'userName' => $userName], 200);
+    }
+
      public function sendReply(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
