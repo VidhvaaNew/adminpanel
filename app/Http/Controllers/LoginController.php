@@ -1,23 +1,19 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use Illuminate\Http\Request;
-use DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use DB;
 
 class LoginController extends Controller
 {
-    //
     public $db = "staff-db";
-    public function index(Request $request)
-    {
+    public function index(Request $request) {
     	return view('login.index');
     }
 
-    public function loginCheck(Request $request)
-    {
+    public function loginCheck(Request $request) {
     	$userName = trim($request->user_name);
         $userPwd  = trim($request->user_pwd);
 
@@ -25,54 +21,26 @@ class LoginController extends Controller
             return view('login.app_mode', ['userName' => $userName]);
         }
 
-        $staffDetail = DB::connection($this->db)->table('staff')->where('user_name', $userName)
-                                    ->where('user_pwd', $userPwd)->where('user_status', '1')->first();
-
+        $staffDetail = DB::connection($this->db)->table('staff')->where('user_name', $userName)->where('user_pwd', $userPwd)->where('user_status', '1')->first();
         if(!empty($staffDetail)) {
         	return view('login.app_mode', ['userName' => $userName]);
         }
 
         return redirect()->back()->with('data', [ 'output' => "Invalid User..."]);
-
-
-        /*$userName = trim($request->user_name);
-        $userPwd  = trim($request->user_pwd);
-
-          // Check if the user is already logged in to avoid multiple sessions
-          if (Session::has('user_logged_in') && Session::get('user_logged_in') === $userName) {
-              return redirect()->route('home'); // Redirect to home or dashboard if already logged in
-          }
-
-          // Query to find user details from the database
-          $staffDetail = DB::connection($this->db)->table('staff')
-              ->where('user_name', $userName)
-              ->where('user_status', '1')  // Active users only
-              ->first();
-
-          if (!empty($staffDetail)) {
-              // Successful login
-              Session::put('user_logged_in', $userName);  // Set session for the logged-in user
-              return view('login.app_mode', ['userName' => $userName]);
-             // dd($staffDetail); 
-          }
-
-          // Handle invalid login attempt
-          return redirect()->back()->with('data', ['output' => 'Invalid User or Password...']);*/
-
     }
 
-    public function getMode(Request $request)
-    {
+    public function getMode(Request $request) {
+
     	$userName     = trim($request->user_name);
         $appMode      = trim($request->app_mode);
         $appCategory  = trim($request->app_category);
 
         $staffDetail =  DB::connection($this->db)->table('staff')->where('user_name', $userName)->where('user_status', '1')->first();
         $userRole    = "TYPING";
-        $transId = rand(100000, 999999);
-        $dateTime = date("Y-m-d H:i:s");
-        $ipAdd   = $request->ip();
-        $uAgent  = $request->server('HTTP_USER_AGENT');
+        $transId     = rand(100000, 999999);
+        $dateTime    = date("Y-m-d H:i:s");
+        $ipAdd       = $request->ip();
+        $uAgent      = $request->server('HTTP_USER_AGENT');
 
         if($userName == "directuser"){
             $request->session()->put('valid', 1);
@@ -93,8 +61,6 @@ class LoginController extends Controller
         if(!empty($staffDetail)){
             $userRole = $staffDetail->user_role;
         }
-
-
 
         $request->session()->put('valid', 1);
         $request->session()->put('user', $userName);
@@ -137,8 +103,8 @@ class LoginController extends Controller
         
     }
 
-    public function logout(Request $request)
-	{
+    public function logout(Request $request) {
+
         $transId   = $request->session()->get('trid');
         $staffLogin = DB::connection($this->db)->table('staff_login_details')->where('trans_id', $transId)->first();
 
@@ -158,58 +124,43 @@ class LoginController extends Controller
         return redirect('login');
     }
 
-    public function mergeResult(Request $request)
-    {
+    public function changeAppMode(Request $request){
+        $fromMode = trim($request->from_mode);
+        $toMode   = trim($request->to_mode);
+        $rStatus  = false;
+        switch($fromMode){
+            case "ASPIRANT":
+                if($toMode == "CLASSMATE") {
+                    $request->session()->put('mode', 'SCHOOL-V2');
+                    $rStatus  = true;
+                }
+                else if($toMode == "BIBLE-APP") {
+                    $request->session()->put('mode', 'BIBLE');
+                    $rStatus  = true;
+                }
+                break;
+            case "CLASSMATE":
+                if($toMode == "ASPIRANT") {
+                    $request->session()->put('mode', 'ASPIRANT');
+                    $rStatus  = true;
+                }
+                else if($toMode == "BIBLE-APP") {
+                    $request->session()->put('mode', 'BIBLE');
+                    $rStatus  = true;
+                }
+                break;
+            case "BIBLE-APP":
+                if($toMode == "ASPIRANT") {
+                    $request->session()->put('mode', 'ASPIRANT');
+                    $rStatus  = true;
+                }
+                else if($toMode == "CLASSMATE") {
+                    $request->session()->put('mode', 'SCHOOL-V2');
+                    $rStatus  = true;
+                }
+                break;
+        }
 
-        $db = "prayer-db";
-
-        $scheduleExamResults = DB::connection($db)
-        ->table('schedule_exam_results')
-        ->where('plan_code', 'PLA2025BIBLE27')
-        ->get();
-    
-         $insertData = [];
-         $batchSize = 1000; // Define batch size
-         
-         DB::connection($db)->beginTransaction(); // Start Transaction
-         
-         foreach ($scheduleExamResults as $value) {
-             $insertData[] = [
-                 'trans_id'       => $value->trans_id,
-                 'user_code'      => $value->user_code,
-                 'plan_code'      => 'PLA2025BIBLE26',
-                 'sh_code'        => $value->sh_code,
-                 'ln_code'        => $value->ln_code,
-                 'exam_date'      => $value->exam_date,
-                 'correct_answer' => $value->correct_answer,
-                 'wrong_answer'   => $value->wrong_answer,
-                 'not_answer'     => $value->not_answer,
-                 'time_taken'     => $value->time_taken,
-                 'all_answer'     => $value->all_answer,
-                 'revision_score' => $value->revision_score,
-                 'star_count'     => $value->star_count,
-                 'start_time'     => $value->start_time,
-                 'created_at'     => now(),
-                 'updated_at'     => now(),
-             ];
-         
-             // Insert in batches of 1000
-             if (count($insertData) >= $batchSize) {
-                 DB::connection($db)->table('schedule_exam_results')->insert($insertData);
-                 $insertData = []; // Reset array
-             }
-         }
-         
-         // Insert remaining records
-         if (!empty($insertData)) {
-             DB::connection($db)->table('schedule_exam_results')->insert($insertData);
-         }
-         
-         DB::connection($db)->commit(); // Commit Transaction
-    
-         $count = count($scheduleExamResults);
-
-         return response()->json(['message' => 'Data stored successfully!', 'DataCount' => $count], 200);
-
+        return response()->json(['Status' => $rStatus, 'Message' => ($rStatus) ? 'success' : 'failure'], 200);
     }
 }

@@ -54,9 +54,10 @@ class AspirantModelLeaderController extends Controller
                                                                 LEFT JOIN
                                                                     admin_development.user_details AS a ON a.user_code = b.user_code
                                                                 LEFT JOIN
-                                                                    admin_development.leader_board_toppers as c ON c.plan_code = b.plan_code and c.user_code = b.user_code
+                                                                    admin_development.leader_board_toppers as c ON c.plan_code = b.plan_code AND c.user_code = b.user_code
+                                                                    AND c.exam_code != '".$examCode."'
                                                                 WHERE b.mq_code = '".$examCode."' and b.plan_code ='".$planCode."'
-                                                                    ORDER BY b.correct_answer DESC , b.time_taken ASC");
+                                                                    ORDER BY cast(b.correct_answer as unsigned) DESC , cast(b.time_taken as unsigned) ASC");
              
             if (count($modelExamResults) == 0) {
                 return response()->json(['message' => 'No data found to merge!'], 404);

@@ -5,17 +5,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\ImageUpload;
-
-use App\Models\Aspirant\Staging\OnlineExam;
-use App\Models\Aspirant\Staging\OnlineExamQuestion;
-use App\Models\Aspirant\Staging\OnlineExamResult;
-
-use App\Models\Aspirant\Staging\Exam;
-use App\Models\Aspirant\Staging\ExamCategory;
-use App\Models\Aspirant\Staging\PlanDetail;
-use App\Models\Aspirant\Staging\PlanExamDetail;
-use App\Models\Aspirant\Staging\PlanScheduleExam;
-
+use App\Libraries\Util;
 use DB;
 use Session;
 
@@ -50,6 +40,10 @@ class ModelQuestionController extends Controller
         $scheduleQuestions = DB::connection($ob->db)->table('model_exam_questions')->where('mq_code', $examCode)->where('ln_code', $langCode)->orderByRaw("CAST(mq_order as UNSIGNED) ASC")->get();
         $examCategory      = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory       = DB::connection($ob->db)->table('exams')->get();
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'MOD_QUES_VIEW', 'ref_id' => $examCode, 'user_agent' => GetCommon::getAgent($request),
+                        'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
         
         return view('aspirant.model.question.view_question_two',  ['role' => $ob, 'v' => '81', 'pageName' => 'Model Exam Question', 
                                                                 'scheduleQuestions' => $scheduleQuestions, 'examCode' => $examCode, 'langCode' => $langCode,
@@ -70,6 +64,10 @@ class ModelQuestionController extends Controller
                                         ->where('ln_code',$langCode)->orderByRaw("CAST(on_order as UNSIGNED) ASC")->get();
         $examCategory      = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory       = DB::connection($ob->db)->table('exams')->get();
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'MOD_QUES_PRINT', 'ref_id' => $examCode, 'user_agent' => GetCommon::getAgent($request),
+                        'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
         
         return view('aspirant.model.question.view_question_print',  ['role' => $ob, 'v' => '3', 
                                                                 'pageName' => 'Model Exam Question', 
@@ -165,6 +163,10 @@ class ModelQuestionController extends Controller
         if(!empty($scheduleQuestionOrder)) {
            return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Model Exam Question Order is already added..."]);
         }
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'MOD_QUES_STORE', 'ref_id' => $examCode."-".$quesCode, 
+                            'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
 
         $qsImageUrl    = "";
         $ansOneUrl     = "";
@@ -287,6 +289,10 @@ class ModelQuestionController extends Controller
             $ctName = $examCategory->ct_name;
         }
 
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'MOD_QUES_EDIT', 'ref_id' => $examCode."-".$questionCode, 
+                            'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
+
 
         return view('aspirant.model.question.edit_question',  ['role' => $ob, 'v' => '81', 'pageName' => 'Model Exam Question', 'Questions'     => $scheduleQuestions, 
                                                                     'scheduleCode'  => base64_encode($questionCode), 'examCode' => $examCode, 'ln_code' => $langCode, 
@@ -320,6 +326,10 @@ class ModelQuestionController extends Controller
         if(empty($examQuestion)){
              return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "No Question Found..."]);
         }
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'MOD_QUES_UPDATE', 'ref_id' => $examCode."-".$quesCode, 
+                                'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
 
         $qsImageUrl    = "";
         $ansOneUrl     = "";

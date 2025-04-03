@@ -336,11 +336,14 @@ Route::get('daily/current/category/edit/{catCode}','Aspirant\DailyCurrentCategor
 Route::post('daily/current/category/update','Aspirant\DailyCurrentCategoryController@update');
 Route::get('daily/current/category/status/{catCode}','Aspirant\DailyCurrentCategoryController@changeStatus');
 
+
 //Daily Current Affairs Entry
 Route::get('daily/current/entry','Aspirant\DailyCurrentController@entry');
 Route::post('daily/current/store','Aspirant\DailyCurrentController@store');
 Route::get('daily/current/view/one','Aspirant\DailyCurrentController@viewOne');
 Route::post('daily/current/view/two','Aspirant\DailyCurrentController@viewTwo');
+Route::post('daily/current/active/all','Aspirant\DailyCurrentController@activeAll');
+Route::post('daily/current/in-active/all','Aspirant\DailyCurrentController@inactiveAll');
 Route::get('daily/current/edit/{curCode}','Aspirant\DailyCurrentController@edit');
 Route::get('daily/current/status/{curCode}','Aspirant\DailyCurrentController@changeStatus');
 Route::post('daily/current/update','Aspirant\DailyCurrentController@update');

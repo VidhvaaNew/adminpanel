@@ -204,9 +204,9 @@
         
         <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
           <div class="ms-md-auto pe-md-3 d-flex align-items-center">
-            <div class="input-group">
-              <span class="input-group-text text-body"><i class="fas fa-search" aria-hidden="true"></i></span>
-              <input type="text" class="form-control" placeholder="Type here...">
+            <div class="btn-group mb-2 mb-md-0 btn-block">
+              <button type="button" class="btn btn-outline-primary" onclick="callAspirant(event)">CAREERMATE</button>
+              <button type="button" class="btn bg-gradient-primary" onclick="callClassmate(event)">CLASSMATE</button>
             </div>
           </div>
           <ul class="navbar-nav  justify-content-end">
@@ -255,6 +255,48 @@
         damping: '0.5'
       }
       Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    function callAspirant(e){
+      e = e || window.event;
+      e.preventDefault();
+      $.ajax({
+         type:'GET',
+         url:"{{url('change-app-mode')}}",
+         data:{'from_mode':'BIBLE-APP', 'to_mode':'ASPIRANT'},
+         success:function(response){
+            console.log(response);
+            if(response.Status) {
+                window.open("https://admin.vidhvaa.co.in/aspirant/dashboard","_self");
+                return false;
+            }
+            alert('Sorry...');
+         },
+         error:function(result){
+            console.log(result);
+         }
+      });
+    }
+
+    function callClassmate(e){
+      e = e || window.event;
+      e.preventDefault();
+      $.ajax({
+         type:'GET',
+         url:"{{url('change-app-mode')}}",
+         data:{'from_mode':'BIBLE-APP', 'to_mode':'CLASSMATE'},
+         success:function(response){
+            console.log(response);
+            if(response.Status) {
+                window.open("https://admin.vidhvaa.co.in/school-v2/dashboard","_self");
+                return false;
+             }
+             alert('Sorry...');
+         },
+         error:function(result){
+            console.log(result);
+         }
+      });
     }
   </script>
   <script src="{{asset('assets/js/plugins/chartjs.min.js')}} "></script>

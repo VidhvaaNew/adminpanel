@@ -109,6 +109,10 @@ class GetCommon
         {
             $ob->db = "tcall-db";
         }
+        else if($ob->mode == "BIBLE")
+        {
+            $ob->db = "prayer-db";
+        }
 
        
         return $ob;

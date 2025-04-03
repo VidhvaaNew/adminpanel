@@ -5,17 +5,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\ImageUpload;
-
-use App\Models\Aspirant\Staging\ScheduleExam;
-use App\Models\Aspirant\Staging\ScheduleExamQuestion;
-use App\Models\Aspirant\Staging\ScheduleExamResult;
-
-use App\Models\Aspirant\Staging\Exam;
-use App\Models\Aspirant\Staging\ExamCategory;
-use App\Models\Aspirant\Staging\PlanDetail;
-use App\Models\Aspirant\Staging\PlanExamDetail;
-use App\Models\Aspirant\Staging\PlanScheduleExam;
-
+use App\Libraries\Util;
 use DB;
 use Session;
 
@@ -23,8 +13,7 @@ use Session;
 class ScheduleExamQuestionController extends Controller
 {
 	private $db = "prayer-db";
-    public function __construct()
-    {
+    public function __construct() {
         $this->middleware('validBible');
     }
 
@@ -53,6 +42,10 @@ class ScheduleExamQuestionController extends Controller
                                                         ->where('ln_code', $langCode)->orderByRaw("CAST(sh_order as UNSIGNED) ASC")->get();
         $examCategory      = DB::connection($this->db)->table('exam_categories')->get();
         $subCategory       = DB::connection($this->db)->table('exams')->get();
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'SCH_QUES_VIEW', 'ref_id' => $examCode, 'user_agent' => GetCommon::getAgent($request),
+                        'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
         
         return view('bible.schedule.question.view_question_two',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question', 
                                                 'scheduleQuestions' => $scheduleQuestions, 'examCode' => $examCode, 'langCode' => $langCode,
@@ -72,6 +65,10 @@ class ScheduleExamQuestionController extends Controller
                                                 ->where('ln_code',$langCode)->orderByRaw("CAST(sh_order as UNSIGNED) ASC")->get();
         $examCategory      = DB::connection($this->db)->table('exam_categories')->get();
         $subCategory       = DB::connection($this->db)->table('exams')->get();
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'SCH_QUES_PRINT', 'ref_id' => $examCode, 'user_agent' => GetCommon::getAgent($request),
+                        'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
         
         return view('bible.schedule.question.view_question_print',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question', 
                                             'scheduleQuestions' => $scheduleQuestions, 'examCode' => $examCode, 'langCode' => $langCode,
@@ -168,6 +165,10 @@ class ScheduleExamQuestionController extends Controller
         if(!empty($scheduleQuestionOrder)) {
            return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Schedule Exam Question Order is already added..."]);
         }
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'SCH_QUES_STORE', 'ref_id' => $examCode."-".$quesCode, 
+                            'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
 
         $qsImageUrl    = "";
         $ansOneUrl     = "";
@@ -297,6 +298,10 @@ class ScheduleExamQuestionController extends Controller
             $ctName       = $examCategory->ct_name;
         }
 
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'SCH_QUES_EDIT', 'ref_id' => $examCode."-".$questionCode, 
+                            'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
+
 
         return view('bible.schedule.question.edit_question',  ['role' => $ob, 'v' => '3', 'pageName' => 'Schedule Exam Question', 
                                             'Questions' => $scheduleQuestions, 'scheduleCode'  => base64_encode($questionCode),
@@ -330,6 +335,10 @@ class ScheduleExamQuestionController extends Controller
         if(empty($examQuestion)){
              return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "No Question Found..."]);
         }
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'SCH_QUES_UPDATE', 'ref_id' => $examCode."-".$quesCode, 
+                                'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
 
         $qsImageUrl    = "";
         $ansOneUrl     = "";

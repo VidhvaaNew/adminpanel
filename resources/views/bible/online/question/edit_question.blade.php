@@ -394,7 +394,7 @@
 
 @stop
 @section('scripts')
-<script src="//cdn.ckeditor.com/4.15.1/full/ckeditor.js"></script>
+<script src="{{asset('ckeditor/ckeditor.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <?php
     if(session()->has('Result'))
