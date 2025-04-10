@@ -18,5 +18,3 @@ Route::get('/', function () {
 });
 
 Route::get('dashboard', [App\Http\Controllers\CRM\DashboardController::class,'index']);
-Route::get('store/function', [App\Http\Controllers\CRM\DashboardController::class,'store']);
-Route::get('contacts/store', [App\Http\Controllers\CRM\DashboardController::class,'store'])->name('contacts.store');
