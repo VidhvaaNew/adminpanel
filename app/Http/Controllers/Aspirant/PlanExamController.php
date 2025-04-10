@@ -15,6 +15,9 @@ class PlanExamController extends Controller
         $this->middleware('validAspirant');
     }
 
+    const API_KEY = 'AAAAlUyHTRE:APA91bHjKlc1Ts2IzGGGU3HJ95o1rraredHVY33R6Kp4KalDVSY0uaMwxhulT5dEX7S7RmmybogzRZWwD7aO_uuqoxBGpZ-09Puc9E2tApBgwsLpvPLngC2XJawWdE3KX9z7x8b_VHJT';
+    const API_URL = 'https://fcm.googleapis.com/fcm/send';
+
 	public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
@@ -673,6 +676,13 @@ class PlanExamController extends Controller
                                                         'shuffle_question'             => $shuffleQuestion,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
+ 
+           $title = "Demo";
+           $message = "Exam Time Change";
+           $firebaseToken = "dQW50kfxQduZ3XX-8jvhd9:APA91bGDHm1JLaJlPCMDuLjS3qpWe1VTaskYHRGhocpeYjmxfOgNGaCFk9A3nvd6HUQH8J9CznIFwiTwKKpZWiQJL4ZayGfZjnyMWHQ7DuUxkwNGPwgVFYQ";
+           
+
+           $this->callNotification($firebaseToken, $title, $message);
 
             if($updateStatus){
                 return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Model Exam is updated Successfully......"]);
@@ -899,5 +909,37 @@ class PlanExamController extends Controller
         return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "No Action has done......"]);
 
 
+    }
+
+
+    public function callNotification($firebaseId, $title, $message)
+    {
+        
+        $fields = array (
+            'to' => $firebaseId,
+            'notification' => array ( "title" => $title, "body" => $message ) );
+
+        $headers = array( 'Content-Type:application/json', 'Authorization:key='.self::API_KEY );
+        try 
+        {    
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, self::API_URL);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fields));
+
+            $resultContent = curl_exec($ch);
+
+            curl_close($ch);
+
+            dd($resultContent);
+            return $resultContent;
+       
+        } catch (ModelNotFoundException $exception) {
+            return $exception;
+        }
     }
 }

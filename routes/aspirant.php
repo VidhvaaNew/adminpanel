@@ -243,6 +243,8 @@ Route::get('notification/send/one', 'Aspirant\PushNotificationController@index')
 Route::post('notification/send/two', 'Aspirant\PushNotificationController@viewTwo');
 Route::post('notification/send/three', 'Aspirant\PushNotificationController@sendNotification');
 
+
+
 //NOTIFICATION OPEN
 Route::get('notification/open/one', 'Aspirant\PushOpenNotificationController@index');
 Route::post('notification/open/two', 'Aspirant\PushOpenNotificationController@view');

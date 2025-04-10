@@ -46,6 +46,10 @@ class RouteServiceProvider extends ServiceProvider
                 ->namespace($this->namespace)
                 ->group(base_path('routes/school.php'));
 
+            Route::prefix('crm')
+                ->namespace($this->namespace)
+                ->group(base_path('routes/crm.php'));
+
             Route::prefix('cron')
                 ->namespace($this->namespace)
                 ->group(base_path('routes/cron.php'));
