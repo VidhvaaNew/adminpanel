@@ -23,6 +23,7 @@ Route::get('get-today-subscribe', 'Aspirant\DashboardController@getTodaySubscrip
 Route::get('get-last-whatsapp', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastMsgDetail'] );
 Route::post('getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class, 'getCoupon'] );
 Route::get('user-chart', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastDaysData']);
+Route::get('register-wrong-users', [App\Http\Controllers\Aspirant\RegisterWrongController::class, 'index']);
 
 //COMMON
 Route::get('get-exam', 'Aspirant\BoardController@getExam');
@@ -573,6 +574,7 @@ Route::get('plan/exam/result/deviation/one', [App\Http\Controllers\Aspirant\Devi
 Route::post('plan/exam/result/deviation/two', [App\Http\Controllers\Aspirant\DeviationController::class,'viewTwo']);
 Route::get('plan/exam/result/deviation/change-mark/{planCode}/{examCode}/{userCode}/{examType}', [App\Http\Controllers\Aspirant\DeviationController::class,'changeMarks']);
 Route::post('plan/exam/result/deviation/final-change', [App\Http\Controllers\Aspirant\DeviationController::class,'finalChange']);
+Route::get('plan/exam/result/re-arrange', [App\Http\Controllers\Aspirant\DeviationController::class,'reArrange']);
 
 Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
 //Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);

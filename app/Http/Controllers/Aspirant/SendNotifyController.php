@@ -38,7 +38,7 @@ class SendNotifyController extends Controller
             return "Empty firebase id..";
         }*/
 
-        $fireBase = "eskD7-tGQFilaR5_83wcMT:APA91bGpjSUxkSwmvzrXm3H1ptKcUxwG2UlIxKeaPATzcJXGS5kNb989eE6RAjnt-bYFxP4CnKTpNwQxqZyeVizxHC3SWEYqB9BgDDyjHDjU6Yp0aqxD9cU";
+        $fireBase = trim($request->firebase);
 
         $path = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
 

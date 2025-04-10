@@ -478,3 +478,7 @@ Route::get('wha-send', 'SchoolNew\TestWhatsappController@sendIndivMessage');
 Route::get('/users/coupon', [App\Http\Controllers\SchoolNew\UserController::class,'userCouponDetails']);
 
 Route::get('/digital/user/get-detail', [App\Http\Controllers\SchoolNew\UserController::class,'getDetail']);
+
+Route::get('/show-exams', [App\Http\Controllers\SchoolNew\MoveController::class,'index']);
+Route::get('/show-data', [App\Http\Controllers\SchoolNew\MoveController::class,'getData']);
+

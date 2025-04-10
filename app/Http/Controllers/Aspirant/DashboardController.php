@@ -18,7 +18,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'State Level Current Affairs Quiz 2025']);
+    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'TNPSC Mission Full Package']);
     }
 
     public function getTodaySubscription(Request $request)
@@ -31,9 +31,9 @@ class DashboardController extends Controller
     	$fromDate  = $prevDate." 00:00:00";
     	$toDate    = Date('Y-m-d')." 23:59:59";
 
-    	$curPlan   = 'PLA202503D116';
-    	$whatSlug  = 'Hello! Can I get more info on Current Affairs Quiz?';
-    	$startDate = '2025-03-11 21:00:00';
+    	$curPlan   = 'PLA202411D107';
+    	$whatSlug  = 'Hello! Can I get more info on TNPSC Mission 2025?';
+    	$startDate = '2025-01-01 00:00:00';
 
     	$appDownloadUsers = DB::connection($ob->db)->table('admin_development.user_details')->where('created_at', '>=', $startDate)->select('user_code', 'user_mobile', 'user_type', 'created_at')->get();
     	$planSubsUsers    = DB::connection($ob->db)->table('admin_development.user_plan_details')->where('plan_code', $curPlan)->where('plan_status', '1')
@@ -200,6 +200,8 @@ class DashboardController extends Controller
 		$upscWhatEnq    = $this->upscWhatsappEnq($ob->db);
 		$appDemoWritten = $this->appDemoExamWritten($ob->db);
 		$caDemoEnquiry  = $this->caDemoEnquiries($ob->db);
+
+		
 
 		$appTotal = count($appDownloadUsers);
 		$notPaid  = floatval($appTotal) - floatval($overallPaid);

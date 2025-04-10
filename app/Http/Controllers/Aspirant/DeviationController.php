@@ -362,4 +362,160 @@ class DeviationController extends Controller
 
         return "No Results Found...";
     }
+
+
+     public function reArrange(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+
+        $planCode = "PLA202503D116";
+        $examCode = "ACA64FE";
+
+        $examResult = DB::connection($ob->db)->table('online_exam_results')->where('plan_code', $planCode)->where('on_code', $examCode)->get();
+        $examResult1 = json_decode(json_encode($examResult), true);
+        $userCodes = array_column($examResult1, 'user_code');
+
+        $userDetails = DB::connection($ob->db)->table('user_details')->select('user_code', 'user_name', 'user_mobile', 'user_district', 'created_at')
+                                                                                    ->whereIn('user_code', $userCodes)->get();
+        $userDetails = json_decode(json_encode($userDetails), true);
+
+        $leaderToppers = DB::connection($ob->db)->table('leader_board_toppers')->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+        $leaderDetails = DB::connection($ob->db)->table('leader_board_details')->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+
+        $leaderToppers = json_decode(json_encode($leaderToppers), true);
+        $leaderDetails = json_decode(json_encode($leaderDetails), true);
+        $leaderBoard   = array_merge($leaderToppers, $leaderDetails);
+
+        $str = "<!doctype html><html lang='en'><head>
+        <meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+        <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC' crossorigin='anonymous'>
+        <title>Vidhvaa</title>
+        </head><body>";
+        $str .= "<div class='container-fluid'><h1>Exam RESULTS</h1><br><div class='row'><div class='col-12 col-xs-12 col-sm-12 col-md-12 col-lg-12'><div class='table-responsive'>";
+        $str .= "<table class='table table-striped'>";
+        $i = 1;
+        $data = array();
+        foreach($examResult as $result)
+        {
+            $userCode = $result->user_code;
+            $corrAns  = $result->correct_answer;
+            $timeTak  = $result->time_taken;
+            $allAns   = $result->all_answer;
+            $lnCode   = $result->ln_code;
+            $changes  = false;
+            $uM  = 0;
+
+           
+
+            if($lnCode == "LN02")
+            {
+                $allAnswer = json_decode($allAns);
+                $one = 0;
+                $uT  = 0;
+              
+
+                if(!is_scalar($allAnswer))
+                {
+                    foreach($allAnswer as $all){         
+                    
+                    if($all->qC == "OL28069"){
+                           if($all->uA != "2"){
+                                $one = 1;
+                           }
+                           $uT  = $all->uT;
+                           $uM  = $all->uA;
+                           break;
+                        }
+                    }
+
+                    if($one == 1){
+                        $changes  = true;
+                        $corrAns = floatval($corrAns) + 1;
+                        $timeTak = floatval($timeTak) + floatval($uT);
+                    }
+                }
+
+                
+
+                
+            }
+
+            array_push($data, ['code' => $userCode, 'lncode' => $lnCode, 'cAns' =>$corrAns, 'timeT' =>  $timeTak,  'uCh' => $changes, 'uMr' =>$uM ]);
+           
+
+        }
+
+        usort($data, array( $this, 'order_by_score_endgame' ));
+        $i = 1;
+        foreach($data as $d){
+
+            $str .= "<tr>";
+            $str .= "<td>" . ($i++) ."</td>";
+            $str .= "<td>" . $d['code'] ."</td>";
+            $crDate = "";
+            $object = array_column($userDetails, null, 'user_code')[$d['code']] ?? false;
+            if($object != false){
+                $str .= "<td>" . $object['user_name'] ."</td>";
+                $str .= "<td>" . $object['user_mobile'] ."</td>";
+                $str .= "<td>" . $object['user_district'] ."</td>";
+                $str .= "<td>" . $object['created_at'] ."</td>";
+                $crDate = $object['created_at'];
+            }
+
+            $fTime = "";
+            if($d['timeT'] != "0" && $d['timeT'] != "") {
+                $fTime = floatval($d['timeT']) / 1000 ;
+            }
+
+            $oldRank = "";
+            $oldTime = "";
+            $object1 = array_column($leaderBoard, null, 'user_code')[$d['code']] ?? false;
+            if($object1 != false){
+                $oldRank = $object1['user_rank'];
+                $oldTime = $object1['time_taken'];
+            }
+
+            if($oldTime != "0" && $oldTime != "") {
+                $oldTime = floatval($oldTime) / 1000 ;
+            }
+
+            $newUser = "";
+            $oldData = "2025-03-11 00:00:00";
+            if(strtotime($crDate) >=  strtotime($oldData) ){
+                $newUser = "YES";
+            }
+             
+            $lnName = ($d['lncode'] == "LN01")? "TAMIL" : "ENGLISH";
+            $change = ($d['uCh'])? "YES -" . trim($d['uMr'])  : "";
+            $str .= "<td>" . $lnName ."</td>";
+            $str .= "<td>" . $d['cAns'] ."</td>";
+            $str .= "<td>" . $fTime ."</td>";
+            $str .= "<td>" . $change ."</td>";
+            $str .= "<td>" . $oldRank ."</td>";
+            $str .= "<td>" . $oldTime ."</td>";
+            $str .= "<td>" . $newUser ."</td>";
+            $str .= "</tr>";
+            
+        }
+
+        $str .= "</table></div></div></div></body></html>";
+
+
+        echo $str;
+        
+        
+
+    }
+
+    public function order_by_score_endgame($a, $b) {
+        if ($a['cAns'] == $b['cAns']) {
+            // score is the same, sort by endgame
+            if ($a['timeT'] > $b['timeT']) {
+                return 1;
+            }
+        }
+
+        // sort the higher score first:
+        return $a['cAns'] < $b['cAns'] ? 1 : -1;
+    }
 }
