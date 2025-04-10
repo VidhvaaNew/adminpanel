@@ -19,6 +19,11 @@ Route::post('login-check', 'LoginController@loginCheck');
 Route::get('login-mode', 'LoginController@getMode');
 Route::get('logout', 'LoginController@logout');
 
+
+Route::get('result/merge', 'LoginController@mergeResult');
+
+Route::post('willing-form', 'WillingFormController@submitWillingForm');
+
 Route::get('view-pdf', 'Aspirant\PdfViewController@index');
 
 Route::post('whatsapp-reply', 'Aspirant\WhatsappController@getData');
