@@ -574,6 +574,7 @@ Route::get('exam/schedule/result', 'Aspirant\ScheduleExamResultController@index'
 Route::post('exam/schedule/result/list', 'Aspirant\ScheduleExamResultController@viewResult');
 Route::get('exam/users', [App\Http\Controllers\Aspirant\ExamUsersController::class,'index']);
 Route::get('exam/users/buttons-list', [App\Http\Controllers\Aspirant\ExamUsersController::class,'usersLimitCount']);
+Route::get('plan/users_list/{id}', [App\Http\Controllers\Aspirant\ExamUsersController::class,'planUserLists']);
 
 //Daily Current Affair Details
 Route::get('exam/currentaffair', 'Aspirant\CurrentAffairDetailsController@index');
@@ -618,3 +619,11 @@ Route::get('upi/create-order', [App\Http\Controllers\Aspirant\UpiController::cla
 //Image upload to s3 bucket
  Route::get('digital/imageupload/send', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadImage']);
  Route::post('digital/imageupload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'getImageUrl']);
+
+
+ Route::get('digital/email/template/view', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'view'])->name('email.templates.view');
+ Route::get('digital/email/template/add', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'store']);
+ Route::post('digital/email/template/create', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'createandupdate']);
+ Route::get('digital/email/template/edit/{id}', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'edit']);
+ Route::put('digital/email/template/update/{id}', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'createandupdate']);
+ Route::post('digital/email/template/delete/{id}', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'delete']);

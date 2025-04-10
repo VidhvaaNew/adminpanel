@@ -250,4 +250,67 @@ class DmEmailSendController extends Controller
         return response()->json(['Status' => true, 'Message' => 'Mail Sent Successfully'], 200);
        
     }
+    public function view(Request $request)
+    {
+        // dd(325);
+         $ob = GetCommon::getUserDetails($request);
+         $template = DB::connection($ob->db)->table('email_templates')->where('status','1')->get();
+         return view('aspirant.dmarketing.emailtemplate.view',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'data'=> $template]);
+
+     }
+
+
+    public function store(Request $request)
+       {
+        
+         $ob = GetCommon::getUserDetails($request);
+         return view('aspirant.dmarketing.emailtemplate.add',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName]);
+
+       }
+
+        public function createandupdate(Request $request)
+       {
+        
+         $ob = GetCommon::getUserDetails($request);
+
+         DB::connection($ob->db)->table('email_templates')->updateOrInsert(
+                   ['id' => $request->id], // Condition: If id exists, update; otherwise, insert
+                   [
+                       'template_name'  => $request->template_name,
+                       'subject'        => $request->subject,
+                       'html_template'  => $request->html_template,
+                       'status'         => '1',
+                       'updated_at'     => now(),
+                       'created_at'     => now()
+                   ]
+               );
+        return redirect()->route('email.templates.view')->with('success', 'Data Updated Successfully');
+
+
+       }
+
+        public function edit(Request $request, $id)
+       {
+        
+         $ob = GetCommon::getUserDetails($request);
+         $template = DB::connection($ob->db)->table('email_templates')->where('id', $id)->first();
+         return view('aspirant.dmarketing.emailtemplate.add',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'template' => $template]);
+
+       }
+
+
+        public function delete(Request $request, $id)
+       {
+        
+         $ob = GetCommon::getUserDetails($request);
+          DB::connection($ob->db)->table('email_templates')->where('id', $id)->update(
+                   [
+                       'status'         => '0',
+                       'updated_at'     => now()
+                   ]
+               );
+        return redirect()->route('email.templates.view')->with('success', 'Data Updated Successfully');
+
+       }
+
 }

@@ -164,7 +164,9 @@
         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
             <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/imageupload/send')}}">S3 Bucket</a></div>
         </div>
-  
+         <div class="col-sm-12 col-xs-12 col-md-4 col-lg-4">
+            <div class="card"><a class="btn bg-second txt-white big-font" href ="{{url('aspirant/digital/email/template/view')}}">Email Template Add</a></div>
+        </div>
     </div>
 
     <br>
