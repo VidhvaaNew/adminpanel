@@ -6,13 +6,7 @@ use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use DB;
 use Session;
-use Google\Client;
 
-
-use Kreait\Firebase;
-use Kreait\Firebase\Factory;
-use Kreait\Firebase\ServiceAccount;
-use Kreait\Firebase\Database;
 
 class PlanExamController extends Controller
 {
@@ -403,8 +397,6 @@ class PlanExamController extends Controller
         	$examsArray['starCount']         = $scheduleCodes->star_count;
         	$examsArray['questionCount']     = $scheduleCodes->question_count;
             $examsArray['languagePair']      = $scheduleCodes->exam_language;
-            $examsArray['newStatus']         = "";
-            $examsArray['publishStatus']     = $scheduleCodes->publish_status;
         }
 
         if($examType == "DAILY")
@@ -432,8 +424,6 @@ class PlanExamController extends Controller
             $examsArray['starCount']         = '0';
             $examsArray['questionCount']     = '0';
             $examsArray['languagePair']      = '-';
-            $examsArray['newStatus']         = "";
-            $examsArray['publishStatus']     = $dailyCodes->publish_status;
         }
 
         if($examType == "ONLINE")
@@ -459,10 +449,8 @@ class PlanExamController extends Controller
             $examsArray['leaderBoardAction'] = $onlineCodes->leader_board_action_name;
             $examsArray['suffleQuestion']    = $onlineCodes->shuffle_question;
             $examsArray['starCount']         = '0';
-            $examsArray['questionCount']     = $onlineCodes->total_question;
+            $examsArray['questionCount']     = '0';
             $examsArray['languagePair']      = '-';
-            $examsArray['newStatus']         = $onlineCodes->exam_status;
-            $examsArray['publishStatus']     = $onlineCodes->publish_status;
         }
 
         if($examType == "MODEL")
@@ -490,8 +478,6 @@ class PlanExamController extends Controller
             $examsArray['starCount']         = '0';
             $examsArray['questionCount']     = '0';
             $examsArray['languagePair']      = '-';
-            $examsArray['newStatus']         = "";
-            $examsArray['publishStatus']     = $modelCodes->publish_status;
         }
 
         return view('aspirant.plan.exam.edit',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Exam', 
@@ -524,7 +510,6 @@ class PlanExamController extends Controller
             'leader_board_action_name'     => 'required',
             'star_count'                   => 'required',
             'question_count'               => 'required',
-            'publish_status'               => 'required',
         ],[
             'planCode.requied'                     => 'Plan planCode Field required',           
             'examId.requied'                       => 'Exam Id required',
@@ -543,7 +528,7 @@ class PlanExamController extends Controller
             'leader_board_action_name.requied'     => 'Leader Board Action Name required',
             'star_count.requied'                   => 'Star Count required',
             'question_count.requied'               => 'question Count required',
-            'publish_status.requied'               => 'Publish Status required',
+           
         ]);
 
         $planCode                  = trim($request->planCode);
@@ -567,8 +552,6 @@ class PlanExamController extends Controller
         $starCount                 = trim($request->star_count);
         $questionCount             = trim($request->question_count);
         $languagePair              = trim($request->language_pair);
-        $activityRestart           = trim($request->activity_restart);
-        $publishStatus             = trim($request->publish_status);
         $updateStatus              = false;
 
         /*echo $planCode."<br>";
@@ -592,7 +575,6 @@ class PlanExamController extends Controller
         echo $starCount."<br>";
         echo $questionCount."<br>";*/
 
-
         if($examType == "SCHEDULE")
         {
 
@@ -615,13 +597,9 @@ class PlanExamController extends Controller
                                                         'star_count'                   => $starCount,
                                                         'question_count'               => $questionCount,
                                                         'exam_language'                => $languagePair,
-                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
-                                                    
-            $this->callNotification($planCode, $examCode);
 
             if($updateStatus){
-                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
             	return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Schedule Exam updated Successfully......"]);
             }
             else {
@@ -645,14 +623,9 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
-                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
-            $this->callNotification($planCode, $examCode);
-
             if($updateStatus){
-                //Firebase Question Count Update
-                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
                 return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Daily Task updated Successfully......"]);
             }
             else {
@@ -676,16 +649,9 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
-                                                        'exam_language'                => $languagePair,
-                                                        'total_question'               => $questionCount,
-                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
-            $this->callNotification($planCode, $examCode);
-
             if($updateStatus){
-                //Firebase Question Count Update
-                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
                 return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Online Exam is updated Successfully......"]);
             }
             else {
@@ -709,7 +675,6 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
-                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
  
            $title = "Demo";
@@ -717,11 +682,9 @@ class PlanExamController extends Controller
            $firebaseToken = "dQW50kfxQduZ3XX-8jvhd9:APA91bGDHm1JLaJlPCMDuLjS3qpWe1VTaskYHRGhocpeYjmxfOgNGaCFk9A3nvd6HUQH8J9CznIFwiTwKKpZWiQJL4ZayGfZjnyMWHQ7DuUxkwNGPwgVFYQ";
            
 
-
-           $this->callNotification($planCode, $examCode);
+           $this->callNotification($firebaseToken, $title, $message);
 
             if($updateStatus){
-                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
                 return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Model Exam is updated Successfully......"]);
             }
             else {
@@ -731,43 +694,6 @@ class PlanExamController extends Controller
 
         return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "No Action has done......"]);
 
-    }
-
-    public function firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart){
-        //Firebase Question Count Update Configuration
-        $path       = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
-        $factory    = (new Factory)
-                         ->withServiceAccount($path)
-                        ->withDatabaseUri('https://nbmedia-d6c7b-default-rtdb.firebaseio.com/');
-
-        $database   = $factory->createDatabase();
-        $nodePath   = "/question_time/details/{$planCode}_{$examCode}";
-        $newPost    = $database->getReference($nodePath);
-        $userData   = $newPost->getvalue();
-        $updateData = ['planCode' => $planCode, 'examCode' => $examCode,  'examDate' => $examDate, 'examTime' => $examTime, 'activity_restart' => $activityRestart];
-        if(!empty($userData)){
-            $database->getReference($nodePath)->update($updateData);
-        }
-        else {
-            $database->getReference($nodePath)->set($updateData);
-        }
-
-        //For IOS
-        $factory1    = (new Factory)
-                         ->withServiceAccount($path)
-                        ->withDatabaseUri('https://nbmedia-d6c7b.asia-southeast1.firebasedatabase.app/');
-
-        $database1   = $factory1->createDatabase();
-        $newPost1    = $database1->getReference($nodePath);
-        $userData1   = $newPost1->getvalue();
-        if(!empty($userData1)){
-            $database1->getReference($nodePath)->update($updateData);
-        }
-        else {
-            $database1->getReference($nodePath)->set($updateData);
-        }
-
-        
     }
 
     public function store(Request $request)
@@ -792,7 +718,6 @@ class PlanExamController extends Controller
             'leader_board_action_name'     => 'required',
             'star_count'                   => 'required',
             'question_count'               => 'required',
-            'publish_status'               => 'required',
         ],[
             'planCode.requied'                     => 'Plan planCode Field required',           
             'exam_type.requied'                    => 'Exam Type required',
@@ -811,7 +736,6 @@ class PlanExamController extends Controller
             'leader_board_action_name.requied'     => 'Leader Board Action Name required',
             'star_count.requied'                   => 'Star Count required',
             'question_count.requied'               => 'question Count required',
-            'publish_status.requied'               => 'Publish Status required',
            
         ]);
 
@@ -837,9 +761,6 @@ class PlanExamController extends Controller
         $starCount                 = trim($request->star_count);
         $questionCount             = trim($request->question_count);
         $languagePair              = trim($request->language_pair);
-        $activityRestart           = trim($request->activity_restart);
-        $publishStatus             = trim($request->publish_status);
-        $examStatus                = trim($request->exam_status);
         $updateStatus              = false;
 
         /*echo $planCode."<br>";
@@ -887,7 +808,6 @@ class PlanExamController extends Controller
                                                         'star_count'                   => $starCount,
                                                         'question_count'               => $questionCount,
                                                         'exam_language'                => $languagePair,
-                                                        'publish_status'               => $publishStatus,
                                                         'created_at'                   => date('Y-m-d H:i:s'),
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
@@ -945,11 +865,7 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_status'  => $missedMessageAlertStatus,
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
-                                                        'total_question'               => $questionCount,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
-                                                        'exam_language'                => $languagePair,
-                                                        'exam_status'                  => $examStatus,
-                                                        'publish_status'               => $publishStatus,
                                                         'created_at'                   => date('Y-m-d H:i:s'),
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
@@ -978,8 +894,6 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_status'  => $missedMessageAlertStatus,
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
-                                                        'total_question'               => $questionCount,
-                                                        'exam_language'                => $languagePair,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
                                                         'created_at'                   => date('Y-m-d H:i:s'),
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
@@ -998,139 +912,34 @@ class PlanExamController extends Controller
     }
 
 
-    function callNotification($planCode, $examCode) {
-
-        $platform = strtolower($request->device_type ?? 'android');
-        $fireBase = "cJfOI4ZqTv-rky_dJGv22J:APA91bF6ly_3MsmnV31oqWYhJO1AxMBk3_gef6wNy6df6YF9yFQ_CkJjDeEF1z5--UeRstq8CJgwqVmMQrOyRnkrRMznX_fmVQZxdlbwGMYR-tFn3gqsmSM";
+    public function callNotification($firebaseId, $title, $message)
+    {
         
-        // $platform = strtolower($request->device_type ?? 'ios');
-        // $fireBase = "eKQL4gIuuU4vuajdUzaipD:APA91bE-hK79azViy-EmQdZM1dWGf_j7yh-jzzPAneF-ZPS78VgkXJvUz-zBiRffZ5bAbLwJneJwMjuz4pxiOPnpNcyjV74hf-vRgRLKDQtBRE30heoAa0U";
+        $fields = array (
+            'to' => $firebaseId,
+            'notification' => array ( "title" => $title, "body" => $message ) );
 
-        $path     = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
-        $token    = $this->getAccessToken($path);
+        $headers = array( 'Content-Type:application/json', 'Authorization:key='.self::API_KEY );
+        try 
+        {    
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, self::API_URL);
+            curl_setopt($ch, CURLOPT_POST, true);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fields));
 
-        $planDetails  = DB::table('plan_details')->select('daily_exam_status','model_exam_status','online_exam_status')->where('plan_code',$planCode)->where('plan_status', '2')->first();
+            $resultContent = curl_exec($ch);
 
-        if($planDetails->daily_exam_status){
+            curl_close($ch);
 
-            $examType = "daily";
-
-        }elseif($planDetails->model_exam_status){
-
-            $examType = "model";
-
-        }else{
-
-            $examType = "online";
-
+            dd($resultContent);
+            return $resultContent;
+       
+        } catch (ModelNotFoundException $exception) {
+            return $exception;
         }
-
-
-        $userDetail = DB::table('user_details')
-        ->leftJoin('user_payment_details','user_payment_details.user_code','user_details.user_code')
-        ->select('user_details.user_code','user_name','user_mobile','auth_token','firebase_token')
-        ->where('user_type', 'PAID')
-        ->where('plan_code', $planCode)
-        ->get()->take(1);
-
-        // Common custom data payload
-        $dataPayload = [
-            'title'                    => "Demo",
-            'message'                  => "For Testing Purpose",
-            'background_color'         => "#f8c471",
-            'title_color'              => "#000000",
-            'message_color'            => '#000000',
-            'title_size'               => '18',
-            'message_size'             => '16',
-            'open_direct'              => "1",
-            'flag'                     => "time_change",
-            'type'                     => "",
-            'show_action'              => '1',
-            'for'                      => 'careermate',
-            'notification_design_type' => '7',
-            'action'                   => $examType,
-            'exam_code'                => $examCode,
-
-        ];
-        
-        // Base message
-        $message = [
-            'token' => $fireBase,
-        ];
-        
-        if ($platform === 'ios') {
-            // Notification visible in iOS
-            $message['notification'] = [
-                'title' => 'Demo',
-                'body'  => 'For Testing Purpose',
-            ];
-        
-            // APNs configuration
-            $message['apns'] = [
-                'headers' => [
-                    'apns-priority' => '10',
-                ],
-                'payload' => [
-                    'aps' => [
-                        'alert' => [
-                            'title' => 'Demo',
-                            'body'  => 'For Testing Purpose',
-                        ],
-                        'sound'             => 'default',
-                        'badge'             => 1,
-                        'category'          => 'customNotification',
-                        'mutable-content'   => 1,
-                        'content-available' => 1,
-                        'action'            => $examType,
-                        'exam_code'         => $examCode,
-                        'flag'              => "time_change"
-
-                    ]
-                ]
-            ];
-        
-            // iOS expects 'data' values to be strings
-            $message['data'] = array_map('strval', $dataPayload);
-        
-        } else {
-            // Android uses only 'data'
-            $message['data'] = array_merge($dataPayload, [
-                'title' => 'Demo',
-                'body'  => 'For Testing Purpose',
-            ]);
-        }
-        
-        try {
-            $client = new \GuzzleHttp\Client();
-            $response = $client->post('https://fcm.googleapis.com/v1/projects/nbmedia-d6c7b/messages:send', [
-                'headers' => [
-                    'Authorization' => 'Bearer ' . $token, // OAuth 2.0 token, not legacy server key
-                    'Content-Type'  => 'application/json',
-                ],
-                'json' => ['message' => $message],
-            ]);
-        
-            $responseBody = json_decode((string) $response->getBody(), true);
-            \Log::info('Notification sent successfully', $responseBody);
-        
-        } catch (\GuzzleHttp\Exception\ClientException $e) {
-            $response = $e->getResponse();
-            $responseBody = $response ? $response->getBody()->getContents() : '';
-            \Log::error('Push Notification Failed: ' . $e->getMessage());
-            \Log::error('FCM Response Body: ' . $responseBody);
-        } catch (\Exception $e) {
-            \Log::error('Push Notification Failed (General): ' . $e->getMessage());
-        }
-
-        return;
     }
-
-    public function getAccessToken($serviceAccountPath) {
-        $client = new Client();
-        $client->setAuthConfig($serviceAccountPath);
-        $client->addScope('https://www.googleapis.com/auth/firebase.messaging');
-        $client->useApplicationDefaultCredentials();
-        $token = $client->fetchAccessTokenWithAssertion();
-        return $token['access_token'];
-     }
 }
