@@ -20,6 +20,7 @@ Route::get('login-mode', [App\Http\Controllers\LoginController::class,'getMode']
 Route::get('logout', [App\Http\Controllers\LoginController::class,'logout']);
 Route::get('change-app-mode', [App\Http\Controllers\LoginController::class,'changeAppMode']);
 
+
 Route::get('result/merge', 'LoginController@mergeResult');
 Route::post('willing-form', 'WillingFormController@submitWillingForm');
 Route::get('view-pdf', 'Aspirant\PdfViewController@index');

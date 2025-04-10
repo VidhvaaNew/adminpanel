@@ -82,7 +82,7 @@
         <div class="col-12 col-sm-12 col-md-12 col-lg-12">
             <label>Mobile Numbers (separated By Comma)</label>
             <div class="mb-3">
-              <textarea class="form-control" id= "mobile_nos" name = "mobile_nos" rows="10" style="font-size:24px;"></textarea>
+              <textarea class="form-control" id= "mobile_nos" name = "mobile_nos" rows="10"></textarea>
             </div>
         </div>
     </div>

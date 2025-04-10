@@ -22,9 +22,9 @@ class WhatsappSendController extends Controller
     public function index(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
-        $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
+        // $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->get();
        	return view('aspirant.dmarketing.whatsapp.send_one',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 
-                                                                'templateDetail' => $templateDetail]);    
+                                                                'templateDetail' => @$templateDetail]);    
     }
 
     public function sendData(Request $request)
@@ -43,15 +43,26 @@ class WhatsappSendController extends Controller
             return response()->json(['Status' => false, 'Message' => 'Invalid Key Value...'], 200);
         }
 
-        $templateDetail = DB::connection($this->mdb)->table('whatsapp_templates')->where('template_name',$tempName)->first();
+        $templateDetail = $tempName;
+
+        /*"mobile_id": "233602513163523",
+        "template_name": "107_subscribed_user",
+        "header_param": "1",
+        "header_param_type": "text",
+        "language": "en_GB",
+        "status": "1",
+        "api_token": "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB",
+        "body_params": "0",
+        "no_of_params": "0",
+        "param_array": "[]"*/
 
         if(empty($templateDetail)){
             return "No Data Available";
         }
 
-        $langCode = $templateDetail['language'];
-        $mobileId = $templateDetail['mobile_id'];
-        $apiToken = $templateDetail['api_token'];
+        $langCode = 'en_GB';
+        $mobileId = '233602513163523';
+        $apiToken = 'EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB';
         $mobileNos2 = explode("\n" , $mobileNos);
 
         if(count($mobileNos2) <= 0){
@@ -98,10 +109,10 @@ class WhatsappSendController extends Controller
             else if($tempName == "womens_day_2025"){
                 list($response, $data) = $this->sendWomensDay2025($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
-            else if($tempName == "womens_day_2025_all"){
-                list($response, $data) = $this->sendWomensDayAll($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
-            }
-            else if($tempName == "exam_subscription_latest"){
+            // else if($tempName == "exam_subscription_latest"){
+            //     list($response, $data) = $this->examSubscriptionLatest($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
+            // }
+            else if($tempName == "current_affair_2025"){
                 list($response, $data) = $this->examSubscriptionLatest($mobile, $mobileId, $isHeader, $headerType, $headerValue, $langCode, $tempName, $apiToken);
             }
             else if($tempName == "pdf_template_ca"){
@@ -133,7 +144,6 @@ class WhatsappSendController extends Controller
 
     public function sendHeaderMessage($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
     {
-        $orgMobile  = $mobileNo;
         $mobileNo   = "91" . $mobileNo;
         $apiUrl     = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
         $whMobileNo = "919384093936";
@@ -203,33 +213,13 @@ class WhatsappSendController extends Controller
             $msgId     = $replyData->id;
             $dateTime = date('Y-m-d H:i:s');
 
-            $frUserDetail = DB::connection($this->chtdb)->table('user_details')->where('user_mobile', "9384093936")->first();
-            $frUserCode = "-";
-            $frUserName = "-";
-            $frProfile  = "-";
-            if(!empty($frUserDetail)){
-                $frUserCode = $frUserDetail->user_code;
-                $frUserName = $frUserDetail->user_name;
-                $frProfile  = $frUserDetail->user_photo_url;
-            }
-
-            $toUserDetail = DB::connection($this->chtdb)->table('user_details')->where('user_mobile', $orgMobile)->first();
-            $toUserCode = "-";
-            $toUserName = "-";
-            $toProfile  = "-";
-            if(!empty($toUserDetail)){
-                $toUserCode = $toUserDetail->user_code;
-                $toUserName = $toUserDetail->user_name;
-                $toProfile  = $toUserDetail->user_photo_url;
-            }
-
-            $irStatus = DB::connection($this->chtdb)->table('message_details')
-                                            ->insert(['from_user_code' => $frUserCode, 'from_user_name' => $frUserName, 'from_user_mobile' => "9384093936", 
-                                                        'from_profile_photo' => $frProfile, 'to_user_code' => $toUserCode, 'to_user_name' => $toUserName, 
-                                                        'to_user_mobile' => $orgMobile, 'to_profile_photo' => $toProfile, 
-                                                        'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $templateName, 
-                                                        'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1,
-                                                        "created_at"  => $dateTime, "updated_at"  => $dateTime]);
+            $insertStatus =DB::connection($this->mdb)->table('whatsapp_messages')
+                                        ->insert([ 'mobile_id' => $whMobileId, 'mobile_no'   => $whMobileNo,
+                                                "user_mobile" => $mobileNo,    "msg_id"      => $msgId,
+                                                 "msg_type"   => "text",       "msg_img_id"  => "",
+                                                 "msg_date"   => $dateTime,    "msg_mode"    => "SEND",
+                                                 "msg_data"   => $templateName,
+                                                 "created_at" => $dateTime,    "updated_at"  => $dateTime ]);
 
             return array($msgId, $response);
         }
@@ -1220,7 +1210,7 @@ class WhatsappSendController extends Controller
         return array("Not Send..", $response);
     }
 
-    public function sendWomensDayAll($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    public function sendCA2025($mobileNo, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
     {
         $orgMobile  = $mobileNo;
         $mobileNo   = "91" . $mobileNo;
@@ -1233,8 +1223,7 @@ class WhatsappSendController extends Controller
         array_push($headerParams, ["type" => "video", "video" => [ "link" => $imageUrl]  ]);
         $components = [];
         array_push($components, ["type" => "header", "parameters" => $headerParams]);
-        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "0",  "parameters" => $params]);
-         array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "1",  "parameters" => $params]);
+        array_push($components, ["type" => "button", "sub_type"=> "url", "index" => "1",  "parameters" => $params]);
         $template = array( "name" => $templateName, "language"=> array("code" => "en_GB"), "components" => $components );
         $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
         $curl = curl_init();
@@ -1286,6 +1275,8 @@ class WhatsappSendController extends Controller
     }
 
 
+    
+
     public function examSubscriptionLatest($userMobile, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
     {
             $chdb       = "chat_db";
@@ -1309,8 +1300,117 @@ class WhatsappSendController extends Controller
             $authToken  = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
             $apiUrl    = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
             $tempName  = "exam_subscription_latest";
-            $tamilLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/Tamil.pdf";
-            $englishLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/English.pdf";
+            // $tamilLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/Tamil.pdf";
+            // $englishLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/English.pdf";
+    
+            $params   = [];
+            array_push($params, ["type" => "text", "text" => $planName]);
+            array_push($params, ["type" => "text", "text" => $userRegNo]);
+            array_push($params, ["type" => "text", "text" => $userMpin]);
+            // array_push($params, ["type" => "text", "text" => $tamilLink]);
+            // array_push($params, ["type" => "text", "text" => $englishLink]);
+            $headerParams = [];
+            array_push($headerParams, ["type" => "image", "image" => [ "link" => $imageUrl]  ]);
+            $components = [];
+            array_push($components, ["type" => "header", "parameters" => $headerParams]);
+            array_push($components, ["type" => "body", "parameters" => $params]);
+            $template = array( "name" => $tempName, "language"=> array("code" => "en_GB"), "components" => $components );
+            $msgData = array( "messaging_product" => "whatsapp", "recipient_type" => "individual", "to" => $mobileNo, "type" => "template", "template"=> $template );
+    
+            
+            $curl = curl_init();
+            curl_setopt_array($curl, array(
+                CURLOPT_URL => $apiUrl,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => 'POST',
+                CURLOPT_POSTFIELDS => json_encode($msgData),
+                CURLOPT_HTTPHEADER => array( 'Authorization: Bearer '.$authToken, 'Content-Type: application/json' ),
+            ));
+    
+            $response  = curl_exec($curl);
+            $curlError = curl_errno($curl);
+    
+            if ($curlError) {
+                $errorMsg = curl_error($curl);
+                return "Whatsapp Error :".$errorMsg."\n";
+            }
+    
+            $httpcode  = curl_getinfo($curl, CURLINFO_HTTP_CODE);
+            curl_close($curl);
+            if($httpcode == 200)
+            {
+                //Success
+                $result = json_decode($response);
+                $reply  = $result->messages;
+    
+                $replyData = $reply[0];
+                $msgId     = $replyData->id;
+    
+                $frUserDetail = DB::connection($this->chtdb)->table('user_details')->where('user_mobile', "9384093936")->first();
+                $frUserCode = "-";
+                $frUserName = "-";
+                $frProfile  = "-";
+                if(!empty($frUserDetail)){
+                    $frUserCode = $frUserDetail->user_code;
+                    $frUserName = $frUserDetail->user_name;
+                    $frProfile  = $frUserDetail->user_photo_url;
+                }
+    
+                $toUserDetail = DB::connection($this->chtdb)->table('user_details')->where('user_mobile', $userMobile)->first();
+                $toUserCode = "-";
+                $toUserName = "-";
+                $toProfile  = "-";
+                if(!empty($toUserDetail)){
+                    $toUserCode = $toUserDetail->user_code;
+                    $toUserName = $toUserDetail->user_name;
+                    $toProfile  = $toUserDetail->user_photo_url;
+                }
+    
+                $irStatus = DB::connection($this->chtdb)->table('message_details')
+                                                ->insert(['from_user_code' => $frUserCode, 'from_user_name' => $frUserName, 'from_user_mobile' => "9384093936", 
+                                                            'from_profile_photo' => $frProfile, 'to_user_code' => $toUserCode, 'to_user_name' => $toUserName, 
+                                                            'to_user_mobile' => $userMobile, 'to_profile_photo' => $toProfile, 
+                                                            'msg_mode' => 'WHATSAPP', 'msg_type' => "TEMPLATE", 'msg_img_id' => $tempName, 
+                                                            'msg_data' => $msgId, 'app_type'=> '1', 'msg_status' => 1,
+                                                            "created_at"  => date('Y-m-d H:i:s'), "updated_at"  => date('Y-m-d H:i:s')]);
+
+
+            return array($msgId, $response);
+        }
+
+        return array("Not Send..", $response);
+    }
+
+
+    public function currentAffairSubscriptionLatest($userMobile, $whMobileId, $isHeader, $HeaderType, $imageUrl, $langCode, $templateName, $authToken)
+    {
+            $chdb       = "chat_db";
+            $mobileNo   = "91" . $userMobile;
+
+            $planDetails = DB::table('admin_development.plan_details')->select('plan_name')->where('plan_code', "PLA202503D116")->where('plan_status', "2")->first();
+            $planName    = $planDetails->plan_name;
+            $userDetail = DB::table('admin_development.user_details')->select('user_code','user_mpin')->where('user_mobile', $userMobile)->first();
+            $userMpin   = $userDetail->user_mpin;
+            $userCode   = $userDetail->user_code;
+            $userPaymentDetail = DB::table('admin_development.user_payment_details')->select('register_no')->where('user_code', $userCode)->where('plan_code', "PLA202503D116")->first();
+            if($userPaymentDetail == null){
+
+            return array("Not Send..", "User Is Not Registered");
+
+            }
+            $userRegNo = $userPaymentDetail->register_no;
+            
+            $whMobileId = "233602513163523";
+            $authToken  = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
+            $apiUrl    = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
+            $tempName  = "exam_subscription_latest";
+            $tamilLink = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/current_affairs/pdf/Current_Affairs_Quiz-tamil.pdf";
+            $englishLink = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/current_affairs/pdf/Current_Affairs_Quiz-English.pdf";
     
             $params   = [];
             array_push($params, ["type" => "text", "text" => $planName]);

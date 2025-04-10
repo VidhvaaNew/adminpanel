@@ -15,7 +15,7 @@
     <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="javascript:;">Vidhvaa</a></li>
     <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Aspirant</li>
   </ol>
-  <h6 class="font-weight-bolder mb-0">Support</h6>
+  <h6 class="font-weight-bolder mb-0">Coupon</h6>
 </nav>
 @stop
 @section('content')

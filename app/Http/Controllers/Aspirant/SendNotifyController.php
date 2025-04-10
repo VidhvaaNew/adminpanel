@@ -192,11 +192,6 @@ $client = new \GuzzleHttp\Client;;
             echo $userName ."--".$response->getBody()->getContents()."\n";
         }
 
-
-
-      
-       
-
         echo "completed..";
 
     }
