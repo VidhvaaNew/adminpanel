@@ -74,7 +74,7 @@
         </button>
 
         <div class="carousel-indicators-top">
-            @for ($i = 0; $i < count($planDetails); $i++)
+            @for ($i = 0; $i < 3; $i++)
             <button type="button" data-bs-target="#dashboardCarousel{{$i}}" data-bs-slide-to="{{ $i }}"
                 class="{{ $i === 0 ? 'active' : '' }}" aria-current="{{ $i === 0 ? 'true' : 'false' }}"
                 aria-label="Slide {{ $i+1 }}"></button>
@@ -87,68 +87,38 @@
     </div>
 
     <!-- Carousel -->
+   
     <div id="dashboardCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="300000">
         <div class="carousel-inner">
-            @foreach($planDetails as $index => $plan)
-            <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
+        @for ($i = 1; $i <= 3; $i++)
+            <div class="carousel-item {{ $i === 1 ? 'active' : '' }}">
                 <div class="container-fluid py-4">
-
                     <!-- Header -->
-                    <div class="mb-4 text-center">
-                        <h2 class="fw-bold text-primary">{{ $plan->plan_name }} - {{ $plan->plan_code }}</h2>
-                        <p class="text-muted">Overview of Vidhvaa's performance metrics</p>
+                    <div class="mb-4">
+                        <h2 class="fw-bold text-center text-primary">CRM Dashboard - Slide {{ $i }}</h2>
+                        <p class="text-center text-muted">Overview of your sales, leads, and performance metrics</p>
                     </div>
 
                     <!-- KPI Cards -->
                     <div class="row g-4 mb-5">
+                        @foreach ([
+                            ['title' => 'New Leads', 'value' => '1,245', 'icon' => 'person-plus-fill', 'color' => 'primary'],
+                            ['title' => 'Opportunities', 'value' => '567', 'icon' => 'briefcase-fill', 'color' => 'info'],
+                            ['title' => 'Deals Closed', 'value' => '312', 'icon' => 'check-circle-fill', 'color' => 'success'],
+                            ['title' => 'Revenue', 'value' => '$89,000', 'icon' => 'currency-dollar', 'color' => 'warning']
+                        ] as $card)
                         <div class="col-md-3">
-                            <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-primary">
+                            <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-{{ $card['color'] }}">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
-                                        <h6 class="text-uppercase small mb-1">Enquires</h6>
-                                        <h3 class="fw-bold mb-0">3253</h3>
+                                        <h6 class="text-uppercase small mb-1">{{ $card['title'] }}</h6>
+                                        <h3 class="fw-bold mb-0">{{ $card['value'] }}</h3>
                                     </div>
-                                    <i class="bi bi-person-check-fill fs-1"></i>
+                                    <i class="bi bi-{{ $card['icon'] }} fs-1"></i>
                                 </div>
                             </div>
                         </div>
-
-                        <!-- Keep other sample static cards for now -->
-                        <div class="col-md-3">
-                            <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-info">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <h6 class="text-uppercase small mb-1">Subscribers</h6>
-                                        <h3 class="fw-bold mb-0">{{ @$plan->user_count }}</h3>
-                                    </div>
-                                    <i class="bi bi-briefcase-fill fs-1"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-3">
-                            <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-success">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <h6 class="text-uppercase small mb-1">Enquiry Converted</h6>
-                                        <h3 class="fw-bold mb-0">312</h3>
-                                    </div>
-                                    <i class="bi bi-check-circle-fill fs-1"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-3">
-                            <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-warning">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div>
-                                        <h6 class="text-uppercase small mb-1">Revenue</h6>
-                                        <h3 class="fw-bold mb-0">₹89,000</h3>
-                                    </div>
-                                    <i class="bi bi-currency-rupee fs-1"></i>
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
 
                     <!-- Charts -->
@@ -156,13 +126,13 @@
                         <div class="col-lg-8">
                             <div class="card shadow-lg rounded-4 p-4 chart-container">
                                 <h5 class="mb-4">Sales Performance (Last 6 Months)</h5>
-                                <canvas id="salesChart{{ $index + 1 }}"></canvas>
+                                <canvas id="salesChart{{ $i }}"></canvas>
                             </div>
                         </div>
                         <div class="col-lg-4">
                             <div class="card shadow-lg rounded-4 p-4 chart-container">
                                 <h5 class="mb-4">Leads Conversion Rate</h5>
-                                <canvas id="leadsChart{{ $index + 1 }}"></canvas>
+                                <canvas id="leadsChart{{ $i }}"></canvas>
                             </div>
                         </div>
                     </div>
@@ -179,81 +149,63 @@
                     </div>
                 </div>
             </div>
-            @endforeach
+            @endfor
         </div>
     </div>
+   
 
 </div>
 
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script>
-
-    const planChartData = @json($planDetails);
-    console.log(planChartData);
-    planChartData.forEach((plan, index) => {
-        const planIndex = index + 1;
-
-        // SALES CHART (Dynamic)
-        const salesCtx = document.getElementById('salesChart' + planIndex)?.getContext('2d');
-        if (salesCtx) {
-            new Chart(salesCtx, {
-                type: 'line',
-                data: {
-                    labels: plan.months,
-                    datasets: [{
-                        label: `${plan.plan_name} Revenue`,
-                        data: plan.user_count,
-                        borderColor: '#0d6efd',
-                        backgroundColor: 'rgba(13, 110, 253, 0.2)',
-                        tension: 0.4,
-                        fill: true,
-                        pointRadius: 5
-                    }]
+    for (let i = 1; i <= 3; i++) {
+        const salesCtx = document.getElementById('salesChart' + i).getContext('2d');
+        new Chart(salesCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Sales Revenue',
+                    data: [12000, 18000, 14000, 20000, 17000, 22000],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.2)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: { mode: 'index', intersect: false }
                 },
-                options: {
-                    plugins: {
-                        legend: { position: 'bottom' },
-                        tooltip: { mode: 'index', intersect: false }
-                    },
-                    interaction: { mode: 'nearest', axis: 'x', intersect: false },
-                    responsive: true,
-                    maintainAspectRatio: false
-                }
-            });
-        }
+                interaction: { mode: 'nearest', axis: 'x', intersect: false },
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
 
-        // LEADS CHART (Still using user_count for now)
-        const leadsCtx = document.getElementById('leadsChart' + planIndex)?.getContext('2d');
-        if (leadsCtx) {
-            const total = plan.user_count || 0;
-            const converted = Math.floor(total * 0.6);
-            const inProgress = Math.floor(total * 0.25);
-            const lost = total - converted - inProgress;
-
-            new Chart(leadsCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Converted', 'In Progress', 'Lost'],
-                    datasets: [{
-                        label: 'Leads Status',
-                        data: [converted, inProgress, lost],
-                        backgroundColor: ['#198754', '#0dcaf0', '#dc3545'],
-                        borderWidth: 1
-                    }]
+        const leadsCtx = document.getElementById('leadsChart' + i).getContext('2d');
+        new Chart(leadsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Converted', 'In Progress', 'Lost'],
+                datasets: [{
+                    label: 'Leads Status',
+                    data: [60, 25, 15],
+                    backgroundColor: ['#198754', '#0dcaf0', '#dc3545'],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom' }
                 },
-                options: {
-                    plugins: {
-                        legend: { position: 'bottom' }
-                    },
-                    responsive: true,
-                    maintainAspectRatio: false
-                }
-            });
-        }
-    });
-
+                responsive: true,
+                maintainAspectRatio: false
+            }
+        });
+    }
 </script>
-
 @endsection
