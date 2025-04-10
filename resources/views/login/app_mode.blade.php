@@ -66,7 +66,6 @@
                     <option value="QUETIONBANK">QUESTIONBANK</option>
                     <option value="TELECALLING">TELECALLING</option>
                     <option value="CRM">CRM</option>
-                    <option value="IPL">IPL</option>
                   </select>
                   <label id="app_mode-error" class="error" for="app_mode" style="color: red;font-size: 1rem !important;"></label>
                 </div>
