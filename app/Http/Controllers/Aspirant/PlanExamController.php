@@ -17,6 +17,9 @@ class PlanExamController extends Controller
         $this->middleware('validAspirant');
     }
 
+    const API_KEY = 'AAAAlUyHTRE:APA91bHjKlc1Ts2IzGGGU3HJ95o1rraredHVY33R6Kp4KalDVSY0uaMwxhulT5dEX7S7RmmybogzRZWwD7aO_uuqoxBGpZ-09Puc9E2tApBgwsLpvPLngC2XJawWdE3KX9z7x8b_VHJT';
+    const API_URL = 'https://fcm.googleapis.com/fcm/send';
+
 	public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
@@ -920,11 +923,11 @@ class PlanExamController extends Controller
 
     function callNotification($planCode, $examCode) {
 
-        // $platform = strtolower($request->device_type ?? 'android');
-        // $fireBase = "cJfOI4ZqTv-rky_dJGv22J:APA91bF6ly_3MsmnV31oqWYhJO1AxMBk3_gef6wNy6df6YF9yFQ_CkJjDeEF1z5--UeRstq8CJgwqVmMQrOyRnkrRMznX_fmVQZxdlbwGMYR-tFn3gqsmSM";
+        $platform = strtolower($request->device_type ?? 'android');
+        $fireBase = "cJfOI4ZqTv-rky_dJGv22J:APA91bF6ly_3MsmnV31oqWYhJO1AxMBk3_gef6wNy6df6YF9yFQ_CkJjDeEF1z5--UeRstq8CJgwqVmMQrOyRnkrRMznX_fmVQZxdlbwGMYR-tFn3gqsmSM";
         
-        $platform = strtolower($request->device_type ?? 'ios');
-        $fireBase = "cBhy3tVNhkz-qbVaVXCGyN:APA91bHni8fPm-3ZtXpPC6hd2x7hB6U3hqymv-AXZe38H35N0jTOkjDwHlELwv418RAkbwAinJR6QgdRtPhwFdSyvuvt00vEes34uosCPWHE-1u7vrozJ60";
+        // $platform = strtolower($request->device_type ?? 'ios');
+        // $fireBase = "eKQL4gIuuU4vuajdUzaipD:APA91bE-hK79azViy-EmQdZM1dWGf_j7yh-jzzPAneF-ZPS78VgkXJvUz-zBiRffZ5bAbLwJneJwMjuz4pxiOPnpNcyjV74hf-vRgRLKDQtBRE30heoAa0U";
 
         $path     = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
         $token    = $this->getAccessToken($path);

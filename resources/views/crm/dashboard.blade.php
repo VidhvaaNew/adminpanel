@@ -10,15 +10,19 @@
         overflow-x: hidden;
         background-color: #f4f7fa;
     }
+
     .carousel-item {
         min-height: 100vh;
         padding: 2rem;
         overflow-y: auto;
     }
+
     .chart-container {
         position: relative;
         height: 350px;
     }
+
+    /* Top navigation style */
     .top-carousel-controls {
         background: white;
         box-shadow: 0 2px 4px rgba(0,0,0,0.05);
@@ -30,27 +34,25 @@
         justify-content: space-between;
         align-items: center;
     }
+
     .carousel-indicators-top {
         display: flex;
-        overflow-x: auto;
-        gap: 0.5rem;
-        max-width: 240px;
-        padding: 0.25rem;
-        scroll-behavior: smooth;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
     }
-    .carousel-indicators-top::-webkit-scrollbar {
-        display: none;
-    }
+
     .carousel-indicators-top button {
-        flex: 0 0 auto;
         background-color: #0d6efd;
         width: 12px;
         height: 12px;
         border-radius: 50%;
+        margin: 0 5px;
         opacity: 0.5;
         transition: all 0.3s ease;
         border: none;
     }
+
     .carousel-indicators-top .active {
         opacity: 1;
         transform: scale(1.3);
@@ -64,14 +66,16 @@
 
 @section('content')
 <div class="container-fluid p-0">
+
+    <!-- Top Navigation Bar -->
     <div class="top-carousel-controls">
         <button class="btn btn-outline-primary" data-bs-target="#dashboardCarousel" data-bs-slide="prev">
             <i class="bi bi-arrow-left-circle me-2"></i>Previous
         </button>
 
-        <div class="carousel-indicators-top" id="carouselDots">
+        <div class="carousel-indicators-top">
             @for ($i = 0; $i < count($planDetails); $i++)
-            <button type="button" data-bs-target="#dashboardCarousel" data-bs-slide-to="{{ $i }}"
+            <button type="button" data-bs-target="#dashboardCarousel{{$i}}" data-bs-slide-to="{{ $i }}"
                 class="{{ $i === 0 ? 'active' : '' }}" aria-current="{{ $i === 0 ? 'true' : 'false' }}"
                 aria-label="Slide {{ $i+1 }}"></button>
             @endfor
@@ -82,20 +86,20 @@
         </button>
     </div>
 
+    <!-- Carousel -->
     <div id="dashboardCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="300000">
         <div class="carousel-inner">
             @foreach($planDetails as $index => $plan)
             <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
                 <div class="container-fluid py-4">
+
+                    <!-- Header -->
                     <div class="mb-4 text-center">
-                    <h2 class="fw-bold text-primary">
-                    <a href="{{ route('contacts.store', ['id' => $plan->plan_code]) }}" class="text-primary text-decoration-none">
-                            {{ $plan->plan_name }} - {{ $plan->plan_code }}
-                        </a>
-                    </h2>
+                        <h2 class="fw-bold text-primary">{{ $plan->plan_name }} - {{ $plan->plan_code }}</h2>
                         <p class="text-muted">Overview of Vidhvaa's performance metrics</p>
                     </div>
 
+                    <!-- KPI Cards -->
                     <div class="row g-4 mb-5">
                         <div class="col-md-3">
                             <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-primary">
@@ -108,6 +112,8 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Keep other sample static cards for now -->
                         <div class="col-md-3">
                             <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-info">
                                 <div class="d-flex justify-content-between align-items-center">
@@ -119,6 +125,7 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-md-3">
                             <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-success">
                                 <div class="d-flex justify-content-between align-items-center">
@@ -130,12 +137,13 @@
                                 </div>
                             </div>
                         </div>
+
                         <div class="col-md-3">
                             <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-warning">
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <h6 class="text-uppercase small mb-1">Revenue</h6>
-                                        <h3 class="fw-bold mb-0">₹{{ @$plan->planRevenueAmount }}</h3>
+                                        <h3 class="fw-bold mb-0">₹89,000</h3>
                                     </div>
                                     <i class="bi bi-currency-rupee fs-1"></i>
                                 </div>
@@ -143,6 +151,7 @@
                         </div>
                     </div>
 
+                    <!-- Charts -->
                     <div class="row g-4">
                         <div class="col-lg-8">
                             <div class="card shadow-lg rounded-4 p-4 chart-container">
@@ -158,6 +167,7 @@
                         </div>
                     </div>
 
+                    <!-- Activities -->
                     <div class="card shadow-lg rounded-4 p-4 mt-5">
                         <h5 class="mb-4">Recent Activities</h5>
                         <ul class="list-group list-group-flush">
@@ -172,26 +182,29 @@
             @endforeach
         </div>
     </div>
+
 </div>
 
+<!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-    const planChartData = @json($planDetails);
 
+<script>
+
+    const planChartData = @json($planDetails);
+    console.log(planChartData);
     planChartData.forEach((plan, index) => {
         const planIndex = index + 1;
-        const labels = plan.payment_date.split(',').map(date => date.trim());
-        const dataValues = plan.user_payment_count.split(',').map(value => parseInt(value.trim()));
 
+        // SALES CHART (Dynamic)
         const salesCtx = document.getElementById('salesChart' + planIndex)?.getContext('2d');
         if (salesCtx) {
             new Chart(salesCtx, {
                 type: 'line',
                 data: {
-                    labels: labels,
+                    labels: plan.months,
                     datasets: [{
                         label: `${plan.plan_name} Revenue`,
-                        data: dataValues,
+                        data: plan.user_count,
                         borderColor: '#0d6efd',
                         backgroundColor: 'rgba(13, 110, 253, 0.2)',
                         tension: 0.4,
@@ -206,15 +219,12 @@
                     },
                     interaction: { mode: 'nearest', axis: 'x', intersect: false },
                     responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        x: { title: { display: true, text: 'Date' }},
-                        y: { title: { display: true, text: 'Total Payments' }, beginAtZero: true }
-                    }
+                    maintainAspectRatio: false
                 }
             });
         }
 
+        // LEADS CHART (Still using user_count for now)
         const leadsCtx = document.getElementById('leadsChart' + planIndex)?.getContext('2d');
         if (leadsCtx) {
             const total = plan.user_count || 0;
@@ -244,18 +254,6 @@
         }
     });
 
-    const carousel = document.getElementById('dashboardCarousel');
-    const indicatorButtons = document.querySelectorAll('.carousel-indicators-top button');
-    const dotsContainer = document.getElementById('carouselDots');
-
-    carousel.addEventListener('slid.bs.carousel', function (event) {
-        const newIndex = event.to;
-        indicatorButtons.forEach(btn => btn.classList.remove('active'));
-        const activeDot = indicatorButtons[newIndex];
-        if (activeDot) {
-            activeDot.classList.add('active');
-            activeDot.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
-    });
 </script>
+
 @endsection
