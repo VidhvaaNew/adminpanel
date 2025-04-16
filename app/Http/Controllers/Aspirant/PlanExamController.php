@@ -920,11 +920,11 @@ class PlanExamController extends Controller
 
     function callNotification($planCode, $examCode) {
 
-        $platform = strtolower($request->device_type ?? 'android');
-        $fireBase = "cJfOI4ZqTv-rky_dJGv22J:APA91bF6ly_3MsmnV31oqWYhJO1AxMBk3_gef6wNy6df6YF9yFQ_CkJjDeEF1z5--UeRstq8CJgwqVmMQrOyRnkrRMznX_fmVQZxdlbwGMYR-tFn3gqsmSM";
+        // $platform = strtolower($request->device_type ?? 'android');
+        // $fireBase = "cJfOI4ZqTv-rky_dJGv22J:APA91bF6ly_3MsmnV31oqWYhJO1AxMBk3_gef6wNy6df6YF9yFQ_CkJjDeEF1z5--UeRstq8CJgwqVmMQrOyRnkrRMznX_fmVQZxdlbwGMYR-tFn3gqsmSM";
         
-        // $platform = strtolower($request->device_type ?? 'ios');
-        // $fireBase = "eKQL4gIuuU4vuajdUzaipD:APA91bE-hK79azViy-EmQdZM1dWGf_j7yh-jzzPAneF-ZPS78VgkXJvUz-zBiRffZ5bAbLwJneJwMjuz4pxiOPnpNcyjV74hf-vRgRLKDQtBRE30heoAa0U";
+        $platform = strtolower($request->device_type ?? 'ios');
+        $fireBase = "eKQL4gIuuU4vuajdUzaipD:APA91bE-hK79azViy-EmQdZM1dWGf_j7yh-jzzPAneF-ZPS78VgkXJvUz-zBiRffZ5bAbLwJneJwMjuz4pxiOPnpNcyjV74hf-vRgRLKDQtBRE30heoAa0U";
 
         $path     = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
         $token    = $this->getAccessToken($path);
