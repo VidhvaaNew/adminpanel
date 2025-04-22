@@ -46,7 +46,7 @@
         
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
             <div class="card">
-                <form action="{{ url('crm/staff/enquiry/list/') }}" method="GET">
+                <form action="{{ url('aspirant/plan/users_list/'.$value['buttonId']) }}" method="GET">
                     <input type="hidden" name="limit" value="{{ $value['limit'] }}" />
                     <input type="hidden" name="planCode" value="{{ $value['planCode'] }}" />
                     <input type="hidden" name="startId" value="{{ $value['firstId'] }}" />
