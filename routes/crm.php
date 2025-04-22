@@ -18,3 +18,7 @@ Route::get('/', function () {
 });
 
 Route::get('dashboard', [App\Http\Controllers\CRM\DashboardController::class,'index']);
+Route::post('get/userCount', [App\Http\Controllers\CRM\LeadsController::class,'getUserCount']);
+Route::post('staff/enquires', [App\Http\Controllers\CRM\LeadsController::class,'staffEnquires']);
+Route::get('store/function', [App\Http\Controllers\CRM\DashboardController::class,'store']);
+Route::get('contacts/store/{id}', [App\Http\Controllers\CRM\DashboardController::class,'store'])->name('contacts.store');
