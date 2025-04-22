@@ -73,6 +73,7 @@ class FacebookEnquiryController extends Controller
             $version = $this->version;
 
         }
+        
         $planCode = $request->plan_code;
     
         // Fetch plan details
