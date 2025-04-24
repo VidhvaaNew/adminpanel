@@ -68,7 +68,7 @@
                 <table id="data_table" class="table table-striped align-items-center mb-0">
                     <thead>
                       <tr>
-                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
+                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">User Code</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">User Name</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">Mobile</th>
@@ -77,7 +77,10 @@
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">State</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">LANGUAGE</th>
                         <th class="text-uppercase text-secondary text-xxs font-weight-bolder">ANSWER</th>
-                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">TIME TAKEN</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">FINAL MARK</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">TIME (Sec)</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">FINAL TIME</th>
+                        <th class="text-uppercase text-secondary text-xxs font-weight-bolder">DIFF</th>
                         <th class="text-secondary opacity-7">View</th>
                       </tr>
                     </thead>
@@ -85,6 +88,21 @@
                       
                       @php ($j = 1)
                       @foreach($examResults as $result)
+
+                      <?php
+                                $object = array_column($orgResults, null, 'user_code')[$result->user_code] ?? false;
+                                $orgMark = "";
+                                $orgTime = "";
+                                $netNewTime = "";
+                                if($object != false){
+                                  $orgMark = $object['correct_answer'];
+                                  $orgTime = $object['time_taken'];
+                                  if($orgTime != "" && $orgTime != "0"){
+                                    $netNewTime = floatval($orgTime) / 1000;
+                                  }
+                                }
+
+                              ?>
                           
                           <tr>
                               <td>{{ $j }}</td>
@@ -96,6 +114,7 @@
                               <td>{{ $result->user_state }}</td>
                               <td>{{ $result->ln_code === "LN01" ? "TAMIL" : "ENGLISH" }}</td>
                               <td>{{ $result->correct_answer }}</td>
+                              <td>{{ $orgMark }}</td>
                               <td>
 
                                 @php ($netTime = $result->time_taken)
@@ -103,9 +122,19 @@
                                     @php ($netTime = floatval($result->time_taken) / 1000)
                                 @endif
 
-                                {{ $netTime }} Seconds
-
+                                {{ $netTime }} 
                               </td>
+                              <td>{{ $netNewTime }}</td>
+
+                              <?php 
+                                if($result->correct_answer != $orgMark) {
+                                   echo "<td><span class='badge bg-gradient-danger'>DIFF</span></td>";
+                                }
+                                else {
+                                  echo "<td></td>";
+                                }
+
+                              ?>
                               
                               <td>
                                   <button class='btn btn-sm btn-outline-danger' id='view_{{base64_encode($result->user_code)}}'>

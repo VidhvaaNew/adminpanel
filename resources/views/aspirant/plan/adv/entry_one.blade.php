@@ -27,7 +27,8 @@
               </div>
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-              <form role="form" method = "GET" action = "{{url('aspirant/plan/ad/entry/two')}}">
+              <form role="form" method = "POST" action = "{{url('aspirant/plan/ad/entry/two')}}" enctype="multipart/form-data">
+                <input type="hidden" name="_token" value="{{ csrf_token() }}" />
                 <input type="hidden" name="code" value="{{ $code }}"> 
                 <div class="row">
                     <div class="col-4">
@@ -51,9 +52,29 @@
                         <div class="mb-3">
                           <select class="form-control" id= "ln_code" name = "ln_code">
                               @foreach($languages as $lan)
-                                <option value = '{{$lan->ln_code}}'>{{$lan->ln_code}} - {{$lan->ln_name}}</option>
+                                @if($lan->ln_code == "LN02")
+                                  <option value = '{{$lan->ln_code}}' selected>{{$lan->ln_code}} - {{$lan->ln_name}}</option>
+                                @elese
+                                  <option value = '{{$lan->ln_code}}'>{{$lan->ln_code}} - {{$lan->ln_name}}</option>
+                                @endif
                               @endforeach
                           </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4">
+                        <label>Plan Image Upload</label>
+                        <div class="mb-3">
+                          <input type="file" class="form-control form-control-user" id="new_image_1" name="new_image_1" >
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-4">
+                        <label>Plan Instruction Upload</label>
+                        <div class="mb-3">
+                          <input type="file" class="form-control form-control-user" id="new_image_2" name="new_image_2" >
                         </div>
                     </div>
                 </div>

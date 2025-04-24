@@ -136,6 +136,33 @@
                 </div>
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Publish Status</label>
+                        <div class="mb-3">
+                          <select  class="form-control" id="publish_status" name="publish_status" >
+                            <?php
+                                $stringValue = "";
+                                if($exams['publishStatus'] == 1){
+                                    $stringValue .= "<option value ='1' selected>Publish</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='1'>Publish</option>";
+                                }
+
+                                if($exams['publishStatus'] == 0){
+                                    $stringValue .= "<option value ='0' selected>UnPublish</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='0'>UnPublish</option>";
+                                }
+
+                                echo $stringValue;
+                            ?>            
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
                         <label>Exam End Time (Minutes)</label>
                         <div class="mb-3">
                            <input type="number" class="form-control " id="exam_end_time" name="exam_end_time" placeholder="" value = "{{$exams['endTime']}}" />
@@ -299,6 +326,43 @@
                                 }
                                 else {
                                     $stringValue .= "<option value ='LN02-LN02'>ENGLISH-ENGLISH</option>";
+                                }
+
+                                echo $stringValue;
+                            ?>            
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Activity Restart</label>
+                        <div class="mb-3">
+                           <select class="form-control" id="activity_restart" name="activity_restart" >
+                                <option value ='1' >RESTART</option>
+                                <option value ='0' selected>STOP</option>         
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Online / Model / daily Show Status</label>
+                        <div class="mb-3">
+                           <select class="form-control" id="exam_status" name="exam_status" >
+                            <?php
+                                $stringValue = "";
+                                if($exams['newStatus'] == "1"){
+                                    $stringValue .= "<option value ='1' selected>SHOW</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='1'>SHOW</option>";
+                                }
+
+                                if($exams['newStatus'] == "0"){
+                                    $stringValue .= "<option value ='0' selected>HIDE</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='0'>HIDE</option>";
                                 }
 
                                 echo $stringValue;

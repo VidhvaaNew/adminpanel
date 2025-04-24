@@ -61,6 +61,7 @@ class PlanExamResultController extends Controller
         $examType  = "-";
         $examDate  = "-";
         $examName  = "-";
+        $orgResults = array();
 
         if(!empty($examCodes)){
             $examType = "schedule";
@@ -134,6 +135,9 @@ class PlanExamResultController extends Controller
             
             $examResults     = DB::connection($this->db)->select($query);
             $revisionResults = DB::connection($this->db)->select($query1);
+            $orgResults      = DB::connection($ob->db)->table('exam_results')->select('user_code', 'correct_answer', 'time_taken')
+                                                                ->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+            $orgResults     = json_decode(json_encode($orgResults), true);
 
             
         }
@@ -150,6 +154,9 @@ class PlanExamResultController extends Controller
            
 
             $examResults = DB::connection($this->db)->select($query);
+            $orgResults  = DB::connection($ob->db)->table('exam_results')->select('user_code', 'correct_answer', 'time_taken')
+                                                                ->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+            $orgResults  = json_decode(json_encode($orgResults), true);
 
             
         }
@@ -184,7 +191,7 @@ class PlanExamResultController extends Controller
 
         return view('bible.plan.result.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Exams Result', 
                                                             'planCode' => $planCode, 'examName' => $examName, 'examCode' => $examCode, 
-                                                            'examType' => $examType, 'examDate' => $examDate, 'examResults' => $examResults, 
+                                                            'examType' => $examType, 'examDate' => $examDate, 'examResults' => $examResults, 'orgResults' => $orgResults,
                                                             "revisionResults" => $revisionResults]);
     }
 

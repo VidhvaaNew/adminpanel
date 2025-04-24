@@ -7,6 +7,10 @@ use App\Libraries\GetCommon;
 use DB;
 use Session;
 
+use Kreait\Firebase;
+use Kreait\Firebase\Factory;
+use Kreait\Firebase\ServiceAccount;
+use Kreait\Firebase\Database;
 
 class PlanExamController extends Controller
 {
@@ -394,6 +398,8 @@ class PlanExamController extends Controller
         	$examsArray['starCount']         = $scheduleCodes->star_count;
         	$examsArray['questionCount']     = $scheduleCodes->question_count;
             $examsArray['languagePair']      = $scheduleCodes->exam_language;
+            $examsArray['newStatus']         = "";
+            $examsArray['publishStatus']     = $scheduleCodes->publish_status;
         }
 
         if($examType == "DAILY")
@@ -421,6 +427,8 @@ class PlanExamController extends Controller
             $examsArray['starCount']         = '0';
             $examsArray['questionCount']     = '0';
             $examsArray['languagePair']      = '-';
+            $examsArray['newStatus']         = "";
+            $examsArray['publishStatus']     = $dailyCodes->publish_status;
         }
 
         if($examType == "ONLINE")
@@ -446,8 +454,10 @@ class PlanExamController extends Controller
             $examsArray['leaderBoardAction'] = $onlineCodes->leader_board_action_name;
             $examsArray['suffleQuestion']    = $onlineCodes->shuffle_question;
             $examsArray['starCount']         = '0';
-            $examsArray['questionCount']     = '0';
+            $examsArray['questionCount']     = $onlineCodes->total_question;
             $examsArray['languagePair']      = '-';
+            $examsArray['newStatus']         = $onlineCodes->exam_status;
+            $examsArray['publishStatus']     = $onlineCodes->publish_status;
         }
 
         if($examType == "MODEL")
@@ -475,6 +485,8 @@ class PlanExamController extends Controller
             $examsArray['starCount']         = '0';
             $examsArray['questionCount']     = '0';
             $examsArray['languagePair']      = '-';
+            $examsArray['newStatus']         = "";
+            $examsArray['publishStatus']     = $modelCodes->publish_status;
         }
 
         return view('aspirant.plan.exam.edit',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Exam', 
@@ -507,6 +519,7 @@ class PlanExamController extends Controller
             'leader_board_action_name'     => 'required',
             'star_count'                   => 'required',
             'question_count'               => 'required',
+            'publish_status'               => 'required',
         ],[
             'planCode.requied'                     => 'Plan planCode Field required',           
             'examId.requied'                       => 'Exam Id required',
@@ -525,7 +538,7 @@ class PlanExamController extends Controller
             'leader_board_action_name.requied'     => 'Leader Board Action Name required',
             'star_count.requied'                   => 'Star Count required',
             'question_count.requied'               => 'question Count required',
-           
+            'publish_status.requied'               => 'Publish Status required',
         ]);
 
         $planCode                  = trim($request->planCode);
@@ -549,6 +562,8 @@ class PlanExamController extends Controller
         $starCount                 = trim($request->star_count);
         $questionCount             = trim($request->question_count);
         $languagePair              = trim($request->language_pair);
+        $activityRestart           = trim($request->activity_restart);
+        $publishStatus             = trim($request->publish_status);
         $updateStatus              = false;
 
         /*echo $planCode."<br>";
@@ -572,6 +587,7 @@ class PlanExamController extends Controller
         echo $starCount."<br>";
         echo $questionCount."<br>";*/
 
+
         if($examType == "SCHEDULE")
         {
 
@@ -594,9 +610,11 @@ class PlanExamController extends Controller
                                                         'star_count'                   => $starCount,
                                                         'question_count'               => $questionCount,
                                                         'exam_language'                => $languagePair,
+                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
             if($updateStatus){
+                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
             	return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Schedule Exam updated Successfully......"]);
             }
             else {
@@ -620,9 +638,12 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
+                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
             if($updateStatus){
+                //Firebase Question Count Update
+                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
                 return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Daily Task updated Successfully......"]);
             }
             else {
@@ -646,9 +667,14 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
+                                                        'exam_language'                => $languagePair,
+                                                        'total_question'               => $questionCount,
+                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
             if($updateStatus){
+                //Firebase Question Count Update
+                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
                 return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Online Exam is updated Successfully......"]);
             }
             else {
@@ -672,9 +698,11 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
+                                                        'publish_status'               => $publishStatus,
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
             if($updateStatus){
+                $this->firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart);
                 return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Plan Model Exam is updated Successfully......"]);
             }
             else {
@@ -684,6 +712,43 @@ class PlanExamController extends Controller
 
         return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "No Action has done......"]);
 
+    }
+
+    public function firebaseQustionUpdate($planCode, $examCode, $examDate, $examTime, $activityRestart){
+        //Firebase Question Count Update Configuration
+        $path       = resource_path() . '/certificates/nbmedia-d6c7b-5b217888db72.json';
+        $factory    = (new Factory)
+                         ->withServiceAccount($path)
+                        ->withDatabaseUri('https://nbmedia-d6c7b-default-rtdb.firebaseio.com/');
+
+        $database   = $factory->createDatabase();
+        $nodePath   = "/question_time/details/{$planCode}_{$examCode}";
+        $newPost    = $database->getReference($nodePath);
+        $userData   = $newPost->getvalue();
+        $updateData = ['planCode' => $planCode, 'examCode' => $examCode,  'examDate' => $examDate, 'examTime' => $examTime, 'activity_restart' => $activityRestart];
+        if(!empty($userData)){
+            $database->getReference($nodePath)->update($updateData);
+        }
+        else {
+            $database->getReference($nodePath)->set($updateData);
+        }
+
+        //For IOS
+        $factory1    = (new Factory)
+                         ->withServiceAccount($path)
+                        ->withDatabaseUri('https://nbmedia-d6c7b.asia-southeast1.firebasedatabase.app/');
+
+        $database1   = $factory1->createDatabase();
+        $newPost1    = $database1->getReference($nodePath);
+        $userData1   = $newPost1->getvalue();
+        if(!empty($userData1)){
+            $database1->getReference($nodePath)->update($updateData);
+        }
+        else {
+            $database1->getReference($nodePath)->set($updateData);
+        }
+
+        
     }
 
     public function store(Request $request)
@@ -708,6 +773,7 @@ class PlanExamController extends Controller
             'leader_board_action_name'     => 'required',
             'star_count'                   => 'required',
             'question_count'               => 'required',
+            'publish_status'               => 'required',
         ],[
             'planCode.requied'                     => 'Plan planCode Field required',           
             'exam_type.requied'                    => 'Exam Type required',
@@ -726,6 +792,7 @@ class PlanExamController extends Controller
             'leader_board_action_name.requied'     => 'Leader Board Action Name required',
             'star_count.requied'                   => 'Star Count required',
             'question_count.requied'               => 'question Count required',
+            'publish_status.requied'               => 'Publish Status required',
            
         ]);
 
@@ -751,6 +818,9 @@ class PlanExamController extends Controller
         $starCount                 = trim($request->star_count);
         $questionCount             = trim($request->question_count);
         $languagePair              = trim($request->language_pair);
+        $activityRestart           = trim($request->activity_restart);
+        $publishStatus             = trim($request->publish_status);
+        $examStatus                = trim($request->exam_status);
         $updateStatus              = false;
 
         /*echo $planCode."<br>";
@@ -798,6 +868,7 @@ class PlanExamController extends Controller
                                                         'star_count'                   => $starCount,
                                                         'question_count'               => $questionCount,
                                                         'exam_language'                => $languagePair,
+                                                        'publish_status'               => $publishStatus,
                                                         'created_at'                   => date('Y-m-d H:i:s'),
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
@@ -855,7 +926,11 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_status'  => $missedMessageAlertStatus,
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
+                                                        'total_question'               => $questionCount,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
+                                                        'exam_language'                => $languagePair,
+                                                        'exam_status'                  => $examStatus,
+                                                        'publish_status'               => $publishStatus,
                                                         'created_at'                   => date('Y-m-d H:i:s'),
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);
 
@@ -884,6 +959,8 @@ class PlanExamController extends Controller
                                                         'missed_message_alert_status'  => $missedMessageAlertStatus,
                                                         'missed_message_alert_message' => $missedMessageAlertMessage,
                                                         'shuffle_question'             => $shuffleQuestion,
+                                                        'total_question'               => $questionCount,
+                                                        'exam_language'                => $languagePair,
                                                         'leader_board_action_name'     => $leaderBoardActionName,
                                                         'created_at'                   => date('Y-m-d H:i:s'),
                                                         'updated_at'                   => date('Y-m-d H:i:s')]);

@@ -18,7 +18,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'TNPSC Mission Full Package']);
+    	return view('aspirant.dashboard.index',  ['role' => $ob, 'output' => '', 'v' => '0', 'pageName' => 'Dashboard', 'planName' => 'IPL Full Match Quiz CSK vs MI MATCH']);
     }
 
     public function getTodaySubscription(Request $request)
@@ -31,8 +31,8 @@ class DashboardController extends Controller
     	$fromDate  = $prevDate." 00:00:00";
     	$toDate    = Date('Y-m-d')." 23:59:59";
 
-    	$curPlan   = 'PLA202411D107';
-    	$whatSlug  = 'Hello! Can I get more info on TNPSC Mission 2025?';
+    	$curPlan   = 'PLA202504D123';
+    	$whatSlug  = 'Hello! Can I get more info on this?';
     	$startDate = '2025-01-01 00:00:00';
 
     	$appDownloadUsers = DB::connection($ob->db)->table('admin_development.user_details')->where('created_at', '>=', $startDate)->select('user_code', 'user_mobile', 'user_type', 'created_at')->get();
@@ -429,7 +429,7 @@ class DashboardController extends Controller
     	$fromDate   = $dateLast." 00:00:00";
     	$toDate     = Date('Y-m-d')." 23:59:59";
     	$userDetail = DB::connection($ob->db)->table('user_details')->whereBetween('created_at', [$fromDate, $toDate])->get();
-    	$curPlan    = "PLA202503D116";
+    	$curPlan    = "PLA202504D123";
         
     	$appDown = [];
     	$appSubs = [];

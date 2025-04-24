@@ -24,6 +24,9 @@ Route::get('get-last-whatsapp', [App\Http\Controllers\Aspirant\DashboardControll
 Route::post('getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class, 'getCoupon'] );
 Route::get('user-chart', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastDaysData']);
 Route::get('register-wrong-users', [App\Http\Controllers\Aspirant\RegisterWrongController::class, 'index']);
+Route::get('ipl-marks', [App\Http\Controllers\Aspirant\IplController::class, 'index']);
+Route::get('ipl-not-register-users', [App\Http\Controllers\Aspirant\IplRegisterController::class, 'index']);
+Route::get('ipl-register-users', [App\Http\Controllers\Aspirant\IplRegisterController::class, 'registeredUser']);
 
 //COMMON
 Route::get('get-exam', 'Aspirant\BoardController@getExam');
@@ -34,6 +37,11 @@ Route::get('get-general-subject', 'Aspirant\GeneralChapterController@getGeneralS
 Route::get('get-general-chapter', 'Aspirant\GeneralChapterController@getGeneralChapter');
 Route::get('get-general-old-subject', 'Aspirant\GeneralChapterOldController@getGeneralOldSubject');
 Route::get('get-general-old-chapter', 'Aspirant\GeneralChapterOldController@getGeneralOldChapter');
+
+//QUESTION MOVE IN THE SAME DATABASE
+Route::get('plan/question/same/move/one', [App\Http\Controllers\Aspirant\QuestionMoveSameController::class, 'index']);
+Route::post('plan/question/same/move/two', [App\Http\Controllers\Aspirant\QuestionMoveSameController::class, 'moveOne']);
+Route::get('get-direct-exam-codes', [App\Http\Controllers\Aspirant\QuestionMoveSameController::class, 'getExamCodes']);
 
 Route::get('user/dashboard', 'Aspirant\UserController@index');
 Route::get('user/chart', 'Aspirant\UserController@getLastDaysData');
@@ -160,7 +168,7 @@ Route::post('plan/detail/update', 'Aspirant\PlanController@update');
 
 //PLAN ADVERTISEMENT
 Route::get('plan/detail/ad/{id}', 'Aspirant\PlanAdController@index');
-Route::get('plan/ad/entry/two', 'Aspirant\PlanAdController@viewTwo');
+Route::post('plan/ad/entry/two', 'Aspirant\PlanAdController@viewTwo');
 Route::post('plan/ad/entry/store', 'Aspirant\PlanAdController@store');
 
 //PLAN EXAM
@@ -599,9 +607,10 @@ Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsControll
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
 
 //Leader Board Details
-Route::get('leader/board/view', 'Aspirant\LeaderBoardController@index');
-Route::get('get-exam-code', 'Aspirant\LeaderBoardController@getOnDyShExamCode');
-Route::post('leader/board/movedata', 'Aspirant\LeaderBoardController@moveData');
+Route::get('leader/board/view', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'index']);
+Route::post('leader/board/movedata', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'moveData']);
+Route::get('leader/board/check-one', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'checkOne']);
+Route::post('leader/board/check-two', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'checkTwo']);
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
 
 //COUPON

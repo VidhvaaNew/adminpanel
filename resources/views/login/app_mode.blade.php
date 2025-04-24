@@ -65,6 +65,7 @@
                     <option value="DOT-NET-VID-SCH">SCHOOL-APPLICATION (DOT-NET)</option>
                     <option value="QUETIONBANK">QUETIONBANK</option>
                     <option value="TELECALLING">TELECALLING</option>
+                    <option value="IPL">IPL</option>
                   </select>
                   <label id="app_mode-error" class="error" for="app_mode" style="color: red;font-size: 1rem !important;"></label>
                 </div>

@@ -42,52 +42,18 @@
                     </div>
                 </div>
 
-              <form role="form" id = "exam_form" method = "POST" action = "{{url('aspirant/plan/ad/entry/store')}}">
-                <input type="hidden" name="_token"    value="{{ csrf_token() }}">
-                <input type="hidden" name="plan_code" value="{{ $planCode }}"> 
-                <input type="hidden" name="ln_code"   value="{{ $lnCode }}">   
-                   
-               
                 <div class="row">
-                    <div class="col-5">
-                        <label for = "plan_detail">Payment Advertisement</label>
-                        <div class="mb-3">
-                          <textarea class="form-control" id="plan_detail" name="plan_detail" placeholder="" rows="20" style = "font-size:16px;">
-                              <?php
-                                    if($planAdStatus){
-                                        echo $planAd1;
-                                    }
-                              ?>
-                          </textarea> 
-                        </div>
-                    </div>
-                    <div class="col-5">
-                        <label for = "plan_image">Plan View Details Advertisement</label>
-                        <div class="mb-3">
-                          <textarea class="form-control" id="plan_image" name="plan_image" placeholder="" rows="20" style = "font-size:16px;">
-                              <?php
-                                    if($planAdStatus){
-                                        echo $planAd2;
-                                    }
-                              ?>
-                          </textarea> 
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <div class="table-responsive">
+                            <table class="table table-striped align-items-center mb-0">
+                                <tr><th>Payment Advertisement </th><td>{!! $planAd1 !!}</td></tr>
+                                <tr><th>View Detail Advertisement </th><td>{!! $planAd2 !!}</td></tr>
+                            </table>
                         </div>
                     </div>
                 </div>
-               
-                <hr>
-                <div class="row">
-                    <div class="col-6">
-                         <button type="submit" class="btn btn-outline-info text-info text-gradient font-weight-bold" id="btn_submit">
-                             @if($planAdStatus)
-                                <b>Update</b>
-                             @else
-                                <b>Submit</b>
-                             @endif
-                         </button>
-                    </div>
-                </div>
-              </form>
+
+            
             </div>
           </div>
         </div>
