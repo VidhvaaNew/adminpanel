@@ -39,27 +39,20 @@ class PrayerMaterialController extends Controller
     public function dashMaterialStoreUpdate(Request $request)
     {
         $ob = GetCommon::getUserDetails($request);
-
-        $passWord = $request->password;
     
-        if($passWord != "2421"){
-            return response()->json(['Status' => false, 'Message' => 'Invalid password...'], 200);
-        }
-       
         $transId = 'button' . rand(10000, 99999);
         $pdfUrl = '';
     
         if ($request->hasFile('pdf') && $request->file('pdf')->isValid()) {
             $file = $request->file('pdf');
-            $file = [$file];
-            $pdfUrl = ImageUpload::addS3ImgUploadAdmin($transId, $file, '/jesusthemessenger/PDF/');
+            $pdfUrl = ImageUpload::addS3PdfUpload($transId, $file, '/jesusthemessenger/Prayers/');
         }
     
         if (is_null($request->editId)) {
             // Insert new record
             DB::connection($this->db)->table('prayer_material')->insert([
                 "title"       => $request->title,
-                "pdf_url"     => $pdfUrl[0],
+                "pdf_url"     => $pdfUrl,
                 "bg_color"    => $request->back_color,
                 "status"      => $request->status,
                 "created_at"  => now(),
@@ -75,7 +68,7 @@ class PrayerMaterialController extends Controller
             ];
     
             if (!empty($pdfUrl)) {
-                $updateData['pdf_url'] = $pdfUrl[0];
+                $updateData['pdf_url'] = $pdfUrl;
             }
     
             DB::connection($this->db)
