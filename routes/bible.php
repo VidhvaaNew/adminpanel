@@ -293,7 +293,14 @@ Route::post('dashboard/material/storeUpdate', [App\Http\Controllers\Bible\Dashbo
 Route::get('dashboard/material/edit/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dashboardMaterialedit']);
 Route::post('dashboard/material/update/{id}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'dailygoodupdate']);
 
-Route::get('dashboard/materials/{type}', [App\Http\Controllers\Bible\DashboardMaterialController::class, 'getMaterials']);
+//Prayer Material
+Route::get('prayer/material', [App\Http\Controllers\Bible\PrayerMaterialController::class, 'index']);
+Route::get('prayer/material/entry', [App\Http\Controllers\Bible\PrayerMaterialController::class, 'dashboardMaterialcreate']);
+Route::post('prayer/material/storeUpdate', [App\Http\Controllers\Bible\PrayerMaterialController::class, 'dashMaterialStoreUpdate']);
+Route::get('prayer/material/edit/{id}', [App\Http\Controllers\Bible\PrayerMaterialController::class, 'edit']);
+Route::post('prayer/material/update/{id}', [App\Http\Controllers\Bible\PrayerMaterialController::class, 'dailygoodupdate']);
+
+Route::get('dashboard/materials/{type}', [App\Http\Controllers\Bible\PrayerMaterialController::class, 'getMaterials']);
 
 //Node - Push Notification - 08/2/25 - Vasanth
 Route::get('digital/node-notification/send/one', [App\Http\Controllers\Bible\NodePushNotificationController::class,'sendOne']);
