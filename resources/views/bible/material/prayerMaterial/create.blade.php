@@ -86,11 +86,6 @@
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control" name="password" id="password" value="" required>
-                </div>
-
                 <button type="submit" class="btn btn-primary">Save</button>
                 <a href="{{ url('bible/dashboard/material') }}" class="btn btn-secondary ms-2">Cancel</a>
             </form>
