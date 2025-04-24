@@ -44,8 +44,6 @@
        
       </div><br>
       <div class="row" >
-          
-
 
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
              <div class="card"><bR>
@@ -53,11 +51,11 @@
            </div>
         </div>
 
-        <!-- <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
              <div class="card"><bR>
-               <a class="btn btn-" style="background-color: #97805E ;color:white;padding: 20px;" href ="{{url('bible/slider/material/')}}">Dashboard Slider Material</a>
+               <a class="btn btn-" style="background-color: #97805E ;color:white;padding: 20px;" href ="{{url('bible/prayer/material/')}}">Prayer Material</a>
            </div>
-        </div> -->
+        </div>
 
       <br>
 
