@@ -21,7 +21,6 @@ Route::get('logout', [App\Http\Controllers\LoginController::class,'logout']);
 Route::get('change-app-mode', [App\Http\Controllers\LoginController::class,'changeAppMode']);
 
 
-
 Route::get('result/merge', 'LoginController@mergeResult');
 Route::post('willing-form', 'WillingFormController@submitWillingForm');
 Route::get('view-pdf', 'Aspirant\PdfViewController@index');
@@ -110,11 +109,7 @@ Route::post('aspirant/digital/watsapp-msg/send', [App\Http\Controllers\Aspirant\
 //BIBLE WATSAPP  NOTIFICATION 
 Route::get('bible/digital/watsapp-msg', [App\Http\Controllers\Bible\NodeWatsappController::class,'nodeWatsAppData'] );
 Route::post('bible/digital/watsapp-msg/send', [App\Http\Controllers\Bible\NodeWatsappController::class,'nodeWatsAppSend'] );
-// Ajax request for get coupon
-Route::post('/getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class,'getCoupon']);
-// CRON FOR MODEL EXAM 
 
-Route::get('move_toppers_details', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'cronModelExam'] );
 
 Route::get('/whatsapp-direct-send', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'index']);
 Route::post('/whatsapp-direct-send-msg', [App\Http\Controllers\Aspirant\WhatsappDirectController::class,'sendMessage']);
