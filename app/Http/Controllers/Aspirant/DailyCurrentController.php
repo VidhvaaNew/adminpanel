@@ -2,16 +2,10 @@
 
 namespace App\Http\Controllers\Aspirant;
 use App\Http\Controllers\Controller;
-
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\IdDevGeneration;
 use App\Libraries\ImageUpload;
-
-use App\Models\Aspirant\Staging\DailyCurrentAffairDetail;
-use App\Models\Aspirant\Staging\DailyCurrentAffairCategory;
-use App\Models\Aspirant\Staging\DailyCurrentAffairMoreDetail;
-
 use ImageKit\ImageKit;
 use DB;
 
@@ -68,38 +62,6 @@ class DailyCurrentController extends Controller
 
             $file       = $request->file('image_url');
             $qsImageUrl = ImageUpload::addS3CAUpload($curCode, $file, '/CA/' . $curDate. "/");
-            /*$file      = $request->file('image_url');
-            $imageName = date('d-m-Y')."-".rand(1000, 9999).'.'.$file->extension();
-            $file->move(public_path('uploadkyc'), $imageName);
-            $filePath  = url('/')."/uploadkyc/".$imageName;
-            $image_source = file_get_contents($filePath); 
-
-            $client = new \GuzzleHttp\Client();
-            $response = $client->request('POST', 'https://vidhvaa.in/UP/index.php', [
-                    'multipart' => [
-                                    [
-                                      'name' => 'title',
-                                      'contents' => date('d-m-Y')."-".rand(1000, 9999)
-                                    ],
-                                    [
-                                      'name' => 'upimage',
-                                      'contents' => fopen( $filePath, 'r' ),
-                                      'filename' => $imageName
-                                    ],
-                                    [
-                                      'name' => 'code',
-                                      'contents' => 'qwertyuiopghcvbmm67868ghgh'
-                                    ]
-                                ]
-                ]);
-
-            $responseData = $response->getBody()->getContents();
-            $responseArr  = json_decode($responseData, true);
-
-            if (file_exists($filePath)) {
-               unlink($filePath);
-            };*/
-
             $responseArr = array();
             $responseArr['status'] = true;
             $responseArr['result'] = 'test.jpg';
@@ -188,6 +150,48 @@ class DailyCurrentController extends Controller
         
     }
 
+    public function activeAll(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $curDate  = trim($request->cur_date);
+        $lngCode  = trim($request->ln_code);
+        $catName  = "-";
+        $count    = DB::connection($ob->db)->table('daily_current_affair_details')->where('cur_date', $curDate)->where('ln_code', $lngCode)->count();
+
+        if($count > 0){
+            $upStatus = DB::connection($ob->db)->table('daily_current_affair_details')->where('cur_date', $curDate)->where('ln_code', $lngCode)
+                                                        ->update(['cur_status' => '1', 'updated_at' => date('Y-m-d H:i:s')]);
+
+            if($upStatus > 0){
+                return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Status is successfully updated (Active)..."]);
+            }
+            return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Error! Status is not updated..."]);
+        }
+
+        return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Sorry! Please Try after sometime..."]);
+    }
+
+    public function inactiveAll(Request $request)
+    {
+        $ob = GetCommon::getUserDetails($request);
+        $curDate  = trim($request->cur_date);
+        $lngCode  = trim($request->ln_code);
+        $catName  = "-";
+        $count    = DB::connection($ob->db)->table('daily_current_affair_details')->where('cur_date', $curDate)->where('ln_code', $lngCode)->count();
+
+        if($count > 0){
+            $upStatus = DB::connection($ob->db)->table('daily_current_affair_details')->where('cur_date', $curDate)->where('ln_code', $lngCode)
+                                                        ->update(['cur_status' => '2', 'updated_at' => date('Y-m-d H:i:s')]);
+
+            if($upStatus > 0){
+                return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Status is successfully updated (Inactive)..."]);
+            }
+            return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Error! Status is not updated..."]);
+        }
+
+        return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Sorry! Please Try after sometime..."]);
+    }
+
     public function changeStatus(Request $request, $curCode)
     {
         $ob = GetCommon::getUserDetails($request);
@@ -265,79 +269,33 @@ class DailyCurrentController extends Controller
         $imageStatus = false;
         if(is_file($request->file('image_url')) )
         {
-            $arrContextOptions = array( "ssl"=>array('cafile' =>resource_path() .'/certificates/vidhvaain_key.pem', 
-                                                    "verify_peer"=>true, "verify_peer_name"=>true)); 
-
-            $file      = $request->file('image_url');
-            //Add Image to Vidhvaa.in Server
-            $imageName = date('d-m-Y')."-".rand(1000, 9999).'.'.$file->extension();
-            $file->move(public_path('uploadkyc'), $imageName);
-            $filePath     = url('/')."/uploadkyc/".$imageName;
-            echo $filePath;
-            $image_source = file_get_contents($filePath,false, stream_context_create($arrContextOptions)); 
-          
-
-            $client = new \GuzzleHttp\Client();
-            $response = $client->request('POST', 'https://vidhvaa.in/UP/index.php', [
-                    'multipart' => [
-                                    [
-                                      'name' => 'title',
-                                      'contents' => date('d-m-Y')."-".rand(1000, 9999)
-                                    ],
-                                    [
-                                      'name' => 'upimage',
-                                      'contents' => fopen( $filePath, 'r' ),
-                                      'filename' => $imageName
-                                    ],
-                                    [
-                                      'name' => 'code',
-                                      'contents' => 'qwertyuiopghcvbmm67868ghgh'
-                                    ]
-                                ]
-                ]);
-
-            $responseData = $response->getBody()->getContents();
-            $responseArr  = json_decode($responseData, true);
-
-            if (file_exists($filePath)) {
-               unlink($filePath);
-            };
-
-            if($responseArr['status']) {
-                $imageURL = "https://vidhvaa.in/CA/".$responseArr['result'];
-            }
+            $file        = $request->file('image_url');
+            $imageURL    = ImageUpload::addS3CAUpload($curCode, $file, '/CA/' . $curDate. "/");
             $imageStatus = true;
         }
 
         if($imageStatus)
         {
-            $updateArray = ['cat_code'       => $catCode, 'cur_date'       => $curDate, 'ln_code'        => $lngCode,
-                            'cur_title'      => "-",      'cur_image_url'  => $imageURL,'cur_content'    => $curContent,
-                            'updated_at'     => date('Y-m-d H:i:s')];
+            $updateArray = ['cat_code' => $catCode, 'cur_date' => $curDate, 'ln_code' => $lngCode, 'cur_title' => "-", 'cur_image_url'=> $imageURL, 'cur_content' => $curContent,
+                            'updated_at' => date('Y-m-d H:i:s')];
         }
         else {
-            $updateArray = ['cat_code'       => $catCode, 'cur_date'       => $curDate, 'ln_code'        => $lngCode,
-                            'cur_title'      => "-",      'cur_content'    => $curContent, 'updated_at'     => date('Y-m-d H:i:s')];
+            $updateArray = ['cat_code' => $catCode, 'cur_date' => $curDate, 'ln_code'=> $lngCode, 'cur_title'=> "-", 'cur_content' => $curContent, 'updated_at'=> date('Y-m-d H:i:s')];
         }
 
         $insertStatus = DB::connection($ob->db)->table('daily_current_affair_details')->where('cur_code', $curCode)->update($updateArray);
 
         if($insertStatus > 0)
         {
-
             $moreStatus = DB::connection($ob->db)->table('daily_current_affair_more_details')->where('more_code', $moreCode)->update([
-                                                            'cat_code'       => $catCode,
-                                                            'more_content'   => $moreContent,
-                                                            'updated_at'     => date('Y-m-d H:i:s')]);
+                                                            'cat_code'       => $catCode, 'more_content'   => $moreContent, 'updated_at'     => date('Y-m-d H:i:s')]);
 
             return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => "Current Affair is updated successfully..."]);
         }
-        else
-        {
+        else {
             return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Error! Current Affairs Detail is not updated..."]);
         }  
 
-        
         return redirect()->back()->with('result', [ 'output' => $op, 'msg' => $z]);
     }
 
@@ -345,8 +303,7 @@ class DailyCurrentController extends Controller
     {
         $ob = GetCommon::getUserDetails($request);
         $moreDetails = DB::connection($ob->db)->table('daily_current_affair_more_details')->where('cur_code', $curCode)->first();
-        return view('aspirant.daily_current.current_view_more',  ['role' => $ob, 'current' => $moreDetails,
-                                                                    'v' => $this->version, 'pageName' => $this->title]);
+        return view('aspirant.daily_current.current_view_more',  ['role' => $ob, 'current' => $moreDetails, 'v' => $this->version, 'pageName' => $this->title]);
     }
 
 

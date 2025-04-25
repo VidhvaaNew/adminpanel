@@ -22,7 +22,11 @@ Route::get('bookback/view', 'Aspirant\BookBackController@index');
 Route::get('get-today-subscribe', 'Aspirant\DashboardController@getTodaySubscription');
 Route::get('get-last-whatsapp', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastMsgDetail'] );
 Route::post('getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class, 'getCoupon'] );
-
+Route::get('user-chart', [App\Http\Controllers\Aspirant\DashboardController::class, 'getLastDaysData']);
+Route::get('register-wrong-users', [App\Http\Controllers\Aspirant\RegisterWrongController::class, 'index']);
+Route::get('ipl-marks', [App\Http\Controllers\Aspirant\IplController::class, 'index']);
+Route::get('ipl-not-register-users', [App\Http\Controllers\Aspirant\IplRegisterController::class, 'index']);
+Route::get('ipl-register-users', [App\Http\Controllers\Aspirant\IplRegisterController::class, 'registeredUser']);
 
 //COMMON
 Route::get('get-exam', 'Aspirant\BoardController@getExam');
@@ -33,6 +37,11 @@ Route::get('get-general-subject', 'Aspirant\GeneralChapterController@getGeneralS
 Route::get('get-general-chapter', 'Aspirant\GeneralChapterController@getGeneralChapter');
 Route::get('get-general-old-subject', 'Aspirant\GeneralChapterOldController@getGeneralOldSubject');
 Route::get('get-general-old-chapter', 'Aspirant\GeneralChapterOldController@getGeneralOldChapter');
+
+//QUESTION MOVE IN THE SAME DATABASE
+Route::get('plan/question/same/move/one', [App\Http\Controllers\Aspirant\QuestionMoveSameController::class, 'index']);
+Route::post('plan/question/same/move/two', [App\Http\Controllers\Aspirant\QuestionMoveSameController::class, 'moveOne']);
+Route::get('get-direct-exam-codes', [App\Http\Controllers\Aspirant\QuestionMoveSameController::class, 'getExamCodes']);
 
 Route::get('user/dashboard', 'Aspirant\UserController@index');
 Route::get('user/chart', 'Aspirant\UserController@getLastDaysData');
@@ -159,7 +168,7 @@ Route::post('plan/detail/update', 'Aspirant\PlanController@update');
 
 //PLAN ADVERTISEMENT
 Route::get('plan/detail/ad/{id}', 'Aspirant\PlanAdController@index');
-Route::get('plan/ad/entry/two', 'Aspirant\PlanAdController@viewTwo');
+Route::post('plan/ad/entry/two', 'Aspirant\PlanAdController@viewTwo');
 Route::post('plan/ad/entry/store', 'Aspirant\PlanAdController@store');
 
 //PLAN EXAM
@@ -338,11 +347,14 @@ Route::get('daily/current/category/edit/{catCode}','Aspirant\DailyCurrentCategor
 Route::post('daily/current/category/update','Aspirant\DailyCurrentCategoryController@update');
 Route::get('daily/current/category/status/{catCode}','Aspirant\DailyCurrentCategoryController@changeStatus');
 
+
 //Daily Current Affairs Entry
 Route::get('daily/current/entry','Aspirant\DailyCurrentController@entry');
 Route::post('daily/current/store','Aspirant\DailyCurrentController@store');
 Route::get('daily/current/view/one','Aspirant\DailyCurrentController@viewOne');
 Route::post('daily/current/view/two','Aspirant\DailyCurrentController@viewTwo');
+Route::post('daily/current/active/all','Aspirant\DailyCurrentController@activeAll');
+Route::post('daily/current/in-active/all','Aspirant\DailyCurrentController@inactiveAll');
 Route::get('daily/current/edit/{curCode}','Aspirant\DailyCurrentController@edit');
 Route::get('daily/current/status/{curCode}','Aspirant\DailyCurrentController@changeStatus');
 Route::post('daily/current/update','Aspirant\DailyCurrentController@update');
@@ -568,6 +580,12 @@ Route::get('plan/not-reg-user/eight', [App\Http\Controllers\Aspirant\PlanRegiste
 Route::get('plan/not-reg-user/nine', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndNine']);
 Route::get('plan/not-reg-user/ten', [App\Http\Controllers\Aspirant\PlanRegisterUserController::class,'notRegisterIndTen']);
 
+Route::get('plan/exam/result/deviation/one', [App\Http\Controllers\Aspirant\DeviationController::class,'viewOne']);
+Route::post('plan/exam/result/deviation/two', [App\Http\Controllers\Aspirant\DeviationController::class,'viewTwo']);
+Route::get('plan/exam/result/deviation/change-mark/{planCode}/{examCode}/{userCode}/{examType}', [App\Http\Controllers\Aspirant\DeviationController::class,'changeMarks']);
+Route::post('plan/exam/result/deviation/final-change', [App\Http\Controllers\Aspirant\DeviationController::class,'finalChange']);
+Route::get('plan/exam/result/re-arrange', [App\Http\Controllers\Aspirant\DeviationController::class,'reArrange']);
+
 Route::get('note-send-individual', [App\Http\Controllers\Aspirant\SendNotifyController::class,'index']);
 //Route::get('e-certificate', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'index']);
 //Route::get('admin-send', [App\Http\Controllers\Aspirant\WhatsappTestController::class,'sendNotification']);
@@ -591,9 +609,10 @@ Route::post('exam/currentaffair/details', 'Aspirant\CurrentAffairDetailsControll
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
 
 //Leader Board Details
-Route::get('leader/board/view', 'Aspirant\LeaderBoardController@index');
-Route::get('get-exam-code', 'Aspirant\LeaderBoardController@getOnDyShExamCode');
-Route::post('leader/board/movedata', 'Aspirant\LeaderBoardController@moveData');
+Route::get('leader/board/view', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'index']);
+Route::post('leader/board/movedata', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'moveData']);
+Route::get('leader/board/check-one', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'checkOne']);
+Route::post('leader/board/check-two', [App\Http\Controllers\Aspirant\LeaderBoardController::class,'checkTwo']);
 Route::post('exam/currentaffair/statusChange', 'Aspirant\CurrentAffairDetailsController@changeStatus');
 
 //COUPON
@@ -623,6 +642,11 @@ Route::get('digital/whatsapp/view/one', [App\Http\Controllers\Aspirant\WhatsappV
 Route::get('digital/whatsapp/view/get-last-whatsapp', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getLastMsgDetail']);
 Route::get('digital/whatsapp/view/get-ind-whatsapp', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getIndMsgDetail']);
 Route::post('digital/whatsapp/view/send-reply', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'sendReply']);
+
+Route::get('digital/whatsapp/view/new', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'indexNew']);
+Route::get('digital/whatsapp/view/mobile', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'viewMobileOne']);
+Route::get('digital/whatsapp/view/mobile-two', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'viewMobileTwo']);
+Route::get('digital/whatsapp/view/get-ind-detail', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'getIndMsgDetailOne']);
 
 //whatsapp view -for womens day -duplicate
 Route::get('digital/whatsapp/view/one1', [App\Http\Controllers\Aspirant\WhatsappViewController::class,'indexNew']);
@@ -659,6 +683,10 @@ Route::get('app/installed/download/{planCode}/{paymentStatus}/{from_date_time}/{
 Route::get('digital/demo-exam-users', [App\Http\Controllers\Aspirant\DemoExamController::class,'index']);
 
 Route::get('whatsapp-pay', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'index']);
+Route::get('whatsapp-survey', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'getSurvey']);
+Route::get('whatsapp-option', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'getInteractive']);
+
+Route::get('whatsapp-step1', [App\Http\Controllers\Aspirant\WhatsappPayController::class,'getStep2']);
 
 Route::get('log-user', [App\Http\Controllers\Aspirant\UserViewController::class,'viewUser']);
 Route::post('log-user-view-data', [App\Http\Controllers\Aspirant\UserViewController::class,'viewLogData']);
@@ -669,3 +697,26 @@ Route::post('get/user/details', 'Aspirant\ExamUsersController@userData');
 //Image upload to s3 bucket
  Route::get('digital/imageupload/send', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadImage']);
  Route::post('digital/imageupload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'getImageUrl']);
+
+  //PDF upload to s3 bucket
+ Route::get('digital/pdf/upload', [App\Http\Controllers\Aspirant\DmUserController::class,'viewPdf']);
+ Route::post('digital/pdf/upload/s3', [App\Http\Controllers\Aspirant\DmUserController::class,'uploadPdf']);
+
+
+ //LIVE ONLINE EXAM
+Route::get('model/dashboard', 'Aspirant\ModelDashboardController@index');
+Route::get('model/code/view', 'Aspirant\ModelExamController@index');
+Route::get('model/code/create', 'Aspirant\ModelExamController@create');
+Route::post('model/code/store', 'Aspirant\ModelExamController@store');
+Route::get('model/code/edit/{code}', 'Aspirant\ModelExamController@edit');
+Route::post('model/code/update', 'Aspirant\ModelExamController@update');
+
+//LIVE ONLINE EXAM QUESTION
+Route::get('model/question/view/one', 'Aspirant\ModelQuestionController@index');
+Route::get('model/question/view/two', 'Aspirant\ModelQuestionController@viewTwo');
+Route::get('model/question/view/print', 'Aspirant\ModelQuestionController@viewPrint');
+Route::get('model/question/getExamCodes', 'Aspirant\ModelQuestionController@getExamCodes');
+Route::get('model/question/create/{code}/{langCode}', 'Aspirant\ModelQuestionController@create');
+Route::post('model/question/store', 'Aspirant\ModelQuestionController@store');
+Route::get('model/question/edit/{code}', 'Aspirant\ModelQuestionController@edit');
+Route::post('model/question/update', 'Aspirant\ModelQuestionController@update');

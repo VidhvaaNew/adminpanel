@@ -319,3 +319,4 @@ Route::get('plan/get-summary', [App\Http\Controllers\Bible\ExamSummaryController
 //LENT DAY
 Route::get('lent-day/compare-results', [App\Http\Controllers\Bible\LentDayCompareController::class,'index']);
 Route::get('lent-day/move-results', [App\Http\Controllers\Bible\LentDayCompareController::class,'changeAnswers']);
+Route::get('lent-day/csi-move-results', [App\Http\Controllers\Bible\LentDayCompareController::class,'changeAnswersCSI']);

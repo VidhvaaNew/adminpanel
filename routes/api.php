@@ -32,6 +32,7 @@ Route::group(['prefix' => 'prayer/v1'], function()
 
 
 Route::get('prayer/v1/schedule/move-csi-answers', [App\Http\Controllers\Api\BibleScheduleExamMoveController::class, 'mergeResult']); 
+Route::get('aspirant/move-leaderboard-results', [App\Http\Controllers\Api\AspirantModelLeaderController::class, 'moveResult']); 
 
 Route::post('chat/registration', [App\Http\Controllers\Chat\RegistrationController::class, 'userRegistration']);
 Route::post('chat/otp-check', [App\Http\Controllers\Chat\RegistrationController::class, 'userOtpCheck']);

@@ -38,6 +38,7 @@ class PlanExamResultController extends Controller
         $examType  = "-";
         $examDate  = "-";
         $examName  = "-";
+        $orgResults = array();
 
         if(!empty($examCodes)){
             $examType  = "schedule";
@@ -97,7 +98,7 @@ class PlanExamResultController extends Controller
             $query = "SELECT a.user_code, a.user_name, a.user_mobile, a.user_email, a.user_district, a.user_state, b.sh_code,
                                                                  b.ln_code, b.correct_answer, b.time_taken
                                                             FROM admin_development.schedule_exam_results as b
-                                                            LEFT JOIN user_details AS a ON a.user_code = b.user_code
+                                                            LEFT JOIN admin_development.user_details AS a ON a.user_code = b.user_code
                                                             WHERE b.sh_code = '".$examCode."' AND b.plan_code = '".$planCode."'  
                                                                     AND b.exam_date = '".$examDate."'  
                                                                     AND b.all_answer != '-'
@@ -115,6 +116,10 @@ class PlanExamResultController extends Controller
             
             $examResults     = DB::connection($ob->db)->select($query);
             $revisionResults = DB::connection($ob->db)->select($query1);
+            //$userCodes       = array_column($examResults, 'user_code');
+            $orgResults      = DB::connection($ob->db)->table('exam_results')->select('user_code', 'correct_answer', 'time_taken')
+                                                                ->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+            $orgResults  = json_decode(json_encode($orgResults), true);
 
             
         }
@@ -131,6 +136,9 @@ class PlanExamResultController extends Controller
            
 
             $examResults = DB::connection($ob->db)->select($query);
+            $orgResults  = DB::connection($ob->db)->table('exam_results')->select('user_code', 'correct_answer', 'time_taken')
+                                                                ->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+            $orgResults  = json_decode(json_encode($orgResults), true);
 
             
         }
@@ -167,9 +175,51 @@ class PlanExamResultController extends Controller
             
         }
 
-        return view('aspirant.plan.result.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Exams Result', 
+       /*header("Content-Type: text/plain");
+    
+        $j = 1;
+        $str = "";
+        foreach($examResults as $result){
+
+            $object = array_column($orgResults, null, 'user_code')[$result->user_code] ?? false;
+            $orgMark = "";
+            $orgTime = "";
+            $netNewTime = "";
+            if($object != false){
+              $orgMark = $object['correct_answer'];
+              $orgTime = $object['time_taken'];
+              if($orgTime != "" && $orgTime != "0"){
+                $netNewTime = floatval($orgTime) / 1000;
+              }
+            }
+
+            $netTime = "";
+            if($result->time_taken != "" && $result->time_taken != "0"){
+                $netTime = floatval($result->time_taken) / 1000;
+            }
+
+            $str .= $j ."\t" . str_pad($result->user_code, 10, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($result->user_name, 30, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= $result->user_mobile ."\t";
+            $str .= str_pad($result->user_email, 35, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($result->user_district, 35, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($result->user_state, 20, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($result->ln_code, 5, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($result->correct_answer, 3, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($orgMark, 3, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($netTime, 10, " ", STR_PAD_RIGHT)  ."\t";
+            $str .= str_pad($netNewTime, 10, " ", STR_PAD_RIGHT)  ."\n";
+            
+            
+            
+            $j++;
+        }
+
+        print $str;*/
+
+       return view('aspirant.plan.result.view_two',  ['role' => $ob, 'v' => '5', 'pageName' => 'Plan Exams Result', 
                                                             'planCode' => $planCode, 'examName' => $examName, 'examCode' => $examCode, 'examType' => $examType,
-                                                            'examDate' => $examDate, 'examResults' => $examResults, 
+                                                            'examDate' => $examDate, 'examResults' => $examResults, 'orgResults' => $orgResults,
                                                             "revisionResults" => $revisionResults]);
     }
 

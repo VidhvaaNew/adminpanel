@@ -34,7 +34,8 @@
               
             </div>
             <div class="card-body px-4 pt-2 pb-2">
-              <table class="table table-striped align-items-center mb-0">
+              <div id = "show_web" style="display: block;">
+                <table class="table table-striped align-items-center mb-0">
                   <thead>
                     <tr>
                       <th class="text-uppercase text-secondary text-xxs font-weight-bolder">No</th>
@@ -79,6 +80,7 @@
                    
                   </tbody>
                 </table>
+              </div>
             </div>
           </div>
         </div>
@@ -128,6 +130,8 @@
 <script>
 $(document).ready(function() 
 {
+  //alert(detectMob());
+
   $('#tbl_body').delegate('button', 'click', function(e) {
         e.preventDefault();
         var gid=this.id;
@@ -141,6 +145,22 @@ $(document).ready(function()
         }
         
     });
+
+    function detectMob() {
+      const toMatch = [
+          /Android/i,
+          /webOS/i,
+          /iPhone/i,
+          /iPad/i,
+          /iPod/i,
+          /BlackBerry/i,
+          /Windows Phone/i
+      ];
+      
+      return toMatch.some((toMatchItem) => {
+          return navigator.userAgent.match(toMatchItem);
+      });
+    }
 }); 
 </script>
 @stop

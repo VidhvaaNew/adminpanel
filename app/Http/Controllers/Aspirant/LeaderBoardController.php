@@ -5,7 +5,6 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use DB;
-use Carbon\Carbon;
 
 class LeaderBoardController extends Controller
 {
@@ -17,50 +16,10 @@ class LeaderBoardController extends Controller
     {
     	$ob = GetCommon::getUserDetails($request);
         
-        $planDetails = DB::connection($ob->db)->table('plan_details')->select('plan_code','plan_name','sub_title')->where('plan_status',2)->get();
         $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory  = DB::connection($ob->db)->table('exams')->get();
-        
-    	return view('aspirant.leader_board.view_one',  ['role' => $ob, 'v' => '11', 'pageName' => 'Current Affair Detais', 'category' => $examCategory, 'subCategory' =>$subCategory, 'planDetails' => $planDetails]);
-    }
 
-    public function getOnDyShExamCode(Request $request)
-    {
-    	$ob = GetCommon::getUserDetails($request);
-        
-        if($request->exam_type == 1){
-
-            $examsCode = DB::connection($ob->db)->table('online_exams')->select('on_code as ex_code','on_name as ex_name')->where('on_status','1')->get();
-
-            $plan = DB::connection($ob->db)->table('plan_details')->select('id','plan_code','plan_name','sub_title')->where('online_exam_status','1')->get();
-
-        }elseif($request->exam_type == 2){
-
-            $examsCode = DB::connection($ob->db)->table('schedule_exams')->select('sh_code as ex_code','exam_name as ex_name')->where('sh_status','1')->get();
-
-            $plan = DB::connection($ob->db)->table('plan_details')->select('id','plan_code','plan_name','sub_title')->where('schedule_exam_status','1')->get();
-
-        }else{
-
-            $examsCode = DB::connection($ob->db)->table('daily_tasks')->select('dy_code as ex_code','dy_name as ex_name')->where('dy_status','1')->get();
-
-            $plan = DB::connection($ob->db)->table('plan_details')->select('id','plan_code','plan_name','sub_title')->where('daily_exam_status','1')->get();
-
-        }
-
-        $str = "<option value = ''>-----Select Exam Code-----</option>";
-        foreach($examsCode as $value)
-        {
-            $str .= "<option value ='".$value->ex_code."'>".$value->ex_code."-".$value->ex_name."</option>";
-        }
-
-        $str2 = "<option value = ''>-----Select Plan-----</option>";
-        foreach($plan as $val)
-        {
-            $str2 .= "<option value ='".$val->plan_code."'>".$val->plan_name."-".$val->sub_title."</option>";
-        }
-        
-        return [$str, $str2];
+    	return view('aspirant.leader_board.view_one',  ['role' => $ob, 'v' => '11', 'pageName' => 'Leader Board Move', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
     public function moveData(Request $request)
@@ -68,226 +27,265 @@ class LeaderBoardController extends Controller
 
     	$ob = GetCommon::getUserDetails($request);
 
-        if($request->exam_type == 1){
+        $catCode    = trim($request->cat_code);
+        $subCatCode = trim($request->ex_code);
+        $planCode   = trim($request->plan_code);
+        $examId     = trim($request->exam_date);
+        $examType   = trim($request->exam_type);
 
-            $exams = DB::connection($ob->db)->table('plan_online_exams')->select('exam_date')->where('id', $request->exam_date)->first();
+        if($examType == "1") {
+            $examDetail = DB::connection($ob->db)->table('plan_online_exams')->select('online_exam_code', 'exam_date')
+                                                                        ->where('plan_code', $planCode)->where('id', $examId)->first();
 
-        }elseif($request->exam_type == 2){
+            if(empty($examDetail)){
+               return redirect()->back()->with('warning', "No Exam code is found...");
+            }
 
-            $exams = DB::connection($ob->db)->table('plan_schedule_exams')->select('exam_date')->where('id', $request->exam_date)->first();
+            $examCode = $examDetail->online_exam_code;
+            $examDate = $examDetail->exam_date;
 
-        }else{
+            $lbCount = DB::connection($ob->db)->table('leader_board_toppers')->->where('plan_code', $planCode)->where('exam_code', $examCode)->count();
+            if($lbCount > 0){
+                 return redirect()->back()->with('warning', "Already Moved to Leader Board Toppers...");
+            }
 
-            $exams = DB::connection($ob->db)->table('plan_daily_tasks')->select('exam_date')->where('id', $request->exam_date)->first();
+            $lbdCount = DB::connection($ob->db)->table('leader_board_details')->->where('plan_code', $planCode)->where('exam_code', $examCode)->count();
+            if($lbdCount > 0){
+                 return redirect()->back()->with('warning', "Already Moved to Leader Board Details...");
+            }
 
-        }
- 
-        $examCode = $request->ex_code;
-        $planCode = $request->plan_code;
-        $examDate = $exams->exam_date;
+            $examResults = DB::connection($ob->db)->select("SELECT  user_code, ln_code, correct_answer, time_taken  FROM
+                                                                    admin_development.online_exam_results WHERE on_code = '".$examCode."' AND plan_code = '".$planCode."' 
+                                                                    ORDER BY correct_answer DESC , time_taken ASC;");
 
+            $examResults1 = json_decode(json_encode($examResults), true);
+            $userCodes    = array_column($examResults1, 'user_code');
+            $userDetails1  = DB::connection($ob->db)->table('user_details')->select('user_code', 'user_name', 'user_photo_url')->whereIn('user_code', $userCodes)->get();
+            $userDetails  = json_decode(json_encode($userDetails1), true);
 
-        if($request->exam_type == 1){
-
-            $results = DB::connection($ob->db)->table('online_exam_results as b')
-            ->select([
-                'a.user_code',
-                'a.user_name',
-                'b.plan_code',
-                'b.on_code as exam_code',
-                DB::raw("'$examDate' as exam_date"),
-                'b.ln_code as language_code',
-                'b.correct_answer as user_mark',
-                DB::raw("ROW_NUMBER() OVER (ORDER BY b.correct_answer DESC, b.time_taken ASC) as user_rank"),
-                'b.time_taken',
-                'a.user_photo_url'
-            ])
-            ->leftJoin('user_details as a', 'a.user_code', '=', 'b.user_code')
-            ->where('b.on_code', $examCode)
-            ->where('b.plan_code', $planCode)
-            ->orderByDesc('b.correct_answer')
-            ->orderBy('b.time_taken')
-            ->get();
-
-        }elseif($request->exam_type == 2){
-
-            $results = DB::connection($ob->db)->table('schedule_exam_results as b')
-            ->select([
-                'a.user_code',
-                'a.user_name',
-                'b.plan_code',
-                'b.on_code as exam_code',
-                DB::raw("'$examDate' as exam_date"),
-                'b.ln_code as language_code',
-                'b.correct_answer as user_mark',
-                DB::raw("ROW_NUMBER() OVER (ORDER BY b.correct_answer DESC, b.time_taken ASC) as user_rank"),
-                'b.time_taken',
-                'a.user_photo_url'
-            ])
-            ->leftJoin('user_details as a', 'a.user_code', '=', 'b.user_code')
-            ->where('b.sh_code', $examCode)
-            ->where('b.plan_code', $planCode)
-            ->orderByDesc('b.correct_answer')
-            ->orderBy('b.time_taken')
-            ->get();
-
-        }else{
-
-            $results = DB::connection($ob->db)->table('daily_task_results as b')
-            ->select([
-                'a.user_code',
-                'a.user_name',
-                'b.plan_code',
-                'b.on_code as exam_code',
-                DB::raw("'$examDate' as exam_date"),
-                'b.ln_code as language_code',
-                'b.correct_answer as user_mark',
-                DB::raw("ROW_NUMBER() OVER (ORDER BY b.correct_answer DESC, b.time_taken ASC) as user_rank"),
-                'b.time_taken',
-                'a.user_photo_url'
-            ])
-            ->leftJoin('user_details as a', 'a.user_code', '=', 'b.user_code')
-            ->where('b.dy_code', $examCode)
-            ->where('b.plan_code', $planCode)
-            ->orderByDesc('b.correct_answer')
-            ->orderBy('b.time_taken')
-            ->get();
-
-        }
-        
-        $batchSize = 1000; // Process data in chunks (adjust as needed)
-        $leaderBoardToppers = [];
-        $leaderBoardDetails = [];
-        
-        collect($results)->chunk($batchSize)->each(function ($chunk) use (&$leaderBoardToppers, &$leaderBoardDetails, $ob) {
-            // Get user codes & exam dates from the chunk
-            $userCodes = $chunk->pluck('user_code')->toArray();
-            $examDates = $chunk->pluck('exam_date')->toArray();
-        
-            // Fetch existing records in bulk to avoid multiple queries
-            $existingToppers = DB::connection($ob->db)->table('leader_board_toppers')
-                ->whereIn('user_code', $userCodes)
-                ->whereIn('exam_date', $examDates)
-                ->pluck('user_code')
-                ->toArray();
-        
-            $existingDetails = DB::connection($ob->db)->table('leader_board_details')
-                ->whereIn('user_code', $userCodes)
-                ->whereIn('exam_date', $examDates)
-                ->pluck('user_code')
-                ->toArray();
-        
-            foreach ($chunk as $value) {
-                // Skip existing records
-                if (in_array($value->user_code, $existingToppers) || in_array($value->user_code, $existingDetails)) {
-                    continue;
+            $i =1;
+            $lbToppers = array();
+            $lbDetails = array();
+            foreach($examResults as $result)
+            {
+                $userCode = $result->user_code;
+                $userName = "";
+                $prPhoto  = "";
+                $object = array_column($userDetails, null, 'user_code')[$userCode] ?? false;
+                if($object != false){
+                    $userName = $object['user_name'];
+                    $prPhoto  = $object['user_photo_url'];
                 }
-        
-                $data = [
-                    'user_code' => $value->user_code,
-                    'user_name' => $value->user_name,
-                    'plan_code' => $value->plan_code,
-                    'exam_date' => $value->exam_date,
-                    'language_code' => $value->language_code,
-                    'user_mark' => $value->user_mark,
-                    'user_rank' => $value->user_rank,
-                    'time_taken' => $value->time_taken,
-                    'user_photo_url' => $value->user_photo_url,
-                    'created_at' => Carbon::now(),
-                    'updated_at' => Carbon::now()
-                ];
-        
-                if ($value->user_rank <= 10) {
-                    $leaderBoardToppers[] = $data;
-                } else {
-                    $leaderBoardDetails[] = $data;
+
+                $tempData = ['user_code' => $userCode, 'user_name' => $userName, 'plan_code' => $planCode, 'exam_code' => $examCode,
+                                            'exam_date' => $examDate, 'language_code' => $result->ln_code, 'user_mark' => $result->correct_answer,
+                                            'user_rank' => $i, 'time_taken' => $result->time_taken, 'user_photo_url' => $prPhoto, 
+                                            'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+
+                if($i <= 10) {
+                    array_push($lbToppers, $tempData);
+                }
+                else {
+                    array_push($lbDetails, $tempData);
+                }
+                $i++;
+            }
+
+            //Data Insertion
+            $irOneStatus = DB::connection($ob->db)->table('leader_board_toppers')->insert($lbToppers);
+
+            if($irOneStatus){
+                if(count($lbDetails) > 10){
+                    $collection = collect($lbDetails);   
+                    $chunks     = $collection->chunk(150); 
+                    $chunks->toArray(); 
+
+                    foreach($chunks as $chunk)
+                    {
+                        $chunkData   = json_decode(json_encode($chunk), true);
+                        $irTwoStatus = DB::connection($ob->db)->table('leader_board_details')->insert($chunkData);
+                        $irOneStatus = intval($irOneStatus) + intval($irTwoStatus);
+                    }
                 }
             }
-        
-            // Insert in chunks to prevent memory overflow
-            if (!empty($leaderBoardToppers)) {
-                DB::connection($ob->db)->table('leader_board_toppers')->insert($leaderBoardToppers);
-                $leaderBoardToppers = []; // Clear memory
+
+            if($irOneStatus > 0){
+                return redirect()->back()->with('success', $irOneStatus . '-Data moved successfully!');
             }
-        
-            if (!empty($leaderBoardDetails)) {
-                DB::connection($ob->db)->table('leader_board_details')->insert($leaderBoardDetails);
-                $leaderBoardDetails = []; // Clear memory
-            }
-        });
-        
-        // Return appropriate message
-        if (empty($leaderBoardToppers) && empty($leaderBoardDetails)) {
-            return redirect()->back()->with('warning', 'The data has already been moved!');
+
         }
-        
-        return redirect()->back()->with('success', 'Data moved successfully!');
+        else if($examType == "2") {
+            //Schedule
+            $examDetail = DB::connection($ob->db)->table('plan_schedule_exams')->select('schedule_exam_code', 'exam_date')
+                                                                        ->where('plan_code', $planCode)->where('id', $examId)->first();
+
+            if(empty($examDetail)){
+                return redirect()->back()->with('warning', "No Exam code is found...");
+            }
+
+            $examCode = $examDetail->schedule_exam_code;
+            $examDate = $examDetail->exam_date;
+
+            $examResults = DB::connection($ob->db)->select("SELECT  trans_id, user_code, plan_code, sh_code, ln_code, @exd := '".$examDate."' as exam_date,
+                                                                    correct_answer, time_taken, 
+                                                                    @rev := '0' as revision_only,  @rvs := '0' as revision_score, @str := '0' as star_count, 
+                                                                    created_at, updated_at
+                                                                    FROM
+                                                                    admin_development.schedule_exam_results WHERE sh_code = '".$examCode."' AND 
+                                                                    plan_code = '".$planCode."' AND all_answer != '-' ORDER BY correct_answer DESC , time_taken ASC;");
+
+            $examResults = json_decode(json_encode($examResults), true);
+            $irOneStatus = 0;
+
+            if(count($examResults) > 0){
+                $collection = collect($examResults);   
+                $chunks     = $collection->chunk(150); 
+                $chunks->toArray(); 
+
+                foreach($chunks as $chunk)
+                {
+                    $chunkData   = json_decode(json_encode($chunk), true);
+                    $irTwoStatus = DB::connection($ob->db)->table('schedule_exam_plan_results')->insert($chunkData);
+                    $irOneStatus = intval($irOneStatus) + intval($irTwoStatus);
+                }
+            }
+
+            if($irOneStatus > 0){
+                return redirect()->back()->with('success', $irOneStatus . '-Data moved successfully!');
+            }
+
+        }
+        else if($examType == "3") {
+            return redirect()->back()->with('warning', 'Under Construction....');
+        }
+
+        return redirect()->back()->with('warning', $irOneStatus . '-Data is not moved');
         
     }
 
-    public function getDetails(Request $request)
+    public function checkOne(Request $request)
     {
-       
-    	$ob = GetCommon::getUserDetails($request);
+        $ob = GetCommon::getUserDetails($request);
+        
+        $examCategory = DB::connection($ob->db)->table('exam_categories')->get();
+        $subCategory  = DB::connection($ob->db)->table('exams')->get();
 
-        if($request->pwd != 2421){
-
-            return response()->json(['status' => false, 'Message' => 'Invalid Password!']);
-        }
-
-        $curAffairCounts = DB::connection($ob->db)
-        ->table('daily_current_affair_details')
-        ->selectRaw('
-            COALESCE(SUM(CASE WHEN cur_status = "1" AND ln_code = "LN01" THEN 1 ELSE 0 END), 0) AS active_count_tamil,
-            COALESCE(SUM(CASE WHEN cur_status = "2" AND ln_code = "LN01" THEN 1 ELSE 0 END), 0) AS inactive_count_tamil,
-            COALESCE(SUM(CASE WHEN cur_status = "1" AND ln_code = "LN02" THEN 1 ELSE 0 END), 0) AS active_count_english,
-            COALESCE(SUM(CASE WHEN cur_status = "2" AND ln_code = "LN02" THEN 1 ELSE 0 END), 0) AS inactive_count_english
-        ')
-        ->where('cur_date', $request->date)
-        ->first();
-    
-
-    	return response()->json(['status' => true, 'role' => $ob, 'v' => '11', 'pageName' => 'Current Affair Detais', 'currentAffairCount' => $curAffairCounts]);
-
-    
+        return view('aspirant.leader_board.check_one',  ['role' => $ob, 'v' => '11', 'pageName' => 'Leader Board Check', 'category' => $examCategory, 'subCategory' =>$subCategory]);
     }
 
-    public function changeStatus(Request $request)
+    public function checkTwo(Request $request)
     {
 
         $ob = GetCommon::getUserDetails($request);
 
-        if($request->pwd != 2421){
+        $catCode    = trim($request->cat_code);
+        $subCatCode = trim($request->ex_code);
+        $planCode   = trim($request->plan_code);
+        $examId     = trim($request->exam_date);
+        $examType   = trim($request->exam_type);
 
-            return response()->json(['status' => false, 'Message' => 'Invalid Password!']);
+        if($examType == "1") {
+            $examDetail = DB::connection($ob->db)->table('plan_online_exams')->select('online_exam_code', 'exam_date')
+                                                                        ->where('plan_code', $planCode)->where('id', $examId)->first();
+
+            if(empty($examDetail)){
+               return redirect()->back()->with('warning', "No Exam code is found...");
+            }
+
+            $examCode = $examDetail->online_exam_code;
+            $examDate = $examDetail->exam_date;
+
+            $examResults = DB::connection($ob->db)->select("SELECT  user_code, ln_code, correct_answer, time_taken  FROM
+                                                                    admin_development.online_exam_results WHERE on_code = '".$examCode."' AND plan_code = '".$planCode."' 
+                                                                    ORDER BY correct_answer DESC , time_taken ASC;");
+
+            $examResults1 = json_decode(json_encode($examResults), true);
+            $userCodes    = array_column($examResults1, 'user_code');
+            $userDetails1  = DB::connection($ob->db)->table('user_details')->select('user_code', 'user_name', 'user_mobile')->whereIn('user_code', $userCodes)->get();
+            $userDetails  = json_decode(json_encode($userDetails1), true);
+
+            $lbToppers = DB::connection($ob->db)->table('leader_board_toppers')->select('user_code', 'user_mark', 'user_rank', 'time_taken')
+                                                                    ->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+
+            $lbDetails = DB::connection($ob->db)->table('leader_board_details')->select('user_code', 'user_mark', 'user_rank', 'time_taken')
+                                                                    ->where('plan_code', $planCode)->where('exam_code', $examCode)->get();
+
+            $lbToppers  = json_decode(json_encode($lbToppers), true);
+            $lbDetails  = json_decode(json_encode($lbDetails), true);
+            $lbTotal    = array_merge($lbToppers, $lbDetails);
+
+            $str = "<!doctype html><html lang='en'><head>
+            <meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+            <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC' crossorigin='anonymous'>
+            <title>Vidhvaa</title>
+            </head><body><br><br>";
+            $str .= "<div class='container'><h1>LEADE BOARD CHECK</h1>";
+            $str .= "<a class='btn btn-outline-primary btn-sm mb-0' href ='".url('aspirant/leader/board/check-one')."''>Back</a>";
+            $str .= "<div class='row'><div class='col-12 col-xs-12 col-sm-12 col-md-12 col-lg-12'><div class='table-responsive'>";
+            $str .= "<table class='table table-striped'>";
+            $str .= "<tr><th>NO</th><th>USER CODE</th><th>USER NAME</th><th>USER MOBILE</th><th>Mark</th><th>Time</th><th>Rank</th>";
+            $str .= "<th>LB Mark</th><th>LB Time</th><th>Difference</th></tr>";
+
+
+            $i =1;
+            $lbToppers = array();
+            $lbDetails = array();
+            foreach($examResults as $result)
+            {
+                $userCode   = $result->user_code;
+                $userName   = "";
+                $userMobile = "";
+                $lbMark     = "";
+                $lbTime     = "";
+                $lbRank     = "";
+
+                $object = array_column($userDetails, null, 'user_code')[$userCode] ?? false;
+                if($object != false){
+                    $userName   = $object['user_name'];
+                    $userMobile = $object['user_mobile'];
+                }
+
+                $object1 = array_column($lbTotal, null, 'user_code')[$userCode] ?? false;
+                if($object1 != false){
+                    $lbMark = $object1['user_mark'];
+                    $lbTime = $object1['time_taken'];
+                    $lbRank = $object1['user_rank'];
+                }
+
+                $str .= "<tr>";
+                $str .= "<td>" . ($i++) ."</td>";
+                $str .= "<td>" . $userCode ."</td>";
+                $str .= "<td>" . $userName ."</td>";
+                $str .= "<td>" . $userMobile ."</td>";
+                $str .= "<td>" . $result->correct_answer ."</td>";
+                $str .= "<td>" . $result->time_taken ."</td>";
+                $str .= "<td>" . $lbRank ."</td>";
+                $str .= "<td>" . $lbMark ."</td>";
+                $str .= "<td>" . $lbTime ."</td>";
+
+                if($result->correct_answer != $lbMark || $result->time_taken != $lbTime){
+                    $str .= "<td> Diff</td>";
+                }
+                else {
+                     $str .= "<td></td>";
+                }
+
+                $str .= "</tr>";
+            }
+
+            echo $str;
+        }
+        else if($examType == "2") {
+            //Schedule
+            echo "Under Construction....";
+
+        }
+        else if($examType == "3") {
+            echo "Under Construction....";
         }
 
-
-        $curAffair = DB::connection($ob->db)
-        ->table('daily_current_affair_details')
-        ->select('id')
-        ->where('cur_date', $request->date)
-        ->get();
-    
-        DB::connection($ob->db)
-        ->table('daily_current_affair_details')
-        ->whereIn('id', $curAffair->pluck('id')) // Use pluck to get an array of IDs
-        ->update(['cur_status' => $request->status]); // Corrected the syntax for update
-    
-        $curAffairCounts = DB::connection($ob->db)
-        ->table('daily_current_affair_details')
-        ->selectRaw('
-            COALESCE(SUM(CASE WHEN cur_status = "1" AND ln_code = "LN01" THEN 1 ELSE 0 END), 0) AS active_count_tamil,
-            COALESCE(SUM(CASE WHEN cur_status = "2" AND ln_code = "LN01" THEN 1 ELSE 0 END), 0) AS inactive_count_tamil,
-            COALESCE(SUM(CASE WHEN cur_status = "1" AND ln_code = "LN02" THEN 1 ELSE 0 END), 0) AS active_count_english,
-            COALESCE(SUM(CASE WHEN cur_status = "2" AND ln_code = "LN02" THEN 1 ELSE 0 END), 0) AS inactive_count_english
-        ')
-        ->where('cur_date', $request->date)
-        ->first();
-
-    	return response()->json(['status' => true, 'role' => $ob, 'v' => '11', 'pageName' => 'Current Affair Detais', 'currentAffairCount' => $curAffairCounts, 'message' => "Status Changed Successfully"]);
-
+        //echo "No Data Found.......";
+        
     }
     
-
 }

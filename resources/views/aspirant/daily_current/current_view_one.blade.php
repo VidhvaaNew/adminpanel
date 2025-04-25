@@ -35,7 +35,7 @@
         </div>
         <div class="card-body px-4 pt-2 pb-2">
           <!-- Add your data --> 
-               <form id="id_mat_form" class="user" action="{{url('aspirant/daily/current/view/two')}}" method="post" >
+               <form id="id_ca_form" class="user" action="{{url('aspirant/daily/current/view/two')}}" method="post" >
                 <input type="hidden" name="_token"   value="{{ csrf_token() }}">
                 
                <div class="form-group row">
@@ -59,15 +59,13 @@
                  <hr>
                 <div class="form-group row" style = "margin-bottom:6px;">
                   <div class="col-sm-12 col-xl-4 col-md-4 mb-3 mb-sm-0">
-                      <a href="#" class="btn btn-primary btn-user btn-block" id = "btn_submit">
-                        View Current Affair
-                        </a>
+                      <a href="#" class="btn btn-primary btn-user btn-block" id = "btn_submit"> View Current Affair</a>
                   </div>
                   <div class="col-sm-12 col-xl-4 col-md-4">
-                    
+                        <a href="#" class="btn btn-primary btn-user btn-block" id = "btn_active"> Activate All</a>
                   </div>
                   <div class="col-sm-12 col-xl-4 col-md-4">
-                       
+                       <a href="#" class="btn btn-primary btn-user btn-block" id = "btn_inactive">In-Activate All</a>
                   </div>
                 </div>
 
@@ -95,29 +93,16 @@ if(session()->has('Result'))
     if($status)
     {
         echo "<script>
-        $(document).ready(function() 
-        {
-            iziToast.success({
-                title: 'OK',
-                position: 'center',
-                backgroundColor: '#cb0c9f',
-                titleColor: '#ffffff',
-                messageColor: '#ffffff',
-                message: '".$message."',
-            });
+        $(document).ready(function()  {
+            iziToast.success({ title: 'OK', position: 'center', backgroundColor: '#cb0c9f', titleColor: '#ffffff', messageColor: '#ffffff', message: '".$message."', });
         });
         </script>";
     }
     else 
     {
         echo "<script>
-        $(document).ready(function() 
-        {
-            iziToast.error({
-                title: 'Error!',
-                position: 'center',
-                message: '".$message."',
-            });
+        $(document).ready(function()  {
+            iziToast.error({ title: 'Error!', position: 'center', message: '".$message."', });
         });
         </script>";
     }
@@ -127,55 +112,82 @@ if(session()->has('Result'))
 <script>
  $(document).ready(function() 
   {
-    $('#cur_date').datetimepicker({
-            format: 'YYYY-MM-DD'
-    });
-
+    $('#cur_date').datetimepicker({ format: 'YYYY-MM-DD' });
    
     $('#btn_submit').on('click',function(e)
     {
         e.preventDefault();
-        
-        var z =[];
-        z = checkData();
-        
-        if(z[0] == 0)
-        {
-            iziToast.question({
-                timeout: 20000,
-                close: false,
-                overlay: true,
-                displayMode: 'once',
-                id: 'question',
-                zindex: 999,
-                title: 'Daily Current Affairs ',
-                message: 'Are you sure?',
-                position: 'center',
-                buttons: [
-                    ['<button><b>YES</b></button>', function (instance, toast) {
-                        $('#id_mat_form').submit();
-                    }, true],
-                    ['<button>NO</button>', function (instance, toast) {
-             
-                        instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
-             
-                    }],
-                ],
-                onClosing: function(instance, toast, closedBy){
-                    console.info('Closing | closedBy: ' + closedBy);
-                },
-                onClosed: function(instance, toast, closedBy){
-                    console.info('Closed | closedBy: ' + closedBy);
-                }
-            });
-
-            
-        }
-        else 
-        {
+        var z =checkData();
+        if(z[0] != 0){
             iziToast.error({ title: 'Error!', position: 'center', message: z[1]});
+            return false;
         }
         
+        iziToast.question({
+            timeout: 20000, close: false, overlay: true, displayMode: 'once', id: 'CA', zindex: 999, title: 'Daily Current Affairs ',
+            message: 'Are you sure?', position: 'center',
+            buttons: [
+                ['<button><b>YES</b></button>', function (instance, toast) {
+                    $('#id_ca_form').attr('action', "/aspirant/daily/current/view/two").submit();
+                }, true],
+                ['<button>NO</button>', function (instance, toast) {
+                    instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                }],
+            ],
+            onClosing: function(instance, toast, closedBy){ console.info('Closing | closedBy: ' + closedBy); },
+            onClosed: function(instance, toast, closedBy){ console.info('Closed | closedBy: ' + closedBy); }
+        });
+        
+    });
+
+    $('#btn_active').on('click',function(e)
+    {
+        e.preventDefault();
+        var z =checkData();
+        if(z[0] != 0){
+            iziToast.error({ title: 'Error!', position: 'center', message: z[1]});
+            return false;
+        }
+        
+        iziToast.question({
+            timeout: 20000, close: false, overlay: true, displayMode: 'once', id: 'CA', zindex: 999, title: 'Daily Current Affairs ',
+            message: 'Are you sure Active all CA?', position: 'center',
+            buttons: [
+                ['<button><b>YES</b></button>', function (instance, toast) {
+                    $('#id_ca_form').attr('action', "/aspirant/daily/current/active/all").submit();
+                }, true],
+                ['<button>NO</button>', function (instance, toast) {
+                    instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                }],
+            ],
+            onClosing: function(instance, toast, closedBy){ console.info('Closing | closedBy: ' + closedBy); },
+            onClosed: function(instance, toast, closedBy){ console.info('Closed | closedBy: ' + closedBy); }
+        });
+    });
+
+    $('#btn_inactive').on('click',function(e)
+    {
+        e.preventDefault();
+        var z =checkData();
+        if(z[0] != 0){
+            iziToast.error({ title: 'Error!', position: 'center', message: z[1]});
+            return false;
+        }
+        
+        iziToast.question({
+            timeout: 20000, close: false, overlay: true, displayMode: 'once', id: 'CA', zindex: 999, title: 'Daily Current Affairs ',
+            message: 'Are you sure Active all CA?', position: 'center',
+            buttons: [
+                ['<button><b>YES</b></button>', function (instance, toast) {
+                    $('#id_ca_form').attr('action', "/aspirant/daily/current/in-active/all").submit();
+                }, true],
+                ['<button>NO</button>', function (instance, toast) {
+                    instance.hide({ transitionOut: 'fadeOut' }, toast, 'button');
+                }],
+            ],
+            onClosing: function(instance, toast, closedBy){ console.info('Closing | closedBy: ' + closedBy); },
+            onClosed: function(instance, toast, closedBy){ console.info('Closed | closedBy: ' + closedBy); }
+        });
     });
         
     function checkData()

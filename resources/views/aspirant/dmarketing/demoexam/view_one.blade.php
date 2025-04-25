@@ -97,6 +97,7 @@
                             <?php 
                                   $paid = "";
                                   $plRegDate = "";
+                                  $userName = $user->user_name;
                                   if($user->user_code != "")
                                   {
                                       $object = array_column($paidUsers, null, 'user_code')[$user->user_code] ?? false;
@@ -104,6 +105,11 @@
                                           $paid = "<span class='badge bg-gradient-success'>PAID</span>";
                                           $plRegDate = $object['plan_registered_date'];
                                       }
+                                  }
+                                  
+                                  if($userName == "")
+                                  {
+                                      $userName = (array_key_exists($user->user_mobile, $whatData)) ? $whatData[$user->user_mobile] : "-";
                                   }
 
                                   $timeTaken = "";
@@ -114,7 +120,7 @@
                             ?>
                               <td>{{ $j }}</td>
                               <td> {{ $user->user_mobile }}</td>
-                              <td> {{ $user->user_name }}</td>
+                              <td> {{ $userName }}</td>
                               <td> {{ $user->user_district }}</td>
                               <td> {{ $user->user_organization }}</td>
                               <td> {{ $user->user_mark }}</td>

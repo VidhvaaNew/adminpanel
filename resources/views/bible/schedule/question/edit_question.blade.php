@@ -433,7 +433,7 @@
   <script src="{{asset('assets/js/plugins/chartjs.min.js')}} "></script>
   <script async defer src="https://buttons.github.io/buttons.js"></script>
   <script src="{{asset('assets/js/soft-ui-dashboard.js')}}"></script>
-  <script src="https://cdn.ckeditor.com/4.15.1/full/ckeditor.js"></script>
+  <script src="{{asset('ckeditor/ckeditor.js')}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js" integrity="sha512-Zq9o+E00xhhR/7vJ49mxFNJ0KQw1E1TMWkPTxrWcnpfEFDEXgUiwJHIKit93EW/XxE31HSI5GEOW06G6BF1AtA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
@@ -478,7 +478,9 @@
 <script>
 $(document).ready(function() 
 {
-
+    CKEDITOR.editorConfig = function( config ) {
+        config.versionCheck = false;
+    };
     
     CKEDITOR.replace( 'ques_question', {
        height:"100px",

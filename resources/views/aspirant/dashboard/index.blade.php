@@ -1,6 +1,6 @@
 @extends('layouts.aspirant')
 @section('styles')  
-     <meta http-equiv="refresh" content="35" />
+     <meta http-equiv="refresh" content="55" />
 @stop
 @section('content-nav')
 <nav aria-label="breadcrumb">
@@ -16,14 +16,14 @@
 @if($role->role == "ADMIN" || $role->role == "DMARKETING")
 <div class="row">
     <!-- first column -->
-    <div class="col-lg-9 mb-md-0 mb-4">
+    <div class="col-lg-6 mb-md-0 mb-4">
       <div class="row mt-1">
-        <div class="col-lg-5 mb-lg-0 mb-2">
+        <div class="col-lg-12 mb-lg-0 mb-2">
           <div class="card z-index-2">
             <div class="card-body p-3">
               <div class="bg-gradient-dark border-radius-lg py-3 pe-1 mb-1">
                 <div class="chart">
-                  <canvas id="chart-bars" class="chart-canvas" height="170"></canvas>
+                  <canvas id="chart-line" class="chart-canvas" height="300"></canvas>
                 </div>
               </div>
               <h6 class="ms-2 mt-2 mb-0"> {{$planName}} </h6>
@@ -134,64 +134,7 @@
             </div>
           </div>
         </div>
-        <div class="col-lg-7">
-          <div class="card z-index-2">
-            <div class="card-header pb-0">
-              <h6>App Downloaded Users Overview</h6>
-              <p class="text-sm" style="margin-bottom: 4px !important;">
-                <i class="fa fa-arrow-up text-success"></i>
-                <span class="font-weight-bold">4% more</span> in 2024
-              </p>
-            </div>
-            <div class="card-body p-1">
-              <div class="chart">
-                <canvas id="chart-line" class="chart-canvas" height="300"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-
-       
       </div>
-
-      <!----  2.1-->
-      <div class="row my-4">
-        <div class="col-lg-12 col-md-6 mb-md-0 mb-4">
-          <div class="card">
-            
-            <div class="card-body px-0" style="padding-top:4px !important; padding-bottom:4px !important;">
-               <div class="row">
-                <div class="col-sm-12 col-md-12 col-lg-12 text-left"  style="padding-left:15px;">
-                   <p>Mission 2025 Whatsapp Enquiries (From 10.03.2025 02:00 PM)</p>
-                  <table class="table align-items-center mb-0">
-                    <tbody id = "what_body">
-                     
-                    </tbody>
-                  </table>
-               </div> 
-               <!--<div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
-                 <p>Womens Day App Download Enquiries (From 12.02.2025 07:00 PM)</p>
-                  <table class="table align-items-center mb-0">
-                    <tbody id = "app_body">
-                     
-                    </tbody>
-                  </table>
-               </div> 
-                <div class="col-sm-12 col-md-12 col-lg-4 text-left"  style="padding-left:15px;">
-                 <p>Demo Exam Details (From 01.03.2025 04:00 PM)</p>
-                  <table class="table align-items-center mb-0">
-                    <tbody id = "demo_body">
-                     
-                    </tbody>
-                  </table>
-               </div> -->
-
-            </div>
-          </div>
-        </div>
-       
-      </div>
-    </div>
 
       <!----  2-->
       <div class="row my-4">
@@ -269,14 +212,120 @@
       </div>
     </div>
 
-    <!-- second column -->
+     <!-- second column -->
+    <div class="col-lg-3 mb-md-0 mb-4">
+        <div class="row">
+          <div class="col-lg-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-header pb-0">
+                <h6 style="margin-bottom: 3px !important;">C.A Live App Download Users</h6>
+                <p style="margin-bottom: 3px !important;">(From 11.03.2025 09:00 PM)</p>
+              </div>
+              <div class="card-body p-2">
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "app_body">
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="height:10px !important"></div>
+        <div class="row">
+          <div class="col-lg-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-header pb-0">
+                <h6 style="margin-bottom: 3px !important;">C.A Live Whatsapp Enquiries</h6>
+                <p style="margin-bottom: 3px !important;">(From 11.03.2025 09:00 PM)</p>
+              </div>
+              <div class="card-body p-2">
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "what_body">
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="height:10px !important"></div>
+
+        <div class="row">
+          <div class="col-lg-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-header pb-0">
+                <h6 style="margin-bottom: 3px !important;">C.A App Demo Exam Written</h6>
+                <p style="margin-bottom: 3px !important;">(From 12.03.2025 07:00 PM)</p>
+              </div>
+              <div class="card-body p-2">
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "ca_demo_app_body">
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="height:10px !important"></div>
+        <div class="row">
+          <div class="col-lg-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-header pb-0">
+                <h6 style="margin-bottom: 3px !important;">UPSC Whatsapp Enquiries</h6>
+                <p style="margin-bottom: 3px !important;">(From 15.03.2025 10:00 AM)</p>
+              </div>
+              <div class="card-body p-2">
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "upsc_what_body">
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="height:10px !important"></div>
+        <div class="row">
+          <div class="col-lg-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-header pb-0">
+                <h6 style="margin-bottom: 3px !important;">Mission 2025 Whatsapp Enquiries</h6>
+                <p style="margin-bottom: 3px !important;">(From 10.03.2025 02:00 PM)</p>
+              </div>
+              <div class="card-body p-2">
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "mission_what_body">
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="height:10px !important"></div>
+        <div class="row">
+          <div class="col-lg-12 col-md-6">
+            <div class="card h-100">
+              <div class="card-header pb-0">
+                <h6 style="margin-bottom: 3px !important;">CA Demo Model Whatsapp Enquiries</h6>
+                <p style="margin-bottom: 3px !important;">(From 10.03.2025 02:00 PM)</p>
+              </div>
+              <div class="card-body p-2">
+                  <table class="table align-items-center mb-0">
+                    <tbody id = "ca_demo_what_body">
+                    </tbody>
+                  </table>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <!-- third column -->
     <div class="col-lg-3 mb-md-0 mb-4">
         <div class="row">
          <div class="col-lg-12 col-md-6">
           <div class="card h-100">
             <div class="card-header pb-0">
               <h6>Whatsapp Replies</h6>
-              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/one')}}">Send Message</a>
+              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/new')}}">Send Message</a>
               <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/individual')}}">Send Individual Msg</a>
             </div>
             <div class="card-body p-3">
@@ -300,7 +349,7 @@
           <div class="card h-100">
             <div class="card-header pb-0">
               <h6>Whatsapp Replies</h6>
-              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/one')}}">Send Message</a>
+              <a class="btn btn-outline-primary btn-sm mb-0" href ="{{url('aspirant/digital/whatsapp/view/new')}}">Send Message</a>
             </div>
             <div class="card-body p-3">
               <div class="timeline timeline-one-side" id = "what_data">
@@ -409,8 +458,12 @@
                     $('#id_over').html("Coupon Applied :"+response.overCoupon + "&nbsp;&nbsp;( + " + response.todayCoupon + " Today )");
 
                     $('#what_body').html(response.whatEnq);
+                    $('#mission_what_body').html(response.missionWhatEnq);
+                    $('#upsc_what_body').html(response.upscWhatEnq);
+                    $('#ca_demo_app_body').html(response.appDemoWritten);
                     $('#app_body').html(response.appEnq);
                     $('#demo_body').html(response.demoEnq);
+                    $('#ca_demo_what_body').html(response.caDemoEnquiry);
             
 
                     var str = "";
@@ -475,7 +528,7 @@
                     });
                     $('#tex_body').html(stx);
 
-                    callPaymentChart(response.n9, response.n8, response.n7, response.n6, response.n5, response.n4, response.n3, response.n2, response.n1)
+                    
 
 
                  }
@@ -486,114 +539,6 @@
           });
       }
 
-      function callPaymentChart(n9, n8, n7, n6, n5, n4, n3, n2, n1)
-      {
-           
-
-            var d = new Date(); // today!
-            d.setDate(d.getDate() - 8);
-            var x9 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 7);
-            var x8 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 6);
-            var x7 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 5);
-            var x6 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 4);
-            var x5 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 3);
-            var x4 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 2);
-            var x3 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            d.setDate(d.getDate() - 1);
-            var x2 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            d = new Date();
-            var x1 = d.getDate() + "-" + (d.getMonth() + 1) + "-" + d.getFullYear();
-
-            var ctx = document.getElementById("chart-bars").getContext("2d");
-            var myChart;
-
-
-          myChart = new Chart(ctx, {
-            type: "bar",
-            data: {
-              labels: [x9, x8, x7, x6, x5, x4, x3, x2, x1],
-              datasets: [{
-                label: "Sales",
-                tension: 0.4,
-                borderWidth: 0,
-                borderRadius: 4,
-                borderSkipped: false,
-                backgroundColor: "#fff",
-                data: [n9, n8, n7, n6, n5, n4, n3, n2, n1],
-                maxBarThickness: 6
-              }, ],
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: {
-                legend: {
-                  display: false,
-                }
-              },
-              interaction: {
-                intersect: false,
-                mode: 'index',
-              },
-              scales: {
-                y: {
-                  grid: {
-                    drawBorder: false,
-                    display: false,
-                    drawOnChartArea: false,
-                    drawTicks: false,
-                  },
-                  ticks: {
-                    suggestedMin: 0,
-                    suggestedMax: 500,
-                    beginAtZero: true,
-                    padding: 15,
-                    font: {
-                      size: 14,
-                      family: "Open Sans",
-                      style: 'normal',
-                      lineHeight: 2
-                    },
-                    color: "#fff"
-                  },
-                },
-                x: {
-                  grid: {
-                    drawBorder: false,
-                    display: false,
-                    drawOnChartArea: false,
-                    drawTicks: false
-                  },
-                  ticks: {
-                    display: false
-                  },
-                },
-              },
-            },
-          });
-      }
-
 
       function loadUserData()
       {
@@ -601,7 +546,7 @@
               headers: { 'X-CSRF-Token' : $('meta[name=_token]').attr('content') }
           });
           jQuery.ajax({
-              url:'user/chart',
+              url:'user-chart',
               type: 'GET',
               dataType: "json",
               success: function( data ){
@@ -622,14 +567,14 @@
 
             var gradientStroke1 = ctx2.createLinearGradient(0, 230, 0, 50);
 
-            gradientStroke1.addColorStop(1, 'rgba(203,12,159,0.2)');
-            gradientStroke1.addColorStop(0.2, 'rgba(72,72,176,0.0)');
-            gradientStroke1.addColorStop(0, 'rgba(203,12,159,0)'); //purple colors
+            gradientStroke1.addColorStop(1, 'rgba(64, 159, 19,0.2)');
+            gradientStroke1.addColorStop(0.2, 'rgba(174, 236, 145,0.0)');
+            gradientStroke1.addColorStop(0, 'rgba(64, 159, 19,0)'); //purple colors
 
             var gradientStroke2 = ctx2.createLinearGradient(0, 230, 0, 50);
 
-            gradientStroke2.addColorStop(1, 'rgba(20,23,39,0.2)');
-            gradientStroke2.addColorStop(0.2, 'rgba(72,72,176,0.0)');
+            gradientStroke2.addColorStop(1, 'rgba(252, 243, 207, 0.2)');
+            gradientStroke2.addColorStop(0.2, 'rgba(255, 233, 142 ,0.0)');
             gradientStroke2.addColorStop(0, 'rgba(20,23,39,0)'); //purple colors
 
             new Chart(ctx2, {
@@ -637,11 +582,11 @@
               data: {
                 labels: ref,
                 datasets: [{
-                    label: "Existing Users",
+                    label: "Subscribed Users",
                     tension: 0.4,
                     borderWidth: 0,
                     pointRadius: 0,
-                    borderColor: "#cb0c9f",
+                    borderColor: "#52be80",
                     borderWidth: 3,
                     backgroundColor: gradientStroke1,
                     fill: true,
@@ -650,11 +595,11 @@
 
                   },
                   {
-                    label: "New Users",
+                    label: "App downloads",
                     tension: 0.4,
                     borderWidth: 0,
                     pointRadius: 0,
-                    borderColor: "#3A416F",
+                    borderColor: "#f4d03f",
                     borderWidth: 3,
                     backgroundColor: gradientStroke2,
                     fill: true,
@@ -746,7 +691,7 @@
                 str += '<div class="timeline-block mb-3"><span class="timeline-step">';
                 str +='<i class="ni ni-chat-round text-success text-gradient"></i>';
                 str += '</span><div class="timeline-content">';
-                if(data.msg_type == 'text'){
+                if(data.msg_type == 'text' || data.msg_type == 'button'){
                   str += '<h6 class="text-dark text-sm font-weight-bold mb-0">'+ data.msg_data +'</h6>';
                 }
                 else if(data.msg_type == 'reaction'){

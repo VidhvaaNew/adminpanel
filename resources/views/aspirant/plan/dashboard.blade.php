@@ -87,7 +87,10 @@
         </div>
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
+            <!--
             <a class="btn btn-style" href ="{{url('aspirant/question/move/one')}}">Move Question</a>
+            -->
+            <a class="btn btn-style" href ="{{url('aspirant/plan/question/same/move/one')}}">Move Question</a>
           </div>
         </div>
       </div>
@@ -113,13 +116,26 @@
             <a class="btn btn-style" href ="{{url('aspirant/exam/users')}}">Exam Plan Users</a>
           </div>
         </div>
+        
+      </div>
+       <br>
+      <div class="row">
         <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
           <div class="card">
-            
+            <a class="btn btn-style" href ="{{url('aspirant/plan/exam/result/deviation/one')}}">Deviation</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-style" href ="{{url('aspirant/leader/board/view')}}">Leader Board Move</a>
+          </div>
+        </div>
+        <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+          <div class="card">
+            <a class="btn btn-style" href ="{{url('aspirant/leader/board/check-one')}}">Leader Board Check</a>
           </div>
         </div>
       </div>
-       <br>
       
       <div class="row mt-4">
         <div class="col-lg-8">

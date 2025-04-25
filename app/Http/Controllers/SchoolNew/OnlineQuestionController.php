@@ -5,20 +5,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Libraries\GetCommon;
 use App\Libraries\ImageUpload;
-
-use App\Models\SchoolV2\OnlineExam;
-use App\Models\SchoolV2\OnlineExamQuestion;
-use App\Models\SchoolV2\OnlineExamResult;
-
-use App\Models\SchoolV2\Exam;
-use App\Models\SchoolV2\ExamCategory;
-use App\Models\SchoolV2\PlanDetail;
-use App\Models\SchoolV2\PlanExamDetail;
-use App\Models\SchoolV2\PlanScheduleExam;
-
+use App\Libraries\Util;
 use DB;
 use Session;
-
 
 class OnlineQuestionController extends Controller
 {
@@ -35,11 +24,8 @@ class OnlineQuestionController extends Controller
         $examCategory  = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory   = DB::connection($ob->db)->table('exams')->get();
     	
-    	return view('newschool.online.question.view_question_one',  ['role' => $ob, 'v' => '7', 
-                                                                'pageName' => 'Online Exam Question', 
-                                                                'schedules' => $scheduleExams,
-                                                                'category' => $examCategory, 'subCategory' =>$subCategory
-                                                                ]);
+    	return view('newschool.online.question.view_question_one',  ['role' => $ob, 'v' => '7', 'pageName' => 'Online Exam Question',  'schedules' => $scheduleExams,
+                                                                'category' => $examCategory, 'subCategory' =>$subCategory ]);
     }
 
     public function viewTwo(Request $request)
@@ -51,17 +37,17 @@ class OnlineQuestionController extends Controller
         $examCode = trim($request->exam_code);
         $langCode = trim($request->ln_code);
 
-        
-
-        $scheduleQuestions = DB::connection($ob->db)->table('online_exam_questions')->where('on_code', $examCode)->where('ln_code', $langCode)->orderByRaw("CAST(on_order as UNSIGNED) ASC")->get();
+        $scheduleQuestions = DB::connection($ob->db)->table('online_exam_questions')->where('on_code', $examCode)->where('ln_code', $langCode)
+                                                                    ->orderByRaw("CAST(on_order as UNSIGNED) ASC")->get();
         $examCategory      = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory       = DB::connection($ob->db)->table('exams')->get();
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'ONL_QUES_VIEW', 'ref_id' => $examCode, 'user_agent' => GetCommon::getAgent($request),
+                        'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
         
-        return view('newschool.online.question.view_question_two',  ['role' => $ob, 'v' => '7', 
-                                                                'pageName' => 'Online Exam Question', 
-                                                                'scheduleQuestions' => $scheduleQuestions, 'examCode' => $examCode, 'langCode' => $langCode,
-                                                                'category' => $examCategory, 'subCategory' => $subCategory
-                                                                ]);
+        return view('newschool.online.question.view_question_two',  ['role' => $ob, 'v' => '7', 'pageName' => 'Online Exam Question',  'scheduleQuestions' => $scheduleQuestions, 
+                                                                'examCode' => $examCode, 'langCode' => $langCode, 'category' => $examCategory, 'subCategory' => $subCategory ]);
     }
 
     public function viewPrint(Request $request)
@@ -77,12 +63,13 @@ class OnlineQuestionController extends Controller
                                         ->where('ln_code',$langCode)->orderByRaw("CAST(on_code as UNSIGNED) ASC")->get();
         $examCategory      = DB::connection($ob->db)->table('exam_categories')->get();
         $subCategory       = DB::connection($ob->db)->table('exams')->get();
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'ONL_QUES_PRINT', 'ref_id' => $examCode, 'user_agent' => GetCommon::getAgent($request),
+                        'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
         
-        return view('newschool.online.question.view_question_print',  ['role' => $ob, 'v' => '3', 
-                                                                'pageName' => 'Online Exam Question', 
-                                                                'scheduleQuestions' => $scheduleQuestions, 'examCode' => $examCode, 'langCode' => $langCode,
-                                                                'category' => $examCategory, 'subCategory' =>$subCategory
-                                                                ]);
+        return view('newschool.online.question.view_question_print',  ['role' => $ob, 'v' => '3', 'pageName' => 'Online Exam Question', 'scheduleQuestions' => $scheduleQuestions, 
+                                                                'examCode' => $examCode, 'langCode' => $langCode, 'category' => $examCategory, 'subCategory' =>$subCategory ]);
     }
 
     public function getExamCodes(Request $request)
@@ -95,8 +82,7 @@ class OnlineQuestionController extends Controller
         $scheduleExams = DB::connection($ob->db)->table('online_exams')->where('ct_code', $catCode)->where('ex_code', $exCode)->orderBy('id', 'DESC')->get();
 
         $str = "<option value = '-'>-----Select Plan-----</option>";
-        foreach($scheduleExams as $shed)
-        {
+        foreach($scheduleExams as $shed) {
             $str .= "<option value ='".$shed->on_code."'>".$shed->on_name."</option>";
         }
 
@@ -176,6 +162,10 @@ class OnlineQuestionController extends Controller
         if(!empty($scheduleQuestionOrder)) {
            return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "Online Exam Question Order is already added..."]);
         }
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'ONL_QUES_STORE', 'ref_id' => $examCode."-".$quesCode, 
+                            'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
 
         $qsImageUrl    = "";
         $ansOneUrl     = "";
@@ -299,13 +289,13 @@ class OnlineQuestionController extends Controller
             $ctName = $examCategory->ct_name;
         }
 
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'ONL_QUES_EDIT', 'ref_id' => $examCode."-".$questionCode, 
+                            'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
 
-        return view('newschool.online.question.edit_question',  ['role' => $ob, 'v' => '7', 'pageName' => 'Online Exam Question', 
-                                                                    'Questions'     => $scheduleQuestions, 
-                                                                    'scheduleCode'  => base64_encode($questionCode),
-                                                                    'examCode' => $examCode, 'ln_code' => $langCode, 
-                                                                    'examName' => $examName, 'examOrder' => $examOrder,
-                                                                    'exCode' => $exCode, 'exName' => $exName,
+        return view('newschool.online.question.edit_question',  ['role' => $ob, 'v' => '7', 'pageName' => 'Online Exam Question', 'Questions' => $scheduleQuestions, 
+                                                                    'scheduleCode'  => base64_encode($questionCode), 'examCode' => $examCode, 'ln_code' => $langCode, 
+                                                                    'examName' => $examName, 'examOrder' => $examOrder, 'exCode' => $exCode, 'exName' => $exName,
                                                                     'ctCode' => $ctCode, 'ctName' => $ctName]);
     }
 
@@ -335,6 +325,10 @@ class OnlineQuestionController extends Controller
         if(empty($examQuestion)){
              return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => "No Question Found..."]);
         }
+
+        $utilData = ['user_name' => $ob->user."-".$ob->role."-".$ob->mode, 'user_task' => 'ONL_QUES_UPDATE', 'ref_id' => $examCode."-".$quesCode, 
+                                'user_agent' => GetCommon::getAgent($request), 'created_at' => date('Y-m-d H:i:s'), 'updated_at' => date('Y-m-d H:i:s')];
+        $irStatus = Util::addLog($utilData);
 
         $qsImageUrl    = "";
         $ansOneUrl     = "";

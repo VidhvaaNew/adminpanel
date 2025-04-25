@@ -136,6 +136,33 @@
                 </div>
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Publish Status</label>
+                        <div class="mb-3">
+                          <select  class="form-control" id="publish_status" name="publish_status" >
+                            <?php
+                                $stringValue = "";
+                                if($exams['publishStatus'] == 1){
+                                    $stringValue .= "<option value ='1' selected>Publish</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='1'>Publish</option>";
+                                }
+
+                                if($exams['publishStatus'] == 0){
+                                    $stringValue .= "<option value ='0' selected>UnPublish</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='0'>UnPublish</option>";
+                                }
+
+                                echo $stringValue;
+                            ?>            
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
                         <label>Exam End Time (Minutes)</label>
                         <div class="mb-3">
                            <input type="number" class="form-control " id="exam_end_time" name="exam_end_time" placeholder="" value = "{{$exams['endTime']}}" />
@@ -308,6 +335,43 @@
                     </div>
                 </div>
 
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Activity Restart</label>
+                        <div class="mb-3">
+                           <select class="form-control" id="activity_restart" name="activity_restart" >
+                                <option value ='1' >RESTART</option>
+                                <option value ='0' selected>STOP</option>         
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Online / Model / daily Show Status</label>
+                        <div class="mb-3">
+                           <select class="form-control" id="exam_status" name="exam_status" >
+                            <?php
+                                $stringValue = "";
+                                if($exams['newStatus'] == "1"){
+                                    $stringValue .= "<option value ='1' selected>SHOW</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='1'>SHOW</option>";
+                                }
+
+                                if($exams['newStatus'] == "0"){
+                                    $stringValue .= "<option value ='0' selected>HIDE</option>";
+                                }
+                                else {
+                                    $stringValue .= "<option value ='0'>HIDE</option>";
+                                }
+
+                                echo $stringValue;
+                            ?>            
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
                
                 <hr>
                 <div class="row">
@@ -326,7 +390,7 @@
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
-<script src="//cdn.ckeditor.com/4.15.1/full/ckeditor.js"></script>
+<script src="{{asset('ckeditor/ckeditor.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <?php
     if(session()->has('Result'))
@@ -405,8 +469,6 @@ $(document).ready(function()
 
    $("#exam_form").validate({
           rules: {                      
-              exam_code     : "required",
-              exam_name     : "required",
               exam_date     : "required",
               exam_time     : "required",
               publish_date  : "required",
@@ -421,8 +483,6 @@ $(document).ready(function()
               question_count : "required",
           },                    
           messages: {
-              exam_code     : "Exam Code is required",
-              exam_name     : "Exam Name is required",
               exam_date     : "Exam Date is required",
               exam_time     : "Exam Time is required",
               publish_date  : "Publish Date is required",

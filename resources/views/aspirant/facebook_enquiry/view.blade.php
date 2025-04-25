@@ -68,7 +68,13 @@
                         <label>Message Data</label>
                         <div class="mb-3">
                           <select class="form-control" id= "msg_data" name = "msg_data">
+
+                              <option value = 'Hello! Can I get more info on Current Affairs Quiz?'>Hello! Can I get more info on Current Affairs Quiz?</option>
+                              <option value = 'Hello! Can I get more info on TNPSC Mission 2025?'>Hello! Can I get more info on TNPSC Mission 2025?</option>
+                              <option value = 'Hello! Can I get more info on this?'>Hello! Can I get more info on this?</option>
+
                               @foreach($messageDetails as $val)
+
                                 <option value = '{{$val->msg_data}}'>{{$val->msg_data}}</option>
                               @endforeach
                           </select>

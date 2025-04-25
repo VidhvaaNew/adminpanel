@@ -76,5 +76,6 @@ class Kernel extends HttpKernel
         'validTcall' => \App\Http\Middleware\TeleCall::class,
         'validDirect' => \App\Http\Middleware\Direct::class,
         'validCRM' => \App\Http\Middleware\CRM::class,
+        'validIpl' => \App\Http\Middleware\Ipl::class,
     ];
 }

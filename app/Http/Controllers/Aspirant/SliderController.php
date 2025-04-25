@@ -18,7 +18,7 @@ class SliderController extends Controller
 	public function index(Request $request)
     {
     	$ob = GetCommon::getUserDetails($request);
-        $sliderDetail = DB::connection($ob->db)->table('dashboard_slider_details')->orderBy('img_status', 'DESC')->orderBy('img_order', 'ASC')->get();
+        $sliderDetail = DB::connection($ob->db)->table('dashboard_slider_details')->orderBy('id', 'DESC')->get();
 
     	return view('aspirant.notification.slider.view',  ['role' => $ob, 'v' => '6', 'pageName' => 'Slider Details', 'sliders' => $sliderDetail]);
     }

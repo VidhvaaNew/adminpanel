@@ -13,18 +13,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', 'LoginController@index');
-Route::get('login', 'LoginController@index');
-Route::post('login-check', 'LoginController@loginCheck');
-Route::get('login-mode', 'LoginController@getMode');
-Route::get('logout', 'LoginController@logout');
+Route::get('/', [App\Http\Controllers\LoginController::class,'index']);
+Route::get('login', [App\Http\Controllers\LoginController::class,'index']);
+Route::post('login-check', [App\Http\Controllers\LoginController::class,'loginCheck']);
+Route::get('login-mode', [App\Http\Controllers\LoginController::class,'getMode']);
+Route::get('logout', [App\Http\Controllers\LoginController::class,'logout']);
+Route::get('change-app-mode', [App\Http\Controllers\LoginController::class,'changeAppMode']);
 
 
 Route::get('result/merge', 'LoginController@mergeResult');
-
 Route::post('willing-form', 'WillingFormController@submitWillingForm');
-
 Route::get('view-pdf', 'Aspirant\PdfViewController@index');
+
+
+
 
 Route::post('whatsapp-reply', 'Aspirant\WhatsappController@getData');
 Route::post('whatsapp-biblereply', 'Bible\WhatsappController@getData');

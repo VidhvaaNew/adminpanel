@@ -28,7 +28,7 @@ class LentDayMoveController extends Controller
         
         $planCode   = "PLA2025BIBLE26";
         $examDate   = date("Y-m-d");
-        $examDate   = "2025-03-05";
+        //$examDate   = "2025-03-05";
 
         $planSchedule = DB::connection($this->db)->table('plan_schedule_exams')->where('plan_code', $planCode)->where('exam_date', $examDate)->first();
 

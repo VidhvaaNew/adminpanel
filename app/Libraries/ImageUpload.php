@@ -183,4 +183,19 @@ class ImageUpload
 
         return $uploadedUrls; // Return an array of uploaded URLs
     }
+
+    public static function addS3PdfUploadAdmin($imageId, $file, $s3FolderName)
+    {
+        $uniqueCode  = $imageId . rand(10000, 99999);
+        $imageName   = $uniqueCode . '.' . $file->extension();
+        $filePath    = $s3FolderName . $imageName;
+      
+        Storage::disk('s3')->put($filePath, file_get_contents($file));
+        $cdnUrl = "https://d3t1ql1vwawnhc.cloudfront.net" . $filePath;
+
+        $uploadedUrls = $cdnUrl;
+
+
+        return $uploadedUrls; // Return an array of uploaded URLs
+    }
 }

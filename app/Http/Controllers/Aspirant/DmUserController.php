@@ -273,6 +273,39 @@ class DmUserController extends Controller
 
      	return response()->json(['status' => true, 'message' => 'Images uploaded successfully!', 'image_urls' => $imageUrls ]);
 
- 	}    
+ 	}  
+	
+	
+	 public function viewPdf(Request $request)
+    {
+    	$ob = GetCommon::getUserDetails($request);
+
+    	return view('aspirant.dmarketing.uploadpdf.view',  ['role' => $ob, 'v' => $this->version, 'pageName' => $this->pageName, 'pageType' => $this->pageType]);
+
+    }
+
+	public function uploadPdf(Request $request)
+	{
+
+		$db = "prod-asp-db";
+	    $userPwd = trim($request->user_pwd);
+		if ($userPwd != "2421") {
+		   return response()->json(['Status' => false, 'Message' => 'Invalid Password!'], 200);
+		}
+
+		if (!$request->hasFile('pdf')) {
+			return response()->json(['status' => false, 'message' => 'No image uploaded.'], 400);
+		}
+	   
+		$pdfUrl = ImageUpload::addS3PdfUploadAdmin("CA101" . rand(10000, 99999), $request->file('pdf'), '/adminpanel/carrermate/model_online_exam_pdf/');
+		$imageUrl = ImageUpload::addS3ImgUpload("CAI101" . rand(10000, 99999), $request->file('image'), '/adminpanel/carrermate/model_exam/');
+		$insertStatus = DB::connection($db)->table('dashboard_slider_details')->where('plan_code', 'PLA202503D117')->update(['banner_url' => $pdfUrl, 'video_url' => $imageUrl, 'updated_at' => date("Y-m-d H:i:s")]);
+
+		if($insertStatus > 0){
+			return response()->json(['status' => true, 'message' => 'PDF uploaded successfully!']);
+		}
+		return response()->json(['status' => false, 'message' => 'Try after sometime!']);
+
+	}  
  	
 }

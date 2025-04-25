@@ -34,7 +34,7 @@
             <select class="form-control" id= "template_name" name = "template_name">
                 <option value = ''>-----Select Template-----</option>
                 @foreach($templateDetail as $cat)
-                    @if($cat['template_name'] == "womens_day_2025_landing_page")
+                    @if($cat['template_name'] == "pdf_template_ca")
                         <option value = "{{$cat['template_name']}}" selected>{{$cat['template_name']}}</option>
                     @else
                         <option value = "{{$cat['template_name']}}">{{$cat['template_name']}}</option>
@@ -63,8 +63,8 @@
             <label>Header Parameter Type</label>
             <div class="mb-3">
             <select class="form-control" id= "header_parameter_type" name = "header_parameter_type">
-                <option value = 'IMAGE' >IMAGE</option>
-                <option value = 'VIDEO' selected>VIDEO</option>
+                <option value = 'IMAGE' selected>IMAGE</option>
+                <option value = 'VIDEO' >VIDEO</option>
                 <option value = 'TEXT'>TEXT</option>
             </select>
           </div>
@@ -73,7 +73,7 @@
             <label>Header Parameter Value</label>
             <div class="mb-3">
 
-              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_2025_prasanth.mp4" />
+              <input type = "text" class="form-control" id= "header_parameter_value" name = "header_parameter_value" value = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/current_affairs/c_a_4.jpg" />
 
             </div>
         </div>

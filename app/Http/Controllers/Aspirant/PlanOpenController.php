@@ -245,7 +245,7 @@ class PlanOpenController extends Controller
                 return $prefixRegNo;
             }
             else {
-                $paymDetail = DB::table('user_payment_details')->select('register_no')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->orderby('id', 'desc')->first();
+                $paymDetail = DB::connection($db)->table('user_payment_details')->select('register_no')->where('user_code', $userCode)->whereIn('plan_code', $planCodes)->orderby('id', 'desc')->first();
                 if(!empty($paymDetail)){
                     return $paymDetail->register_no;
                 }
@@ -392,9 +392,9 @@ class PlanOpenController extends Controller
         $whMobileId = "233602513163523";
         $authToken  = "EAARG0LZB4ZB8ABABqzmel0bmuC3ImGQfBgW1MjRfZALYwBFkpGZBsVgHHJf1lbuyLZBsyAnpcbZCqOLfUJGvjx7siGZBNQYubBr8ZC5yx94HqXR0gtoraTiXns3OM7JTZC0GyeIxZBrlbPWCiafHtLk2lebnuJu4uuMZCODmZCi77iZCY51XW6jSs2PKB";
         $apiUrl    = "https://graph.facebook.com/v15.0/".$whMobileId."/messages";
-        $tempName  = "exam_subscription";
-        $tamilLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/Tamil.pdf";
-        $englishLink = "https://d3t1ql1vwawnhc.cloudfront.net/Women's-day-2025/English.pdf";
+        $tempName  = "current_affair_exam_subscription";
+        $tamilLink = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/current_affairs/pdf/Current_Affairs_Quiz-tamil.pdf";
+        $englishLink = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/current_affairs/pdf/Current_Affairs_Quiz-English.pdf";
 
         $params   = [];
         array_push($params, ["type" => "text", "text" => $planName]);
@@ -403,11 +403,11 @@ class PlanOpenController extends Controller
         $headerParams  = [];
         $headeImageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/logo/logo_whatsapp.png";
         
-        if($planCode == "PLA202502D115"){
-            $tempName  = "exam_subscription_latest";
+        if($planCode == "PLA202503D116"){
+            $tempName  = "current_affair_exam_subscription";
             array_push($params, ["type" => "text", "text" => $tamilLink]);
             array_push($params, ["type" => "text", "text" => $englishLink]);
-            $headeImageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/womensday/womens_day_logo.jpg";
+            $headeImageUrl = "https://d3t1ql1vwawnhc.cloudfront.net/carrermate/current_affairs/c_a_2.jpg";
         }
         
         array_push($headerParams, ["type" => "image", "image" => [ "link" => $headeImageUrl]  ]);

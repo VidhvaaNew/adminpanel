@@ -208,9 +208,13 @@ class ExamUsersController extends Controller
     {
      
         $ob = GetCommon::getUserDetails($request);
+
+        $planCode = trim($request->plan_code);
+        $planCode = base64_decode($planCode);
+
         $user = DB::connection($ob->db)->table('user_details')->leftJoin('user_payment_details','user_payment_details.user_code','user_details.user_code')
                                         ->select('register_no','user_details.user_mpin','user_name')
-                                        ->where('plan_code','PLA202502D115')->where('user_details.user_mobile',trim($request->search))->first();
+                                        ->where('plan_code',$planCode)->where('user_details.user_mobile',trim($request->search))->first();
          
         return response()->json(['user' => $user]);
      

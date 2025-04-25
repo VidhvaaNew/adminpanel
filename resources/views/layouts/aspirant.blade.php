@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="apple-touch-icon" sizes="76x76" href="{{asset('assets/img/logos/apple-icon.png')}}">
   <link rel="icon" type="image/png" href="{{asset('assets/img/logos/logo_mini.png')}}">
+  <meta name="google" content="notranslate">
   <title>
     Vidhvaa | {{$pageName}}
   </title>
@@ -128,7 +129,7 @@
 
         <li class="nav-item">
           <a class="nav-link  {{  $v === '7' ? 'active' : '' }}" href="{{url('aspirant/online/dashboard')}}">
-            <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '0' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">
+            <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '7' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">
               <i class="fa-sold fa-calendar-days"  style="color: black !important"></i>
             </div>
             <span class="nav-link-text ms-1" >Online Exam</span>
@@ -141,6 +142,15 @@
               <i class="fa-sold fa-calendar-days"  style="color: black !important"></i>
             </div>
             <span class="nav-link-text ms-1" >Daily Task</span>
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link  {{  $v === '81' ? 'active' : '' }}" href="{{url('aspirant/model/dashboard')}}">
+            <div class="icon icon-shape icon-sm shadow border-radius-md {{ $v === '81' ? 'bg-white':'' }} text-center me-2 d-flex align-items-center justify-content-center">
+              <i class="fa-sold fa-calendar-days"  style="color: black !important"></i>
+            </div>
+            <span class="nav-link-text ms-1" >Model Exam</span>
           </a>
         </li>
 
@@ -295,9 +305,9 @@
         
         <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
           <div class="ms-md-auto pe-md-3 d-flex align-items-center">
-            <div class="input-group">
-              <span class="input-group-text text-body"><i class="fas fa-search" aria-hidden="true"></i></span>
-              <input type="text" class="form-control" placeholder="Type here...">
+            <div class="btn-group mb-2 mb-md-0 btn-block">
+              <button type="button" class="btn btn-outline-primary" onclick="callBibleApp(event)">BIBLE-APP</button>
+              <button type="button" class="btn bg-gradient-primary" onclick="callClassmate(event)">CLASSMATE</button>
             </div>
           </div>
           <ul class="navbar-nav  justify-content-end">
@@ -347,6 +357,49 @@
       }
       Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
     }
+
+    function callBibleApp(e){
+      e = e || window.event;
+      e.preventDefault();
+      $.ajax({
+         type:'GET',
+         url:"{{url('change-app-mode')}}",
+         data:{'from_mode':'ASPIRANT', 'to_mode':'BIBLE-APP'},
+         success:function(response){
+            console.log(response);
+            if(response.Status) {
+                window.open("https://admin.vidhvaa.co.in/bible/dashboard","_self");
+                return false;
+            }
+            alert('Sorry...');
+         },
+         error:function(result){
+            console.log(result);
+         }
+      });
+    }
+
+    function callClassmate(e){
+      e = e || window.event;
+      e.preventDefault();
+      $.ajax({
+         type:'GET',
+         url:"{{url('change-app-mode')}}",
+         data:{'from_mode':'ASPIRANT', 'to_mode':'CLASSMATE'},
+         success:function(response){
+            console.log(response);
+            if(response.Status) {
+                window.open("https://admin.vidhvaa.co.in/school-v2/dashboard","_self");
+                return false;
+             }
+             alert('Sorry...');
+         },
+         error:function(result){
+            console.log(result);
+         }
+      });
+    }
+
   </script>
   <script src="{{asset('assets/js/plugins/chartjs.min.js')}} "></script>
   <script async defer src="https://buttons.github.io/buttons.js"></script>

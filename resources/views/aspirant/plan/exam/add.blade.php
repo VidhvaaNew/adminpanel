@@ -112,6 +112,17 @@
                 </div>
                 <div class="row">
                     <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Publish Status</label>
+                        <div class="mb-3">
+                            <select  class="form-control" id="publish_status" name="publish_status" >
+                                <option value ='0' selected>UnPublish</option>
+                                <option value ='1'>Publish</option>           
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
                         <label>Exam End Time (Minutes)</label>
                         <div class="mb-3">
                            <input type="number" class="form-control " id="exam_end_time" name="exam_end_time" placeholder=""  />
@@ -122,7 +133,7 @@
                         <div class="mb-3">
                            <select  class="form-control" id="delay_exam_store_result" name="delay_exam_store_result" >
                             <option value ='1'>True</option>
-                            <option value ='0'>False</option>
+                            <option value ='0' selected>False</option>
                                   
                             </select>
                         </div>
@@ -202,6 +213,27 @@
                     </div>
                 </div>
 
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Activity Restart</label>
+                        <div class="mb-3">
+                           <select class="form-control" id="activity_restart" name="activity_restart" >
+                                <option value ='1' >RESTART</option>
+                                <option value ='0' selected>STOP</option>         
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-5 col-lg-5">
+                        <label>Online / Model / daily Show Status</label>
+                        <div class="mb-3">
+                            <select class="form-control" id="exam_status" name="exam_status" >
+                                <option value ='1' selected>SHOW</option>
+                                <option value ='0'>HIDE</option>   
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
                
                 <hr>
                 <div class="row">
@@ -220,7 +252,7 @@
 @section('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/eonasdan-bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
-<script src="//cdn.ckeditor.com/4.15.1/full/ckeditor.js"></script>
+<script src="{{asset('ckeditor/ckeditor.js')}}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.2/jquery.validate.min.js"></script>
 <?php
     if(session()->has('Result'))

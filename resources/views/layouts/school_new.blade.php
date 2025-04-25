@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <link rel="apple-touch-icon" sizes="76x76" href="{{asset('assets/img/logos/apple-icon.png')}}">
   <link rel="icon" type="image/png" href="{{asset('assets/img/logos/logo_mini.png')}}">
+  <meta name="google" content="notranslate">
   <title>
     Vidhvaa | {{$pageName}}
   </title>
@@ -224,8 +225,10 @@
         <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
           <div class="ms-md-auto pe-md-3 d-flex align-items-center">
             <div class="input-group">
-              <span class="input-group-text text-body"><i class="fas fa-search" aria-hidden="true"></i></span>
-              <input type="text" class="form-control" placeholder="Type here...">
+              <div class="btn-group mb-2 mb-md-0 btn-block">
+              <button type="button" class="btn btn-outline-primary" onclick="callAspirant(event)">CAREERMATE</button>
+              <button type="button" class="btn bg-gradient-primary" onclick="callBibleApp(event)">BIBLE-APP</button>
+            </div>
             </div>
           </div>
           <ul class="navbar-nav  justify-content-end">
@@ -274,6 +277,48 @@
         damping: '0.5'
       }
       Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    function callAspirant(e){
+      e = e || window.event;
+      e.preventDefault();
+      $.ajax({
+         type:'GET',
+         url:"{{url('change-app-mode')}}",
+         data:{'from_mode':'CLASSMATE', 'to_mode':'ASPIRANT'},
+         success:function(response){
+            console.log(response);
+            if(response.Status) {
+                window.open("https://admin.vidhvaa.co.in/aspirant/dashboard","_self");
+                return false;
+            }
+            alert('Sorry...');
+         },
+         error:function(result){
+            console.log(result);
+         }
+      });
+    }
+
+    function callBibleApp(e){
+      e = e || window.event;
+      e.preventDefault();
+      $.ajax({
+         type:'GET',
+         url:"{{url('change-app-mode')}}",
+         data:{'from_mode':'CLASSMATE', 'to_mode':'BIBLE-APP'},
+         success:function(response){
+            console.log(response);
+            if(response.Status) {
+                window.open("https://admin.vidhvaa.co.in/bible/dashboard","_self");
+                return false;
+            }
+            alert('Sorry...');
+         },
+         error:function(result){
+            console.log(result);
+         }
+      });
     }
   </script>
   <script src="{{asset('assets/js/plugins/chartjs.min.js')}} "></script>

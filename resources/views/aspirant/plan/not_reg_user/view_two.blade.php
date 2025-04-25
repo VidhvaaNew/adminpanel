@@ -187,6 +187,7 @@ $(document).ready(function()
 
       $("#searchBtn").click(function() {
         var query = $("#mobile_no").val().trim();
+        var planCode = $('#plan_code').val();
 
         if (query === "") {
             alert("Please enter a number!");
@@ -196,7 +197,7 @@ $(document).ready(function()
         $.ajax({
             url: "{{url('aspirant/get/user/details')}}", // Change to your API or backend URL
             type: "POST",
-            data: { search: query },
+            data: { search: query, plan_code:planCode },
             beforeSend: function() {
                 $("#searchBtn").text("Searching...").prop("disabled", true);
             },

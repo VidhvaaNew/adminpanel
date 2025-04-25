@@ -113,7 +113,7 @@ class BoardController extends Controller
         {
            
             $examCodes = DB::connection($ob->db)->table('online_exams')->where('ct_code', $catCode)->where('ex_code', $exCode)
-                                        ->orderby('on_code', 'ASC')->get();
+                                        ->orderby('id', 'DESC')->get();
 
             if(!empty($examCodes)) {
                 foreach($examCodes as $ext) {
