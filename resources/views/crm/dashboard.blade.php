@@ -129,7 +129,7 @@
                                     <i class="bi bi-check-circle-fill fs-1"></i>
                                 </div>
                             </div>
-                        </div>
+                        </div> 
                         <div class="col-md-3">
                             <div class="card shadow-sm border-0 rounded-4 p-4 text-white bg-warning">
                                 <div class="d-flex justify-content-between align-items-center">
