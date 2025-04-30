@@ -240,9 +240,12 @@ class FacebookEnquiryController extends Controller
 
     public function statusUpdate(Request $request){
 
+        
         $ob = GetCommon::getUserDetails($request);
 
-        DB::connection($ob->db)->table('facebookenquiry_call_status')->updateOrInsert(
+        dd($ob);
+
+        DB::table('facebookenquiry_call_status')->updateOrInsert(
             ['mobile_number' => $request->messageId], // Condition to check if the record exists
             [
                 "status"      => $request->status,

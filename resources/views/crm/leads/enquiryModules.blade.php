@@ -33,7 +33,7 @@
 
       <div class="card-body px-4 pt-4 pb-3">
         {{-- Form Starts Here --}}
-        <form id="paid_form" method="POST" action="{{ url('crm/staff/enquires') }}" autocomplete="off">
+        <form id="paid_form" method="GET" action="{{ url('crm/staff/enquires') }}" autocomplete="off">
           @csrf
 
           <input type="hidden" class="form-control" id="dataCount" name="dataCount">
