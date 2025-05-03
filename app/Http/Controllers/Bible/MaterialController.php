@@ -383,25 +383,36 @@ class MaterialController extends Controller
         $status          = $request->status;
         $passWord        = $request->password;
         $dateTime        = date('Y-m-d H:i:s');
+        $qsImageUrl      = "-";
+        $imgCode         = "101".rand(10000, 99999);
+
            if($passWord != "2421"){
            return redirect()->back()->with('Result', [ 'Status' => false, 'Message' => 'Invalid Password']);
            }
 
            $dailyQuotesCheck = DB::connection($this->db)->table('daily_quote_details')->where('img_date',$user_date)->where('ln_type',$ln_code)->where('img_status',1)->where('id','!=', $id)->first();
 
+           if(is_file($request->file('image_url')) )
+           {
+               $file       = $request->file('image_url');
+               $qsImageUrl = ImageUpload::addS3ImgUpload($imgCode, $file, '/BIBLE/daily-quote/');
+           }
+
            if(empty($dailyQuotesCheck )){
 
-               $dailyQuotestatus = DB::connection($this->db)->table('daily_quote_details')->where('id', $id)
+                 $dailyQuotestatus = DB::connection($this->db)->table('daily_quote_details')->where('id', $id)
                                          ->update([
-                                                //'img_code'       => '101',
                                                 'img_date'       => $user_date, 
                                                 'ln_type'        => $ln_code,
-                                                'img_url'        => $image_url,
                                                 'android_content'=> $android_content,
                                                 'ios_content'    => $ios_content, 
                                                 'img_status'     => $status,
-                                                //'created_at'     => $dateTime, 
                                                 'updated_at'     => $dateTime]);
+
+                 $dailyQuotestatus = DB::connection($this->db)->table('daily_quote_details')->where('id', $id)
+                    ->update([
+                       'img_url'        => $qsImageUrl,
+                       'updated_at'     => $dateTime]);
             return redirect()->back()->with('Result', [ 'Status' => true, 'Message' => 'Data updated...']);
 
            }
