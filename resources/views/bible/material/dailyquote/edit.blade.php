@@ -69,13 +69,16 @@
                 </div>
 
                 <div class="row">
-                    <div class="col-12 col-sm-12 col-xs-12 col-md-8 col-lg-6">
-                        <label>Image URL <span style="color:#DC7633"></span></label>
-
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-xs-12 col-md-8 col-lg-8">
+                        <label>Image  <span style="color:#DC7633"></span></label>
                         <div class="mb-3">
-                          <input type = "text" class="form-control" id= "image_url" value="{{$current->img_url}}" name = "image_url" required>
+                          <div class="mb-3">
+                            <input type="file" class="form-control " id="image_url" name="image_url" >
+                          </div>
                         </div>
                     </div>
+                </div>
                     <div class="col-12 col-sm-12 col-xs-12 col-md-8 col-lg-6">
                       <img src="{{$current->img_url }}" alt="Image" style="height: 150px; width: 150px; vertical-align: middle;">
                     </div>
