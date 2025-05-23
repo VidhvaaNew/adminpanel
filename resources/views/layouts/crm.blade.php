@@ -20,6 +20,7 @@
   <link id="pagestyle" href="{{asset('assets/css/soft-ui-dashboard.css')}}" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css" integrity="sha512-O03ntXoVqaGUTAeAmvQ2YSzkCvclZEcPQu1eqloPaHfJ5RuNGiS4l+3duaidD801P50J28EHyonCV06CUlTSag==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/css">
      #overlay {
       position: fixed; /* Sit on top of the page content */
@@ -73,16 +74,17 @@
     }
   </style>
    @yield('styles')
+   @livewireStyles
 </head>
 
 <body class="g-sidenav-show  bg-gray-100">
-  <!-- <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 " id="sidenav-main">
+   <!-- <aside class="sidenav navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-3 " id="sidenav-main">
     <div class="sidenav-header">
       <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
       <a class="navbar-brand m-0" href="https://vidhvaa.com" target="_blank">
         <img src="{{asset('assets/img/logos/logo_mini.png')}}" class="navbar-brand-img h-100" alt="main_logo">
         <span class="ms-1 font-weight-bold">Vidhvaa</span>
-      </a>
+      </a>00
     </div>
     <hr class="horizontal dark mt-0">
 
@@ -97,7 +99,7 @@
           </a>
         </li>
 
-       @if($role->role == "ADMIN")
+     {{-- @if($role->role == "ADMIN") --}}  
        
        <li class="nav-item">
          <a class="nav-link  {{  $v === '1' ? 'active' : '' }}" href="{{url('school-result/exam/dashboard')}}">
@@ -108,7 +110,7 @@
          </a>
        </li>
        
-       @endif
+      {{-- @endif --}}    
        
         
       </ul>
@@ -181,5 +183,6 @@
   <script src="{{asset('assets/js/soft-ui-dashboard.js')}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js" integrity="sha512-Zq9o+E00xhhR/7vJ49mxFNJ0KQw1E1TMWkPTxrWcnpfEFDEXgUiwJHIKit93EW/XxE31HSI5GEOW06G6BF1AtA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   @yield('scripts')
+  @livewireScripts
 </body>
 </html>
