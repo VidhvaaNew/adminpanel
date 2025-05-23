@@ -11,6 +11,7 @@ class LeadsController extends Controller
 {
     //
     public $staffDb = "staff-db";
+    public $enqDB = "media-enquiry-db";
     public function __construct()
     {
         $this->middleware('validCRM');
@@ -18,14 +19,14 @@ class LeadsController extends Controller
 
     public function getUserCount(Request $request)
     {
-    	$ob = GetCommon::getUserDetails($request);
+    	// $ob = GetCommon::getUserDetails($request);
 
         $plan_code = $request->plan_code;
         $from_date_time = $request->from_date_time;
         $to_date_time = $request->to_date_time;
 
 
-        $enquiryCount = DB::connection($ob->db)
+        $enquiryCount = DB::connection($this->enqDB)
         ->table('enquiry_details')
         ->select('from_user_name', 'from_user_mobile', 'created_at')
         ->where('plan_code', $plan_code)
@@ -36,7 +37,7 @@ class LeadsController extends Controller
             return $query->where('created_at', '<=', $request->to_date_time);
         })
         ->count();
-      
+        // dd($enquiryCount);
     	return response()->json(['dataCount' => $enquiryCount]);
     }
 

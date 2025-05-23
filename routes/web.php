@@ -109,7 +109,9 @@ Route::get('bible/digital/watsapp-msg', [App\Http\Controllers\Bible\NodeWatsappC
 Route::post('bible/digital/watsapp-msg/send', [App\Http\Controllers\Bible\NodeWatsappController::class,'nodeWatsAppSend'] );
 // Ajax request for get coupon
 Route::post('/getuser-coupon', [App\Http\Controllers\Aspirant\PlanOpenController::class,'getCoupon']);
+// CRON FOR MODEL EXAM 
 
+Route::get('move_toppers_details', [App\Http\Controllers\Aspirant\DmEmailSendController::class,'cronModelExam'] );
 
 
 
